@@ -1,0 +1,145 @@
+"""[R379] 天覆陣研究數據匯出（只讀行情；唔涉交易、唔 unlock、唔寫 GCS）。
+
+使用者喺 futu-data-tw 手動跑（唔係 systemd 服務）：
+    ~/zhuge-venv/bin/python gcp_ib/vm_futu/research_export.py kline            # HK.800000、HK.02800 1 分鐘 K（2018-11 起）
+    ~/zhuge-venv/bin/python gcp_ib/vm_futu/research_export.py dividends        # 恒指成分股除淨／派息（2015 起）
+輸出：~/zhuge/research_export/*.csv.gz（UTF-8，時間係 HKT），之後由使用者上載 GCS data/external/futu/。
+
+- 11-16 探測：1 分鐘 K 最早 2018-11-12；歷史 K 線額度每隻股票 30 日內只扣一次（剩 973）。
+- 南向資金、港股通個股持股：富途 API 冇（宏觀指標 HK 冇；持股變動只係季度機構持倉），唔喺呢度匯出。
+- 限速：同部 OpenD 有龍飛陣用 request_history_kline，所以每 2 秒先拎一頁（富途上限約 30 秒 60 次）；
+  港股交易時段（平日 09:00–16:15 HKT）唔跑，除非 --force。
+- 可以中斷再跑：每隻代碼逐年一個檔，已有嘅年份跳過。
+"""
+import argparse
+import gzip
+import sys
+import time
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+HKT = timezone(timedelta(hours=8))
+OUT = Path.home() / "zhuge" / "research_export"
+PAUSE = 2.0
+
+
+def trading_hours(now=None):
+    t = now or datetime.now(HKT)
+    return t.weekday() < 5 and (9, 0) <= (t.hour, t.minute) < (16, 15)
+
+
+def write_gz(path, df):
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    with gzip.open(tmp, "wt", encoding="utf-8", newline="") as f:
+        df.to_csv(f, index=False)
+    tmp.replace(path)
+
+
+def kline(q, codes, start_year):
+    from futu import KLType, RET_OK, AuType
+    import pandas as pd
+    this_year = datetime.now(HKT).year
+    yday = (datetime.now(HKT) - timedelta(days=1)).strftime("%Y-%m-%d")
+    for code in codes:
+        for y in range(start_year, this_year + 1):
+            f = OUT / f"kline_1m_{code.replace('.', '_')}_{y}.csv.gz"
+            if f.exists() and y < this_year:
+                print(f"跳過（已有）{f.name}")
+                continue
+            start, end = f"{y}-01-01", min(f"{y}-12-31", yday)
+            frames, key, pages = [], None, 0
+            while True:
+                ret, df, key = q.request_history_kline(code, start=start, end=end, ktype=KLType.K_1M,
+                                                       autype=AuType.NONE, max_count=1000, page_req_key=key)
+                pages += 1
+                if ret != RET_OK:
+                    if "频率" in str(df) or "frequent" in str(df).lower():
+                        print("  限速，等 30 秒"); time.sleep(30); continue
+                    sys.exit(f"{code} {y} 失敗：{str(df)[:200]}")
+                frames.append(df)
+                time.sleep(PAUSE)
+                if key is None:
+                    break
+            d = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+            if d.empty:
+                print(f"{code} {y}：冇數據"); continue
+            cols = [c for c in ("time_key", "open", "high", "low", "close", "volume", "turnover") if c in d.columns]
+            d = d[cols].rename(columns={"time_key": "time_hkt"}).drop_duplicates("time_hkt")
+            d.insert(0, "code", code)
+            write_gz(f, d)
+            print(f"{code} {y}：{len(d)} 行，{pages} 頁 → {f.name}")
+
+
+def hsi_constituents(q):
+    from futu import Market, Plate, RET_OK
+    ret, plates = q.get_plate_list(Market.HK, Plate.ALL)
+    if ret == RET_OK:
+        hit = plates[plates["plate_name"].str.contains("恒生指数成份|恒生指數成份|恒指成份", regex=True)]
+        for pc in hit["code"]:
+            r2, st = q.get_plate_stock(pc)
+            time.sleep(PAUSE)
+            if r2 == RET_OK and 50 <= len(st) <= 120:
+                print(f"恒指成分股板塊 {pc}：{len(st)} 隻")
+                return list(st["code"])
+    return []
+
+
+def dividends(q, codes, since):
+    from futu import RET_OK
+    import pandas as pd
+    if not codes:
+        codes = hsi_constituents(q)
+    if not codes:
+        sys.exit("搵唔到恒指成分股板塊；請用 --codes HK.00700,HK.03690,… 指定")
+    rehab, divs = [], []
+    for code in codes:
+        ret, d = q.get_rehab(code)
+        time.sleep(PAUSE)
+        if ret == RET_OK and len(d):
+            d = d[d["ex_div_date"] >= since].copy()
+            d.insert(0, "code", code)
+            rehab.append(d)
+        else:
+            print(f"  get_rehab {code} 失敗：{str(d)[:120]}")
+        if hasattr(q, "get_corporate_actions_dividends"):
+            ret, d = q.get_corporate_actions_dividends(code)
+            time.sleep(PAUSE)
+            if ret == RET_OK and isinstance(d, dict):
+                for x in d.get("dividend_list") or []:
+                    if (x.get("ex_date") or "").replace("/", "-") >= since:
+                        divs.append({"code": code, **x})
+    if rehab:
+        r = pd.concat(rehab, ignore_index=True)
+        write_gz(OUT / "rehab_hsi_constituents.csv.gz", r)
+        print(f"get_rehab：{r['code'].nunique()} 隻，{len(r)} 行 → rehab_hsi_constituents.csv.gz")
+    if divs:
+        write_gz(OUT / "dividends_hsi_constituents.csv.gz", pd.DataFrame(divs))
+        print(f"分紅公告：{len(divs)} 行 → dividends_hsi_constituents.csv.gz")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("what", choices=["kline", "dividends"])
+    ap.add_argument("--codes", default="", help="逗號分隔；kline 預設 HK.800000,HK.02800；dividends 預設恒指成分股")
+    ap.add_argument("--start-year", type=int, default=2018)
+    ap.add_argument("--since", default="2015-01-01")
+    ap.add_argument("--force", action="store_true", help="港股交易時段都照跑")
+    a = ap.parse_args()
+    if trading_hours() and not a.force:
+        sys.exit("而家係港股交易時段（平日 09:00–16:15 HKT），唔好同龍飛陣搶 API；收市後再跑，或者加 --force")
+    OUT.mkdir(parents=True, exist_ok=True)
+    from futu import OpenQuoteContext
+    q = OpenQuoteContext(host="127.0.0.1", port=11111)
+    try:
+        codes = [c.strip() for c in a.codes.split(",") if c.strip()]
+        if a.what == "kline":
+            kline(q, codes or ["HK.800000", "HK.02800"], a.start_year)
+        else:
+            dividends(q, codes, a.since)
+    finally:
+        q.close()
+    print(f"完成，檔案喺 {OUT}")
+
+
+if __name__ == "__main__":
+    main()
