@@ -207,3 +207,9 @@
 - Melvin & Prins (2015)〈Equity hedging and exchange rates at the London 4 p.m. fix〉，Journal of Financial Markets 22: 50–72。**只核實到摘要**（EconPapers／IDEAS 頁、2013 年 ECB 研討會版本）：用倫敦 16:00 定盤辨認對沖盤集中嘅時間，用過去股市回報辨認方向；當月股市升預示月尾定盤前該貨幣跌。樣本期間未核實。
 - Evans（引述）：月尾最後一個交易日定盤前波幅特別大，因為對沖盤最多。
 - 含義：H21 **唔係新發現**，係發表之後嘅樣本外檢驗；如果仲喺度，貢獻係「發表後仲存在＋零售成本下淨回報」，同 #1463 股指月尾再平衡可以合成一篇「月尾資金流」。
+
+## 14. 月尾美債效應（H30，#1598–#1599）文獻核對（11-15）
+
+- Hartley & Schwarz（2019 年 11 月工作論文，Wharton Rodney White Center）〈Predictable End-of-Month Treasury Returns〉：**只核實到開頭一句同第二手摘要**（CXO Advisory、紐約聯儲 Liberty Street Economics 2024-09〈End-of-Month Liquidity in the Treasury Market〉）。內容：2／5／10 年期國債超額回報集中喺每月最後 3–5 個交易日；歸因指數月尾重整同機構再平衡買盤；作者指效應係暫時性價格壓力。
+- CXO Advisory 提到用 TLT（2002 年中起）做換月研究時「唔支持」——同我哋 TLT 最後 3 日 +0.348%（t 4.50）唔一致，可能係窗口定義唔同（佢用換月窗口），未核實。
+- 含義：H30 **唔係新發現**。我哋嘅貢獻只可能係：(1) 預先登記嘅獨立重現，延伸到 2026；(2) 用可買賣價格（期貨、ETF）同零售成本；(3) 同股票月尾再平衡（#1463）合成「月尾機構資金流」一篇。
