@@ -213,3 +213,12 @@
 - Hartley & Schwarz（2019 年 11 月工作論文，Wharton Rodney White Center）〈Predictable End-of-Month Treasury Returns〉：**只核實到開頭一句同第二手摘要**（CXO Advisory、紐約聯儲 Liberty Street Economics 2024-09〈End-of-Month Liquidity in the Treasury Market〉）。內容：2／5／10 年期國債超額回報集中喺每月最後 3–5 個交易日；歸因指數月尾重整同機構再平衡買盤；作者指效應係暫時性價格壓力。
 - CXO Advisory 提到用 TLT（2002 年中起）做換月研究時「唔支持」——同我哋 TLT 最後 3 日 +0.348%（t 4.50）唔一致，可能係窗口定義唔同（佢用換月窗口），未核實。
 - 含義：H30 **唔係新發現**。我哋嘅貢獻只可能係：(1) 預先登記嘅獨立重現，延伸到 2026；(2) 用可買賣價格（期貨、ETF）同零售成本；(3) 同股票月尾再平衡（#1463）合成「月尾機構資金流」一篇。
+
+### §14 補充（11-15 第二次搜尋；全部只到搜尋摘要層面，未讀原文）
+
+- Hartley & Schwarz（2019）：樣本 **1990–2018**；10 年期月尾超額回報約 20 基點／月；人壽保險公司喺指數重整日係美債大額淨買家；作者認為係暫時性需求衝擊。（來源：Wharton Rodney White Center 工作論文頁、CXO Advisory 摘要）
+- 紐約聯儲 Liberty Street Economics（2024-09）〈End-of-Month Liquidity in the Treasury Market〉：2020 年後月尾日美債成交量高 51%（剔除 12 月），歸因被動基金換月；樣本 2005–2024。講嘅係成交量，唔係回報。
+- Etula、Rinne、Suominen、Vaittinen（2020，RFS〈Dash for Cash〉）：月尾現金需求令股債融資成本短暫上升——方向同我哋見到嘅月尾債價升相反，論文要討論。
+- 加拿大：Journal of Investment Strategies 有一篇用 1957–2018 數據講加拿大股債季節性同再平衡（題目〈Portfolio rebalancing and seasonality in Canadian financial markets〉），係咪針對月尾未核實。
+- 搵唔到專講澳洲、德國、瑞士國債月尾效應嘅論文（一次搜尋，唔代表冇）。
+- **我哋相對文獻可能新嘅部分**（要讀原文確認）：(1) 1962–1985 指數化之前效應唔存在（H&S 由 1990 開始）；(2) 2019–2026 工作論文之後嘅預先登記樣本外；(3) 加拿大／澳洲／瑞士等國際 ETF 證據；(4) 期貨同 ETF 可買賣價格、零售成本同基金層面結果；(5) 同股票月尾再平衡（#1463）放埋一齊。
