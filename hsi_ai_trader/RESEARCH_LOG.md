@@ -138,3 +138,16 @@
   - 冇變體過（要 +5 點、15/20 種子、U 唔差過）。
 - 同我哋數據衝突：兩組入場方向相反（隨機想闊、使用者入場想窄），同 #210 一樣——止蝕參數只係 ±幾點／筆。11-11 嗰筆回吐 170 點係 165 點距離本身嘅代價，唔係規則出錯。
 - 下一步：維持 SWING_TRAIL 165（真倉唔改）。移動止蝕唔再調參；MHI 優勢要喺入場搵。
+
+## 2026-11-15 每日網上研究：短線趨勢跟隨同波動市況 → IDEAS #2043（低波動日較好，但未過門檻）
+
+- 起因：#2042 結論「優勢要喺入場搵」，今日睇入場時嘅市況。
+- 來源：
+  - arXiv 2607.01550「Is Trend Still Your Friend? A Microstructural Account of the Demise of Short-Term Trend-Following」：用滾動中位數（只用過去數據）將短線趨勢回報拆做高／低波動日，2008 年後短線趨勢回報轉差主要嚟自高波動日，低波動日仍然小幅正。期貨通用，唔係專講指數期貨日內。https://arxiv.org/pdf/2607.01550
+  - Quantified Strategies 轉述 Concretum（Zarattini）日內趨勢策略：VIX > 40 時 Sharpe 較高（回測摘要，原文未搵到，未核實；同上面方向相反）。https://quantifiedstrategies.substack.com/p/systematic-intraday-trend-following
+- 自己測（`research/longfei_rulesim/volregime_check.py`，同 #2042 入場出場，只分組，跑之前登記）：H＝入場日 ATR14 高過前 60 日中位數。
+  - 隨機入場 20 種子每筆：H +1.49、L +8.04 點；L 好過 H 15/20 種子
+  - 使用者入場 194 筆：H +9.9（138 筆）、L +24.8 點（56 筆）
+  - 方向一致（低波動日較好），但 L−H 只有 6.6 點，未到 +10 門檻 → 唔過。
+- 同我哋數據衝突：同 arXiv 2607.01550 一致，同 Concretum 摘要相反（佢係美股指數、日內收市平倉，我哋係 MHI 波段揸到 3 日）。樣本：L 組使用者入場得 56 筆。
+- 下一步：唔改真倉。前向觀察：之後每筆 MHI 真倉喺覆盤記低入場日屬高定低波動，夠 20 筆再睇；如果真倉都係低波動日明顯好，先另開 IDEAS 登記過濾規則。
