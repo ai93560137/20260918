@@ -22,6 +22,7 @@ import storage
 import trend_d1rules as D1R
 import trend_h4rules as H4R
 import trend_merebal as MR
+import trend_nisafix as NX
 import merebal_feed
 from storage import StorageError
 
@@ -30,7 +31,7 @@ STATE_FILE = PREFIX + "state.json"
 ACCOUNT_FILE = PREFIX + "account.json"
 MAX_DAYS = 420
 MAX_ORDERS = 200
-NAMES = {"qbrk": "上季突破（#1107）", "lvbrk": "低波幅 20 日突破（#1113）", "mobrk": "月初三日區間突破（#1114）", **D1R.NAMES, **H4R.NAMES, **MR.NAMES}
+NAMES = {"qbrk": "上季突破（#1107）", "lvbrk": "低波幅 20 日突破（#1113）", "mobrk": "月初三日區間突破（#1114）", **D1R.NAMES, **H4R.NAMES, **MR.NAMES, **NX.NAMES}
 BACKFILL_DAYS = 10       # [11-10] 每本簿每日一次：用本服務 M1 存檔（<PREFIX>bars/<UTC 日>.jsonl）補返最近 10 日日線
 
 
@@ -320,6 +321,10 @@ def lvbrk_signal(days, today, used):
     return {"rule": "lvbrk", "side": sg, "sl": round((hi + lo) / 2, 2), "period": today, "level": hi if sg > 0 else lo}
 
 
+def _nx_phase(now):
+    return NX.phase(now, config.TREND_NISAFIX_ENTER_MIN, config.TREND_NISAFIX_WINDOW, config.TREND_NISAFIX_EXIT_MIN)
+
+
 def exit_due(pos, days, now, h4=None):
     """到期平倉嘅原因或 None。qbrk：季尾最後一個平日 UTC ≥ 20:45，或者已經入咗下季；lvbrk：第 10 個交易日 UTC ≥ 20:45，或者第 11 日。"""
     if not pos or not days:
@@ -331,6 +336,11 @@ def exit_due(pos, days, now, h4=None):
         if mk > int(pos.get("period") or 0):
             return "月尾已過，平"
         return "月尾收市平" if ph == "exit" else None
+    if pos.get("rule") in NX.RULES:                      # [IDEAS #1697] 東京 09:53 之後平（定盤 09:55 一過即回吐）；過咗交易日／過咗月都即平
+        ph, mk = _nx_phase(now)
+        if mk > int(pos.get("period") or 0):
+            return "交易日已過，平"
+        return "東京定盤前平" if ph == "exit" else None
     if pos.get("rule") in H4R.RULES:                     # [IDEAS #1421] H4 收市規則：已完成 H4 判追蹤出場；新一日判日線狀態
         if not days or h4 is None:
             return None
@@ -460,6 +470,14 @@ def plan(state, days, pos, price, now, block, pending):
             if block:
                 return None, f"{NAMES[rule]} 有訊號但暫時唔開：{block}"
             return ("open", sig), f"{NAMES[rule]}：指數當月 {mr['idx']:+.2%}、美債 {mr['bond']:+.2%} → {'做多' if sg > 0 else '做空'}"
+        if rule in NX.RULES:                             # [IDEAS #1697] 每月第 2 個日本營業日東京 09:00–09:10 入、只做多；一個月只試一次
+            ph, mk = _nx_phase(now)
+            if ph != "enter" or used.get(rule) == mk or price is None:
+                continue
+            sig = {"rule": rule, "side": 1, "sl": round(price * (1 - config.TREND_NISAFIX_SL_PCT / 100.0), config.PRICE_DIGITS), "period": mk}
+            if block:
+                return None, f"{NAMES[rule]} 有訊號但暫時唔開：{block}"
+            return ("open", sig), f"{NAMES[rule]}：第 {NX.N_DAY} 個日本營業日東京 09:00 → 做多"
         if rule in H4R.RULES:                            # [IDEAS #1421] H4 收市規則：上一根 H4 啱啱完成、新一根開咗 15 分鐘內先入；一根只試一次
             done, st, fa, key = h4
             if not done or done[-1][0] != key - 1 or used.get(rule) == key or int(now) - key * H4R.H4 > H4R.LATE_SEC:
@@ -595,7 +613,10 @@ def _status():
             "d1_days": len(days), "d1_last": days[-1][0] if days else None, "h4_bars": len(st.get("h4") or {}),
             "merebal": ({"cal": config.TREND_MEREBAL_CAL, "idx": config.TREND_MEREBAL_IDX, "utc_min": config.TREND_MEREBAL_UTC_MIN, "sl_pct": config.TREND_MEREBAL_SL_PCT,
                          "key_days": [d.isoformat() for d in MR.key_days(config.TREND_MEREBAL_CAL, dt.datetime.now(dt.timezone.utc).year, dt.datetime.now(dt.timezone.utc).month)],
-                         "data": st.get("mr"), "probe": st.get("mr_probe")} if "merebal" in bk.rules else None), "pos": st.get("pos"), "used": st.get("used"),
+                         "data": st.get("mr"), "probe": st.get("mr_probe")} if "merebal" in bk.rules else None),
+            "nisafix": ({"next_trade_day_jst": (lambda d: d.isoformat() if d else None)(NX.next_trade_day(dt.datetime.now(dt.timezone.utc).timestamp())),
+                         "enter_min_jst": config.TREND_NISAFIX_ENTER_MIN, "window": config.TREND_NISAFIX_WINDOW, "exit_min_jst": config.TREND_NISAFIX_EXIT_MIN,
+                         "sl_pct": config.TREND_NISAFIX_SL_PCT} if "nisafix" in bk.rules else None), "pos": st.get("pos"), "used": st.get("used"),
             "account": {k: acct.get(k) for k in ("received_utc", "positions", "daily_pnl", "realized_total", "trade_allowed", "dry_run")},
             "orders": [{**o, "id": executor.mask_id(o.get("id"))} for o in (st.get("orders") or [])[-20:][::-1]],
             "book": (st.get("book") or [])[-50:][::-1], "last": st.get("last"),

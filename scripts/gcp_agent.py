@@ -102,6 +102,11 @@ PROFILES = {
               "check_views": ("", "?format=json"), "tail_ok": ("methods=[\"GET\", \"POST\", \"OPTIONS\"])",),
               "required_env": {"XAU_SYMBOL": "UK100", "XAU_EXECUTE": "0", "XAU_TREND_RULES": "merebal", "XAU_TREND_MEREBAL_CAL": "UK", "XAU_TREND_MEREBAL_IDX": "^FTSE"},
               "conditional_env": {"WEBHOOK_SECRET_TOKEN": ("XAU_TREND_LIVE",)}},
+    # [IDEAS #1697，使用者 11-15「新 NISA 上真倉」「自動落單，0.01 手」] USDJPY 東京定盤（規則 nisafix）
+    "usdjpy": {"service": "zhuge-usdjpy", "source": REPO_ROOT / "xau", "entry": "xau_entry", "files": None,
+               "check_views": ("", "?format=json"), "tail_ok": ("methods=[\"GET\", \"POST\", \"OPTIONS\"])",),
+               "required_env": {"XAU_SYMBOL": "USDJPY", "XAU_EXECUTE": "0", "XAU_TREND_RULES": "nisafix"},
+               "conditional_env": {"WEBHOOK_SECRET_TOKEN": ("XAU_TREND_LIVE",)}},
 }
 
 
