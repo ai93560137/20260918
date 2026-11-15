@@ -10,6 +10,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import premia_1453 as PM  # noqa: E402
+import yfix               # noqa: E402
 
 OUT = os.path.join(HERE, "BONDEXT_PX_1599.md")
 ROLL = (2, 5, 8, 11)
@@ -24,7 +25,8 @@ def welch(a, b):
 
 
 def parts(tk):
-    r = PM.series(tk).pct_change().dropna(); r = r[(r.index <= "2026-10-31") & (r.abs() < 0.08)]; m = pd.Series(r.index.to_period("M"), index=r.index); rk = m.groupby(m).cumcount(ascending=False); inw = rk <= 2
+    px = PM.series(tk); px = yfix.fix(px) if tk.endswith("=F") else px          # 期貨日期修正（見 yfix.py，11-15）
+    r = px.pct_change().dropna(); r = r[(r.index <= "2026-10-31") & (r.abs() < 0.08)]; m = pd.Series(r.index.to_period("M"), index=r.index); rk = m.groupby(m).cumcount(ascending=False); inw = rk <= 2
     return r, inw, r[inw].groupby(m[inw]).sum()
 
 

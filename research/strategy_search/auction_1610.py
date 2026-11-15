@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bondext_1598 as B0  # noqa: E402
 import premia_1453 as PM   # noqa: E402
+import yfix                # noqa: E402
 
 OUT = os.path.join(HERE, "AUCTION_1610.md")
 CACHE = "/tmp/ust_auctions.csv"
@@ -51,7 +52,7 @@ def main():
     e = R["10 年 2009–2026"]; d = e.pre - e.post; ok = d.mean() > 0 and ts(d) >= 2.5 and e.pre.mean() > 0 and e.post.mean() < 0; v = "✅ 支持" if ok else ("❌ 證偽" if d.mean() <= 0 else "未能判斷")
     p = 8.5 * d / 100 - 0.0008; p5 = p[p.index >= "2021-11-01"]
     out += ["", f"- 判決（10 年期，2009–2026）：**{v}**", f"- 賺錢（描述性換算，拍賣前做空＋拍賣後做多，扣 0.08%）：每次 {100 * p.mean():+.3f}%（t {ts(p):+.2f}），最近 5 年 {100 * p5.mean():+.3f}%（t {ts(p5):+.2f}） → **{'✅ 合格' if (ok and p.mean() > 0 and ts(p) >= 2 and p5.mean() > 0) else '❌ 唔合格'}**"]
-    zn = PM.series("ZN=F"); zr = np.log(zn).diff().dropna(); idx = zr.index; pre, post = [], []
+    zn = yfix.fix(PM.series("ZN=F")); zr = np.log(zn).diff().dropna(); idx = zr.index; pre, post = [], []
     for a in e.index:
         k = idx.searchsorted(a)
         if k < len(idx) and idx[k] == a and k >= 4 and k + 3 < len(idx):
