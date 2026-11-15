@@ -1,0 +1,28 @@
+name: 天覆陣 CFTC 持倉下載（研究用）
+
+# IDEAS #1558：下載 CFTC 傳統格式每週持倉（公開數據），寫 GCS xau/research/cot/。只讀研究，唔落單，$0 API。手動觸發。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Authenticate to GCP (Workload Identity Federation)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+      - name: Install
+        run: pip install -q google-cloud-storage
+      - name: Fetch COT
+        run: python3 scripts/fetch_cot_all.py
