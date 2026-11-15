@@ -1,5 +1,6 @@
 """日曆資金流影子前向（唔落單）：(1) 歐元中午前做空 EURUSD（倫敦 11:00 → 13:00，#1578／#1626／#1633／#1635）；(2) 內地休市期間做多港股（#1636–#1638）；
-(3) 高息港股除淨前 10 日做多、沽恒指對沖（#1652／#1672）。
+(3) 高息港股除淨前 10 日做多、沽恒指對沖（#1652／#1672）；
+(4) 新 NISA：每月第 2 個日本營業日東京 9–10 點做多 USDJPY（#1693；未過門檻，只作觀察）。
 登記日 2026-11-15；前向由 2026-11-16 起計。每月月頭同月尾美債一齊跑：python3 research/strategy_search/calflow_shadow.py → CALFLOW_SHADOW.md
 數據即時向 Yahoo 攞（EURUSD=X 每小時約 730 日；^HSI、000001.SS 日線）。"""
 import datetime as dt
@@ -60,6 +61,11 @@ def div_events():
     return pd.DataFrame(rows, columns=["買入日", "除淨日", "代號", "超額"]).sort_values("除淨日")
 
 
+def nisa():
+    df, _ = chart("USDJPY=X", "1h", "730d"); t = df.index.tz_convert("Asia/Tokyo"); d = df[(t.hour == 9) & (t.minute == 0)]; w = pd.Series(np.log(d.c / d.o).values, index=d.index.tz_convert("Asia/Tokyo").normalize().tz_localize(None))
+    nk = daily("^N225"); bd = nk.index; rank = pd.Series(bd, index=bd).groupby(bd.to_period("M")).cumcount() + 1; return w.reindex(rank[rank == 2].index).dropna()
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc); w = eur(); m = (w - EUR_COST).groupby(w.index.to_period("M")).agg(["sum", "count"]); f = w[w.index >= START]; R = hk_runs(); RF = R[R["由"] >= START]
     L = ["# 日曆資金流：影子前向（唔落單）", "", f"- 更新 {now:%Y-%m-%d %H:%M} UTC；登記日 2026-11-15；前向由 {START:%Y-%m-%d} 起計", "",
@@ -82,6 +88,14 @@ def main():
         L += ["", (f"- 前向 {len(EF)} 個事件：扣成本平均 {100 * (EF['超額'] - DIV_COST).mean():+.2f}%、為正 {100 * (EF['超額'] > DIV_COST).mean():.0f}%" if len(EF) else "- 前向：未有完成嘅事件（買入日要喺 2026-11-16 或之後）"), ""]
     except Exception as exc:  # noqa: BLE001
         L += ["## (3) 高息港股除淨前（攞唔到數據）", "", f"- {str(exc)[:120]}", ""]
+    try:
+        nz = nisa(); nf = nz[nz.index >= START]
+        L += ["## (4) 新 NISA：每月第 2 個日本營業日東京 9–10 點做多 USDJPY（觀察用；#1693 未過門檻）", "", "- 回測：2024-01 起 +6.2 點子／次（t 2.94），2026 年轉弱（約 +1）；每年 12 次", "", "| 日期 | 回報（點子） | 屬於 |", "|---|---|---|"]
+        for d, v in nz.tail(8).items():
+            L.append(f"| {d:%Y-%m-%d} | {1e4 * v:+.1f} | {'**前向**' if d >= START else '登記前（回看）'} |")
+        L += ["", (f"- 前向 {len(nf)} 次：平均 {1e4 * nf.mean():+.1f} 點子、為正 {100 * (nf > 0).mean():.0f}%" if len(nf) else "- 前向：未有數據（下一次係 2026 年 12 月第 2 個日本營業日）"), ""]
+    except Exception as exc:  # noqa: BLE001
+        L += ["## (4) 新 NISA（攞唔到數據）", "", f"- {str(exc)[:120]}", ""]
     open(OUT, "w").write("\n".join(L) + "\n"); print("\n".join(L))
 
 
