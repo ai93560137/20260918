@@ -10,6 +10,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+import zoneinfo
 
 import numpy as np
 
@@ -24,6 +25,13 @@ SYMS = [("外匯", "EURUSD", "EURUSD=X"), ("外匯", "GBPUSD", "GBPUSD=X"), ("�
         ("能源", "CL_F", "CL=F"), ("能源", "BZ_F", "BZ=F"), ("能源", "NG_F", "NG=F")]
 
 
+def local_day(t, tz):
+    """時間戳 → 交易所當地日期（由 1970-01-01 起計嘅日數）。逐根 K 線用**當日**嘅時差計。
+    [11-15 修正] 以前用「下載當刻嘅 gmtoffset」計全部歷史：期貨（=F）同外匯（=X）嘅日線時間戳係當地 00:00，
+    冬令時間下載時，夏令時間嗰啲 K 線會變成前一日 23:00 → 成個夏令時間月份標早一日（星期一標成星期日）。"""
+    return dt.datetime.fromtimestamp(int(t), tz).date().toordinal() - dt.date(1970, 1, 1).toordinal()
+
+
 def fetch(ticker):
     u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ticker)}?period1=0&period2=9999999999&interval=1d&events=history"
     for k in range(5):
@@ -33,11 +41,11 @@ def fetch(ticker):
             time.sleep(3 + 3 * k)
     else:
         return None
-    r = j["chart"]["result"][0]; q = r["indicators"]["quote"][0]; rows = {}
+    r = j["chart"]["result"][0]; q = r["indicators"]["quote"][0]; rows = {}; tz = zoneinfo.ZoneInfo(r["meta"].get("exchangeTimezoneName") or "UTC")
     for t, o, h, l, c in zip(r["timestamp"], q["open"], q["high"], q["low"], q["close"]):
         if None in (o, h, l, c) or min(o, h, l, c) <= 0:
             continue
-        day = (int(t) + int(r["meta"].get("gmtoffset", 0))) // 86400            # 交易所當地日期
+        day = local_day(t, tz)
         rows[day] = (day * 86400, o, max(o, h, l, c), min(o, h, l, c), c)
     a = np.array([rows[k] for k in sorted(rows)], float)
     return {"t": a[:, 0].astype(np.int64), "o": a[:, 1], "h": a[:, 2], "l": a[:, 3], "c": a[:, 4]}
