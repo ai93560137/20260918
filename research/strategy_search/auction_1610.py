@@ -44,8 +44,8 @@ def main():
     A = auctions(); out = ["# #1610：假設 H31 美債拍賣前孳息升、拍賣後跌", "", f"- 更新 {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC；拍賣日曆：美國財政部公開 API（{len(A)} 筆 Note／Bond）；FRED 孳息；單位：基點；拍賣前＝A−4→A−1，拍賣後＝A→A+3；只讀研究", "",
                            "| 年期／期間 | 次數 | 拍賣前（t） | 拍賣日 | 拍賣後（t） | D＝前 − 後（t） |", "|---|---|---|---|---|---|"]
     R = {}
-    for term, sid in (("10-Year", "DGS10"), ("30-Year", "DGS30")):
-        y = B0.fred(sid); ds = A[A.security_term.astype(str).str.startswith(term)].auction_date; E = events(y, ds); E = E[(E.index >= "1990-01-01") & (E.index <= "2026-10-20")]
+    for term, sid, pat in (("10-Year", "DGS10", r"^(10-Year|9-Year 1[01]-Month)"), ("30-Year", "DGS30", r"^(30-Year|29-Year 1[01]-Month)")):        # 增發（9 年 10／11 個月等）都計，照預先登記
+        y = B0.fred(sid); ds = A[A.security_term.astype(str).str.match(pat)].auction_date; E = events(y, ds); E = E[(E.index >= "1990-01-01") & (E.index <= "2026-10-20")]
         for lab, e in ((f"{term[:2]} 年 1990–2008", E[E.index < "2009-01-01"]), (f"{term[:2]} 年 2009–2026", E[E.index >= "2009-01-01"]), (f"{term[:2]} 年 最近 5 年", E[E.index >= "2021-11-01"])):
             d = e.pre - e.post; R[lab] = e; out.append(f"| {lab} | {len(e)} | {b(e.pre.mean())}（{ts(e.pre):+.2f}） | {b(e.day.mean())} | {b(e.post.mean())}（{ts(e.post):+.2f}） | {b(d.mean())}（{ts(d):+.2f}） |")
     e = R["10 年 2009–2026"]; d = e.pre - e.post; ok = d.mean() > 0 and ts(d) >= 2.5 and e.pre.mean() > 0 and e.post.mean() < 0; v = "✅ 支持" if ok else ("❌ 證偽" if d.mean() <= 0 else "未能判斷")
