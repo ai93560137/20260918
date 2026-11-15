@@ -146,6 +146,7 @@
 #     完整版（含權益）只發 Telegram、存 ops/reports/<kind>/。讀唔到就唔顯示，唔影響原有已實現盈虧表、唔影響下單。
 #   * 2026-10-13 — [R172] 每日成交紀錄：action=futu_pnl 收到成交後，另計當日逐筆成交、按合約彙總、FIFO 平倉（點數、幣值），
 #     存 futu/deals/<香港日期>.json（今日＋前一日，夜盤跨日）。總指揮 16:45／03:15 讀嚟入收市摘要同通報雲垂。本機 auto_risk 加 03:05／16:35 匯出時段。
+#   * 2026-11-15 — [R373] 📜 守真心法：缸湖→江湖、6.4 刪「甲」、6.3 巍然→巋然；段落左右對齊。
 #   * 2026-11-15 — [R372] 📜 守真心法：頂部加目錄、雋語心法 6.1–6.17 逐條加出處、修正日式異體字／錯別字（靱→韌、予測→預測、着→著、嬴→贏等）。
 #   * 2026-11-15 — [R371] 📜 守真心法頁尾加「🌟 後記：千萬之夢」（使用者原文轉繁體）。
 #   * 2026-11-15 — [R370] 📜 守真心法頁轉繁體＋每節每條加 emoji（?view=rules&v=2）。
@@ -7087,7 +7088,7 @@ MANUAL_RULES = [
 # [R369] 使用者 11-15：「將以下文章放喺我人手交易筆記開多一版新」——守真《缸湖心法》（2026-11-8 芻稿），原文照錄，只做排版。
 # [R370] 使用者 11-15：「變繁體字加emoji」——轉繁體（opencc s2hk＋人手修正），每節／每條前加 emoji；內容不改。
 MANUAL_NOTES_V2 = """📜 開宗明義:
-本文雖謂老生常談, 卻是筆者窮40餘年缸湖經驗撮成, 或多或少可為後掖者一點規範, 缸湖兇險, 以之作警惕可也。
+本文雖謂老生常談, 卻是筆者窮40餘年江湖經驗撮成, 或多或少可為後掖者一點規範, 江湖兇險, 以之作警惕可也。
 ✍️ 守真
 2026-11-8芻稿於中國香港
 🦁 前言:
@@ -7152,8 +7153,8 @@ MANUAL_NOTES_V2 = """📜 開宗明義:
 💬 6. 雋語心法
 ⛵ 6.1 任從風浪起, 穩坐釣魚船, 方向正確, 不理小波浪, 信命必達
 🔄 6.2 敵進我退, 敵退我打, 追漲殺跌, 順勢而行
-🗿 6.3 敵軍圍困萬千重, 我自巍然不動, 大波浪市, 不明朗市勢, 謀定而後動
-❄️ 6.4 牢騷太盛防腸斷, 任何情況下甲均要冷靜,
+🗿 6.3 敵軍圍困萬千重, 我自巋然不動, 大波浪市, 不明朗市勢, 謀定而後動
+❄️ 6.4 牢騷太盛防腸斷, 任何情況下均要冷靜,
 📚 6.5 沒有實地調查就沒有發言權, 深入分析研討才是致勝之道, 熟習股市走勢基本知識, 例如天線, 鎚頭, 十字星, 頭肩頂, 平均線等理論基礎, 蓋因人人如是操作, 你不懂就落後於人前, 就易受人誤導
 🔭 6.6 風物長宜放眼量, 目標正確, 長線才可食大茶飯
 🏹 6.7 宜將剩勇追窮寇, 追著趨勢買或沽, 直至轉勢為止
@@ -7226,16 +7227,16 @@ def build_manual_notes_v2_page():
             num = core.split()[0]
             note = SHOUZHEN_SOURCES.get(num)
             extra = f"<br><span class='muted' style='font-size:13px'>📖 出處：{esc(note)}</span>" if note else ""
-            sec.append(f"<p style='margin:6px 0'>{esc(line)}{extra}</p>")
+            sec.append(f"<p style='margin:6px 0;text-align:justify'>{esc(line)}{extra}</p>")   # [R373] 左右對齊
         elif re.match(r"^(開宗明義|前言|內文|内文|鐵律篇|铁律篇|目的|目標)\s*:", core):
             if core.startswith(("開宗明義", "前言", "內文", "内文")):
                 start(line.rstrip(":： "))
             sec.append(f"<p><b>{esc(line)}</b></p>")
         else:
-            sec.append(f"<p>{esc(line)}</p>")
+            sec.append(f"<p style='text-align:justify'>{esc(line)}</p>")
     start("🌟 後記：千萬之夢")
     sec.append("<h2>🌟 後記：千萬之夢</h2>" + "".join(
-        f"<p>{esc(l.strip())}</p>" for l in MANUAL_NOTES_V2_TAIL.split("\n") if l.strip()))   # [R371]
+        f"<p style='text-align:justify'>{esc(l.strip())}</p>" for l in MANUAL_NOTES_V2_TAIL.split("\n") if l.strip()))   # [R371]
     flush()
     toc_html = ("<div class='section'><h2>📑 目錄</h2><ol style='margin:0;padding-left:22px;line-height:1.9'>"
                 + "".join(f"<li><a href='#{i}'>{esc(t)}</a></li>" for i, t in toc) + "</ol></div>")
