@@ -3,7 +3,9 @@
 使用者喺 futu-data-tw 手動跑（唔係 systemd 服務）：
     ~/zhuge-venv/bin/python gcp_ib/vm_futu/research_export.py kline            # HK.800000、HK.02800 1 分鐘 K（2018-11 起）
     ~/zhuge-venv/bin/python gcp_ib/vm_futu/research_export.py dividends        # 恒指成分股除淨／派息（2015 起）
-輸出：~/zhuge/research_export/*.csv.gz（UTF-8，時間係 HKT），之後由使用者上載 GCS data/external/futu/。
+    ~/zhuge-venv/bin/python gcp_ib/vm_futu/research_export.py upload           # 經 Cloud Run 上載去 GCS futu/research/
+輸出：~/zhuge/research_export/*.csv.gz（UTF-8，時間係 HKT）。upload 用 action=futu_research_upload（總指揮 PR #948），
+權杖讀 ~/zhuge/env 嘅 WEBHOOK_SECRET_TOKEN（唔印），網址 ZHUGE_GCP_URL；> 7 百萬字元按行分段（.part000…，只有第一段有表頭）。
 
 - 11-16 探測：1 分鐘 K 最早 2018-11-12；歷史 K 線額度每隻股票 30 日內只扣一次（剩 973）。
 - 南向資金、港股通個股持股：富途 API 冇（宏觀指標 HK 冇；持股變動只係季度機構持倉），唔喺呢度匯出。
@@ -117,14 +119,90 @@ def dividends(q, codes, since):
         print(f"分紅公告：{len(divs)} 行 → dividends_hsi_constituents.csv.gz")
 
 
+def _env():
+    import os
+    env = dict(os.environ)
+    for f in (Path.home() / "zhuge" / "env", Path(__file__).resolve().parent / "settings.env"):
+        try:
+            for line in f.read_text(encoding="utf-8").splitlines():
+                k, sep, v = line.strip().partition("=")
+                if sep and k and not k.startswith("#") and k not in os.environ:
+                    env[k.strip()] = v.strip().strip('"').strip("'")
+        except OSError:
+            pass
+    return env
+
+
+def target_name(fname):
+    """kline_1m_HK_800000_2019.csv.gz → k1m/HSI/2019.csv；rehab／dividends → dividends/…"""
+    import re
+    m = re.match(r"kline_1m_HK_(\w+?)_(\d{4})\.csv\.gz$", fname)
+    if m:
+        sym = {"800000": "HSI", "02800": "2800"}.get(m.group(1), m.group(1))
+        return f"k1m/{sym}/{m.group(2)}.csv"
+    if fname == "rehab_hsi_constituents.csv.gz":
+        return "dividends/rehab_hsi_constituents.csv"
+    if fname == "dividends_hsi_constituents.csv.gz":
+        return "dividends/announcements_hsi_constituents.csv"
+    return None
+
+
+def split_parts(text, limit):
+    if len(text) <= limit:
+        return [text]
+    parts, cur, n = [], [], 0
+    for line in text.splitlines(keepends=True):
+        if n + len(line) > limit and cur:
+            parts.append("".join(cur)); cur, n = [], 0
+        cur.append(line); n += len(line)
+    if cur:
+        parts.append("".join(cur))
+    return parts
+
+
+def upload(only=None, limit=7_000_000):
+    import json
+    import urllib.request
+    env = _env()
+    url, tok = env.get("ZHUGE_GCP_URL"), env.get("WEBHOOK_SECRET_TOKEN")
+    if not url or not tok:
+        sys.exit("~/zhuge/env 冇 ZHUGE_GCP_URL 或 WEBHOOK_SECRET_TOKEN")
+    done = []
+    for f in sorted(OUT.glob("*.csv.gz")):
+        name = target_name(f.name)
+        if not name or (only and only not in name):
+            continue
+        with gzip.open(f, "rt", encoding="utf-8") as fh:
+            text = fh.read()
+        parts = split_parts(text, limit)
+        for i, chunk in enumerate(parts):
+            body = {"action": "futu_research_upload", "token": tok, "name": name, "content": chunk}
+            if len(parts) > 1:
+                body["part"] = i
+            req = urllib.request.Request(url, data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
+                                         headers={"Content-Type": "application/json"})
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    res = json.loads(r.read().decode("utf-8"))
+            except Exception as e:                       # 唔印網址同權杖
+                sys.exit(f"上載 {name} 失敗：{e.__class__.__name__} {getattr(e, 'code', '')}")
+            print(f"✅ {res.get('object')}：{res.get('lines')} 行" + (f"（第 {i + 1}/{len(parts)} 段）" if len(parts) > 1 else ""))
+            time.sleep(1)
+        done.append(name)
+    print(f"上載完：{len(done)} 個檔")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["kline", "dividends"])
+    ap.add_argument("what", choices=["kline", "dividends", "upload"])
+    ap.add_argument("--only", default="", help="upload 只上載名入面有呢段字嘅（例如 HSI、2800、dividends）")
     ap.add_argument("--codes", default="", help="逗號分隔；kline 預設 HK.800000,HK.02800；dividends 預設恒指成分股")
     ap.add_argument("--start-year", type=int, default=2018)
     ap.add_argument("--since", default="2015-01-01")
     ap.add_argument("--force", action="store_true", help="港股交易時段都照跑")
     a = ap.parse_args()
+    if a.what == "upload":
+        return upload(a.only or None)
     if trading_hours() and not a.force:
         sys.exit("而家係港股交易時段（平日 09:00–16:15 HKT），唔好同龍飛陣搶 API；收市後再跑，或者加 --force")
     OUT.mkdir(parents=True, exist_ok=True)
