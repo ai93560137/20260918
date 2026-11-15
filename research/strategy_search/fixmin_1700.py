@@ -27,7 +27,8 @@ def load(sym):
 
 
 def px_at(t, c, x):
-    k = np.searchsorted(t, x, side="right") - 1; ok = (k >= 0) & (x - t[np.clip(k, 0, None)] <= 300); return np.where(ok, c[np.clip(k, 0, None)], np.nan)
+    """x 嗰刻嘅價＝最後一根喺 x 之前開始嘅 M1 收市（棒開始時間 < x；同 fund_1470.close_px 一致）。11-15 修正：之前用咗「開始時間 ≤ x」，即係遲咗一分鐘。"""
+    k = np.searchsorted(t, x, side="left") - 1; ok = (k >= 0) & (x - t[np.clip(k, 0, None)] <= 360); return np.where(ok, c[np.clip(k, 0, None)], np.nan)
 
 
 def main():
