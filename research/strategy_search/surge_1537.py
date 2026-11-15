@@ -21,7 +21,7 @@ OUT = os.path.join(HERE, "SURGE_1537.md")
 CACHE = "/tmp/surge_1537.pkl"
 IDX = pd.period_range("2006-01", "2026-10", freq="M")
 VS = (("急動 A", "tdsurge"), ("回調 A", "tdx50"), ("急動 B", "surgeB"), ("回調 B", "pullB"))
-D1R.MAX_BARS["surgeB"] = 250; D1R.MAX_BARS["pullB"] = 250
+F.D1R.MAX_BARS["surgeB"] = 250; F.D1R.MAX_BARS["pullB"] = 250
 
 
 def custom(days):
