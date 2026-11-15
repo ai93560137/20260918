@@ -10,6 +10,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import premia_1453 as PM  # noqa: E402
+import yfix               # noqa: E402
 
 OUT = os.path.join(HERE, "BONDEXT_MORE_1600.md")
 FOR = {"加拿大 XGB.TO": "XGB.TO", "澳洲 VGB.AX": "VGB.AX", "德國 EXHB.DE": "EXHB.DE", "瑞士 CSBGC0.SW": "CSBGC0.SW", "日本 2510.T": "2510.T"}
@@ -20,7 +21,8 @@ def ts(x):
 
 
 def rets(tk):
-    r = PM.series(tk).pct_change().dropna(); return r[(r.index <= "2026-10-31") & (r.abs() < 0.08)]
+    px = PM.series(tk); px = yfix.fix(px) if tk.endswith("=F") else px          # 期貨日期修正（見 yfix.py，11-15）
+    r = px.pct_change().dropna(); return r[(r.index <= "2026-10-31") & (r.abs() < 0.08)]
 
 
 def pos(r):
