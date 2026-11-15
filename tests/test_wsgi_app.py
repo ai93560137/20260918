@@ -98,5 +98,26 @@ check("[R284] 人手交易守則頁 200", r.status_code == 200, r.status_code)
 check("[R284] 守則頁有「蝕緊嘅方向唔好加注」同警報標記", "蝕緊嘅方向唔好加注" in html and "⏰ 會出警報" in html)
 check("[R284] 導覽列有守則頁", "view=rules" in client.get("/?view=longfei").get_data(as_text=True))
 
+
+# [R374] 🗂️ 富途數據 VM 研究數據上載：只准 futu/research/ 底下文字檔
+T = os.environ["WEBHOOK_SECRET_TOKEN"]
+r = client.post("/", json={"action": "futu_research_upload", "token": "wrong", "name": "a.csv", "content": "x"})
+check("[R374] 壞權杖 → 403", r.status_code == 403, r.status_code)
+r = client.post("/", json={"action": "futu_research_upload", "token": T, "name": "southbound/daily.csv", "content": "d,v\n1,2\n"})
+check("[R374] 正常上載 → 200 存 futu/research/southbound/daily.csv",
+      r.status_code == 200 and FAKE.get("futu/research/southbound/daily.csv", ("",))[0] == "d,v\n1,2\n", r.get_data(as_text=True))
+r = client.post("/", json={"action": "futu_research_upload", "token": T, "name": "k1m/2800.csv", "part": 3, "content": "x"})
+check("[R374] 分段 → .part003", r.status_code == 200 and "futu/research/k1m/2800.csv.part003" in FAKE, r.get_data(as_text=True))
+for bad in ("../risk/latest.json", "a/../../x.csv", "x.exe", "", "/etc/passwd", "a b.csv"):
+    r = client.post("/", json={"action": "futu_research_upload", "token": T, "name": bad, "content": "x"})
+    check(f"[R374] 拒絕名 {bad!r} → 422", r.status_code == 422, r.status_code)
+r = client.post("/", json={"action": "futu_research_upload", "token": T, "name": "futu/risk/latest.json", "content": "x"})
+check("[R374] 名帶 futu/risk/ 都只會落 futu/research/ 底下", r.status_code == 200 and r.get_json()["object"] == "futu/research/futu/risk/latest.json", r.get_data(as_text=True))
+check("[R374] futu/risk/ 冇被寫", not any(k.startswith("futu/risk/") for k in FAKE))
+r = client.post("/", json={"action": "futu_research_upload", "token": T, "name": "a.csv", "content": ""})
+check("[R374] 冇內容 → 422", r.status_code == 422, r.status_code)
+r = client.post("/", json={"action": "futu_research_upload", "token": T, "name": "a.csv", "part": 1000, "content": "x"})
+check("[R374] part 超範圍 → 422", r.status_code == 422, r.status_code)
+
 print(f"\n通過 {OK} / 失敗 {FAIL}")
 sys.exit(1 if FAIL else 0)
