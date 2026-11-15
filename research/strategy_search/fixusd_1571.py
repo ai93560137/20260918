@@ -25,7 +25,7 @@ def load(sym):
     if os.path.exists(fn):
         return pickle.load(open(fn, "rb"))
     import gb_rulesim as gb
-    g = gb.Gcs(); names = sorted(g.list(f"xau/sig/duka_h1_{sym.lower()}/"))
+    g = gb.Gcs(); names = sorted(g.list(f"xau/sig/duka_h1_{sym.lower().replace('_all', '')}/"))     # 「EURUSD_ALL」＝連 2003–2004 一齊讀（另一個快取檔）
     with ThreadPoolExecutor(8) as ex:
         parts = list(ex.map(lambda nm: g.read_json(nm) or [], names))
     rows = {int(r[0]): math.log(r[4] / r[1]) for p in parts for r in p if r[2] != r[3] and r[1] > 0 and r[4] > 0}
