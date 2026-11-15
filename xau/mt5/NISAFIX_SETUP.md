@@ -1,4 +1,6 @@
-# 新 NISA 東京定盤（#1697）上線步驟——**未上線**（程式喺分支 `claude/tianfu-n3`，等總指揮 dry-run、使用者親口批）
+# 新 NISA 東京定盤（#1697）上線步驟——**11-15 已部署 `zhuge-usdjpy`（00003-dr8，…69，magic 947），真倉開關未開**
+
+> 11-15 21:10 UTC 總指揮（使用者喺總指揮度親口批部署、揀 …69）：00001 建服務、00002 抄機密、00003 設 env（`XAU_TREND_LIVE=0`，另加 `XAU_TREND_LONG_ONLY=1`）。未做：步驟 4–7。
 
 > 使用者 11-15：「新NISA 上真倉 幾時開始？」「自動落單，0.01 手」。之前已經話咗畀使用者知：呢個效應 2024、2025 年每次約 +10 點子，**2026 年接近零**（十次平均約 +1.3 點子），0.01 手一次平均賺蝕只係幾毫至一兩蚊美元——係用真錢做前向驗證，唔係賺錢倉。
 > 部署同改環境變數由總指揮做 dry-run，使用者親口批准先做。第一次交易：**2026-12-02 東京 09:00（香港 08:00、UTC 00:00）**。
@@ -31,7 +33,7 @@
 | `XAU_TREND_LOTS`／`XAU_TREND_MAX_LOTS` | `0.01`／`0.01`（唔開複利） |
 | `XAU_QUOTE_PER_USD` | `155`（日圓報價；只影響港幣損益顯示） |
 | GCS 前綴 | `fx/usdjpy/` |
-| 戶口 | **等使用者定（…63 定 …69）** |
+| 戶口 | **…69**（使用者 11-15） |
 
 1. `python3 scripts/gcp_agent.py --profile usdjpy deploy`（會建立新服務）。
 2. 機密同戶口（唔好打明文）：…69 → `--profile usdjpy env copy --from-profile xausig WEBHOOK_SECRET_TOKEN TG_BOT_TOKEN TG_CHAT_ID XAU_ACCOUNT`；…63 → `--from-profile xau`。
