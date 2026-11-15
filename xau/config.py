@@ -417,6 +417,11 @@ TREND_MEREBAL_CAL = _s("XAU_TREND_MEREBAL_CAL", "US").upper()
 TREND_MEREBAL_IDX = _s("XAU_TREND_MEREBAL_IDX", "^GSPC")
 TREND_MEREBAL_UTC_MIN = _i("XAU_TREND_MEREBAL_UTC_MIN", 20 * 60 + 45)
 TREND_MEREBAL_SL_PCT = _f("XAU_TREND_MEREBAL_SL_PCT", 10.0)
+# [IDEAS #1697，使用者 11-15「新 NISA 上真倉」「自動落單，0.01 手」] 規則 nisafix：每月第 2 個日本營業日東京 09:00 做多、09:53 後平（分鐘以東京時間計）
+TREND_NISAFIX_ENTER_MIN = _i("XAU_TREND_NISAFIX_ENTER_MIN", 9 * 60)
+TREND_NISAFIX_WINDOW = _i("XAU_TREND_NISAFIX_WINDOW", 10)
+TREND_NISAFIX_EXIT_MIN = _i("XAU_TREND_NISAFIX_EXIT_MIN", 9 * 60 + 53)
+TREND_NISAFIX_SL_PCT = _f("XAU_TREND_NISAFIX_SL_PCT", 0.4)
 TREND_RULES = tuple(x.strip() for x in _s("XAU_TREND_RULES", "qbrk,lvbrk").split(",") if x.strip())
 TREND_ADOPT = tuple(x.strip() for x in _s("XAU_TREND_ADOPT", "").split(",") if x.strip())   # 例 qbrk：本季已觸發而未止蝕嘅單，開咗之後用現價補入一次
 TREND_DAY_STOP_HKD = _f("XAU_TREND_DAY_STOP_HKD", 2000.0)

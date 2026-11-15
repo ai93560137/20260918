@@ -1,0 +1,55 @@
+# 新 NISA 東京定盤（#1697）上線步驟——**未上線**（程式喺分支 `claude/tianfu-n3`，等總指揮 dry-run、使用者親口批）
+
+> 使用者 11-15：「新NISA 上真倉 幾時開始？」「自動落單，0.01 手」。之前已經話咗畀使用者知：呢個效應 2024、2025 年每次約 +10 點子，**2026 年接近零**（十次平均約 +1.3 點子），0.01 手一次平均賺蝕只係幾毫至一兩蚊美元——係用真錢做前向驗證，唔係賺錢倉。
+> 部署同改環境變數由總指揮做 dry-run，使用者親口批准先做。第一次交易：**2026-12-02 東京 09:00（香港 08:00、UTC 00:00）**。
+
+## 規則 `nisafix`（`xau/trend_nisafix.py`）
+
+- 每月**第 2 個日本營業日**（東京交易所開市日），東京 09:00–09:10 內第一個心跳市價**做多 USDJPY**；過咗 09:10 就今個月唔做；一個月一次、只做多。
+- 東京 **09:53** 之後第一個心跳平倉（EA 心跳 60 秒 → 最遲約 09:54 成交）。定盤 09:55 一過平均即刻回吐 1.7 點子（#1707），所以唔可以揸過 09:55；過咗交易日都未平就即平。
+- 保險止蝕：入場價 −0.4%（約 62 點；伺服器端）。回測 34 次最差一次 −14 點子，冇掂過。冇止賺。
+- 日本營業日曆用規則計（平日減國定假期、補假、夾心假、1 月 1–3 日、12 月 31 日）；同 2016–2026 日經實際開市日比，第 2 營業日唔一致只有 2019-05（天皇即位十連休）同 2020-10（東證系統故障），2022 年起冇。**政府臨時加假就要人手改。**
+- 未來三次：2026-12-02、2027-01-05、2027-02-02。
+
+## 回測（`research/strategy_search/NISA3_1697.md`、`NISA_PROPOSAL.md`；券商 M1，買賣差價 0.8 點）
+
+| | 次數 | 每次淨（點子） | t |
+|---|---|---|---|
+| 2024-01 起全部 | 34 | +7.74 | 3.98 |
+| 2024／2025／2026 | 12／12／10 | +10.4／+10.5／約 +1.3 | |
+
+- 0.01 手＝1,000 美元名義；1 點子約 0.10 美元。每月一次、持倉 53 分鐘，冇隔夜息。
+- 差價敏感：3 點差價仲有 t 2.97；東京 09:00 實際差價未核實（等使用者影一張香港 08:00 嘅報價）。
+
+## 部署（總指揮；全部先 dry-run，使用者親口批）
+
+| 項目 | 值 |
+|---|---|
+| profile／服務 | `usdjpy`／`zhuge-usdjpy`（新服務） |
+| profile 自動帶 | `XAU_SYMBOL=USDJPY`、`XAU_EXECUTE=0`、`XAU_TREND_RULES=nisafix` |
+| `XAU_TREND_MAGIC` | `947` |
+| `XAU_TREND_LOTS`／`XAU_TREND_MAX_LOTS` | `0.01`／`0.01`（唔開複利） |
+| `XAU_QUOTE_PER_USD` | `155`（日圓報價；只影響港幣損益顯示） |
+| GCS 前綴 | `fx/usdjpy/` |
+| 戶口 | **等使用者定（…63 定 …69）** |
+
+1. `python3 scripts/gcp_agent.py --profile usdjpy deploy`（會建立新服務）。
+2. 機密同戶口（唔好打明文）：…69 → `--profile usdjpy env copy --from-profile xausig WEBHOOK_SECRET_TOKEN TG_BOT_TOKEN TG_CHAT_ID XAU_ACCOUNT`；…63 → `--from-profile xau`。
+3. `env set`：`XAU_TREND_MAGIC=947`、`XAU_TREND_LOTS=0.01`、`XAU_TREND_MAX_LOTS=0.01`、`XAU_ACTIVE_HOURS_UTC=00-00`、`XAU_ACK_REQUIRE_ACCOUNT=1`、`XAU_TEST_CMDS=0`、`XAU_QUOTE_PER_USD=155`、`XAU_TREND_LIVE=0`（先關）。
+4. 使用者喺控制台開 `zhuge-usdjpy` 嘅「允許未經驗證的叫用」。
+5. 使用者喺揀定嘅戶口開一張 **USDJPY** 圖掛 `TianfuExecutor`：`InpUrl` 手填服務網址、`InpMagic=947`、`InpDryRun=false`、`InpIntervalSec=60`；網址加入「允許 WebRequest」清單；MT5 要開住「自動交易」。
+6. 天覆陣核實：心跳、symbol＝USDJPY、戶口尾號、status 嘅 `nisafix.next_trade_day_jst`＝`2026-12-02`。
+7. 使用者再講一次先 `env set XAU_TREND_LIVE=1`（最遲 12-01 做好）。
+- 退版／停：`env set XAU_TREND_LIVE=0`（有倉先平）。
+
+## 停條件（預先登記）
+
+- 累計 ≤ −8R 即報總指揮（1R＝0.4% 止蝕距離，0.01 手約 4 美元）。
+- 行滿 12 次（一年）檢討：平均淨回報 ≤ 0 → 建議返紙上。
+
+## 程式改動（其他服務行為唔變）
+
+- 新：`xau/trend_nisafix.py`（日本營業日曆、時段，純計算）。
+- `xau/trend_live.py`：`nisafix` 入場（`plan`）、出場（`exit_due`）、status 加 `nisafix`。簿冇 `nisafix` 規則時完全唔行。
+- `xau/config.py`：`XAU_TREND_NISAFIX_*`。`scripts/gcp_agent.py`：profile `usdjpy`。`scripts/tianfu_patrol.py`：加一本簿（未部署時印「讀唔到」屬正常）。
+- 測試：`tests/test_xau_trend_nisafix.py`（6 個）；其餘 `tests/test_xau_trend_*.py` 逐個檔跑。
