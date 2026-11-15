@@ -146,6 +146,7 @@
 #     完整版（含權益）只發 Telegram、存 ops/reports/<kind>/。讀唔到就唔顯示，唔影響原有已實現盈虧表、唔影響下單。
 #   * 2026-10-13 — [R172] 每日成交紀錄：action=futu_pnl 收到成交後，另計當日逐筆成交、按合約彙總、FIFO 平倉（點數、幣值），
 #     存 futu/deals/<香港日期>.json（今日＋前一日，夜盤跨日）。總指揮 16:45／03:15 讀嚟入收市摘要同通報雲垂。本機 auto_risk 加 03:05／16:35 匯出時段。
+#   * 2026-11-15 — [R374] 🗂️ action=futu_research_upload：富途數據 VM 用 webhook 權杖上載研究數據到 GCS futu/research/（只准文字檔、可分段；唔改 IAM）。
 #   * 2026-11-15 — [R373] 📜 守真心法：缸湖→江湖、6.4 刪「甲」、6.3 巍然→巋然；段落左右對齊。
 #   * 2026-11-15 — [R372] 📜 守真心法：頂部加目錄、雋語心法 6.1–6.17 逐條加出處、修正日式異體字／錯別字（靱→韌、予測→預測、着→著、嬴→贏等）。
 #   * 2026-11-15 — [R371] 📜 守真心法頁尾加「🌟 後記：千萬之夢」（使用者原文轉繁體）。
@@ -657,6 +658,59 @@ def handle_futu_data(payload):
     return jsonify({"status": "stored", "symbol": symbol, "bars": len(bars),
                     "latest_time": latest.get("time_key"), "latest_close": latest.get("close"),
                     "options": len(options), "iv_count": len(ivs), "warnings": warnings}), 200
+
+
+# =============================================================================
+# [R374] 富途數據 VM 研究數據上載（使用者 11-15「VM 開 GCS 權限」→ 揀「加上載端點」）。
+# VM 冇服務帳戶、唔改 IAM；VM 用現有 webhook 權杖推，只准寫 futu/research/ 底下嘅文字檔。只存，唔影響下單。
+# 封包：{"action":"futu_research_upload","token":…,"name":"southbound/daily.csv","content":"…"}
+#       大檔可分段：加 "part": 0,1,2…（每段存做 <name>.partNNN），天覆陣讀時按序接返。
+# =============================================================================
+FUTU_RESEARCH_PREFIX = "futu/research/"
+FUTU_RESEARCH_MAX_CHARS = 8_000_000           # Cloud Run 請求上限 32MB；每段 ≤ 8 百萬字元
+FUTU_RESEARCH_EXT = (".csv", ".json", ".jsonl", ".txt", ".md")
+_FUTU_RESEARCH_NAME = re.compile(r"^[A-Za-z0-9_\-]+(?:/[A-Za-z0-9_\-.]+)*$")
+
+
+def futu_research_object_name(name, part=None):
+    """→ 物件名或 None（名唔合規）。只准 futu/research/ 底下、指定副檔名、冇「..」。"""
+    name = str(name or "").strip().lstrip("/")
+    if name.startswith(FUTU_RESEARCH_PREFIX):
+        name = name[len(FUTU_RESEARCH_PREFIX):]
+    if (not name or len(name) > 160 or ".." in name or not _FUTU_RESEARCH_NAME.match(name)
+            or not name.lower().endswith(FUTU_RESEARCH_EXT)):
+        return None
+    obj = FUTU_RESEARCH_PREFIX + name
+    if part is not None:
+        try:
+            p = int(part)
+        except (TypeError, ValueError):
+            return None
+        if not 0 <= p <= 999:
+            return None
+        obj += f".part{p:03d}"
+    return obj
+
+
+def handle_futu_research_upload(payload):
+    """權杖已在 _dispatch_post 驗過。成功 → 200 stored；名／內容唔啱 → 422；寫唔入 → 503。"""
+    obj = futu_research_object_name(payload.get("name"), payload.get("part"))
+    if not obj:
+        return jsonify({"status": "error", "message": "futu_research_upload: bad name (futu/research/ 底下、"
+                        + "／".join(FUTU_RESEARCH_EXT) + "、唔准 ..)"}), 422
+    content = payload.get("content")
+    if not isinstance(content, str) or not content:
+        return jsonify({"status": "error", "message": "futu_research_upload: missing content"}), 422
+    if len(content) > FUTU_RESEARCH_MAX_CHARS:
+        return jsonify({"status": "error", "message": f"futu_research_upload: content > {FUTU_RESEARCH_MAX_CHARS} chars, 請分段（part）"}), 422
+    try:
+        gcs_write_text(obj, content)
+    except StorageError as exc:
+        log_event(f"⚠️ [富途研究數據寫入失敗] {exc}", severity="ERROR", component="futu_research")
+        return jsonify({"status": "error", "message": "storage write failed"}), 503
+    lines = content.count("\n") + (0 if content.endswith("\n") else 1)
+    log_event(f"🗂️ [富途研究數據] {obj} {len(content)} 字元 {lines} 行", component="futu_research")
+    return jsonify({"status": "stored", "object": obj, "chars": len(content), "lines": lines}), 200
 
 
 # =============================================================================
@@ -9994,6 +10048,8 @@ def _dispatch_post(payload):
         return handle_futu_data(payload)
     if action == "futu_pnl":                         # [R152] 本地 futu_pnl_export.py 推上來的成交／手續費／資金流水
         return handle_futu_pnl(payload)
+    if action == "futu_research_upload":             # [R374] 富途數據 VM 研究數據（只准 futu/research/，只存）
+        return handle_futu_research_upload(payload)
     if action == "futu_risk":                        # [R147] 本地 auto_risk.py 推上來的持倉風險（私人，只存）
         return handle_futu_risk(payload)
     if action == "cme_watchlist":                    # [R184] ib-data VM 問要抓邊啲 CME 合約
