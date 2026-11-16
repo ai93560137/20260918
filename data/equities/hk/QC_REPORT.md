@@ -1,17 +1,14 @@
-# 數據品質日報（2026-11-14）
+# 數據品質日報（2026-11-16）
 
-由 `scripts/check_data_quality.py` 產生。主來源 yfinance（`data/equities/hk/`）113 檔，第二來源港交所官方快照（`data/stocks_hkex/`）79 份（最新 2026-11-13），公司名紀錄 112 檔。
+由 `scripts/check_data_quality.py` 產生。主來源 yfinance（`data/equities/hk/`）113 檔，第二來源港交所官方快照（`data/stocks_hkex/`）80 份（最新 2026-11-16），公司名紀錄 112 檔。
 
-**🔴 嚴重 2 項 ｜ 🟡 注意 3 項 ｜ ✅ 已確認 37 項**
+**🔴 嚴重 0 項 ｜ 🟡 注意 3 項 ｜ ✅ 已確認 37 項**
 
 確認沒問題的項目加進 `scripts/qc_acks.json`（key 格式 `<TICKER>:<檢查>`）。
 
 ## 🔴 嚴重（會污染回測，先處理）
 
-| 代碼 | 檢查 | 說明 |
-|---|---|---|
-| 2899.HK | hkex_name_changed | 港交所名稱 2026-11-12「ZIJIN MINING」→ 2026-11-13「ZIJIN MIN-500」（改名或代碼被重用） |
-| 2800.HK | xsource | 79 個共同交易日最大差 +1.26%（2026-11-13，yfinance=24.02 港交所=23.72） |
+（無）
 
 ## 🟡 注意
 
