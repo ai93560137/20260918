@@ -21,7 +21,8 @@ def ts(x):
 
 def main():
     pc = lambda v: f"{100 * v:+.3f}%"  # noqa: E731
-    E = HS.load("2800"); E = E[(E.index >= "2018-11-12") & (E.index <= "2026-10-31")]; E["close"] = E["16:00"].fillna(E["12:00"]); sh = HR.yahoo_ohlcv("000001.SS"); hol = ~E.index.isin(sh.index)
+    E = HS.load("2800"); E = E[(E.index >= "2018-11-12") & (E.index <= "2026-10-31")]; E["close"] = E["16:00"].fillna(E["12:00"]); sh = HR.yahoo_ohlcv("000001.SS"); E = E[E.index <= sh.index.max()]   # [11-16 更正] 上證數據只到某日：之後嘅日子唔可以當「內地休市」（研究助手 #11018 發現）
+    hol = ~E.index.isin(sh.index)
     prev = E.close.shift(1); ov = (E["09:30"] / prev - 1)[hol]; intr = (E.close / E["09:30"] - 1)[hol]; ov_n = (E["09:30"] / prev - 1)[~hol]; in_n = (E.close / E["09:30"] - 1)[~hol]
     blk = (hol != np.roll(hol, 1)).cumsum(); rows = []
     for b in np.unique(blk[hol]):
@@ -32,7 +33,7 @@ def main():
         rows.append({"d": d[0], "n": len(d), "V0": last / E.close.iloc[k0 - 1] - 1 - COST, "V1": last / E["09:30"][d[0]] - 1 - COST, "V2": last / E["10:00"][d[0]] - 1 - COST, "V3": float(sum(E.close[x] / E["10:00"][x] - 1 - COST for x in d))})
     B = pd.DataFrame(rows).set_index("d").dropna()
     allin = intr.mean() > 0 and ts(intr) >= 2.5 and abs(ts(ov)) < 2
-    out = ["# #1728：假設 H141 內地休市做多港股——日內分解同入場時間（盈富真實 1 分鐘價）", "", f"- 更新 {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC；2018-11-12–2026-10-31；內地休市而香港開市 {int(hol.sum())} 日、{len(B)} 段；成本來回 0.10%；只讀研究",
+    out = ["# #1728：假設 H141 內地休市做多港股——日內分解同入場時間（盈富真實 1 分鐘價）", "", f"- 更新 {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC；2018-11-12–{E.index.max():%Y-%m-%d}（上證數據最後一日；11-16 更正：之前誤將 2026-10-27–30 當休市日）；內地休市而香港開市 {int(hol.sum())} 日、{len(B)} 段；成本來回 0.10%；只讀研究",
            "- 樣本細，而且 #1723 已經睇過呢批日子嘅平均日內路徑：入場時間比較只算樣本內", "", "## (a) 隔夜同日內分解（每日，未扣成本）", "", "| | 隔夜（上日收市→09:30） | 日內（09:30→收市） |", "|---|---|---|",
            f"| 內地休市日（{int(hol.sum())}） | {pc(ov.mean())}（t {ts(ov):+.2f}） | {pc(intr.mean())}（t {ts(intr):+.2f}） |", f"| 普通日（{int((~hol).sum())}） | {pc(ov_n.mean())}（t {ts(ov_n):+.2f}） | {pc(in_n.mean())}（t {ts(in_n):+.2f}） |",
            "", f"- 「升幅全部喺日內」：**{'✓ 成立' if allin else '✗ 唔成立（照登記門檻）'}**", "", "## (b) 四個做法（每段，已扣成本）", "", "| 做法 | 每段淨（t） | 為正 | 減 V0（t） | 最近 3 年淨合計 | 最近 12 個月淨合計 | 最差一段 |", "|---|---|---|---|---|---|---|"]
