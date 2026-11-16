@@ -739,6 +739,17 @@ def _handle_heartbeat(payload):
         for t in live_book.track(state, state.get("pos_seen"), pos, account.get("realized_total"), now=now,
                                  extra=lambda p: {"ch": "趨勢" + str((state.get("pos") or {}).get("rule") or "")},
                                  unseen=lambda: _unseen_meta(state)):
+            sp0 = state.get("pos") or {}
+            ours = any(o.get("kind") == "close" and float(o.get("ts") or 0) >= float(sp0.get("ts") or 0) for o in state.get("orders") or [])
+            f = live_book.manual_fix(t, price if price is not None else (state.get("last") or {}).get("price"), ours)   # [11-16] 人手平倉：EA 已實現唔計 magic 0 嘅成交
+            if f is not t:
+                bk = state.get("book") or []
+                if bk and bk[-1] is t:
+                    bk[-1] = f
+                tag = "人手平倉" if f.get("manual") else "伺服器端止蝕"
+                m.log_event(f"📗 [{config.TEAM_NAME}] 趨勢簿 {cur().magic} 平倉（估：{tag}，EA 冇回報損益）出場約 {f.get('exit_est')}｜約 {f['pnl_hkd']:+.2f} HKD｜約 {f.get('r')}R", component="trend")
+                m.notify.tg_send(f"📗 趨勢簿（{cur().magic}）平倉（估：{tag}）｜出場約 {f.get('exit_est')}｜約 {f['pnl_hkd']:+.2f} HKD｜約 {f.get('r')}R｜EA 冇回報損益，數字係用心跳價估")
+                continue
             m.log_event(f"📗 [{config.TEAM_NAME}] 趨勢簿平倉 {t['pnl_hkd']:+.2f} HKD", component="trend")
     except Exception as exc:  # noqa: BLE001
         m.log_event(f"⚠️ 趨勢簿成交簿記錄失敗（唔影響交易）：{type(exc).__name__}: {exc}", severity="WARNING", component="trend")

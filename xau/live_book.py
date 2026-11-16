@@ -41,6 +41,32 @@ def make(o, pnl_hkd, closed_ts, contract=None, hkd_per_usd=None):
     return rec
 
 
+def reprice(rec, exit_price, tag):
+    """[11-16] 人手平倉（成交 magic＝0，EA 累計已實現唔計）：用估算出場價重算 exit_est／r／pnl_hkd，加 est=True 同 tag（manual／sl_est）。純函數，回傳新 dict。"""
+    side, lots, entry, stop0 = int(rec.get("side") or 0), _f(rec.get("lots")), _f(rec.get("entry")), _f(rec.get("stop0"))
+    if not side or not lots or entry is None or exit_price is None:
+        return {**rec, "est": True, tag: True}
+    out = {**rec, "exit_est": round(float(exit_price), config.PRICE_DIGITS), "est": True, tag: True}
+    out["pnl_hkd"] = round(side * (float(exit_price) - entry) * lots * config.CONTRACT_SIZE * config.HKD_PER_USD / (config.QUOTE_PER_USD or 1.0), 2)
+    base = _f(rec.get("decision_price")); base = entry if base is None else base
+    if stop0 is not None and abs(base - stop0) > 0:
+        out["r"] = round(side * (float(exit_price) - entry) / abs(base - stop0), 2)
+    return out
+
+
+def manual_fix(rec, price, ours_closed, tol=0.1):
+    """[11-16 總指揮同意嘅 A 方案] 倉冇咗、累計已實現冇變（pnl_hkd≈0）、又唔係我哋發嘅平倉 → 當人手平倉，用心跳價估；
+    如果心跳價已經去到初始止損附近（距離 ≤ tol×風險，或者已經穿過），當伺服器端止蝕、用止損價估（唔算人手）。其他情況原樣回傳。"""
+    if ours_closed or rec.get("unseen") or abs(float(rec.get("pnl_hkd") or 0.0)) >= 0.01 or price is None:
+        return rec
+    side, entry, stop0 = int(rec.get("side") or 0), _f(rec.get("entry")), _f(rec.get("stop0"))
+    if not side or entry is None:
+        return rec
+    if stop0 is not None and abs(entry - stop0) > 0 and side * (float(price) - stop0) <= tol * abs(entry - stop0):
+        return reprice(rec, stop0, "sl_est")
+    return reprice(rec, price, "manual")
+
+
 def track(state, prev_pos, pos, realized, now=None, extra=None, unseen=None):
     """每個心跳叫一次（要喺 lots_ladder.live_close 之前，借佢嘅 lots_realized_ref 做後備參考點）。
     extra(pos) → dict：開倉快照額外欄位（例如跟單頻道）。回傳新記錄 list（通常 0 或 1 筆）。
