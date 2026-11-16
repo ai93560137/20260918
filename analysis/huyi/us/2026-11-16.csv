@@ -1,0 +1,7 @@
+gap_pct,live,live_note,sector,oi,session,ah_px,date,market,ticker,name,drop_pct,close,rv63pre,expiry,dte,atm_iv,rho,leg,strike,moneyness,bid,ask,mid,fill,iv_leg,yield_ann_pct,rho_req,rho_ok,earnings,earnings_in_window,qualifies,paper,note
+2.54,N,唔做實倉：已滿 5 筆,Technology,463,,,2026-11-16,us,SNDK,Sandisk Corporation,-8.58,809.1,0.9406,2026-12-18,32,0.9908,1.053,put95,760,0.939,66.5,70.8,68.65,66.5,1.0111,99.8,0.95,Y,2027-02-15,N,Y,N,30 日內已記
+2.54,N,,Technology,372,,,2026-11-16,us,SNDK,Sandisk Corporation,-8.58,809.1,0.9406,2026-12-18,32,0.9908,1.053,call105,850,1.051,74.7,79.0,76.85,74.7,0.9575,105.3,1.2,N,2027-02-15,N,N,N,30 日內已記
+2.71,N,,Technology,76,,,2026-11-16,us,LITE,Lumentum Holdings Inc.,-8.48,546,1.0450,2026-12-18,32,0.9671,0.925,put95,510,0.934,40.0,47.7,43.85,40,0.9854,89.5,0.95,N,2027-02-02,N,N,N,30 日內已記
+2.71,N,,Technology,55,,,2026-11-16,us,LITE,Lumentum Holdings Inc.,-8.48,546,1.0450,2026-12-18,32,0.9671,0.925,call105,580,1.062,44.2,51.6,47.9,44.2,0.9417,92.3,1.2,N,2027-02-02,N,N,N,30 日內已記
+2.35,N,,Technology,249,,,2026-11-16,us,CIEN,Ciena Corporation,-8.19,257.6,0.9439,2026-12-18,32,0.9656,1.023,put95,240,0.932,19.1,22.2,20.65,19.1,0.9655,90.8,0.95,Y,2026-12-10,Y,N,N,30 日內已記
+2.35,N,,Technology,222,,,2026-11-16,us,CIEN,Ciena Corporation,-8.19,257.6,0.9439,2026-12-18,32,0.9656,1.023,call105,280,1.087,19.3,24.4,21.85,19.3,1.0250,85.5,1.2,N,2026-12-10,Y,N,N,30 日內已記
