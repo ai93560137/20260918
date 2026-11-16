@@ -63,6 +63,7 @@ futu_vs_web,5分K合成日線,US.ES_IV,2026-11-11,close,futu,,web,,,,⏭️,網�
 futu_vs_web,5分K合成日線,US.ES_IV,2026-11-12,close,futu,,web,,,,⏭️,網站還沒有這一天
 futu_vs_web,5分K合成日線,US.ES_IV,2026-11-13,close,futu,,web,,,,⏭️,網站還沒有這一天
 futu_vs_web,5分K合成日線,US.ES_IV,2026-11-14,close,futu,,web,,,,⏭️,網站還沒有這一天
+futu_vs_web,5分K合成日線,US.ES_IV,2026-11-15,close,futu,,web,,,,⏭️,網站還沒有這一天
 futu_vs_web,5分K合成日線,US.NQ_FRONT,2026-10-05,close,futu,,web,,,,⏭️,網站還沒有這一天
 futu_vs_web,5分K合成日線,US.NQ_FRONT,2026-10-06,close,futu,,web,,,,⏭️,網站還沒有這一天
 futu_vs_web,5分K合成日線,US.NQ_FRONT,2026-10-07,close,futu,,web,,,,⏭️,網站還沒有這一天
@@ -125,6 +126,7 @@ futu_vs_web,5分K合成日線,US.NQ_IV,2026-11-11,close,futu,,web,,,,⏭️,網�
 futu_vs_web,5分K合成日線,US.NQ_IV,2026-11-12,close,futu,,web,,,,⏭️,網站還沒有這一天
 futu_vs_web,5分K合成日線,US.NQ_IV,2026-11-13,close,futu,,web,,,,⏭️,網站還沒有這一天
 futu_vs_web,5分K合成日線,US.NQ_IV,2026-11-14,close,futu,,web,,,,⏭️,網站還沒有這一天
+futu_vs_web,5分K合成日線,US.NQ_IV,2026-11-15,close,futu,,web,,,,⏭️,網站還沒有這一天
 futu_vs_web,5分K合成日線,US.QQQ,2026-09-24,close,futu_5m,741.1,web_yahoo,741.1,0.0,0.0,✅,
 futu_vs_web,5分K合成日線,US.QQQ,2026-09-24,open/high/low/volume,futu_5m,,web_yahoo,,,,⏭️,交易時段不完整（42/78 根），只比收盤
 futu_vs_web,5分K合成日線,US.QQQ,2026-09-25,close,futu_5m,744.5,web_yahoo,744.5,0.0,0.0,✅,
@@ -2775,6 +2777,32 @@ futu_vs_web,日線抽樣,HK.01928,2026-11-05,high,futu_kday,11.84,web_yahoo,11.8
 futu_vs_web,日線抽樣,HK.01928,2026-11-05,low,futu_kday,11.29,web_yahoo,11.29,0.0,0.0,✅,
 futu_vs_web,日線抽樣,HK.01928,2026-11-05,close,futu_kday,11.32,web_yahoo,11.32,0.0,0.0,✅,
 futu_vs_web,日線抽樣,HK.01928,2026-11-05,volume,futu_kday,33845267.0,web_yahoo,33845267.0,0.0,0.0,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,HK.01928,2026-11-09,open,futu_kday,11.15,web_yahoo,11.15,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-09,high,futu_kday,11.32,web_yahoo,11.32,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-09,low,futu_kday,11.06,web_yahoo,11.06,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-09,close,futu_kday,11.19,web_yahoo,11.19,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-09,volume,futu_kday,17713851.0,web_yahoo,17713851.0,0.0,0.0,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,HK.01928,2026-11-10,open,futu_kday,11.19,web_yahoo,11.19,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-10,high,futu_kday,11.28,web_yahoo,11.28,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-10,low,futu_kday,11.06,web_yahoo,11.06,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-10,close,futu_kday,11.28,web_yahoo,11.28,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-10,volume,futu_kday,22105004.0,web_yahoo,22105004.0,0.0,0.0,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,HK.01928,2026-11-11,open,futu_kday,11.28,web_yahoo,11.28,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-11,high,futu_kday,11.38,web_yahoo,11.38,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-11,low,futu_kday,11.11,web_yahoo,11.11,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-11,close,futu_kday,11.18,web_yahoo,11.18,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-11,volume,futu_kday,17203851.0,web_yahoo,17203851.0,0.0,0.0,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,HK.01928,2026-11-12,open,futu_kday,11.18,web_yahoo,11.18,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-12,high,futu_kday,11.18,web_yahoo,11.18,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-12,low,futu_kday,10.88,web_yahoo,10.88,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-12,close,futu_kday,11.03,web_yahoo,11.03,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-12,volume,futu_kday,21960313.0,web_yahoo,21960313.0,0.0,0.0,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,HK.01928,2026-11-13,open,futu_kday,10.95,web_yahoo,10.95,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-13,high,futu_kday,10.96,web_yahoo,10.96,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-13,low,futu_kday,10.63,web_yahoo,10.63,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-13,close,futu_kday,10.67,web_yahoo,10.67,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.01928,2026-11-13,volume,futu_kday,20695560.0,web_yahoo,20695560.0,0.0,0.0,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,HK.01928,2026-11-06,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
 futu_vs_web,日線抽樣,HK.01929,2026-10-14,open,futu_kday,10.74,web_yahoo,10.74,0.0,0.0,✅,
 futu_vs_web,日線抽樣,HK.01929,2026-10-14,high,futu_kday,10.87,web_yahoo,10.87,0.0,0.0,✅,
 futu_vs_web,日線抽樣,HK.01929,2026-10-14,low,futu_kday,10.66,web_yahoo,10.66,0.0,0.0,✅,
@@ -3330,6 +3358,31 @@ futu_vs_web,日線抽樣,HK.02359,2026-10-06,high,futu_kday,219.0,web_yahoo,219.
 futu_vs_web,日線抽樣,HK.02359,2026-10-06,low,futu_kday,213.2,web_yahoo,213.2,0.0,0.0,✅,
 futu_vs_web,日線抽樣,HK.02359,2026-10-06,close,futu_kday,218.6,web_yahoo,218.6,0.0,0.0,✅,
 futu_vs_web,日線抽樣,HK.02359,2026-10-06,volume,futu_kday,2971755.0,web_yahoo,2971755.0,0.0,0.0,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,HK.02382,2026-11-09,open,futu_kday,64.05,web_yahoo,64.05,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-09,high,futu_kday,65.2,web_yahoo,65.2,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-09,low,futu_kday,62.65,web_yahoo,62.65,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-09,close,futu_kday,63.0,web_yahoo,63.0,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-09,volume,futu_kday,4641885.0,web_yahoo,4641885.0,0.0,0.0,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,HK.02382,2026-11-10,open,futu_kday,63.8,web_yahoo,63.8,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-10,high,futu_kday,66.7,web_yahoo,66.7,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-10,low,futu_kday,63.8,web_yahoo,63.8,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-10,close,futu_kday,66.65,web_yahoo,66.65,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-10,volume,futu_kday,7726404.0,web_yahoo,7726404.0,0.0,0.0,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,HK.02382,2026-11-11,open,futu_kday,65.55,web_yahoo,65.55,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-11,high,futu_kday,67.4,web_yahoo,67.4,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-11,low,futu_kday,64.9,web_yahoo,64.9,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-11,close,futu_kday,65.9,web_yahoo,65.9,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-11,volume,futu_kday,5514654.0,web_yahoo,5514654.0,0.0,0.0,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,HK.02382,2026-11-12,open,futu_kday,65.9,web_yahoo,65.9,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-12,high,futu_kday,66.4,web_yahoo,66.4,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-12,low,futu_kday,63.8,web_yahoo,63.8,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-12,close,futu_kday,64.3,web_yahoo,64.3,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-12,volume,futu_kday,5560804.0,web_yahoo,5560804.0,0.0,0.0,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,HK.02382,2026-11-13,open,futu_kday,64.3,web_yahoo,64.3,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-13,high,futu_kday,66.85,web_yahoo,66.85,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-13,low,futu_kday,63.8,web_yahoo,63.8,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-13,close,futu_kday,65.85,web_yahoo,65.85,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02382,2026-11-13,volume,futu_kday,7182096.0,web_yahoo,7182096.0,0.0,0.0,ℹ️,口徑不同，只記錄
 futu_vs_web,日線抽樣,HK.02388,2026-09-28,open,futu_kday,51.15,web_yahoo,51.15,0.0,0.0,✅,
 futu_vs_web,日線抽樣,HK.02388,2026-09-28,high,futu_kday,52.6,web_yahoo,52.6,0.0,0.0,✅,
 futu_vs_web,日線抽樣,HK.02388,2026-09-28,low,futu_kday,51.15,web_yahoo,51.15,0.0,0.0,✅,
@@ -3495,6 +3548,31 @@ futu_vs_web,日線抽樣,HK.02618,2026-11-02,high,futu_kday,10.04,web_yahoo,10.0
 futu_vs_web,日線抽樣,HK.02618,2026-11-02,low,futu_kday,9.84,web_yahoo,9.84,0.0,0.0,✅,
 futu_vs_web,日線抽樣,HK.02618,2026-11-02,close,futu_kday,9.905,web_yahoo,9.905,0.0,0.0,✅,
 futu_vs_web,日線抽樣,HK.02618,2026-11-02,volume,futu_kday,9434430.0,web_yahoo,9434430.0,0.0,0.0,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,HK.02618,2026-11-09,open,futu_kday,10.76,web_yahoo,10.76,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-09,high,futu_kday,10.89,web_yahoo,10.89,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-09,low,futu_kday,10.56,web_yahoo,10.56,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-09,close,futu_kday,10.61,web_yahoo,10.61,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-09,volume,futu_kday,6159320.0,web_yahoo,6159320.0,0.0,0.0,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,HK.02618,2026-11-10,open,futu_kday,10.69,web_yahoo,10.69,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-10,high,futu_kday,10.8,web_yahoo,10.8,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-10,low,futu_kday,10.66,web_yahoo,10.66,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-10,close,futu_kday,10.75,web_yahoo,10.75,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-10,volume,futu_kday,6567840.0,web_yahoo,6567840.0,0.0,0.0,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,HK.02618,2026-11-11,open,futu_kday,10.63,web_yahoo,10.63,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-11,high,futu_kday,10.7,web_yahoo,10.7,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-11,low,futu_kday,10.6,web_yahoo,10.6,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-11,close,futu_kday,10.65,web_yahoo,10.65,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-11,volume,futu_kday,4183475.0,web_yahoo,4183475.0,0.0,0.0,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,HK.02618,2026-11-12,open,futu_kday,10.59,web_yahoo,10.59,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-12,high,futu_kday,10.65,web_yahoo,10.65,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-12,low,futu_kday,10.5,web_yahoo,10.5,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-12,close,futu_kday,10.52,web_yahoo,10.52,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-12,volume,futu_kday,4727160.0,web_yahoo,4727160.0,0.0,0.0,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,HK.02618,2026-11-13,open,futu_kday,10.4,web_yahoo,10.4,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-13,high,futu_kday,10.49,web_yahoo,10.49,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-13,low,futu_kday,10.23,web_yahoo,10.23,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-13,close,futu_kday,10.27,web_yahoo,10.27,0.0,0.0,✅,
+futu_vs_web,日線抽樣,HK.02618,2026-11-13,volume,futu_kday,5550168.0,web_yahoo,5550168.0,0.0,0.0,ℹ️,口徑不同，只記錄
 futu_vs_web,日線抽樣,HK.02618,2026-10-09,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
 futu_vs_web,日線抽樣,HK.02618,2026-10-12,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
 futu_vs_web,日線抽樣,HK.02618,2026-10-13,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
@@ -3505,6 +3583,10 @@ futu_vs_web,日線抽樣,HK.02618,2026-10-20,date,futu_kday,,web_yahoo,,,,❌,�
 futu_vs_web,日線抽樣,HK.02618,2026-10-21,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
 futu_vs_web,日線抽樣,HK.02618,2026-10-22,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
 futu_vs_web,日線抽樣,HK.02618,2026-10-23,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
+futu_vs_web,日線抽樣,HK.02618,2026-11-03,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
+futu_vs_web,日線抽樣,HK.02618,2026-11-04,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
+futu_vs_web,日線抽樣,HK.02618,2026-11-05,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
+futu_vs_web,日線抽樣,HK.02618,2026-11-06,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
 futu_vs_web,日線抽樣,HK.02688,2026-10-27,open,futu_kday,48.74,web_yahoo,49.42,-0.68,-1.376,❌,
 futu_vs_web,日線抽樣,HK.02688,2026-10-27,high,futu_kday,49.32,web_yahoo,50.0,-0.68,-1.36,❌,
 futu_vs_web,日線抽樣,HK.02688,2026-10-27,low,futu_kday,48.12,web_yahoo,48.8,-0.68,-1.3934,❌,
@@ -9090,6 +9172,31 @@ futu_vs_web,日線抽樣,US.DVA,2026-10-05,high,futu_kday,179.6599,web_yahoo,179
 futu_vs_web,日線抽樣,US.DVA,2026-10-05,low,futu_kday,177.43,web_yahoo,177.43,0.0,0.0,✅,
 futu_vs_web,日線抽樣,US.DVA,2026-10-05,close,futu_kday,178.72,web_yahoo,178.72,0.0,0.0,✅,
 futu_vs_web,日線抽樣,US.DVA,2026-10-05,volume,futu_kday,452017.0,web_yahoo,452000.0,17.0,0.0038,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.DXC,2026-11-09,open,futu_kday,14.78,web_yahoo,14.78,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.DXC,2026-11-09,high,futu_kday,15.235,web_yahoo,15.24,-0.005,-0.0328,❌,
+futu_vs_web,日線抽樣,US.DXC,2026-11-09,low,futu_kday,14.47,web_yahoo,14.47,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.DXC,2026-11-09,close,futu_kday,15.18,web_yahoo,15.18,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.DXC,2026-11-09,volume,futu_kday,3069481.0,web_yahoo,3068900.0,581.0,0.0189,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.DXC,2026-11-10,open,futu_kday,15.1,web_yahoo,15.1,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.DXC,2026-11-10,high,futu_kday,15.53,web_yahoo,15.53,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.DXC,2026-11-10,low,futu_kday,14.895,web_yahoo,14.9,-0.005,-0.0336,❌,
+futu_vs_web,日線抽樣,US.DXC,2026-11-10,close,futu_kday,15.31,web_yahoo,15.31,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.DXC,2026-11-10,volume,futu_kday,4226038.0,web_yahoo,4226000.0,38.0,0.0009,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.DXC,2026-11-11,open,futu_kday,15.12,web_yahoo,15.12,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.DXC,2026-11-11,high,futu_kday,15.335,web_yahoo,15.34,-0.005,-0.0326,❌,
+futu_vs_web,日線抽樣,US.DXC,2026-11-11,low,futu_kday,15.0,web_yahoo,15.0,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.DXC,2026-11-11,close,futu_kday,15.27,web_yahoo,15.27,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.DXC,2026-11-11,volume,futu_kday,2178758.0,web_yahoo,2178700.0,58.0,0.0027,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.DXC,2026-11-12,open,futu_kday,15.31,web_yahoo,15.31,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.DXC,2026-11-12,high,futu_kday,15.419,web_yahoo,15.42,-0.001,-0.0065,❌,
+futu_vs_web,日線抽樣,US.DXC,2026-11-12,low,futu_kday,14.77,web_yahoo,14.77,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.DXC,2026-11-12,close,futu_kday,14.85,web_yahoo,14.85,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.DXC,2026-11-12,volume,futu_kday,2425418.0,web_yahoo,2425300.0,118.0,0.0049,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.DXC,2026-11-13,open,futu_kday,14.95,web_yahoo,14.95,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.DXC,2026-11-13,high,futu_kday,15.12,web_yahoo,15.12,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.DXC,2026-11-13,low,futu_kday,14.72,web_yahoo,14.72,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.DXC,2026-11-13,close,futu_kday,14.73,web_yahoo,14.73,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.DXC,2026-11-13,volume,futu_kday,2007166.0,web_yahoo,2007100.0,66.0,0.0033,ℹ️,口徑不同，只記錄
 futu_vs_web,日線抽樣,US.ECL,2026-10-06,open,futu_kday,278.76,web_yahoo,278.76,0.0,0.0,✅,
 futu_vs_web,日線抽樣,US.ECL,2026-10-06,high,futu_kday,282.44,web_yahoo,282.44,0.0,0.0,✅,
 futu_vs_web,日線抽樣,US.ECL,2026-10-06,low,futu_kday,275.8,web_yahoo,275.8,0.0,0.0,✅,
@@ -10324,7 +10431,7 @@ futu_vs_web,日線抽樣,US.FLEX,2026-11-05,volume,futu_kday,13307594.0,web_yaho
 futu_vs_web,日線抽樣,US.FLEX,2026-11-06,open,futu_kday,72.5,web_yahoo,72.5,0.0,0.0,✅,
 futu_vs_web,日線抽樣,US.FLEX,2026-11-06,high,futu_kday,72.545,web_yahoo,72.55,-0.005,-0.0069,❌,
 futu_vs_web,日線抽樣,US.FLEX,2026-11-06,low,futu_kday,66.81,web_yahoo,66.81,0.0,0.0,✅,
-futu_vs_web,日線抽樣,US.FLEX,2026-11-06,close,futu_kday,69.775,web_yahoo,69.78,-0.005,-0.0072,❌,第三來源：web_nasdaq 66.785
+futu_vs_web,日線抽樣,US.FLEX,2026-11-06,close,futu_kday,69.775,web_yahoo,69.78,-0.005,-0.0072,❌,
 futu_vs_web,日線抽樣,US.FLEX,2026-11-06,volume,futu_kday,5735899.0,web_yahoo,5734700.0,1199.0,0.0209,ℹ️,口徑不同，只記錄
 futu_vs_web,日線抽樣,US.FLR,2026-10-01,open,futu_kday,47.8,web_yahoo,47.8,0.0,0.0,✅,
 futu_vs_web,日線抽樣,US.FLR,2026-10-01,high,futu_kday,49.95,web_yahoo,49.95,0.0,0.0,✅,
@@ -11280,6 +11387,31 @@ futu_vs_web,日線抽樣,US.GOOGL,2026-10-29,date,futu_kday,,web_yahoo,,,,❌,�
 futu_vs_web,日線抽樣,US.GOOGL,2026-10-30,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
 futu_vs_web,日線抽樣,US.GOOGL,2026-11-02,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
 futu_vs_web,日線抽樣,US.GOOGL,2026-11-03,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
+futu_vs_web,日線抽樣,US.GPC,2026-11-09,open,futu_kday,124.33,web_yahoo,124.33,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.GPC,2026-11-09,high,futu_kday,127.21,web_yahoo,127.21,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.GPC,2026-11-09,low,futu_kday,123.275,web_yahoo,123.28,-0.005,-0.0041,❌,
+futu_vs_web,日線抽樣,US.GPC,2026-11-09,close,futu_kday,125.65,web_yahoo,125.65,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.GPC,2026-11-09,volume,futu_kday,829652.0,web_yahoo,829600.0,52.0,0.0063,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.GPC,2026-11-10,open,futu_kday,124.9,web_yahoo,124.9,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.GPC,2026-11-10,high,futu_kday,126.15,web_yahoo,126.15,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.GPC,2026-11-10,low,futu_kday,123.8089,web_yahoo,123.81,-0.0011,-0.0009,❌,
+futu_vs_web,日線抽樣,US.GPC,2026-11-10,close,futu_kday,124.71,web_yahoo,124.71,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.GPC,2026-11-10,volume,futu_kday,599719.0,web_yahoo,599700.0,19.0,0.0032,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.GPC,2026-11-11,open,futu_kday,123.33,web_yahoo,123.33,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.GPC,2026-11-11,high,futu_kday,124.545,web_yahoo,124.55,-0.005,-0.004,❌,
+futu_vs_web,日線抽樣,US.GPC,2026-11-11,low,futu_kday,122.3301,web_yahoo,122.33,0.0001,0.0001,✅,
+futu_vs_web,日線抽樣,US.GPC,2026-11-11,close,futu_kday,123.75,web_yahoo,123.75,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.GPC,2026-11-11,volume,futu_kday,646632.0,web_yahoo,646600.0,32.0,0.0049,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.GPC,2026-11-12,open,futu_kday,124.56,web_yahoo,124.56,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.GPC,2026-11-12,high,futu_kday,125.05,web_yahoo,125.05,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.GPC,2026-11-12,low,futu_kday,122.21,web_yahoo,122.21,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.GPC,2026-11-12,close,futu_kday,122.84,web_yahoo,122.84,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.GPC,2026-11-12,volume,futu_kday,645586.0,web_yahoo,645600.0,-14.0,-0.0022,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.GPC,2026-11-13,open,futu_kday,122.93,web_yahoo,122.93,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.GPC,2026-11-13,high,futu_kday,124.09,web_yahoo,124.09,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.GPC,2026-11-13,low,futu_kday,122.46,web_yahoo,122.46,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.GPC,2026-11-13,close,futu_kday,123.34,web_yahoo,123.34,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.GPC,2026-11-13,volume,futu_kday,732229.0,web_yahoo,732200.0,29.0,0.004,ℹ️,口徑不同，只記錄
 futu_vs_web,日線抽樣,US.GPN,2026-10-12,open,futu_kday,82.26,web_yahoo,82.26,0.0,0.0,✅,
 futu_vs_web,日線抽樣,US.GPN,2026-10-12,high,futu_kday,82.9,web_yahoo,82.9,0.0,0.0,✅,
 futu_vs_web,日線抽樣,US.GPN,2026-10-12,low,futu_kday,81.8707,web_yahoo,81.87,0.0007,0.0009,❌,
@@ -11470,6 +11602,31 @@ futu_vs_web,日線抽樣,US.GWW,2026-11-09,high,futu_kday,1468.28,web_yahoo,1468
 futu_vs_web,日線抽樣,US.GWW,2026-11-09,low,futu_kday,1445.03,web_yahoo,1445.03,0.0,0.0,✅,
 futu_vs_web,日線抽樣,US.GWW,2026-11-09,close,futu_kday,1447.67,web_yahoo,1447.67,0.0,0.0,✅,
 futu_vs_web,日線抽樣,US.GWW,2026-11-09,volume,futu_kday,606168.0,web_yahoo,606200.0,-32.0,-0.0053,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.HIG,2026-11-09,open,futu_kday,135.21,web_yahoo,135.21,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-09,high,futu_kday,135.84,web_yahoo,135.84,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-09,low,futu_kday,133.57,web_yahoo,133.57,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-09,close,futu_kday,134.86,web_yahoo,134.86,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-09,volume,futu_kday,1323805.0,web_yahoo,1323800.0,5.0,0.0004,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.HIG,2026-11-10,open,futu_kday,135.61,web_yahoo,135.61,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-10,high,futu_kday,137.95,web_yahoo,137.95,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-10,low,futu_kday,134.91,web_yahoo,134.91,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-10,close,futu_kday,137.8,web_yahoo,137.8,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-10,volume,futu_kday,1248548.0,web_yahoo,1248500.0,48.0,0.0038,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.HIG,2026-11-11,open,futu_kday,136.37,web_yahoo,136.37,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-11,high,futu_kday,137.2,web_yahoo,137.2,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-11,low,futu_kday,134.7,web_yahoo,134.7,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-11,close,futu_kday,137.18,web_yahoo,137.18,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-11,volume,futu_kday,2885148.0,web_yahoo,2884900.0,248.0,0.0086,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.HIG,2026-11-12,open,futu_kday,139.3,web_yahoo,139.3,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-12,high,futu_kday,139.45,web_yahoo,139.45,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-12,low,futu_kday,136.81,web_yahoo,136.81,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-12,close,futu_kday,136.9,web_yahoo,136.9,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-12,volume,futu_kday,1834951.0,web_yahoo,1834900.0,51.0,0.0028,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.HIG,2026-11-13,open,futu_kday,138.03,web_yahoo,138.03,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-13,high,futu_kday,138.68,web_yahoo,138.68,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-13,low,futu_kday,137.05,web_yahoo,137.05,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-13,close,futu_kday,137.48,web_yahoo,137.48,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.HIG,2026-11-13,volume,futu_kday,1123455.0,web_yahoo,1123400.0,55.0,0.0049,ℹ️,口徑不同，只記錄
 futu_vs_web,日線抽樣,US.HONA,2026-10-05,open,futu_kday,153.88,web_yahoo,153.88,0.0,0.0,✅,
 futu_vs_web,日線抽樣,US.HONA,2026-10-05,high,futu_kday,156.145,web_yahoo,156.15,-0.005,-0.0032,❌,
 futu_vs_web,日線抽樣,US.HONA,2026-10-05,low,futu_kday,152.2,web_yahoo,152.2,0.0,0.0,✅,
@@ -15794,6 +15951,56 @@ futu_vs_web,日線抽樣,US.SIG,2026-10-22,date,futu_kday,,web_yahoo,,,,❌,日�
 futu_vs_web,日線抽樣,US.SIG,2026-10-23,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
 futu_vs_web,日線抽樣,US.SIG,2026-10-26,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
 futu_vs_web,日線抽樣,US.SIG,2026-10-27,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
+futu_vs_web,日線抽樣,US.SLB,2026-11-09,open,futu_kday,50.11,web_yahoo,50.11,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLB,2026-11-09,high,futu_kday,50.81,web_yahoo,50.81,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLB,2026-11-09,low,futu_kday,49.4,web_yahoo,49.4,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLB,2026-11-09,close,futu_kday,50.38,web_yahoo,50.38,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLB,2026-11-09,volume,futu_kday,9652685.0,web_yahoo,9652500.0,185.0,0.0019,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.SLB,2026-11-10,open,futu_kday,49.24,web_yahoo,49.24,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLB,2026-11-10,high,futu_kday,50.345,web_yahoo,50.35,-0.005,-0.0099,❌,
+futu_vs_web,日線抽樣,US.SLB,2026-11-10,low,futu_kday,48.5,web_yahoo,48.5,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLB,2026-11-10,close,futu_kday,49.9,web_yahoo,49.9,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLB,2026-11-10,volume,futu_kday,9371557.0,web_yahoo,9370600.0,957.0,0.0102,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.SLB,2026-11-11,open,futu_kday,50.87,web_yahoo,50.87,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLB,2026-11-11,high,futu_kday,51.27,web_yahoo,51.27,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLB,2026-11-11,low,futu_kday,49.9,web_yahoo,49.9,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLB,2026-11-11,close,futu_kday,50.96,web_yahoo,50.96,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLB,2026-11-11,volume,futu_kday,7038200.0,web_yahoo,7037600.0,600.0,0.0085,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.SLB,2026-11-12,open,futu_kday,50.66,web_yahoo,50.66,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLB,2026-11-12,high,futu_kday,51.325,web_yahoo,51.33,-0.005,-0.0097,❌,
+futu_vs_web,日線抽樣,US.SLB,2026-11-12,low,futu_kday,50.18,web_yahoo,50.18,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLB,2026-11-12,close,futu_kday,50.91,web_yahoo,50.91,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLB,2026-11-12,volume,futu_kday,7612413.0,web_yahoo,7612100.0,313.0,0.0041,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.SLB,2026-11-13,open,futu_kday,51.45,web_yahoo,51.45,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLB,2026-11-13,high,futu_kday,51.69,web_yahoo,51.69,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLB,2026-11-13,low,futu_kday,50.88,web_yahoo,50.88,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLB,2026-11-13,close,futu_kday,51.67,web_yahoo,51.67,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLB,2026-11-13,volume,futu_kday,5077914.0,web_yahoo,5077200.0,714.0,0.0141,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.SLM,2026-11-09,open,futu_kday,17.26,web_yahoo,17.26,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLM,2026-11-09,high,futu_kday,17.56,web_yahoo,17.56,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLM,2026-11-09,low,futu_kday,16.77,web_yahoo,16.77,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLM,2026-11-09,close,futu_kday,16.91,web_yahoo,16.91,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLM,2026-11-09,volume,futu_kday,2719731.0,web_yahoo,2719200.0,531.0,0.0195,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.SLM,2026-11-10,open,futu_kday,17.12,web_yahoo,17.12,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLM,2026-11-10,high,futu_kday,17.18,web_yahoo,17.18,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLM,2026-11-10,low,futu_kday,16.64,web_yahoo,16.64,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLM,2026-11-10,close,futu_kday,16.78,web_yahoo,16.78,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLM,2026-11-10,volume,futu_kday,3046530.0,web_yahoo,3046500.0,30.0,0.001,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.SLM,2026-11-11,open,futu_kday,16.82,web_yahoo,16.82,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLM,2026-11-11,high,futu_kday,17.18,web_yahoo,17.18,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLM,2026-11-11,low,futu_kday,16.54,web_yahoo,16.54,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLM,2026-11-11,close,futu_kday,16.91,web_yahoo,16.91,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLM,2026-11-11,volume,futu_kday,2505820.0,web_yahoo,2505800.0,20.0,0.0008,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.SLM,2026-11-12,open,futu_kday,16.9,web_yahoo,16.9,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLM,2026-11-12,high,futu_kday,16.945,web_yahoo,16.95,-0.005,-0.0295,❌,
+futu_vs_web,日線抽樣,US.SLM,2026-11-12,low,futu_kday,16.55,web_yahoo,16.55,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLM,2026-11-12,close,futu_kday,16.59,web_yahoo,16.59,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLM,2026-11-12,volume,futu_kday,2289663.0,web_yahoo,2289600.0,63.0,0.0028,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.SLM,2026-11-13,open,futu_kday,16.84,web_yahoo,16.84,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLM,2026-11-13,high,futu_kday,17.265,web_yahoo,17.27,-0.005,-0.029,❌,
+futu_vs_web,日線抽樣,US.SLM,2026-11-13,low,futu_kday,16.62,web_yahoo,16.62,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLM,2026-11-13,close,futu_kday,17.2,web_yahoo,17.2,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.SLM,2026-11-13,volume,futu_kday,2147801.0,web_yahoo,2147500.0,301.0,0.014,ℹ️,口徑不同，只記錄
 futu_vs_web,日線抽樣,US.SPG,2026-11-05,open,futu_kday,230.0,web_yahoo,230.0,0.0,0.0,✅,
 futu_vs_web,日線抽樣,US.SPG,2026-11-05,high,futu_kday,231.66,web_yahoo,231.66,0.0,0.0,✅,
 futu_vs_web,日線抽樣,US.SPG,2026-11-05,low,futu_kday,225.29,web_yahoo,225.29,0.0,0.0,✅,
@@ -17048,6 +17255,31 @@ futu_vs_web,日線抽樣,US.WAT,2026-10-23,date,futu_kday,,web_yahoo,,,,❌,日�
 futu_vs_web,日線抽樣,US.WAT,2026-10-26,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
 futu_vs_web,日線抽樣,US.WAT,2026-11-04,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
 futu_vs_web,日線抽樣,US.WAT,2026-11-05,date,futu_kday,,web_yahoo,,,,❌,日期缺漏：只有 web_yahoo 有這一天
+futu_vs_web,日線抽樣,US.WDC,2026-11-09,open,futu_kday,271.28,web_yahoo,271.28,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.WDC,2026-11-09,high,futu_kday,293.395,web_yahoo,293.4,-0.005,-0.0017,❌,
+futu_vs_web,日線抽樣,US.WDC,2026-11-09,low,futu_kday,269.8722,web_yahoo,269.87,0.0022,0.0008,❌,
+futu_vs_web,日線抽樣,US.WDC,2026-11-09,close,futu_kday,289.78,web_yahoo,289.78,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.WDC,2026-11-09,volume,futu_kday,8417031.0,web_yahoo,8417000.0,31.0,0.0004,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.WDC,2026-11-10,open,futu_kday,283.04,web_yahoo,283.04,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.WDC,2026-11-10,high,futu_kday,294.95,web_yahoo,294.95,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.WDC,2026-11-10,low,futu_kday,276.1644,web_yahoo,276.16,0.0044,0.0016,❌,
+futu_vs_web,日線抽樣,US.WDC,2026-11-10,close,futu_kday,289.2,web_yahoo,289.2,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.WDC,2026-11-10,volume,futu_kday,6534046.0,web_yahoo,6534000.0,46.0,0.0007,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.WDC,2026-11-11,open,futu_kday,309.04,web_yahoo,309.04,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.WDC,2026-11-11,high,futu_kday,319.0,web_yahoo,319.0,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.WDC,2026-11-11,low,futu_kday,301.71,web_yahoo,301.71,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.WDC,2026-11-11,close,futu_kday,313.31,web_yahoo,313.31,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.WDC,2026-11-11,volume,futu_kday,8095698.0,web_yahoo,8095700.0,-2.0,-0.0,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.WDC,2026-11-12,open,futu_kday,300.98,web_yahoo,300.98,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.WDC,2026-11-12,high,futu_kday,316.4062,web_yahoo,316.41,-0.0038,-0.0012,❌,
+futu_vs_web,日線抽樣,US.WDC,2026-11-12,low,futu_kday,295.1005,web_yahoo,295.1,0.0005,0.0002,✅,
+futu_vs_web,日線抽樣,US.WDC,2026-11-12,close,futu_kday,311.21,web_yahoo,311.21,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.WDC,2026-11-12,volume,futu_kday,5228998.0,web_yahoo,5229000.0,-2.0,-0.0,ℹ️,口徑不同，只記錄
+futu_vs_web,日線抽樣,US.WDC,2026-11-13,open,futu_kday,305.12,web_yahoo,305.12,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.WDC,2026-11-13,high,futu_kday,312.0,web_yahoo,312.0,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.WDC,2026-11-13,low,futu_kday,286.54,web_yahoo,286.54,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.WDC,2026-11-13,close,futu_kday,295.65,web_yahoo,295.65,0.0,0.0,✅,
+futu_vs_web,日線抽樣,US.WDC,2026-11-13,volume,futu_kday,4808308.0,web_yahoo,4797800.0,10508.0,0.219,ℹ️,口徑不同，只記錄
 futu_vs_web,日線抽樣,US.WEC,2026-10-07,open,futu_kday,103.16,web_yahoo,103.16,0.0,0.0,✅,
 futu_vs_web,日線抽樣,US.WEC,2026-10-07,high,futu_kday,103.655,web_yahoo,103.66,-0.005,-0.0048,❌,
 futu_vs_web,日線抽樣,US.WEC,2026-10-07,low,futu_kday,102.705,web_yahoo,102.71,-0.005,-0.0049,❌,
@@ -17819,216 +18051,216 @@ ibkr_vs_web,股票收市,kr_2026-09-23.csv,,all,ibkr,,web,,,,⏭️,kr 的網站
 ibkr_vs_web,股票收市,sg_2026-09-23.csv,,all,ibkr,,web,,,,⏭️,sg 的網站日線不在鳥翔分支 data/equities（在 GitHub Release），本輪不比
 ibkr_vs_web,股票收市,tw_2026-09-23.csv,,all,ibkr,,web,,,,⏭️,tw 的網站日線不在鳥翔分支 data/equities（在 GitHub Release），本輪不比
 ibkr_vs_web,股票收市,us_2026-09-21.csv,,coverage,ibkr,,web,,,,⏭️,121／191 檔不在網站日線（鳥翔分支 data/equities），未比
-ibkr_vs_web,股票收市,AAPL,2026-09-21,close,ibkr,338.98,web_yahoo,338.98,0.0,0.0,✅,
-ibkr_vs_web,股票收市,AAPL,2026-09-22,open,ibkr,340.14,web_yahoo,340.14,0.0,0.0,✅,
-ibkr_vs_web,股票收市,AAPL,2026-09-22,close,ibkr,339.75,web_yahoo,339.75,0.0,0.0,✅,
-ibkr_vs_web,股票收市,ADM,2026-09-21,close,ibkr,83.38,web_yahoo,83.38,0.0,0.0,✅,
-ibkr_vs_web,股票收市,ADM,2026-09-22,open,ibkr,82.88,web_yahoo,82.88,0.0,0.0,✅,
-ibkr_vs_web,股票收市,ADM,2026-09-22,close,ibkr,82.34,web_yahoo,82.34,0.0,0.0,✅,
-ibkr_vs_web,股票收市,AMD,2026-09-21,close,ibkr,615.52,web_yahoo,615.52,0.0,0.0,✅,
-ibkr_vs_web,股票收市,AMD,2026-09-22,open,ibkr,606.57,web_yahoo,606.57,0.0,0.0,✅,
-ibkr_vs_web,股票收市,AMD,2026-09-22,close,ibkr,623.77,web_yahoo,623.77,0.0,0.0,✅,
-ibkr_vs_web,股票收市,AMG,2026-09-21,close,ibkr,364.66,web_yahoo,364.66,0.0,0.0,✅,
-ibkr_vs_web,股票收市,AMG,2026-09-22,open,ibkr,366.04,web_yahoo,366.04,0.0,0.0,✅,
-ibkr_vs_web,股票收市,AMG,2026-09-22,close,ibkr,360.28,web_yahoo,360.28,0.0,0.0,✅,
-ibkr_vs_web,股票收市,APA,2026-09-21,close,ibkr,43.81,web_yahoo,43.81,0.0,0.0,✅,
-ibkr_vs_web,股票收市,APA,2026-09-22,open,ibkr,42.95,web_yahoo,42.95,0.0,0.0,✅,
-ibkr_vs_web,股票收市,APA,2026-09-22,close,ibkr,42.3,web_yahoo,42.3,0.0,0.0,✅,
-ibkr_vs_web,股票收市,BIIB,2026-09-21,close,ibkr,219.07,web_yahoo,219.07,0.0,0.0,✅,
-ibkr_vs_web,股票收市,BIIB,2026-09-22,open,ibkr,219.22,web_yahoo,219.22,0.0,0.0,✅,
-ibkr_vs_web,股票收市,BIIB,2026-09-22,close,ibkr,225.36,web_yahoo,225.36,0.0,0.0,✅,
-ibkr_vs_web,股票收市,COP,2026-09-21,close,ibkr,127.53,web_yahoo,127.53,0.0,0.0,✅,
-ibkr_vs_web,股票收市,COP,2026-09-22,open,ibkr,125.98,web_yahoo,125.98,0.0,0.0,✅,
-ibkr_vs_web,股票收市,COP,2026-09-22,close,ibkr,125.27,web_yahoo,125.27,0.0,0.0,✅,
-ibkr_vs_web,股票收市,DVN,2026-09-21,close,ibkr,47.59,web_yahoo,47.59,0.0,0.0,✅,
-ibkr_vs_web,股票收市,DVN,2026-09-22,open,ibkr,46.8,web_yahoo,46.8,0.0,0.0,✅,
-ibkr_vs_web,股票收市,DVN,2026-09-22,close,ibkr,46.93,web_yahoo,46.93,0.0,0.0,✅,
-ibkr_vs_web,股票收市,EQIX,2026-09-21,close,ibkr,1057.26,web_yahoo,1057.26,0.0,0.0,✅,
-ibkr_vs_web,股票收市,EQIX,2026-09-22,open,ibkr,1051.91,web_yahoo,1051.91,0.0,0.0,✅,
-ibkr_vs_web,股票收市,EQIX,2026-09-22,close,ibkr,1059.26,web_yahoo,1059.26,0.0,0.0,✅,
-ibkr_vs_web,股票收市,EXPD,2026-09-21,close,ibkr,192.15,web_yahoo,192.15,0.0,0.0,✅,
-ibkr_vs_web,股票收市,EXPD,2026-09-22,open,ibkr,192.33,web_yahoo,192.33,0.0,0.0,✅,
-ibkr_vs_web,股票收市,EXPD,2026-09-22,close,ibkr,187.51,web_yahoo,187.51,0.0,0.0,✅,
-ibkr_vs_web,股票收市,GILD,2026-09-21,close,ibkr,150.56,web_yahoo,150.56,0.0,0.0,✅,
-ibkr_vs_web,股票收市,GILD,2026-09-22,open,ibkr,150.5,web_yahoo,150.65,-0.15,-0.0996,❌,
-ibkr_vs_web,股票收市,GILD,2026-09-22,close,ibkr,152.67,web_yahoo,152.67,0.0,0.0,✅,
-ibkr_vs_web,股票收市,HP,2026-09-21,close,ibkr,40.29,web_yahoo,40.29,0.0,0.0,✅,
-ibkr_vs_web,股票收市,HP,2026-09-22,open,ibkr,39.72,web_yahoo,39.72,0.0,0.0,✅,
-ibkr_vs_web,股票收市,HP,2026-09-22,close,ibkr,39.79,web_yahoo,39.79,0.0,0.0,✅,
-ibkr_vs_web,股票收市,IBKR,2026-09-21,close,ibkr,93.21,web_yahoo,93.21,0.0,0.0,✅,
-ibkr_vs_web,股票收市,IBKR,2026-09-22,open,ibkr,93.2,web_yahoo,92.85,0.35,0.377,❌,
-ibkr_vs_web,股票收市,IBKR,2026-09-22,close,ibkr,91.88,web_yahoo,91.88,0.0,0.0,✅,
-ibkr_vs_web,股票收市,JNJ,2026-09-21,close,ibkr,269.47,web_yahoo,269.47,0.0,0.0,✅,
-ibkr_vs_web,股票收市,JNJ,2026-09-22,open,ibkr,268.04,web_yahoo,267.51,0.53,0.1981,❌,
-ibkr_vs_web,股票收市,JNJ,2026-09-22,close,ibkr,269.19,web_yahoo,269.19,0.0,0.0,✅,
+ibkr_vs_web,股票收市,ADI,2026-09-21,close,ibkr,383.0,web_yahoo,383.0,0.0,0.0,✅,
+ibkr_vs_web,股票收市,ADI,2026-09-22,open,ibkr,382.19,web_yahoo,382.19,0.0,0.0,✅,
+ibkr_vs_web,股票收市,ADI,2026-09-22,close,ibkr,390.37,web_yahoo,390.37,0.0,0.0,✅,
+ibkr_vs_web,股票收市,BFH,2026-09-21,close,ibkr,108.0,web_yahoo,108.0,0.0,0.0,✅,
+ibkr_vs_web,股票收市,BFH,2026-09-22,open,ibkr,108.92,web_yahoo,108.92,0.0,0.0,✅,
+ibkr_vs_web,股票收市,BFH,2026-09-22,close,ibkr,102.69,web_yahoo,102.69,0.0,0.0,✅,
+ibkr_vs_web,股票收市,CRL,2026-09-21,close,ibkr,279.01,web_yahoo,279.01,0.0,0.0,✅,
+ibkr_vs_web,股票收市,CRL,2026-09-22,open,ibkr,280.19,web_yahoo,280.19,0.0,0.0,✅,
+ibkr_vs_web,股票收市,CRL,2026-09-22,close,ibkr,285.11,web_yahoo,285.11,0.0,0.0,✅,
+ibkr_vs_web,股票收市,DE,2026-09-21,close,ibkr,684.73,web_yahoo,684.73,0.0,0.0,✅,
+ibkr_vs_web,股票收市,DE,2026-09-22,open,ibkr,688.73,web_yahoo,688.73,0.0,0.0,✅,
+ibkr_vs_web,股票收市,DE,2026-09-22,close,ibkr,703.12,web_yahoo,703.12,0.0,0.0,✅,
+ibkr_vs_web,股票收市,DGX,2026-09-21,close,ibkr,244.88,web_yahoo,244.88,0.0,0.0,✅,
+ibkr_vs_web,股票收市,DGX,2026-09-22,open,ibkr,228.59,web_yahoo,228.59,0.0,0.0,✅,
+ibkr_vs_web,股票收市,DGX,2026-09-22,close,ibkr,234.76,web_yahoo,234.76,0.0,0.0,✅,
+ibkr_vs_web,股票收市,ELV,2026-09-21,close,ibkr,409.31,web_yahoo,409.31,0.0,0.0,✅,
+ibkr_vs_web,股票收市,ELV,2026-09-22,open,ibkr,412.07,web_yahoo,412.07,0.0,0.0,✅,
+ibkr_vs_web,股票收市,ELV,2026-09-22,close,ibkr,402.43,web_yahoo,402.43,0.0,0.0,✅,
+ibkr_vs_web,股票收市,FCX,2026-09-21,close,ibkr,72.16,web_yahoo,72.16,0.0,0.0,✅,
+ibkr_vs_web,股票收市,FCX,2026-09-22,open,ibkr,72.65,web_yahoo,72.65,0.0,0.0,✅,
+ibkr_vs_web,股票收市,FCX,2026-09-22,close,ibkr,74.35,web_yahoo,74.35,0.0,0.0,✅,
+ibkr_vs_web,股票收市,GOOGL,2026-09-21,close,ibkr,354.97,web_yahoo,354.97,0.0,0.0,✅,
+ibkr_vs_web,股票收市,GOOGL,2026-09-22,open,ibkr,357.75,web_yahoo,357.65,0.1,0.028,❌,
+ibkr_vs_web,股票收市,GOOGL,2026-09-22,close,ibkr,351.16,web_yahoo,351.16,0.0,0.0,✅,
+ibkr_vs_web,股票收市,IFF,2026-09-21,close,ibkr,83.6,web_yahoo,83.6,0.0,0.0,✅,
+ibkr_vs_web,股票收市,IFF,2026-09-22,open,ibkr,84.81,web_yahoo,84.97,-0.16,-0.1883,❌,
+ibkr_vs_web,股票收市,IFF,2026-09-22,close,ibkr,85.79,web_yahoo,85.79,0.0,0.0,✅,
+ibkr_vs_web,股票收市,IVZ,2026-09-21,close,ibkr,31.38,web_yahoo,31.38,0.0,0.0,✅,
+ibkr_vs_web,股票收市,IVZ,2026-09-22,open,ibkr,30.7,web_yahoo,30.7,0.0,0.0,✅,
+ibkr_vs_web,股票收市,IVZ,2026-09-22,close,ibkr,30.85,web_yahoo,30.85,0.0,0.0,✅,
 ibkr_vs_web,股票收市,LITE,2026-09-21,close,ibkr,954.49,web_yahoo,954.49,0.0,0.0,✅,
 ibkr_vs_web,股票收市,LITE,2026-09-22,open,ibkr,937.17,web_yahoo,937.17,0.0,0.0,✅,
 ibkr_vs_web,股票收市,LITE,2026-09-22,close,ibkr,945.67,web_yahoo,945.67,0.0,0.0,✅,
 ibkr_vs_web,股票收市,MPC,2026-09-21,close,ibkr,402.38,web_yahoo,402.38,0.0,0.0,✅,
 ibkr_vs_web,股票收市,MPC,2026-09-22,open,ibkr,391.68,web_yahoo,391.68,0.0,0.0,✅,
 ibkr_vs_web,股票收市,MPC,2026-09-22,close,ibkr,389.68,web_yahoo,389.68,0.0,0.0,✅,
-ibkr_vs_web,股票收市,PSX,2026-09-21,close,ibkr,261.75,web_yahoo,261.75,0.0,0.0,✅,
-ibkr_vs_web,股票收市,PSX,2026-09-22,open,ibkr,256.88,web_yahoo,256.88,0.0,0.0,✅,
-ibkr_vs_web,股票收市,PSX,2026-09-22,close,ibkr,256.78,web_yahoo,256.78,0.0,0.0,✅,
-ibkr_vs_web,股票收市,STX,2026-09-21,close,ibkr,877.33,web_yahoo,877.33,0.0,0.0,✅,
-ibkr_vs_web,股票收市,STX,2026-09-22,open,ibkr,857.69,web_yahoo,857.69,0.0,0.0,✅,
-ibkr_vs_web,股票收市,STX,2026-09-22,close,ibkr,919.84,web_yahoo,919.84,0.0,0.0,✅,
-ibkr_vs_web,股票收市,TER,2026-09-21,close,ibkr,381.54,web_yahoo,381.54,0.0,0.0,✅,
-ibkr_vs_web,股票收市,TER,2026-09-22,open,ibkr,373.0,web_yahoo,373.0,0.0,0.0,✅,
-ibkr_vs_web,股票收市,TER,2026-09-22,close,ibkr,398.69,web_yahoo,398.69,0.0,0.0,✅,
-ibkr_vs_web,股票收市,VOD,2026-09-21,close,ibkr,17.02,web_yahoo,17.02,0.0,0.0,✅,
-ibkr_vs_web,股票收市,VOD,2026-09-22,open,ibkr,16.81,web_yahoo,16.81,0.0,0.0,✅,
-ibkr_vs_web,股票收市,VOD,2026-09-22,close,ibkr,16.62,web_yahoo,16.62,0.0,0.0,✅,
-web_vs_web,Nasdaq↔Yahoo,AMD,2026-11-06,close,web_nasdaq,403.8001,web_yahoo,449.04,-45.2399,-10.0748,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,AYI,2026-11-06,close,web_nasdaq,321.65,web_yahoo,323.06,-1.41,-0.4365,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,BC,2026-11-06,close,web_nasdaq,79.075,web_yahoo,77.23,1.845,2.389,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,BIDU,2026-11-06,close,web_nasdaq,79.455,web_yahoo,81.87,-2.415,-2.9498,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,BKR,2026-11-06,close,web_nasdaq,46.1852,web_yahoo,47.87,-1.6848,-3.5195,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,CHKP,2026-11-06,close,web_nasdaq,148.62,web_yahoo,144.17,4.45,3.0866,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,COF,2026-11-06,close,web_nasdaq,204.545,web_yahoo,201.87,2.675,1.3251,❌,快照 quotes_2026-11-06.json；第三來源：futu 201.87
-web_vs_web,Nasdaq↔Yahoo,CRM,2026-11-06,close,web_nasdaq,222.8,web_yahoo,213.65,9.15,4.2827,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,DAL,2026-11-06,close,web_nasdaq,85.55,web_yahoo,87.2,-1.65,-1.8922,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,ECHO,2026-11-06,close,web_nasdaq,90.0701,web_yahoo,94.62,-4.5499,-4.8086,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,FIS,2026-11-06,close,web_nasdaq,29.415,web_yahoo,28.73,0.685,2.3843,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,FLEX,2026-11-06,close,web_nasdaq,66.785,web_yahoo,69.78,-2.995,-4.2921,❌,快照 quotes_2026-11-06.json；第三來源：futu 69.775
-web_vs_web,Nasdaq↔Yahoo,GM,2026-11-06,close,web_nasdaq,89.025,web_yahoo,86.16,2.865,3.3252,❌,快照 quotes_2026-11-06.json；第三來源：futu 86.16
-web_vs_web,Nasdaq↔Yahoo,INCY,2026-11-06,close,web_nasdaq,118.2,web_yahoo,119.65,-1.45,-1.2119,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,IR,2026-11-06,close,web_nasdaq,81.945,web_yahoo,82.99,-1.045,-1.2592,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,L,2026-11-06,close,web_nasdaq,110.95,web_yahoo,109.71,1.24,1.1303,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,MAT,2026-11-06,close,web_nasdaq,14.995,web_yahoo,15.35,-0.355,-2.3127,❌,快照 quotes_2026-11-06.json
+ibkr_vs_web,股票收市,MRK,2026-09-21,close,ibkr,149.5,web_yahoo,149.5,0.0,0.0,✅,
+ibkr_vs_web,股票收市,MRK,2026-09-22,open,ibkr,148.69,web_yahoo,148.69,0.0,0.0,✅,
+ibkr_vs_web,股票收市,MRK,2026-09-22,close,ibkr,150.91,web_yahoo,150.91,0.0,0.0,✅,
+ibkr_vs_web,股票收市,MRVL,2026-09-21,close,ibkr,257.38,web_yahoo,257.38,0.0,0.0,✅,
+ibkr_vs_web,股票收市,MRVL,2026-09-22,open,ibkr,255.46,web_yahoo,255.46,0.0,0.0,✅,
+ibkr_vs_web,股票收市,MRVL,2026-09-22,close,ibkr,262.36,web_yahoo,262.36,0.0,0.0,✅,
+ibkr_vs_web,股票收市,NBIS,2026-09-21,close,ibkr,232.8,web_yahoo,232.8,0.0,0.0,✅,
+ibkr_vs_web,股票收市,NBIS,2026-09-22,open,ibkr,233.24,web_yahoo,233.24,0.0,0.0,✅,
+ibkr_vs_web,股票收市,NBIS,2026-09-22,close,ibkr,236.12,web_yahoo,236.12,0.0,0.0,✅,
+ibkr_vs_web,股票收市,NTAP,2026-09-21,close,ibkr,198.15,web_yahoo,198.15,0.0,0.0,✅,
+ibkr_vs_web,股票收市,NTAP,2026-09-22,open,ibkr,197.73,web_yahoo,197.73,0.0,0.0,✅,
+ibkr_vs_web,股票收市,NTAP,2026-09-22,close,ibkr,192.91,web_yahoo,192.91,0.0,0.0,✅,
+ibkr_vs_web,股票收市,OKTA,2026-09-21,close,ibkr,191.33,web_yahoo,191.33,0.0,0.0,✅,
+ibkr_vs_web,股票收市,OKTA,2026-09-22,open,ibkr,192.82,web_yahoo,192.82,0.0,0.0,✅,
+ibkr_vs_web,股票收市,OKTA,2026-09-22,close,ibkr,196.62,web_yahoo,196.62,0.0,0.0,✅,
+ibkr_vs_web,股票收市,PFG,2026-09-21,close,ibkr,116.47,web_yahoo,116.47,0.0,0.0,✅,
+ibkr_vs_web,股票收市,PFG,2026-09-22,open,ibkr,116.65,web_yahoo,116.6,0.05,0.0429,❌,
+ibkr_vs_web,股票收市,PFG,2026-09-22,close,ibkr,113.59,web_yahoo,113.59,0.0,0.0,✅,
+ibkr_vs_web,股票收市,VLO,2026-09-21,close,ibkr,393.27,web_yahoo,393.27,0.0,0.0,✅,
+ibkr_vs_web,股票收市,VLO,2026-09-22,open,ibkr,384.9,web_yahoo,384.9,0.0,0.0,✅,
+ibkr_vs_web,股票收市,VLO,2026-09-22,close,ibkr,377.14,web_yahoo,377.14,0.0,0.0,✅,
+ibkr_vs_web,股票收市,WST,2026-09-21,close,ibkr,361.78,web_yahoo,361.78,0.0,0.0,✅,
+ibkr_vs_web,股票收市,WST,2026-09-22,open,ibkr,367.42,web_yahoo,367.42,0.0,0.0,✅,
+ibkr_vs_web,股票收市,WST,2026-09-22,close,ibkr,371.09,web_yahoo,371.09,0.0,0.0,✅,
+web_vs_web,Nasdaq↔Yahoo,ALAB,2026-11-06,close,web_nasdaq,178.42,web_yahoo,190.71,-12.29,-6.4443,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,ASML,2026-11-06,close,web_nasdaq,1357.97,web_yahoo,1424.75,-66.78,-4.6871,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,AVGO,2026-11-06,close,web_nasdaq,292.43,web_yahoo,293.69,-1.26,-0.429,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,BMRN,2026-11-06,close,web_nasdaq,56.26,web_yahoo,56.03,0.23,0.4105,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,CARR,2026-11-06,close,web_nasdaq,53.185,web_yahoo,52.38,0.805,1.5368,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,DHI,2026-11-06,close,web_nasdaq,157.525,web_yahoo,152.28,5.245,3.4443,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,DLR,2026-11-06,close,web_nasdaq,175.13,web_yahoo,174.2,0.93,0.5339,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,EBAY,2026-11-06,close,web_nasdaq,123.59,web_yahoo,121.96,1.63,1.3365,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,EMN,2026-11-06,close,web_nasdaq,65.525,web_yahoo,64.41,1.115,1.7311,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,EQ,2026-11-06,close,web_nasdaq,1.325,web_yahoo,1.51,-0.185,-12.2517,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,FBIN,2026-11-06,close,web_nasdaq,47.02,web_yahoo,48.08,-1.06,-2.2047,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,HAS,2026-11-06,close,web_nasdaq,119.62,web_yahoo,118.91,0.71,0.5971,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,HCA,2026-11-06,close,web_nasdaq,508.66,web_yahoo,494.99,13.67,2.7617,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,IBKR,2026-11-06,close,web_nasdaq,72.69,web_yahoo,75.82,-3.13,-4.1282,❌,快照 quotes_2026-11-06.json；第三來源：futu 75.82
+web_vs_web,Nasdaq↔Yahoo,JBL,2026-11-06,close,web_nasdaq,238.31,web_yahoo,239.09,-0.78,-0.3262,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,KSS,2026-11-06,close,web_nasdaq,23.955,web_yahoo,23.04,0.915,3.9714,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,LYV,2026-11-06,close,web_nasdaq,181.59,web_yahoo,175.25,6.34,3.6177,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,MAA,2026-11-06,close,web_nasdaq,121.7,web_yahoo,118.93,2.77,2.3291,❌,快照 quotes_2026-11-06.json
 web_vs_web,Nasdaq↔Yahoo,MCHP,2026-11-06,close,web_nasdaq,65.07,web_yahoo,58.35,6.72,11.5167,❌,快照 quotes_2026-11-06.json；第三來源：futu 58.35
-web_vs_web,Nasdaq↔Yahoo,MMM,2026-11-06,close,web_nasdaq,187.66,web_yahoo,185.15,2.51,1.3557,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,MO,2026-11-06,close,web_nasdaq,77.72,web_yahoo,76.12,1.6,2.1019,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,MOH,2026-11-06,close,web_nasdaq,216.77,web_yahoo,208.99,7.78,3.7227,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,MU,2026-11-06,close,web_nasdaq,653.9,web_yahoo,690.0,-36.1,-5.2319,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,ON,2026-11-06,close,web_nasdaq,63.225,web_yahoo,63.31,-0.085,-0.1343,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,PCG,2026-11-06,close,web_nasdaq,13.245,web_yahoo,12.97,0.275,2.1203,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,PNR,2026-11-06,close,web_nasdaq,69.84,web_yahoo,68.12,1.72,2.525,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,REGN,2026-11-06,close,web_nasdaq,902.975,web_yahoo,904.35,-1.375,-0.152,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,RHI,2026-11-06,close,web_nasdaq,43.05,web_yahoo,41.84,1.21,2.892,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,T,2026-11-06,close,web_nasdaq,21.87,web_yahoo,21.63,0.24,1.1096,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,TEAM,2026-11-06,close,web_nasdaq,182.725,web_yahoo,153.68,29.045,18.8997,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,XRAY,2026-11-06,close,web_nasdaq,10.085,web_yahoo,9.46,0.625,6.6068,❌,快照 quotes_2026-11-06.json
-web_vs_web,Nasdaq↔Yahoo,ACGL,2026-11-10,close,web_nasdaq,108.12,web_yahoo,109.14,-1.02,-0.9346,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
-web_vs_web,Nasdaq↔Yahoo,ALK,2026-11-10,close,web_nasdaq,41.7,web_yahoo,41.54,0.16,0.3852,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
-web_vs_web,Nasdaq↔Yahoo,APP,2026-11-10,close,web_nasdaq,410.0,web_yahoo,395.51,14.49,3.6636,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
-web_vs_web,Nasdaq↔Yahoo,AWK,2026-11-10,close,web_nasdaq,149.225,web_yahoo,150.36,-1.135,-0.7549,❌,快照 quotes_2026-11-10.json
-web_vs_web,Nasdaq↔Yahoo,BA,2026-11-10,close,web_nasdaq,172.39,web_yahoo,173.38,-0.99,-0.571,❌,快照 quotes_2026-11-10.json
-web_vs_web,Nasdaq↔Yahoo,BALL,2026-11-10,close,web_nasdaq,66.805,web_yahoo,66.79,0.015,0.0225,❌,快照 quotes_2026-11-10.json；第三來源：futu 66.79
-web_vs_web,Nasdaq↔Yahoo,BLDR,2026-11-10,close,web_nasdaq,65.96,web_yahoo,62.93,3.03,4.8149,❌,快照 quotes_2026-11-10.json
-web_vs_web,Nasdaq↔Yahoo,BRO,2026-11-10,close,web_nasdaq,71.01,web_yahoo,71.89,-0.88,-1.2241,❌,快照 quotes_2026-11-10.json
-web_vs_web,Nasdaq↔Yahoo,CAT,2026-11-10,close,web_nasdaq,598.89,web_yahoo,584.57,14.32,2.4497,❌,快照 quotes_2026-11-10.json
-web_vs_web,Nasdaq↔Yahoo,CCL,2026-11-10,close,web_nasdaq,30.82,web_yahoo,30.74,0.08,0.2602,❌,快照 quotes_2026-11-10.json；第三來源：futu 30.74
-web_vs_web,Nasdaq↔Yahoo,ETSY,2026-11-10,close,web_nasdaq,88.39,web_yahoo,86.5,1.89,2.185,❌,快照 quotes_2026-11-10.json
-web_vs_web,Nasdaq↔Yahoo,FDX,2026-11-10,close,web_nasdaq,318.81,web_yahoo,319.48,-0.67,-0.2097,❌,快照 quotes_2026-11-10.json
-web_vs_web,Nasdaq↔Yahoo,IPGP,2026-11-10,close,web_nasdaq,70.67,web_yahoo,69.49,1.18,1.6981,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
-web_vs_web,Nasdaq↔Yahoo,JBHT,2026-11-10,close,web_nasdaq,224.32,web_yahoo,226.27,-1.95,-0.8618,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
-web_vs_web,Nasdaq↔Yahoo,LOGI,2026-11-10,close,web_nasdaq,97.55,web_yahoo,98.01,-0.46,-0.4693,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
+web_vs_web,Nasdaq↔Yahoo,MNST,2026-11-06,close,web_nasdaq,48.0299,web_yahoo,45.72,2.3099,5.0523,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,NWSA,2026-11-06,close,web_nasdaq,26.75,web_yahoo,26.39,0.36,1.3642,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,RCL,2026-11-06,close,web_nasdaq,322.825,web_yahoo,327.16,-4.335,-1.325,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,SCHW,2026-11-06,close,web_nasdaq,92.66,web_yahoo,91.49,1.17,1.2788,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,SGP,2026-11-06,close,web_nasdaq,34.17,web_yahoo,36.95,-2.78,-7.5237,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,SMCI,2026-11-06,close,web_nasdaq,27.09,web_yahoo,28.76,-1.67,-5.8067,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,TCOM,2026-11-06,close,web_nasdaq,43.795,web_yahoo,44.37,-0.575,-1.2959,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,VLTO,2026-11-06,close,web_nasdaq,116.775,web_yahoo,117.09,-0.315,-0.269,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,VTRS,2026-11-06,close,web_nasdaq,18.975,web_yahoo,19.91,-0.935,-4.6961,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,WFC,2026-11-06,close,web_nasdaq,84.8,web_yahoo,83.94,0.86,1.0245,❌,快照 quotes_2026-11-06.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-05
+web_vs_web,Nasdaq↔Yahoo,WSM,2026-11-06,close,web_nasdaq,258.73,web_yahoo,254.06,4.67,1.8381,❌,快照 quotes_2026-11-06.json
+web_vs_web,Nasdaq↔Yahoo,AIZ,2026-11-10,close,web_nasdaq,317.165,web_yahoo,322.16,-4.995,-1.5505,❌,快照 quotes_2026-11-10.json
+web_vs_web,Nasdaq↔Yahoo,ARE,2026-11-10,close,web_nasdaq,45.9,web_yahoo,44.7,1.2,2.6846,❌,快照 quotes_2026-11-10.json
+web_vs_web,Nasdaq↔Yahoo,BIDU,2026-11-10,close,web_nasdaq,81.03,web_yahoo,79.71,1.32,1.656,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
+web_vs_web,Nasdaq↔Yahoo,BSX,2026-11-10,close,web_nasdaq,44.025,web_yahoo,44.7,-0.675,-1.5101,❌,快照 quotes_2026-11-10.json；第三來源：futu 44.7
+web_vs_web,Nasdaq↔Yahoo,BWA,2026-11-10,close,web_nasdaq,51.445,web_yahoo,50.45,0.995,1.9722,❌,快照 quotes_2026-11-10.json
+web_vs_web,Nasdaq↔Yahoo,CDNS,2026-11-10,close,web_nasdaq,336.53,web_yahoo,331.64,4.89,1.4745,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09；第三來源：futu 331.64
+web_vs_web,Nasdaq↔Yahoo,COP,2026-11-10,close,web_nasdaq,134.65,web_yahoo,135.59,-0.94,-0.6933,❌,快照 quotes_2026-11-10.json
+web_vs_web,Nasdaq↔Yahoo,CPRI,2026-11-10,close,web_nasdaq,21.385,web_yahoo,21.73,-0.345,-1.5877,❌,快照 quotes_2026-11-10.json；第三來源：futu 21.73
+web_vs_web,Nasdaq↔Yahoo,ESS,2026-11-10,close,web_nasdaq,275.6,web_yahoo,275.75,-0.15,-0.0544,❌,快照 quotes_2026-11-10.json
+web_vs_web,Nasdaq↔Yahoo,FDXF,2026-11-10,close,web_nasdaq,129.15,web_yahoo,129.83,-0.68,-0.5238,❌,快照 quotes_2026-11-10.json
+web_vs_web,Nasdaq↔Yahoo,FE,2026-11-10,close,web_nasdaq,46.615,web_yahoo,46.48,0.135,0.2904,❌,快照 quotes_2026-11-10.json
+web_vs_web,Nasdaq↔Yahoo,FER,2026-11-10,close,web_nasdaq,61.39,web_yahoo,60.99,0.4,0.6558,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
+web_vs_web,Nasdaq↔Yahoo,FLS,2026-11-10,close,web_nasdaq,85.86,web_yahoo,85.66,0.2,0.2335,❌,快照 quotes_2026-11-10.json
+web_vs_web,Nasdaq↔Yahoo,HII,2026-11-10,close,web_nasdaq,304.43,web_yahoo,313.57,-9.14,-2.9148,❌,快照 quotes_2026-11-10.json
+web_vs_web,Nasdaq↔Yahoo,HONA,2026-11-10,close,web_nasdaq,164.77,web_yahoo,166.47,-1.7,-1.0212,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
+web_vs_web,Nasdaq↔Yahoo,HRL,2026-11-10,close,web_nasdaq,22.25,web_yahoo,22.21,0.04,0.1801,❌,快照 quotes_2026-11-10.json
 web_vs_web,Nasdaq↔Yahoo,LYB,2026-11-10,close,web_nasdaq,59.51,web_yahoo,60.6,-1.09,-1.7987,❌,快照 quotes_2026-11-10.json
-web_vs_web,Nasdaq↔Yahoo,MAS,2026-11-10,close,web_nasdaq,85.93,web_yahoo,84.8,1.13,1.3325,❌,快照 quotes_2026-11-10.json
-web_vs_web,Nasdaq↔Yahoo,MAT,2026-11-10,close,web_nasdaq,15.59,web_yahoo,16.0,-0.41,-2.5625,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
-web_vs_web,Nasdaq↔Yahoo,OGN,2026-11-10,close,web_nasdaq,13.85,web_yahoo,13.89,-0.04,-0.288,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09；第三來源：futu 13.89
-web_vs_web,Nasdaq↔Yahoo,OTIS,2026-11-10,close,web_nasdaq,78.77,web_yahoo,78.13,0.64,0.8191,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
-web_vs_web,Nasdaq↔Yahoo,PFG,2026-11-10,close,web_nasdaq,115.39,web_yahoo,115.99,-0.6,-0.5173,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
-web_vs_web,Nasdaq↔Yahoo,PODD,2026-11-10,close,web_nasdaq,149.81,web_yahoo,148.06,1.75,1.182,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
-web_vs_web,Nasdaq↔Yahoo,QCOM,2026-11-10,close,web_nasdaq,171.47,web_yahoo,173.53,-2.06,-1.1871,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
-web_vs_web,Nasdaq↔Yahoo,REG,2026-11-10,close,web_nasdaq,76.11,web_yahoo,76.54,-0.43,-0.5618,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
-web_vs_web,Nasdaq↔Yahoo,RMD,2026-11-10,close,web_nasdaq,235.77,web_yahoo,234.11,1.66,0.7091,❌,快照 quotes_2026-11-10.json
-web_vs_web,Nasdaq↔Yahoo,SWK,2026-11-10,close,web_nasdaq,118.095,web_yahoo,116.44,1.655,1.4213,❌,快照 quotes_2026-11-10.json
-web_vs_web,Nasdaq↔Yahoo,TMO,2026-11-10,close,web_nasdaq,721.64,web_yahoo,718.2,3.44,0.479,❌,快照 quotes_2026-11-10.json
-web_vs_web,Nasdaq↔Yahoo,TRGP,2026-11-10,close,web_nasdaq,273.57,web_yahoo,281.32,-7.75,-2.7549,❌,快照 quotes_2026-11-10.json
-web_vs_web,Nasdaq↔Yahoo,TRIP,2026-11-10,close,web_nasdaq,7.12,web_yahoo,7.09,0.03,0.4231,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
-web_vs_web,Nasdaq↔Yahoo,VLTO,2026-11-10,close,web_nasdaq,118.045,web_yahoo,118.21,-0.165,-0.1396,❌,快照 quotes_2026-11-10.json
-web_vs_web,Nasdaq↔Yahoo,AMAT,2026-11-11,close,web_nasdaq,372.53,web_yahoo,395.08,-22.55,-5.7077,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
-web_vs_web,Nasdaq↔Yahoo,AMP,2026-11-11,close,web_nasdaq,520.12,web_yahoo,520.06,0.06,0.0115,❌,快照 quotes_2026-11-11.json
-web_vs_web,Nasdaq↔Yahoo,AMT,2026-11-11,close,web_nasdaq,190.36,web_yahoo,190.24,0.12,0.0631,❌,快照 quotes_2026-11-11.json
-web_vs_web,Nasdaq↔Yahoo,AMTM,2026-11-11,close,web_nasdaq,23.14,web_yahoo,22.73,0.41,1.8038,❌,快照 quotes_2026-11-11.json
-web_vs_web,Nasdaq↔Yahoo,BALL,2026-11-11,close,web_nasdaq,66.8,web_yahoo,65.81,0.99,1.5043,❌,快照 quotes_2026-11-11.json；第三來源：futu 65.81
-web_vs_web,Nasdaq↔Yahoo,BEAM,2026-11-11,close,web_nasdaq,25.15,web_yahoo,25.81,-0.66,-2.5571,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
-web_vs_web,Nasdaq↔Yahoo,BKNG,2026-11-11,close,web_nasdaq,159.26,web_yahoo,160.21,-0.95,-0.593,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
-web_vs_web,Nasdaq↔Yahoo,BSX,2026-11-11,close,web_nasdaq,44.705,web_yahoo,45.13,-0.425,-0.9417,❌,快照 quotes_2026-11-11.json；第三來源：futu 45.13
-web_vs_web,Nasdaq↔Yahoo,CCL,2026-11-11,close,web_nasdaq,30.735,web_yahoo,30.68,0.055,0.1793,❌,快照 quotes_2026-11-11.json；第三來源：futu 30.68
-web_vs_web,Nasdaq↔Yahoo,CPT,2026-11-11,close,web_nasdaq,99.9,web_yahoo,99.09,0.81,0.8174,❌,快照 quotes_2026-11-11.json
-web_vs_web,Nasdaq↔Yahoo,CTSH,2026-11-11,close,web_nasdaq,65.0,web_yahoo,64.43,0.57,0.8847,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
-web_vs_web,Nasdaq↔Yahoo,DINO,2026-11-11,close,web_nasdaq,98.77,web_yahoo,101.73,-2.96,-2.9097,❌,快照 quotes_2026-11-11.json
-web_vs_web,Nasdaq↔Yahoo,DVA,2026-11-11,close,web_nasdaq,179.255,web_yahoo,183.5,-4.245,-2.3134,❌,快照 quotes_2026-11-11.json
-web_vs_web,Nasdaq↔Yahoo,ECHO,2026-11-11,close,web_nasdaq,104.16,web_yahoo,102.2,1.96,1.9178,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
-web_vs_web,Nasdaq↔Yahoo,GD,2026-11-11,close,web_nasdaq,367.42,web_yahoo,367.22,0.2,0.0545,❌,快照 quotes_2026-11-11.json
-web_vs_web,Nasdaq↔Yahoo,HRB,2026-11-11,close,web_nasdaq,50.985,web_yahoo,50.98,0.005,0.0098,❌,快照 quotes_2026-11-11.json
-web_vs_web,Nasdaq↔Yahoo,HUM,2026-11-11,close,web_nasdaq,437.97,web_yahoo,446.31,-8.34,-1.8687,❌,快照 quotes_2026-11-11.json
-web_vs_web,Nasdaq↔Yahoo,JCI,2026-11-11,close,web_nasdaq,141.1,web_yahoo,144.61,-3.51,-2.4272,❌,快照 quotes_2026-11-11.json
+web_vs_web,Nasdaq↔Yahoo,MSFT,2026-11-10,close,web_nasdaq,545.18,web_yahoo,533.16,12.02,2.2545,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
+web_vs_web,Nasdaq↔Yahoo,PNW,2026-11-10,close,web_nasdaq,105.26,web_yahoo,105.96,-0.7,-0.6606,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
+web_vs_web,Nasdaq↔Yahoo,PPG,2026-11-10,close,web_nasdaq,125.26,web_yahoo,124.42,0.84,0.6751,❌,快照 quotes_2026-11-10.json
+web_vs_web,Nasdaq↔Yahoo,Q,2026-11-10,close,web_nasdaq,125.05,web_yahoo,123.64,1.41,1.1404,❌,快照 quotes_2026-11-10.json
+web_vs_web,Nasdaq↔Yahoo,R,2026-11-10,close,web_nasdaq,278.93,web_yahoo,281.72,-2.79,-0.9903,❌,快照 quotes_2026-11-10.json
+web_vs_web,Nasdaq↔Yahoo,TCOM,2026-11-10,close,web_nasdaq,44.04,web_yahoo,44.08,-0.04,-0.0907,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
+web_vs_web,Nasdaq↔Yahoo,TMUS,2026-11-10,close,web_nasdaq,168.71,web_yahoo,169.08,-0.37,-0.2188,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
+web_vs_web,Nasdaq↔Yahoo,UHS,2026-11-10,close,web_nasdaq,197.14,web_yahoo,195.41,1.73,0.8853,❌,快照 quotes_2026-11-10.json
+web_vs_web,Nasdaq↔Yahoo,ULTA,2026-11-10,close,web_nasdaq,665.13,web_yahoo,664.41,0.72,0.1084,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
+web_vs_web,Nasdaq↔Yahoo,VEON,2026-11-10,close,web_nasdaq,76.73,web_yahoo,75.51,1.22,1.6157,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
+web_vs_web,Nasdaq↔Yahoo,VLO,2026-11-10,close,web_nasdaq,356.8,web_yahoo,350.71,6.09,1.7365,❌,快照 quotes_2026-11-10.json
+web_vs_web,Nasdaq↔Yahoo,XRX,2026-11-10,close,web_nasdaq,1.04,web_yahoo,1.07,-0.03,-2.8037,❌,快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09
+web_vs_web,Nasdaq↔Yahoo,XYL,2026-11-10,close,web_nasdaq,99.24,web_yahoo,96.84,2.4,2.4783,❌,快照 quotes_2026-11-10.json
+web_vs_web,Nasdaq↔Yahoo,ACN,2026-11-11,close,web_nasdaq,258.57,web_yahoo,253.66,4.91,1.9357,❌,快照 quotes_2026-11-11.json
+web_vs_web,Nasdaq↔Yahoo,ADSK,2026-11-11,close,web_nasdaq,260.11,web_yahoo,260.01,0.1,0.0385,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
+web_vs_web,Nasdaq↔Yahoo,AEE,2026-11-11,close,web_nasdaq,113.69,web_yahoo,113.28,0.41,0.3619,❌,快照 quotes_2026-11-11.json；第三來源：futu 113.28
+web_vs_web,Nasdaq↔Yahoo,APD,2026-11-11,close,web_nasdaq,312.235,web_yahoo,315.18,-2.945,-0.9344,❌,快照 quotes_2026-11-11.json
+web_vs_web,Nasdaq↔Yahoo,ARES,2026-11-11,close,web_nasdaq,139.46,web_yahoo,137.89,1.57,1.1386,❌,快照 quotes_2026-11-11.json
+web_vs_web,Nasdaq↔Yahoo,BATRA,2026-11-11,close,web_nasdaq,57.425,web_yahoo,57.54,-0.115,-0.1999,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
+web_vs_web,Nasdaq↔Yahoo,COST,2026-11-11,close,web_nasdaq,1066.14,web_yahoo,1087.61,-21.47,-1.9741,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
+web_vs_web,Nasdaq↔Yahoo,CZR,2026-11-11,close,web_nasdaq,29.3,web_yahoo,29.28,0.02,0.0683,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
+web_vs_web,Nasdaq↔Yahoo,EBAY,2026-11-11,close,web_nasdaq,123.52,web_yahoo,122.68,0.84,0.6847,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
+web_vs_web,Nasdaq↔Yahoo,FE,2026-11-11,close,web_nasdaq,46.46,web_yahoo,46.53,-0.07,-0.1504,❌,快照 quotes_2026-11-11.json
+web_vs_web,Nasdaq↔Yahoo,FFIV,2026-11-11,close,web_nasdaq,317.31,web_yahoo,320.01,-2.7,-0.8437,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
+web_vs_web,Nasdaq↔Yahoo,FHN,2026-11-11,close,web_nasdaq,23.57,web_yahoo,23.53,0.04,0.17,❌,快照 quotes_2026-11-11.json
+web_vs_web,Nasdaq↔Yahoo,GLW,2026-11-11,close,web_nasdaq,112.16,web_yahoo,120.46,-8.3,-6.8903,❌,快照 quotes_2026-11-11.json
+web_vs_web,Nasdaq↔Yahoo,GNW,2026-11-11,close,web_nasdaq,8.68,web_yahoo,8.67,0.01,0.1153,❌,快照 quotes_2026-11-11.json
+web_vs_web,Nasdaq↔Yahoo,GRMN,2026-11-11,close,web_nasdaq,288.62,web_yahoo,293.93,-5.31,-1.8066,❌,快照 quotes_2026-11-11.json
+web_vs_web,Nasdaq↔Yahoo,GS,2026-11-11,close,web_nasdaq,910.305,web_yahoo,926.81,-16.505,-1.7808,❌,快照 quotes_2026-11-11.json
 web_vs_web,Nasdaq↔Yahoo,LIN,2026-11-11,close,web_nasdaq,521.78,web_yahoo,526.55,-4.77,-0.9059,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
-web_vs_web,Nasdaq↔Yahoo,MCHP,2026-11-11,close,web_nasdaq,60.33,web_yahoo,62.13,-1.8,-2.8972,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10；第三來源：futu 62.13
-web_vs_web,Nasdaq↔Yahoo,MCK,2026-11-11,close,web_nasdaq,1083.93,web_yahoo,1079.79,4.14,0.3834,❌,快照 quotes_2026-11-11.json
-web_vs_web,Nasdaq↔Yahoo,NAVI,2026-11-11,close,web_nasdaq,6.745,web_yahoo,5.92,0.825,13.9358,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
-web_vs_web,Nasdaq↔Yahoo,NTES,2026-11-11,close,web_nasdaq,128.03,web_yahoo,122.13,5.9,4.8309,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
+web_vs_web,Nasdaq↔Yahoo,LYB,2026-11-11,close,web_nasdaq,60.59,web_yahoo,62.58,-1.99,-3.1799,❌,快照 quotes_2026-11-11.json
+web_vs_web,Nasdaq↔Yahoo,MBI,2026-11-11,close,web_nasdaq,4.785,web_yahoo,4.72,0.065,1.3771,❌,快照 quotes_2026-11-11.json
+web_vs_web,Nasdaq↔Yahoo,MELI,2026-11-11,close,web_nasdaq,1490.24,web_yahoo,1512.02,-21.78,-1.4405,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
+web_vs_web,Nasdaq↔Yahoo,META,2026-11-11,close,web_nasdaq,641.39,web_yahoo,628.77,12.62,2.0071,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
+web_vs_web,Nasdaq↔Yahoo,MSCI,2026-11-11,close,web_nasdaq,656.72,web_yahoo,661.53,-4.81,-0.7271,❌,快照 quotes_2026-11-11.json
+web_vs_web,Nasdaq↔Yahoo,NOW,2026-11-11,close,web_nasdaq,99.61,web_yahoo,102.76,-3.15,-3.0654,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
+web_vs_web,Nasdaq↔Yahoo,PEP,2026-11-11,close,web_nasdaq,143.61,web_yahoo,143.94,-0.33,-0.2293,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
 web_vs_web,Nasdaq↔Yahoo,ROP,2026-11-11,close,web_nasdaq,474.47,web_yahoo,477.7,-3.23,-0.6762,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
 web_vs_web,Nasdaq↔Yahoo,RYAAY,2026-11-11,close,web_nasdaq,61.21,web_yahoo,59.43,1.78,2.9951,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
-web_vs_web,Nasdaq↔Yahoo,SEDG,2026-11-11,close,web_nasdaq,25.86,web_yahoo,26.67,-0.81,-3.0371,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
-web_vs_web,Nasdaq↔Yahoo,STX,2026-11-11,close,web_nasdaq,501.62,web_yahoo,551.72,-50.1,-9.0807,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10；第三來源：futu 551.72
-web_vs_web,Nasdaq↔Yahoo,ULTA,2026-11-11,close,web_nasdaq,664.41,web_yahoo,659.08,5.33,0.8087,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
-web_vs_web,Nasdaq↔Yahoo,VICI,2026-11-11,close,web_nasdaq,25.0,web_yahoo,24.94,0.06,0.2406,❌,快照 quotes_2026-11-11.json
-web_vs_web,Nasdaq↔Yahoo,WFC,2026-11-11,close,web_nasdaq,85.77,web_yahoo,85.8,-0.03,-0.035,❌,快照 quotes_2026-11-11.json
-web_vs_web,Nasdaq↔Yahoo,AIV,2026-11-12,close,web_nasdaq,1.525,web_yahoo,1.44,0.085,5.9028,❌,快照 quotes_2026-11-12.json
-web_vs_web,Nasdaq↔Yahoo,AMG,2026-11-12,close,web_nasdaq,402.11,web_yahoo,393.45,8.66,2.201,❌,快照 quotes_2026-11-12.json
-web_vs_web,Nasdaq↔Yahoo,ASML,2026-11-12,close,web_nasdaq,1534.42,web_yahoo,1497.12,37.3,2.4915,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
-web_vs_web,Nasdaq↔Yahoo,BMRN,2026-11-12,close,web_nasdaq,58.33,web_yahoo,56.7,1.63,2.8748,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
-web_vs_web,Nasdaq↔Yahoo,CMCSA,2026-11-12,close,web_nasdaq,25.02,web_yahoo,24.8,0.22,0.8871,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
-web_vs_web,Nasdaq↔Yahoo,DECK,2026-11-12,close,web_nasdaq,88.37,web_yahoo,84.53,3.84,4.5428,❌,快照 quotes_2026-11-12.json
-web_vs_web,Nasdaq↔Yahoo,EOG,2026-11-12,close,web_nasdaq,153.75,web_yahoo,155.62,-1.87,-1.2016,❌,快照 quotes_2026-11-12.json
-web_vs_web,Nasdaq↔Yahoo,EQ,2026-11-12,close,web_nasdaq,1.42,web_yahoo,1.32,0.1,7.5758,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
+web_vs_web,Nasdaq↔Yahoo,SPG,2026-11-11,close,web_nasdaq,234.56,web_yahoo,234.75,-0.19,-0.0809,❌,快照 quotes_2026-11-11.json；第三來源：futu 234.75
+web_vs_web,Nasdaq↔Yahoo,SYF,2026-11-11,close,web_nasdaq,71.67,web_yahoo,72.02,-0.35,-0.486,❌,快照 quotes_2026-11-11.json
+web_vs_web,Nasdaq↔Yahoo,UNM,2026-11-11,close,web_nasdaq,81.23,web_yahoo,81.37,-0.14,-0.1721,❌,快照 quotes_2026-11-11.json
+web_vs_web,Nasdaq↔Yahoo,WYNN,2026-11-11,close,web_nasdaq,87.3,web_yahoo,85.38,1.92,2.2488,❌,快照 quotes_2026-11-11.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-10
+web_vs_web,Nasdaq↔Yahoo,APH,2026-11-12,close,web_nasdaq,79.3,web_yahoo,79.62,-0.32,-0.4019,❌,快照 quotes_2026-11-12.json
+web_vs_web,Nasdaq↔Yahoo,BKR,2026-11-12,close,web_nasdaq,49.41,web_yahoo,48.86,0.55,1.1257,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
+web_vs_web,Nasdaq↔Yahoo,BNY,2026-11-12,close,web_nasdaq,152.79,web_yahoo,152.79,0.0,0.0,✅,快照 quotes_2026-11-12.json
+web_vs_web,Nasdaq↔Yahoo,C,2026-11-12,close,web_nasdaq,124.21,web_yahoo,124.06,0.15,0.1209,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
+web_vs_web,Nasdaq↔Yahoo,CRM,2026-11-12,close,web_nasdaq,217.95,web_yahoo,217.57,0.38,0.1747,❌,快照 quotes_2026-11-12.json
+web_vs_web,Nasdaq↔Yahoo,CVS,2026-11-12,close,web_nasdaq,89.47,web_yahoo,89.79,-0.32,-0.3564,❌,快照 quotes_2026-11-12.json
 web_vs_web,Nasdaq↔Yahoo,EQT,2026-11-12,close,web_nasdaq,52.695,web_yahoo,52.36,0.335,0.6398,❌,快照 quotes_2026-11-12.json
-web_vs_web,Nasdaq↔Yahoo,FCX,2026-11-12,close,web_nasdaq,62.125,web_yahoo,60.45,1.675,2.7709,❌,快照 quotes_2026-11-12.json
-web_vs_web,Nasdaq↔Yahoo,FLS,2026-11-12,close,web_nasdaq,85.19,web_yahoo,83.66,1.53,1.8288,❌,快照 quotes_2026-11-12.json
-web_vs_web,Nasdaq↔Yahoo,JEF,2026-11-12,close,web_nasdaq,47.805,web_yahoo,46.27,1.535,3.3175,❌,快照 quotes_2026-11-12.json
-web_vs_web,Nasdaq↔Yahoo,LILA,2026-11-12,close,web_nasdaq,10.29,web_yahoo,9.73,0.56,5.7554,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
-web_vs_web,Nasdaq↔Yahoo,MNST,2026-11-12,close,web_nasdaq,45.4,web_yahoo,45.57,-0.17,-0.3731,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
-web_vs_web,Nasdaq↔Yahoo,MTD,2026-11-12,close,web_nasdaq,1748.45,web_yahoo,1730.9301,17.5199,1.0122,❌,快照 quotes_2026-11-12.json
-web_vs_web,Nasdaq↔Yahoo,NBR,2026-11-12,close,web_nasdaq,80.49,web_yahoo,83.28,-2.79,-3.3501,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
-web_vs_web,Nasdaq↔Yahoo,RHI,2026-11-12,close,web_nasdaq,42.215,web_yahoo,41.97,0.245,0.5838,❌,快照 quotes_2026-11-12.json
-web_vs_web,Nasdaq↔Yahoo,RYAAY,2026-11-12,close,web_nasdaq,59.43,web_yahoo,57.88,1.55,2.678,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
-web_vs_web,Nasdaq↔Yahoo,S,2026-11-12,close,web_nasdaq,23.78,web_yahoo,22.29,1.49,6.6846,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
-web_vs_web,Nasdaq↔Yahoo,SMCI,2026-11-12,close,web_nasdaq,30.43,web_yahoo,26.99,3.44,12.7455,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
-web_vs_web,Nasdaq↔Yahoo,STE,2026-11-12,close,web_nasdaq,256.31,web_yahoo,253.44,2.87,1.1324,❌,快照 quotes_2026-11-12.json
-web_vs_web,Nasdaq↔Yahoo,TAP,2026-11-12,close,web_nasdaq,39.68,web_yahoo,39.56,0.12,0.3033,❌,快照 quotes_2026-11-12.json
-web_vs_web,Nasdaq↔Yahoo,TGT,2026-11-12,close,web_nasdaq,162.69,web_yahoo,160.9,1.79,1.1125,❌,快照 quotes_2026-11-12.json
-web_vs_web,Nasdaq↔Yahoo,TRI,2026-11-12,close,web_nasdaq,108.83,web_yahoo,109.25,-0.42,-0.3844,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
-web_vs_web,Nasdaq↔Yahoo,TRMB,2026-11-12,close,web_nasdaq,56.48,web_yahoo,55.83,0.65,1.1642,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
-web_vs_web,Nasdaq↔Yahoo,URI,2026-11-12,close,web_nasdaq,1150.82,web_yahoo,1139.14,11.68,1.0253,❌,快照 quotes_2026-11-12.json
-web_vs_web,Nasdaq↔Yahoo,VRTX,2026-11-12,close,web_nasdaq,547.03,web_yahoo,542.62,4.41,0.8127,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
-web_vs_web,Nasdaq↔Yahoo,VTR,2026-11-12,close,web_nasdaq,90.4,web_yahoo,89.65,0.75,0.8366,❌,快照 quotes_2026-11-12.json
-web_vs_web,Nasdaq↔Yahoo,WRB,2026-11-12,close,web_nasdaq,76.67,web_yahoo,77.15,-0.48,-0.6222,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
-web_vs_web,Nasdaq↔Yahoo,XOM,2026-11-12,close,web_nasdaq,166.69,web_yahoo,169.78,-3.09,-1.82,❌,快照 quotes_2026-11-12.json；第三來源：futu 169.78
+web_vs_web,Nasdaq↔Yahoo,GD,2026-11-12,close,web_nasdaq,367.22,web_yahoo,363.07,4.15,1.143,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
+web_vs_web,Nasdaq↔Yahoo,GEHC,2026-11-12,close,web_nasdaq,82.6,web_yahoo,81.84,0.76,0.9286,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
+web_vs_web,Nasdaq↔Yahoo,GLW,2026-11-12,close,web_nasdaq,120.38,web_yahoo,119.5,0.88,0.7364,❌,快照 quotes_2026-11-12.json
+web_vs_web,Nasdaq↔Yahoo,HST,2026-11-12,close,web_nasdaq,25.78,web_yahoo,25.52,0.26,1.0188,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
+web_vs_web,Nasdaq↔Yahoo,KBH,2026-11-12,close,web_nasdaq,50.03,web_yahoo,48.43,1.6,3.3037,❌,快照 quotes_2026-11-12.json
+web_vs_web,Nasdaq↔Yahoo,KEYS,2026-11-12,close,web_nasdaq,305.65,web_yahoo,304.23,1.42,0.4668,❌,快照 quotes_2026-11-12.json
+web_vs_web,Nasdaq↔Yahoo,LNT,2026-11-12,close,web_nasdaq,73.62,web_yahoo,73.05,0.57,0.7803,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
+web_vs_web,Nasdaq↔Yahoo,MAT,2026-11-12,close,web_nasdaq,16.08,web_yahoo,15.53,0.55,3.5415,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
+web_vs_web,Nasdaq↔Yahoo,MDB,2026-11-12,close,web_nasdaq,338.12,web_yahoo,339.78,-1.66,-0.4886,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
+web_vs_web,Nasdaq↔Yahoo,MGM,2026-11-12,close,web_nasdaq,33.45,web_yahoo,33.24,0.21,0.6318,❌,快照 quotes_2026-11-12.json
+web_vs_web,Nasdaq↔Yahoo,MSCI,2026-11-12,close,web_nasdaq,661.645,web_yahoo,651.51,10.135,1.5556,❌,快照 quotes_2026-11-12.json
+web_vs_web,Nasdaq↔Yahoo,NDAQ,2026-11-12,close,web_nasdaq,109.68,web_yahoo,108.65,1.03,0.948,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
+web_vs_web,Nasdaq↔Yahoo,NEE,2026-11-12,close,web_nasdaq,85.99,web_yahoo,85.29,0.7,0.8207,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
+web_vs_web,Nasdaq↔Yahoo,PVH,2026-11-12,close,web_nasdaq,91.97,web_yahoo,92.69,-0.72,-0.7768,❌,快照 quotes_2026-11-12.json
+web_vs_web,Nasdaq↔Yahoo,SCHW,2026-11-12,close,web_nasdaq,92.79,web_yahoo,91.72,1.07,1.1666,❌,快照 quotes_2026-11-12.json
+web_vs_web,Nasdaq↔Yahoo,SHW,2026-11-12,close,web_nasdaq,355.82,web_yahoo,351.39,4.43,1.2607,❌,快照 quotes_2026-11-12.json
+web_vs_web,Nasdaq↔Yahoo,STT,2026-11-12,close,web_nasdaq,174.07,web_yahoo,173.7,0.37,0.213,❌,快照 quotes_2026-11-12.json
+web_vs_web,Nasdaq↔Yahoo,TRIP,2026-11-12,close,web_nasdaq,7.47,web_yahoo,7.26,0.21,2.8926,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
+web_vs_web,Nasdaq↔Yahoo,TSCO,2026-11-12,close,web_nasdaq,36.74,web_yahoo,36.63,0.11,0.3003,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
+web_vs_web,Nasdaq↔Yahoo,TTD,2026-11-12,close,web_nasdaq,15.98,web_yahoo,15.47,0.51,3.2967,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
+web_vs_web,Nasdaq↔Yahoo,TTWO,2026-11-12,close,web_nasdaq,231.31,web_yahoo,226.95,4.36,1.9211,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
+web_vs_web,Nasdaq↔Yahoo,VMC,2026-11-12,close,web_nasdaq,284.315,web_yahoo,280.18,4.135,1.4758,❌,快照 quotes_2026-11-12.json
+web_vs_web,Nasdaq↔Yahoo,ZM,2026-11-12,close,web_nasdaq,98.08,web_yahoo,97.7,0.38,0.3889,❌,快照 quotes_2026-11-12.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-11
+web_vs_web,Nasdaq↔Yahoo,AAP,2026-11-13,close,web_nasdaq,45.67,web_yahoo,45.47,0.2,0.4399,❌,快照 quotes_2026-11-13.json
 web_vs_web,Nasdaq↔Yahoo,ADBE,2026-11-13,close,web_nasdaq,238.54,web_yahoo,243.08,-4.54,-1.8677,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12；第三來源：futu 243.08
-web_vs_web,Nasdaq↔Yahoo,AEP,2026-11-13,close,web_nasdaq,128.91,web_yahoo,129.18,-0.27,-0.209,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
-web_vs_web,Nasdaq↔Yahoo,ALK,2026-11-13,close,web_nasdaq,39.06,web_yahoo,38.48,0.58,1.5073,❌,快照 quotes_2026-11-13.json
-web_vs_web,Nasdaq↔Yahoo,AMGN,2026-11-13,close,web_nasdaq,467.06,web_yahoo,465.67,1.39,0.2985,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
-web_vs_web,Nasdaq↔Yahoo,CAT,2026-11-13,close,web_nasdaq,605.33,web_yahoo,600.2,5.13,0.8547,❌,快照 quotes_2026-11-13.json
-web_vs_web,Nasdaq↔Yahoo,EQT,2026-11-13,close,web_nasdaq,52.38,web_yahoo,52.81,-0.43,-0.8142,❌,快照 quotes_2026-11-13.json
-web_vs_web,Nasdaq↔Yahoo,EVRG,2026-11-13,close,web_nasdaq,88.27,web_yahoo,88.78,-0.51,-0.5745,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
-web_vs_web,Nasdaq↔Yahoo,EXR,2026-11-13,close,web_nasdaq,158.21,web_yahoo,158.5,-0.29,-0.183,❌,快照 quotes_2026-11-13.json
-web_vs_web,Nasdaq↔Yahoo,FFIV,2026-11-13,close,web_nasdaq,317.64,web_yahoo,309.14,8.5,2.7496,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
-web_vs_web,Nasdaq↔Yahoo,FOXA,2026-11-13,close,web_nasdaq,65.71,web_yahoo,68.42,-2.71,-3.9608,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
-web_vs_web,Nasdaq↔Yahoo,GD,2026-11-13,close,web_nasdaq,363.08,web_yahoo,363.46,-0.38,-0.1046,❌,快照 quotes_2026-11-13.json
-web_vs_web,Nasdaq↔Yahoo,GDDY,2026-11-13,close,web_nasdaq,112.38,web_yahoo,114.12,-1.74,-1.5247,❌,快照 quotes_2026-11-13.json
-web_vs_web,Nasdaq↔Yahoo,GOOGL,2026-11-13,close,web_nasdaq,298.7,web_yahoo,295.77,2.93,0.9906,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
-web_vs_web,Nasdaq↔Yahoo,KBH,2026-11-13,close,web_nasdaq,48.43,web_yahoo,47.9,0.53,1.1065,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
-web_vs_web,Nasdaq↔Yahoo,KKR,2026-11-13,close,web_nasdaq,97.2,web_yahoo,98.05,-0.85,-0.8669,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
-web_vs_web,Nasdaq↔Yahoo,KSS,2026-11-13,close,web_nasdaq,23.49,web_yahoo,24.0,-0.51,-2.125,❌,快照 quotes_2026-11-13.json
-web_vs_web,Nasdaq↔Yahoo,MCHP,2026-11-13,close,web_nasdaq,62.08,web_yahoo,61.68,0.4,0.6485,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12；第三來源：futu 61.68
-web_vs_web,Nasdaq↔Yahoo,MDB,2026-11-13,close,web_nasdaq,339.78,web_yahoo,334.2,5.58,1.6697,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
-web_vs_web,Nasdaq↔Yahoo,MI,2026-11-13,close,web_nasdaq,0.4201,web_yahoo,0.355,0.0651,18.338,❌,快照 quotes_2026-11-13.json
-web_vs_web,Nasdaq↔Yahoo,MRVL,2026-11-13,close,web_nasdaq,164.45,web_yahoo,156.76,7.69,4.9056,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
-web_vs_web,Nasdaq↔Yahoo,MU,2026-11-13,close,web_nasdaq,798.44,web_yahoo,778.31,20.13,2.5864,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
-web_vs_web,Nasdaq↔Yahoo,ORCL,2026-11-13,close,web_nasdaq,127.14,web_yahoo,125.35,1.79,1.428,❌,快照 quotes_2026-11-13.json
-web_vs_web,Nasdaq↔Yahoo,PCG,2026-11-13,close,web_nasdaq,12.965,web_yahoo,13.25,-0.285,-2.1509,❌,快照 quotes_2026-11-13.json
-web_vs_web,Nasdaq↔Yahoo,PG,2026-11-13,close,web_nasdaq,168.09,web_yahoo,169.8,-1.71,-1.0071,❌,快照 quotes_2026-11-13.json
-web_vs_web,Nasdaq↔Yahoo,PH,2026-11-13,close,web_nasdaq,957.88,web_yahoo,955.68,2.2,0.2302,❌,快照 quotes_2026-11-13.json
-web_vs_web,Nasdaq↔Yahoo,SNA,2026-11-13,close,web_nasdaq,367.87,web_yahoo,368.62,-0.75,-0.2035,❌,快照 quotes_2026-11-13.json
-web_vs_web,Nasdaq↔Yahoo,SWKS,2026-11-13,close,web_nasdaq,90.03,web_yahoo,89.94,0.09,0.1001,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
-web_vs_web,Nasdaq↔Yahoo,UAA,2026-11-13,close,web_nasdaq,4.91,web_yahoo,4.91,0.0,0.0,✅,快照 quotes_2026-11-13.json
-web_vs_web,Nasdaq↔Yahoo,UNP,2026-11-13,close,web_nasdaq,304.21,web_yahoo,302.44,1.77,0.5852,❌,快照 quotes_2026-11-13.json
-web_vs_web,Nasdaq↔Yahoo,VOD,2026-11-13,close,web_nasdaq,15.49,web_yahoo,15.37,0.12,0.7807,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
+web_vs_web,Nasdaq↔Yahoo,AMAT,2026-11-13,close,web_nasdaq,380.95,web_yahoo,370.5,10.45,2.8205,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
+web_vs_web,Nasdaq↔Yahoo,BALL,2026-11-13,close,web_nasdaq,64.91,web_yahoo,65.47,-0.56,-0.8554,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12；第三來源：futu 65.47
+web_vs_web,Nasdaq↔Yahoo,BIIB,2026-11-13,close,web_nasdaq,250.48,web_yahoo,253.4,-2.92,-1.1523,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
+web_vs_web,Nasdaq↔Yahoo,CBRE,2026-11-13,close,web_nasdaq,132.57,web_yahoo,133.12,-0.55,-0.4132,❌,快照 quotes_2026-11-13.json；第三來源：futu 133.12
+web_vs_web,Nasdaq↔Yahoo,CE,2026-11-13,close,web_nasdaq,51.26,web_yahoo,51.41,-0.15,-0.2918,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
+web_vs_web,Nasdaq↔Yahoo,CMCSA,2026-11-13,close,web_nasdaq,24.8,web_yahoo,25.16,-0.36,-1.4308,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
+web_vs_web,Nasdaq↔Yahoo,CRWD,2026-11-13,close,web_nasdaq,229.87,web_yahoo,226.61,3.26,1.4386,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
+web_vs_web,Nasdaq↔Yahoo,CSGP,2026-11-13,close,web_nasdaq,30.1,web_yahoo,30.96,-0.86,-2.7778,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
+web_vs_web,Nasdaq↔Yahoo,DELL,2026-11-13,close,web_nasdaq,371.3,web_yahoo,344.53,26.77,7.77,❌,快照 quotes_2026-11-13.json
+web_vs_web,Nasdaq↔Yahoo,DGX,2026-11-13,close,web_nasdaq,259.615,web_yahoo,259.6,0.015,0.0058,❌,快照 quotes_2026-11-13.json
+web_vs_web,Nasdaq↔Yahoo,EW,2026-11-13,close,web_nasdaq,105.81,web_yahoo,107.15,-1.34,-1.2506,❌,快照 quotes_2026-11-13.json
+web_vs_web,Nasdaq↔Yahoo,FDX,2026-11-13,close,web_nasdaq,319.37,web_yahoo,324.14,-4.77,-1.4716,❌,快照 quotes_2026-11-13.json
+web_vs_web,Nasdaq↔Yahoo,FHN,2026-11-13,close,web_nasdaq,23.42,web_yahoo,23.53,-0.11,-0.4675,❌,快照 quotes_2026-11-13.json
+web_vs_web,Nasdaq↔Yahoo,GS,2026-11-13,close,web_nasdaq,913.91,web_yahoo,916.56,-2.65,-0.2891,❌,快照 quotes_2026-11-13.json
+web_vs_web,Nasdaq↔Yahoo,HWM,2026-11-13,close,web_nasdaq,223.075,web_yahoo,220.82,2.255,1.0212,❌,快照 quotes_2026-11-13.json
+web_vs_web,Nasdaq↔Yahoo,INTC,2026-11-13,close,web_nasdaq,61.2,web_yahoo,59.66,1.54,2.5813,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
+web_vs_web,Nasdaq↔Yahoo,J,2026-11-13,close,web_nasdaq,158.7,web_yahoo,158.23,0.47,0.297,❌,快照 quotes_2026-11-13.json
+web_vs_web,Nasdaq↔Yahoo,NVDA,2026-11-13,close,web_nasdaq,166.19,web_yahoo,162.85,3.34,2.051,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
+web_vs_web,Nasdaq↔Yahoo,PTON,2026-11-13,close,web_nasdaq,5.53,web_yahoo,5.7,-0.17,-2.9825,❌,快照 quotes_2026-11-13.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-12
+web_vs_web,Nasdaq↔Yahoo,RF,2026-11-13,close,web_nasdaq,28.525,web_yahoo,28.86,-0.335,-1.1608,❌,快照 quotes_2026-11-13.json
+web_vs_web,Nasdaq↔Yahoo,ROK,2026-11-13,close,web_nasdaq,404.29,web_yahoo,402.46,1.83,0.4547,❌,快照 quotes_2026-11-13.json
+web_vs_web,Nasdaq↔Yahoo,RRC,2026-11-13,close,web_nasdaq,51.47,web_yahoo,51.83,-0.36,-0.6946,❌,快照 quotes_2026-11-13.json
+web_vs_web,Nasdaq↔Yahoo,UNH,2026-11-13,close,web_nasdaq,405.31,web_yahoo,407.46,-2.15,-0.5277,❌,快照 quotes_2026-11-13.json
+web_vs_web,Nasdaq↔Yahoo,VLO,2026-11-13,close,web_nasdaq,374.98,web_yahoo,379.83,-4.85,-1.2769,❌,快照 quotes_2026-11-13.json
+web_vs_web,Nasdaq↔Yahoo,VLTO,2026-11-13,close,web_nasdaq,117.45,web_yahoo,118.25,-0.8,-0.6765,❌,快照 quotes_2026-11-13.json
+web_vs_web,Nasdaq↔Yahoo,VNO,2026-11-13,close,web_nasdaq,34.705,web_yahoo,34.71,-0.005,-0.0144,❌,快照 quotes_2026-11-13.json
+web_vs_web,Nasdaq↔Yahoo,WST,2026-11-13,close,web_nasdaq,411.65,web_yahoo,416.42,-4.77,-1.1455,❌,快照 quotes_2026-11-13.json
+web_vs_web,Nasdaq↔Yahoo,XYZ,2026-11-13,close,web_nasdaq,82.285,web_yahoo,84.58,-2.295,-2.7134,❌,快照 quotes_2026-11-13.json
 internal,5分K OHLC,HK.800000,2026-09-30,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.800000,2026-10-02,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.800000,2026-10-05,ohlc,futu_5m,,,,,,✅,全部合理
@@ -18060,6 +18292,7 @@ internal,5分K OHLC,HK.800000,2026-11-10,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.800000,2026-11-11,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.800000,2026-11-12,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.800000,2026-11-13,ohlc,futu_5m,,,,,,✅,全部合理
+internal,5分K OHLC,HK.800000,2026-11-16,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.800125,2026-09-30,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.800125,2026-10-02,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.800125,2026-10-05,ohlc,futu_5m,,,,,,✅,全部合理
@@ -18091,6 +18324,7 @@ internal,5分K OHLC,HK.800125,2026-11-10,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.800125,2026-11-11,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.800125,2026-11-12,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.800125,2026-11-13,ohlc,futu_5m,,,,,,✅,全部合理
+internal,5分K OHLC,HK.800125,2026-11-16,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.HSI_FRONT,2026-09-30,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.HSI_FRONT,2026-10-01,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.HSI_FRONT,2026-10-02,ohlc,futu_5m,,,,,,✅,全部合理
@@ -18130,6 +18364,7 @@ internal,5分K OHLC,HK.HSI_FRONT,2026-11-11,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.HSI_FRONT,2026-11-12,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.HSI_FRONT,2026-11-13,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.HSI_FRONT,2026-11-14,ohlc,futu_5m,,,,,,✅,全部合理
+internal,5分K OHLC,HK.HSI_FRONT,2026-11-16,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.HSI_IV,2026-10-14,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.HSI_IV,2026-10-15,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.HSI_IV,2026-10-16,ohlc,futu_5m,,,,,,✅,全部合理
@@ -18163,6 +18398,7 @@ internal,5分K OHLC,HK.HSI_IV,2026-11-12,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.HSI_IV,2026-11-13,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.HSI_IV,2026-11-14,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,HK.HSI_IV,2026-11-15,ohlc,futu_5m,,,,,,✅,全部合理
+internal,5分K OHLC,HK.HSI_IV,2026-11-16,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.ES_FRONT,2026-09-30,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.ES_FRONT,2026-10-01,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.ES_FRONT,2026-10-02,ohlc,futu_5m,,,,,,✅,全部合理
@@ -18202,6 +18438,8 @@ internal,5分K OHLC,US.ES_FRONT,2026-11-10,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.ES_FRONT,2026-11-11,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.ES_FRONT,2026-11-12,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.ES_FRONT,2026-11-13,ohlc,futu_5m,,,,,,✅,全部合理
+internal,5分K OHLC,US.ES_FRONT,2026-11-15,ohlc,futu_5m,,,,,,✅,全部合理
+internal,5分K OHLC,US.ES_FRONT,2026-11-16,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.ES_IV,2026-10-14,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.ES_IV,2026-10-15,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.ES_IV,2026-10-16,ohlc,futu_5m,,,,,,✅,全部合理
@@ -18235,6 +18473,7 @@ internal,5分K OHLC,US.ES_IV,2026-11-12,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.ES_IV,2026-11-13,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.ES_IV,2026-11-14,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.ES_IV,2026-11-15,ohlc,futu_5m,,,,,,✅,全部合理
+internal,5分K OHLC,US.ES_IV,2026-11-16,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.NQ_FRONT,2026-10-04,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.NQ_FRONT,2026-10-05,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.NQ_FRONT,2026-10-06,ohlc,futu_5m,,,,,,✅,全部合理
@@ -18271,6 +18510,8 @@ internal,5分K OHLC,US.NQ_FRONT,2026-11-10,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.NQ_FRONT,2026-11-11,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.NQ_FRONT,2026-11-12,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.NQ_FRONT,2026-11-13,ohlc,futu_5m,,,,,,✅,全部合理
+internal,5分K OHLC,US.NQ_FRONT,2026-11-15,ohlc,futu_5m,,,,,,✅,全部合理
+internal,5分K OHLC,US.NQ_FRONT,2026-11-16,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.NQ_IV,2026-10-14,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.NQ_IV,2026-10-15,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.NQ_IV,2026-10-16,ohlc,futu_5m,,,,,,✅,全部合理
@@ -18304,6 +18545,7 @@ internal,5分K OHLC,US.NQ_IV,2026-11-12,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.NQ_IV,2026-11-13,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.NQ_IV,2026-11-14,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.NQ_IV,2026-11-15,ohlc,futu_5m,,,,,,✅,全部合理
+internal,5分K OHLC,US.NQ_IV,2026-11-16,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.QQQ,2026-09-24,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.QQQ,2026-09-25,ohlc,futu_5m,,,,,,✅,全部合理
 internal,5分K OHLC,US.QQQ,2026-09-28,ohlc,futu_5m,,,,,,✅,全部合理
@@ -18387,7 +18629,8 @@ internal,期權清洗規則（手冊 §10）,HK.800000,2026-11-09,rules,futu_opt
 internal,期權清洗規則（手冊 §10）,HK.800000,2026-11-10,rules,futu_options,,,,,,ℹ️,bid>0 2374/2760；價差≤20%中價 1649/2760；|delta| 0.10–0.90 2655/2760
 internal,期權清洗規則（手冊 §10）,HK.800000,2026-11-11,rules,futu_options,,,,,,ℹ️,bid>0 2169/2760；價差≤20%中價 1702/2760；|delta| 0.10–0.90 2508/2760
 internal,期權清洗規則（手冊 §10）,HK.800000,2026-11-12,rules,futu_options,,,,,,ℹ️,bid>0 2490/2760；價差≤20%中價 1605/2760；|delta| 0.10–0.90 2643/2760
-internal,期權清洗規則（手冊 §10）,HK.800000,2026-11-13,rules,futu_options,,,,,,ℹ️,bid>0 3938/6150；價差≤20%中價 1820/6150；|delta| 0.10–0.90 6150/6150
+internal,期權清洗規則（手冊 §10）,HK.800000,2026-11-13,rules,futu_options,,,,,,ℹ️,bid>0 4783/8280；價差≤20%中價 1820/8280；|delta| 0.10–0.90 8280/8280
+internal,期權清洗規則（手冊 §10）,HK.800000,2026-11-16,rules,futu_options,,,,,,ℹ️,bid>0 558/620；價差≤20%中價 535/620；|delta| 0.10–0.90 620/620
 internal,期權清洗規則（手冊 §10）,HK.HSI_IV,2026-10-14,rules,futu_options,,,,,,ℹ️,bid>0 889/1020；價差≤20%中價 842/1020；|delta| 0.10–0.90 962/1020
 internal,期權清洗規則（手冊 §10）,HK.HSI_IV,2026-10-15,rules,futu_options,,,,,,ℹ️,bid>0 3070/4700；價差≤20%中價 1967/4700；|delta| 0.10–0.90 3440/4700
 internal,期權清洗規則（手冊 §10）,HK.HSI_IV,2026-10-16,rules,futu_options,,,,,,ℹ️,bid>0 1681/5760；價差≤20%中價 1242/5760；|delta| 0.10–0.90 3461/5760
@@ -18420,7 +18663,8 @@ internal,期權清洗規則（手冊 §10）,HK.HSI_IV,2026-11-11,rules,futu_opt
 internal,期權清洗規則（手冊 §10）,HK.HSI_IV,2026-11-12,rules,futu_options,,,,,,ℹ️,bid>0 4686/8460；價差≤20%中價 2990/8460；|delta| 0.10–0.90 5560/8460
 internal,期權清洗規則（手冊 §10）,HK.HSI_IV,2026-11-13,rules,futu_options,,,,,,ℹ️,bid>0 2837/5520；價差≤20%中價 2043/5520；|delta| 0.10–0.90 3938/5520
 internal,期權清洗規則（手冊 §10）,HK.HSI_IV,2026-11-14,rules,futu_options,,,,,,ℹ️,bid>0 2376/5640；價差≤20%中價 349/5640；|delta| 0.10–0.90 3989/5640
-internal,期權清洗規則（手冊 §10）,HK.HSI_IV,2026-11-15,rules,futu_options,,,,,,ℹ️,bid>0 1344/3360；價差≤20%中價 84/3360；|delta| 0.10–0.90 2380/3360
+internal,期權清洗規則（手冊 §10）,HK.HSI_IV,2026-11-15,rules,futu_options,,,,,,ℹ️,bid>0 2256/5640；價差≤20%中價 141/5640；|delta| 0.10–0.90 3995/5640
+internal,期權清洗規則（手冊 §10）,HK.HSI_IV,2026-11-16,rules,futu_options,,,,,,ℹ️,bid>0 1457/3360；價差≤20%中價 734/3360；|delta| 0.10–0.90 2317/3360
 internal,期權清洗規則（手冊 §10）,US.ES_IV,2026-10-14,rules,futu_options,,,,,,ℹ️,bid>0 2640/2640；價差≤20%中價 2640/2640；|delta| 0.10–0.90 2621/2640
 internal,期權清洗規則（手冊 §10）,US.ES_IV,2026-10-15,rules,futu_options,,,,,,ℹ️,bid>0 7260/7260；價差≤20%中價 7260/7260；|delta| 0.10–0.90 7084/7260
 internal,期權清洗規則（手冊 §10）,US.ES_IV,2026-10-16,rules,futu_options,,,,,,ℹ️,bid>0 6300/6300；價差≤20%中價 6296/6300；|delta| 0.10–0.90 6273/6300
@@ -18453,7 +18697,8 @@ internal,期權清洗規則（手冊 §10）,US.ES_IV,2026-11-11,rules,futu_opti
 internal,期權清洗規則（手冊 §10）,US.ES_IV,2026-11-12,rules,futu_options,,,,,,ℹ️,bid>0 7200/8460；價差≤20%中價 7200/8460；|delta| 0.10–0.90 7924/8460
 internal,期權清洗規則（手冊 §10）,US.ES_IV,2026-11-13,rules,futu_options,,,,,,ℹ️,bid>0 3840/5640；價差≤20%中價 3840/5640；|delta| 0.10–0.90 5637/5640
 internal,期權清洗規則（手冊 §10）,US.ES_IV,2026-11-14,rules,futu_options,,,,,,ℹ️,bid>0 0/5640；價差≤20%中價 0/5640；|delta| 0.10–0.90 5640/5640
-internal,期權清洗規則（手冊 §10）,US.ES_IV,2026-11-15,rules,futu_options,,,,,,ℹ️,bid>0 0/240；價差≤20%中價 0/240；|delta| 0.10–0.90 240/240
+internal,期權清洗規則（手冊 §10）,US.ES_IV,2026-11-15,rules,futu_options,,,,,,ℹ️,bid>0 960/5640；價差≤20%中價 960/5640；|delta| 0.10–0.90 5640/5640
+internal,期權清洗規則（手冊 §10）,US.ES_IV,2026-11-16,rules,futu_options,,,,,,ℹ️,bid>0 360/360；價差≤20%中價 360/360；|delta| 0.10–0.90 357/360
 internal,期權清洗規則（手冊 §10）,US.NQ_IV,2026-10-14,rules,futu_options,,,,,,ℹ️,bid>0 2580/2580；價差≤20%中價 2580/2580；|delta| 0.10–0.90 2580/2580
 internal,期權清洗規則（手冊 §10）,US.NQ_IV,2026-10-15,rules,futu_options,,,,,,ℹ️,bid>0 7260/7260；價差≤20%中價 7260/7260；|delta| 0.10–0.90 7260/7260
 internal,期權清洗規則（手冊 §10）,US.NQ_IV,2026-10-16,rules,futu_options,,,,,,ℹ️,bid>0 6168/6360；價差≤20%中價 6168/6360；|delta| 0.10–0.90 6168/6360
@@ -18486,7 +18731,8 @@ internal,期權清洗規則（手冊 §10）,US.NQ_IV,2026-11-11,rules,futu_opti
 internal,期權清洗規則（手冊 §10）,US.NQ_IV,2026-11-12,rules,futu_options,,,,,,ℹ️,bid>0 8460/8460；價差≤20%中價 8460/8460；|delta| 0.10–0.90 8460/8460
 internal,期權清洗規則（手冊 §10）,US.NQ_IV,2026-11-13,rules,futu_options,,,,,,ℹ️,bid>0 5320/5640；價差≤20%中價 5320/5640；|delta| 0.10–0.90 5440/5640
 internal,期權清洗規則（手冊 §10）,US.NQ_IV,2026-11-14,rules,futu_options,,,,,,ℹ️,bid>0 3760/5640；價差≤20%中價 3760/5640；|delta| 0.10–0.90 3760/5640
-internal,期權清洗規則（手冊 §10）,US.NQ_IV,2026-11-15,rules,futu_options,,,,,,ℹ️,bid>0 160/240；價差≤20%中價 160/240；|delta| 0.10–0.90 160/240
+internal,期權清洗規則（手冊 §10）,US.NQ_IV,2026-11-15,rules,futu_options,,,,,,ℹ️,bid>0 3760/5640；價差≤20%中價 3760/5640；|delta| 0.10–0.90 3760/5640
+internal,期權清洗規則（手冊 §10）,US.NQ_IV,2026-11-16,rules,futu_options,,,,,,ℹ️,bid>0 280/360；價差≤20%中價 280/360；|delta| 0.10–0.90 280/360
 internal,期權清洗規則（手冊 §10）,US.QQQ,2026-09-25,rules,futu_options,,,,,,ℹ️,bid>0 2060/2060；價差≤20%中價 2060/2060；|delta| 0.10–0.90 2060/2060
 internal,期權清洗規則（手冊 §10）,US.QQQ,2026-09-28,rules,futu_options,,,,,,ℹ️,bid>0 2840/2850；價差≤20%中價 2840/2850；|delta| 0.10–0.90 2850/2850
 internal,期權清洗規則（手冊 §10）,US.QQQ,2026-09-29,rules,futu_options,,,,,,ℹ️,bid>0 2830/2840；價差≤20%中價 2830/2840；|delta| 0.10–0.90 2840/2840
@@ -18522,4 +18768,4 @@ internal,期權清洗規則（手冊 §10）,US.QQQ,2026-11-09,rules,futu_option
 internal,期權清洗規則（手冊 §10）,US.QQQ,2026-11-10,rules,futu_options,,,,,,ℹ️,bid>0 2730/2750；價差≤20%中價 2630/2750；|delta| 0.10–0.90 2743/2750
 internal,期權清洗規則（手冊 §10）,US.QQQ,2026-11-11,rules,futu_options,,,,,,ℹ️,bid>0 2740/2760；價差≤20%中價 2677/2760；|delta| 0.10–0.90 2759/2760
 internal,期權清洗規則（手冊 §10）,US.QQQ,2026-11-12,rules,futu_options,,,,,,ℹ️,bid>0 2740/2760；價差≤20%中價 2740/2760；|delta| 0.10–0.90 2760/2760
-internal,期權清洗規則（手冊 §10）,US.QQQ,2026-11-13,rules,futu_options,,,,,,ℹ️,bid>0 4590/4600；價差≤20%中價 4590/4600；|delta| 0.10–0.90 4600/4600
+internal,期權清洗規則（手冊 §10）,US.QQQ,2026-11-13,rules,futu_options,,,,,,ℹ️,bid>0 7340/7350；價差≤20%中價 7340/7350；|delta| 0.10–0.90 7350/7350

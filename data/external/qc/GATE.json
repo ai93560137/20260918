@@ -1,14 +1,14 @@
 {
-  "run_date": "2026-11-15",
+  "run_date": "2026-11-16",
   "families": {
     "futu_vs_web": {
       "status": "FAIL",
-      "match": 11932,
-      "match_independent": 11932,
-      "info": 3404,
-      "skip": 144,
+      "match": 12097,
+      "match_independent": 12097,
+      "info": 3449,
+      "skip": 146,
       "known": 0,
-      "fail": 1913
+      "fail": 1933
     },
     "ibkr_vs_web": {
       "status": "FAIL",
@@ -39,9 +39,9 @@
     },
     "internal": {
       "status": "PASS",
-      "match": 329,
-      "match_independent": 329,
-      "info": 165,
+      "match": 339,
+      "match_independent": 339,
+      "info": 169,
       "skip": 0,
       "known": 0,
       "fail": 0
