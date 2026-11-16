@@ -389,8 +389,8 @@ def trend_section(tl, title):
             stop = (f"<p>{'<b class=neg>⛔ 觸發停條件：' + esc('；'.join(hit)) + '（返影子，要總指揮／使用者處理）</b>' if hit else '✅ 未觸發停條件'}"
                     f"<span class='muted' style='font-size:13px'>（{desc}）</span></p>")
     brows = "".join(f"<tr><td>{esc(fmt_hkt(b.get('opened_ts') or 0))}</td><td>{esc(fmt_hkt(b.get('closed_ts') or 0))}</td><td>{esc(b.get('ch') or '')}</td>"
-                    f"<td>{'好' if (b.get('side') or 0) > 0 else '淡'}</td><td>{num(b.get('entry'))}</td><td>{num(b.get('stop0'))}</td><td>{num(b.get('exit_est'))}</td>"
-                    f"<td class=\"{'pos' if (b.get('pnl_hkd') or 0) >= 0 else 'neg'}\">{(b.get('pnl_hkd') or 0):+.2f}</td><td>{'—' if b.get('r') is None else format(b['r'], '+.2f')}</td></tr>"
+                    f"<td>{'好' if (b.get('side') or 0) > 0 else '淡'}</td><td>{num(b.get('entry'))}</td><td>{num(b.get('stop0'))}</td><td>{num(b.get('exit_est'))}{'<small class=muted> 估（人手平）</small>' if b.get('manual') else ('<small class=muted> 估（止蝕）</small>' if b.get('sl_est') else '')}</td>"
+                    f"<td class=\"{'pos' if (b.get('pnl_hkd') or 0) >= 0 else 'neg'}\">{(b.get('pnl_hkd') or 0):+.2f}</td><td>{'—' if b.get('r') is None else format(b['r'], '+.2f')}{'<small class=muted> 估</small>' if b.get('est') else ''}</td></tr>"
                     for b in tl.get("book") or [])
     orows = "".join(f"<tr><td>{esc((o.get('utc') or '')[:16])}</td><td>{esc(o.get('kind'))}</td><td>{esc(names.get(o.get('rule'), o.get('rule') or ''))}</td>"
                     f"<td>{num(o.get('price'))}</td><td>{num(o.get('sl'))}</td><td>{esc(o.get('reason') or '')}</td>"
