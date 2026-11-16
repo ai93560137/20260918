@@ -1,0 +1,7 @@
+[Unit]
+Description=Zhuge 天覆陣研究數據：每星期六 11:00 香港時間（港股、期貨夜盤、美股都收咗；auto_risk 週末停）
+[Timer]
+OnCalendar=Sat *-*-* 11:00:00 Asia/Hong_Kong
+Persistent=true
+[Install]
+WantedBy=timers.target

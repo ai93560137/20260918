@@ -1,0 +1,15 @@
+[Unit]
+Description=Zhuge 天覆陣研究數據每週更新（research_export.py weekly：恒指／2800／HSImain 1 分鐘 K、恒指成分股派息，上載 GCS futu/research/；只讀行情）
+After=zhuge-opend.service network-online.target
+Wants=zhuge-opend.service
+[Service]
+# [R380] 唔好殺 FutuOpenD：記憶體唔夠時先殺呢個；HSImain 一年 24 萬行，約 300MB
+OOMScoreAdjust=900
+MemoryMax=700M
+Type=oneshot
+User=@USER@
+WorkingDirectory=@HOME@/20260918
+EnvironmentFile=@HOME@/zhuge/env
+EnvironmentFile=-@HOME@/20260918/gcp_ib/vm_futu/settings.env
+ExecStart=@HOME@/zhuge-venv/bin/python -u gcp_ib/vm_futu/research_export.py weekly
+TimeoutStartSec=7200
