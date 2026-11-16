@@ -151,3 +151,15 @@
   - 方向一致（低波動日較好），但 L−H 只有 6.6 點，未到 +10 門檻 → 唔過。
 - 同我哋數據衝突：同 arXiv 2607.01550 一致，同 Concretum 摘要相反（佢係美股指數、日內收市平倉，我哋係 MHI 波段揸到 3 日）。樣本：L 組使用者入場得 56 筆。
 - 下一步：唔改真倉。前向觀察：之後每筆 MHI 真倉喺覆盤記低入場日屬高定低波動，夠 20 筆再睇；如果真倉都係低波動日明顯好，先另開 IDEAS 登記過濾規則。
+
+## 2026-11-16 每日網上研究：南向資金（港股通）預測港股回報 → IDEAS #2044（登記，待數據）
+
+- 起因：#2042／#2043 之後入場要搵新訊號；恒指特有嘅資金流未試過（天覆陣 #1636 只測過南向停開日）。
+- 來源：
+  - Ding, Song, Bian & Zhang 2025（Pacific-Basin Finance Journal 93）「Southbound capital flows and stock return predictability」：南向資金可以顯著預測港股**個股**短期回報，主要嚟自需求衝擊（摘要；全文未讀）。https://ideas.repec.org/a/eee/pacfin/v93y2025ics0927538x25002240.html
+  - Chen, Wang & Zhu（SSRN 3395141）「The Value of Information in the China's Connected Market」：南向資金喺內地業務比重高嘅港股有資訊優勢。https://papers.ssrn.com/abstract=3395141
+  - VoxChina：北向資金預測力喺 2018 年投資者識別改革後減弱。https://voxchina.org/show-3-321.html
+  - 市場報道（例如 SCMP、Interactive Brokers）只見同日關係：大手南向淨買入嘅日子恒指可以照跌（2025-08-15 南向淨買 HK$359 億、恒指 −0.98%），係同日唔係預測。https://www.scmp.com/business/china-business/article/3320928/daily-southbound-buying-stock-connect-exceeds-us25-billion-twice-2-weeks
+- 重點：學術證據係個股層面（橫截面），指數層面有冇預測力未知；冇扣成本、冇期貨數據。
+- 同我哋數據衝突：未測，暫時冇衝突。
+- 下一步：IDEAS #2044 已預先登記（z 值 ±1、翌日日市、#2032 條件）。要先搵 2018 起每日南向淨買入數據（HKEX 每日統計）；搵到先跑，搵唔到就唔測。真倉唔改。
