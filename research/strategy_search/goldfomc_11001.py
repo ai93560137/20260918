@@ -24,6 +24,7 @@ OUT = os.path.join(HERE, "GOLDFOMC_11001.md")
 DATES = os.path.join(HERE, "..", "macro_data", "fomc_dates.csv")
 COST = 0.00025
 NY = "America/New_York"
+ABBR = {m[:3]: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], 1)}
 MON = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August",
                                    "September", "October", "November", "December"], 1)}
 
@@ -42,10 +43,12 @@ def fetch():
     for y in range(2010, 2021):
         t = _text(f"https://www.federalreserve.gov/monetarypolicy/fomchistorical{y}.htm")
         # 標題例如「January 26-27 Meeting - 2010」；臨時會議係「Conference Call」唔會配到
-        for m in re.finditer(r"\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:\s*-\s*(\d{1,2}))?\s+Meeting\s*-\s*(\d{4})", t):
+        # 跨月會議寫成「Jan/Feb 31-1」：取第二個月同最後一日
+        for m in re.finditer(r"\b([A-Z][a-z]+)\s+(\d{1,2})(?:\s*-\s*(\d{1,2}))?\s+Meeting\s*-\s*(\d{4})", t):
             mon, d1, d2, yy = m.groups()
-            if int(yy) == y:
-                hist.append(dt.date(y, MON[mon], int(d2 or d1)))
+            mo = MON.get(mon) or ABBR.get(mon[:3])
+            if int(yy) == y and mo:
+                hist.append(dt.date(y, mo, int(d2 or d1)))
     ds = sorted(set(hist) | {d for d in cur if d.year >= 2010})
     ds = [d for d in ds if dt.date(2010, 1, 1) <= d <= dt.date(2026, 10, 31)]
     pd.DataFrame({"date": [d.isoformat() for d in ds]}).to_csv(DATES, index=False)
