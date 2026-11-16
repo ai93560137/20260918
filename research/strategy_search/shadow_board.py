@@ -60,7 +60,7 @@ def _h4(kind, xi):
             _H4E.clear(); _H4E[id(d)] = (E, {sg: {k: H4W.I.trig(k, q, E.a) for k in H4W.I.KINDS} for sg, q in ((1, E.b), (-1, H4W.I.neg(E.b)))})
         E, tl = _H4E[id(d)]; _, _, tp_r, mb, trail = H4W.EXITS[xi]
         cand = np.flatnonzero(E.elig & (((E.st > 0) & tl[1][kind]) | ((E.st < 0) & tl[-1][kind])))
-        return [(t0, sg, r) for t0, _, sg, r in E.go(cand, tp_r, mb, trail)]
+        return [(t0, sg, r, t1) for t0, t1, sg, r in E.go(cand, tp_r, mb, trail)]   # [11-16] 連出場時間：t1＝最後一根 K 線即係未平（用最新收市價計）
     return fn
 
 
@@ -149,12 +149,17 @@ def main():
     last = int(d["t"][-1])
     trades, singles = {}, []
     for key, name, idea, fn, hold in STRATS:
-        tr = [(int(ts), int(sg), float(r)) for ts, sg, r in fn(d) if ts >= t0]
+        # [11-16 總指揮批] 已實現同浮動分開：有出場時間嘅（H4 系列）t1 ≥ 最後一根 K 線＝未平；冇出場時間嘅用持倉期上限估（hold 內＝可能未平）
+        raw = [x for x in fn(d) if x[0] >= t0]
+        tr = [(int(x[0]), int(x[1]), float(x[2])) for x in raw]
+        op = [bool(x[3] >= last) if len(x) > 3 else bool(hold and x[0] + hold > last) for x in raw]
         trades[key] = tr
-        st = stats(tr)
+        st = stats([x for x, o in zip(tr, op) if not o])
+        fl = [x[2] for x, o in zip(tr, op) if o]
         recent = [{"utc": dt.datetime.fromtimestamp(ts, dt.timezone.utc).strftime("%m-%d %H:%M"), "side": "BUY" if sg > 0 else "SELL",
-                   "r": round(r, 2), "open": bool(hold and ts + hold > last)} for ts, sg, r in tr[-5:][::-1]]
-        singles.append({"key": key, "name": name, "idea": idea, "group": "main" if key in MAIN_KEYS else "archive", **st, "recent": recent})
+                   "r": round(r, 2), "open": o} for (ts, sg, r), o in list(zip(tr, op))[-5:][::-1]]
+        singles.append({"key": key, "name": name, "idea": idea, "group": "main" if key in MAIN_KEYS else "archive", **st,
+                        "open_n": len(fl), "open_r": round(float(sum(fl)), 2), "recent": recent})
     combos = []
     keys = list(COMBO_KEYS)
     for k in range(1, len(keys) + 1):
@@ -165,13 +170,14 @@ def main():
     meta = {"run_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"), "start": start,
             "bars_to": dt.datetime.fromtimestamp(last, dt.timezone.utc).strftime("%Y-%m-%d %H:%M")}
     res = {"meta": meta, "singles": singles, "combos": combos,
-           "criteria": "⚠＝組合含 rev15／rev60／M1 急動任何兩條（高度重疊，等於同一訊號落多倍注）；各條 30 張判（#1011／#1017：平均 ≥ +0.10R、PF ≥ 1.3、連敗 ≤ 6；#1022：PF ≥ 1.2、連敗 ≤ 8；#1026：PF ≥ 1.2、連敗 ≤ 6；#1067：同 #1011）；組合只作描述；一次只上一條實倉"}
+           "criteria": "⚠＝組合含 rev15／rev60／M1 急動任何兩條（高度重疊，等於同一訊號落多倍注）；各條 30 張判（#1011／#1017：平均 ≥ +0.10R、PF ≥ 1.3、連敗 ≤ 6；#1022：PF ≥ 1.2、連敗 ≤ 8；#1026：PF ≥ 1.2、連敗 ≤ 6；#1067：同 #1011）；組合只作描述；一次只上一條實倉；11-16 起單條嘅張數同 ΣR 只計已平倉，未平嘅單另記 open_n／open_r（浮動，未落袋）"}
     f = lambda x, p="{:+.2f}": "—" if x is None else p.format(x)  # noqa: E731
-    out = ["# 影子總表：5 條規則同所有組合（IDEAS #1028）", "", f"- 更新 {meta['run_utc']} UTC；由 {start} UTC 起；K 線到 {meta['bars_to']} UTC；每張 1R；唔落單", "",
+    out = ["# 影子總表：5 條規則同所有組合（IDEAS #1028）", "", f"- 更新 {meta['run_utc']} UTC；由 {start} UTC 起；K 線到 {meta['bars_to']} UTC；每張 1R；唔落單",
+           "- **已實現同浮動分開（11-16 起）**：「已平張／已實現 ΣR／平均／PF／回撤／連敗」只計已平倉；「浮動中」＝未平嘅單，用最新收市價計，**未落袋、會變**。H4 系列有準確出場時間；其他規則用持倉期上限估（仲喺持倉期內就當浮動）。下面 63 個組合表照舊連浮動一齊計。", "",
            ]
     for g, title in (("main", "## 主力：日線合格 8 條＋H4 合格 4 條"), ("archive", "## 留底：證據弱，只照記前向（唔作決定依據）")):
-        out += [title, "", "| 規則 | IDEAS | 張 | ΣR | 平均 | PF | 最大回撤 | 連敗 |", "|---|---|---|---|---|---|---|---|"]
-        out += [f"| {s['name']} | {s['idea']} | {s['n']} | {f(s['sum'])} | {f(s['avg'], '{:+.3f}')} | {f(s['pf'], '{:.2f}')} | {s['mdd']:.2f} | {s['streak']} |" for s in singles if s["group"] == g]
+        out += [title, "", "| 規則 | IDEAS | 已平張 | 已實現 ΣR | 平均 | PF | 最大回撤 | 連敗 | 浮動中（張） | 浮動 R |", "|---|---|---|---|---|---|---|---|---|---|"]
+        out += [f"| {s['name']} | {s['idea']} | {s['n']} | {f(s['sum'])} | {f(s['avg'], '{:+.3f}')} | {f(s['pf'], '{:.2f}')} | {s['mdd']:.2f} | {s['streak']} | {s['open_n'] or '—'} | {f(s['open_r']) if s['open_n'] else '—'} |" for s in singles if s["group"] == g]
         out += [""]
     out += ["## 63 個組合（含單條；每張 1R 相加；⭐＝#1027 預先登記組合；⚠＝含高度重疊規則：rev15／rev60／M1 急動任何兩條）", "", "| 組合 | 張 | ΣR | 平均 | PF | 最大回撤 |", "|---|---|---|---|---|---|"]
     out += [f"| {'⭐ ' if c['is_1027'] else ''}{'⚠ ' if c['overlap'] else ''}{c['name']} | {c['n']} | {f(c['sum'])} | {f(c['avg'], '{:+.3f}')} | {f(c['pf'], '{:.2f}')} | {c['mdd']:.2f} |" for c in combos]
