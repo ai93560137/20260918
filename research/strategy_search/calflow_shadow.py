@@ -35,7 +35,8 @@ def daily(tk):
 
 
 def hk_runs():
-    h, sh = daily("^HSI"), daily("000001.SS"); r = h.pct_change().dropna(); c = pd.Series(~r.index.isin(sh.index), index=r.index); g = (c != c.shift()).cumsum(); out = []
+    h, sh = daily("^HSI"), daily("000001.SS"); r = h.pct_change().dropna(); r = r[r.index <= sh.index.max()]   # [11-16] 上證數據最後一日之後唔判「休市」（數據遲到會出假休市段；研究助手 #11018 發現）
+    c = pd.Series(~r.index.isin(sh.index), index=r.index); g = (c != c.shift()).cumsum(); out = []
     for _, x in r.groupby(g):
         if c[x.index[0]] and x.index[-1] != r.index[-1]:            # 最後一段如果未完（今日仲休市）唔計
             k = r.index.get_loc(x.index[-1]); out.append((x.index[0], x.index[-1], len(x), float((1 + x).prod() - 1), float(r.iloc[k + 1])))

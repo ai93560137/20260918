@@ -35,7 +35,8 @@ def ts(x):
 def main():
     bp = lambda v: f"{1e4 * v:+.2f}"  # noqa: E731
     H, E = load("HSI"), load("2800"); H = H[(H.index >= "2018-11-12") & (H.index <= "2026-10-31")]; E = E.reindex(H.index)
-    sh = HR.yahoo_ohlcv("000001.SS"); cn_open = H.index.isin(sh.index); N, X = H[cn_open], H[~cn_open]
+    sh = HR.yahoo_ohlcv("000001.SS"); H = H[H.index <= sh.index.max()]; E = E.reindex(H.index)   # [11-16 更正] 上證數據最後一日之後唔判休市
+    cn_open = H.index.isin(sh.index); N, X = H[cn_open], H[~cn_open]
     N15, E15 = N["15:55"], E["15:55"]
     W = {"main": ("11:30", "12:00"), "sub": ("15:00", "16:00"), "c_main": ("11:00", "11:30"), "c_sub": ("14:00", "15:00")}
     R = pd.DataFrame({k: N[b] / N[a] - 1 for k, (a, b) in W.items()}); RE = pd.DataFrame({k: E[b] / E[a] - 1 for k, (a, b) in W.items()}).reindex(R.index)
