@@ -21,6 +21,7 @@ import data_cache as DC   # noqa: E402
 import fixmin_1700 as FM  # noqa: E402
 
 OUT = os.path.join(HERE, "GOLDFOMC_11001.md")
+END = os.environ.get("OBS_END", "2026-10-31")   # 預設＝原報告終點（可重現）；前向影子用環境變數 OBS_END 延長
 DATES = os.path.join(HERE, "..", "macro_data", "fomc_dates.csv")
 COST = 0.00025
 NY = "America/New_York"
@@ -50,7 +51,7 @@ def fetch():
             if int(yy) == y and mo:
                 hist.append(dt.date(y, mo, int(d2 or d1)))
     ds = sorted(set(hist) | {d for d in cur if d.year >= 2010})
-    ds = [d for d in ds if dt.date(2010, 1, 1) <= d <= dt.date(2026, 10, 31)]
+    ds = [d for d in ds if dt.date(2010, 1, 1) <= d <= dt.date.fromisoformat(END)]
     pd.DataFrame({"date": [d.isoformat() for d in ds]}).to_csv(DATES, index=False)
     print(f"{len(ds)} 個定期會議公佈日 → {DATES}；每年：", pd.Series([d.year for d in ds]).value_counts().sort_index().to_dict())
 
@@ -85,7 +86,7 @@ def main():
     pc = lambda v: f"{100 * v:+.3f}%"  # noqa: E731
     F = pd.to_datetime(pd.read_csv(DATES).date)
     H, M = price_series()
-    bd = pd.bdate_range("2010-01-04", "2026-10-30")
+    bd = pd.bdate_range("2010-01-04", END)
     r = pd.Series(px(H, M, at(bd, 14)), index=bd)
     win = (r / r.shift(1) - 1)                     # D−1 14:00 → D 14:00（D 嘅前一個平日）
     win = win[win.abs() < 0.08]

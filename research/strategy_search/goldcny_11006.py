@@ -12,6 +12,7 @@ sys.path.insert(0, HERE)
 import premia_1453 as PM  # noqa: E402  Yahoo 日線（上證，用嚟推春節）
 
 OUT = os.path.join(HERE, "GOLDCNY_11006.md")
+END = os.environ.get("OBS_END", "2026-10-31")   # 預設＝原報告終點（可重現）；前向影子用環境變數 OBS_END 延長
 MD = os.path.join(HERE, "..", "macro_data")
 COST = 0.00025
 
@@ -48,7 +49,7 @@ def main():
     starts = cny_starts()
     G = pd.read_csv(os.path.join(MD, "stooq_xauusd_d.csv"), parse_dates=["Date"]).set_index("Date").Close
     S = pd.read_csv(os.path.join(MD, "stooq_xagusd_d.csv"), parse_dates=["Date"]).set_index("Date").Close
-    G, S = G[G.index <= "2026-10-31"], S[S.index <= "2026-10-31"]
+    G, S = G[G.index <= END], S[S.index <= END]
     E = excess(G, starts, 15); ES = excess(S, starts, 15)
     a, b = E.ex[E.index < "2012-01-01"], E.ex[E.index >= "2012-01-01"]
     net = E.r - COST; l3 = net[net.index >= "2024-01-01"]; l26 = net[net.index.year == 2026]
