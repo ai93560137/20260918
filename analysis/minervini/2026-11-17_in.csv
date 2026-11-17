@@ -1,0 +1,3 @@
+date,market,ticker,close,pivot,pct_to_pivot,buy_limit,stop_at_pivot,n_contractions,depths_pct,market_filter
+2026-11-17,in,DYNAMATECH.NS,13126,13394,2.0,14063.7,12389.5,2,22/6,成立
+2026-11-17,in,ONEPOINT.NS,75.87,78.21,3.1,82.1205,72.3443,2,23/10,成立
