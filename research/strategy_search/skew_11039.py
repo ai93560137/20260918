@@ -1,4 +1,4 @@
-"""[IDEAS #11039] 假設 R40：CBOE SKEW 高之後標普偏弱？規格同門檻以 IDEAS 預先登記為準（11-17 12:08 UTC），只測一次。
+"""[IDEAS #11039] 假設 R40：CBOE SKEW 高之後標普偏弱？規格同門檻以 IDEAS 預先登記為準（11-17 12:04 UTC），只測一次。
 用法：python3 research/strategy_search/skew_11039.py → SKEW_11039.md"""
 import datetime as dt
 import os

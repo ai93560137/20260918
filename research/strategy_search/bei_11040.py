@@ -1,4 +1,4 @@
-"""[IDEAS #11040] 假設 R41：通脹預期上升 → 之後一個月黃金、白銀偏強。規格同門檻以 IDEAS 預先登記為準（11-17 12:10 UTC），只測一次。
+"""[IDEAS #11040] 假設 R41：通脹預期上升 → 之後一個月黃金、白銀偏強。規格同門檻以 IDEAS 預先登記為準（11-17 12:05 UTC），只測一次。
 用法：python3 research/strategy_search/bei_11040.py → BEI_11040.md"""
 import datetime as dt
 import os
