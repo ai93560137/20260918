@@ -28,3 +28,4 @@
 - `eastmoney_cn_new_loans.csv`：東方財富轉載人民銀行每月新增人民幣貸款（億元），2008 起，11-17 下載（#11076）。
 - `fred_ICSA.csv`：首次申領失業救濟（每週，季調，1967 起），11-17 下載（#11078）。
 - `wikipedia_pageviews_alt.csv`：英文維基 Dogecoin、Litecoin、Monero、Cardano、XRP Ledger 頁每日真人瀏覽量（CC0），11-17 下載（#11061）。
+- CBOE 認沽認購比率（#11064）：cdn.cboe.com 歷史 CSV（到 2019-10）＋每日統計 JSON；**唔入 repo**；用 `CBOE_DIR=<本機>`。兩段冇重疊，駁接處水平有差。
