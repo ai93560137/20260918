@@ -54,6 +54,10 @@ PRODUCTS = {
     "UK100": {"contract": 1.0, "pip": 1.0, "digits": 2, "min_sl_pips": 20.0, "max_sl_pips": 3000.0, "spread_pips": 1.5, "quote": "GBP",
               "prefix": "idx/uk100/", "magic": 956, "kind": "index",
               "desc": "FTSE 100 cash index CFD {symbol} on MetaTrader 5 (1 lot = 1 index unit, price in index points, GBP)"},
+    # [IDEAS #1638／#1738，使用者 11-17「用 CFD，4 手」] 恒指現金 CFD：只行趨勢簿 hkhol，XAU_EXECUTE=0；港元報價 → 服務要設 XAU_QUOTE_PER_USD＝XAU_HKD_PER_USD（7.8）
+    "HK50": {"contract": 1.0, "pip": 1.0, "digits": 0, "min_sl_pips": 50.0, "max_sl_pips": 5000.0, "spread_pips": 10.0, "quote": "HKD",
+             "prefix": "idx/hk50/", "magic": 958, "kind": "index",
+             "desc": "Hang Seng Index cash CFD {symbol} on MetaTrader 5 (1 lot = 1 index unit, price in index points, HKD)"},
     "EURUSD": {"contract": 100000.0, "pip": 0.0001, "digits": 5, "min_sl_pips": 5.0, "max_sl_pips": 40.0, "spread_pips": 1.0, "quote": "USD",
                "prefix": "fx/eurusd/", "magic": 922, "kind": "fx",
                "desc": "EUR/USD spot forex CFD {symbol} on MetaTrader 5 (1 lot = 100,000 EUR, price in US$ per EUR, 1 pip = 0.0001)"},
@@ -422,6 +426,11 @@ TREND_NISAFIX_ENTER_MIN = _i("XAU_TREND_NISAFIX_ENTER_MIN", 9 * 60)
 TREND_NISAFIX_WINDOW = _i("XAU_TREND_NISAFIX_WINDOW", 10)
 TREND_NISAFIX_EXIT_MIN = _i("XAU_TREND_NISAFIX_EXIT_MIN", 9 * 60 + 53)
 TREND_NISAFIX_SL_PCT = _f("XAU_TREND_NISAFIX_SL_PCT", 0.4)
+# [IDEAS #1638／#1738，使用者 11-17「用 CFD，4 手，自動落單，蝕 10% 就停」] 規則 hkhol：內地休市前最後一個香港交易日收市前入、最後休市日收市前平
+TREND_HKHOL_LEAD_MIN = _i("XAU_TREND_HKHOL_LEAD_MIN", 10)       # 收市前幾多分鐘入／出（15:50；半日市 11:50）
+TREND_HKHOL_SL_PCT = _f("XAU_TREND_HKHOL_SL_PCT", 8.0)          # 保險止蝕（伺服器端）；歷史最差一段 −7.7%
+TREND_HKHOL_STOP_PCT = _f("XAU_TREND_HKHOL_STOP_PCT", 10.0)     # 累計淨蝕 ≥ 名義值呢個百分比 → 唔再開（返影子）
+TREND_HKHOL_MAX_SEG = _i("XAU_TREND_HKHOL_MAX_SEG", 8)          # 做滿呢個段數而累計 ≤ 0 → 唔再開
 TREND_RULES = tuple(x.strip() for x in _s("XAU_TREND_RULES", "qbrk,lvbrk").split(",") if x.strip())
 TREND_ADOPT = tuple(x.strip() for x in _s("XAU_TREND_ADOPT", "").split(",") if x.strip())   # 例 qbrk：本季已觸發而未止蝕嘅單，開咗之後用現價補入一次
 TREND_DAY_STOP_HKD = _f("XAU_TREND_DAY_STOP_HKD", 2000.0)
