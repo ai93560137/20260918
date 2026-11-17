@@ -6,3 +6,4 @@
 - `fred_*CLS.csv`：FRED 波幅指數（VIX、VXN、VXD、RVX、GVZ、OVX、EVZ 等），11-15 下載。`fred_DEX*.csv`：FRED 每日匯率；`fred_DCOILWTICO.csv`：WTI 現貨。
 - `hkma_interbank_daily.csv`：金管局公開 API 每日銀行同業流動性（隔夜同 1 個月 HIBOR、總結餘、兌換保證），2002-01 起，11-17 下載（#11037；總指揮批准主機）。
 - `eastmoney_margin_daily.csv`：東方財富 A 股融資融券每日合計（融資餘額、融資淨買入），2010-03 起，11-17 下載（#11036）。
+- `eastmoney_cn_money_supply.csv`：東方財富中國 M1、M2 按年增速（月度，2008-01 起），11-17 下載（#11046）。
