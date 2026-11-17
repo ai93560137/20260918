@@ -14,11 +14,12 @@ import hkctrl_1661 as HC  # noqa: E402
 import premia_1453 as PM  # noqa: E402
 
 OUT = os.path.join(HERE, "CREDIT_11054.md")
+LOCAL = os.environ.get("LOCAL_DATA_DIR", "/tmp/local_data")   # 11-17：條款未核實／有版權嘅數據只放本機、唔入 repo
 START, END, TC, SPLIT = "1993-02-01", "2026-10-31", 0.0002, "2010-01-01"
 
 
 def spread():
-    y = pd.read_csv(os.path.join(HERE, "..", "macro_data", "fred_BAA10Y.csv"), na_values=".").set_index("observation_date").iloc[:, 0].dropna(); y.index = pd.to_datetime(y.index)
+    y = pd.read_csv(os.path.join(LOCAL, "fred_BAA10Y.csv"), na_values=".").set_index("observation_date").iloc[:, 0].dropna(); y.index = pd.to_datetime(y.index)
     m = y[y.index <= END].resample("ME").last(); return m - m.shift(1)
 
 
