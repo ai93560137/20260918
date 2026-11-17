@@ -22,3 +22,4 @@
 - AAII 散戶情緒調查（#11066）：www.aaii.com/files/surveys/sentiment.xls；版權屬 AAII，**唔入 repo**；用 `AAII_CSV=<本機 CSV>`（LibreOffice 轉檔）。
 - FRED UMCSENT（#11068）：版權屬密歇根大學，**唔入 repo**；放 `LOCAL_DATA_DIR`。
 - 比特幣算力（#11071）：api.blockchain.info charts/hash-rate；條款唔清楚，**唔入 repo**；放 `LOCAL_DATA_DIR/hashrate.json`。
+- 國際足球賽果（#11073）：raw.githubusercontent.com/martj42/international_results/master/results.csv（只下載呢一個檔，當數據讀；CC0）；**唔入 repo**，用 `SOCCER_CSV=<本機路徑>`。
