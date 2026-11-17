@@ -1,4 +1,4 @@
-# 事件日曆：本週與下週（更新 2026-11-16 10:29 HKT）
+# 事件日曆：本週與下週（更新 2026-11-17 12:52 HKT）
 
 > 由 `scripts/event_calendar.py` 每日產生；完整表 `calendar/events.csv`（過去 7 天到未來 35 天）。
 > 影響哪個陣、事件週定義在 `calendar/rules.json`（風揚陣擁有）。時間為香港時間；「04:00+1」= 翌日 04:00。
@@ -16,7 +16,6 @@
 | 11-17（二） | 21:30 | USD | 數據 | Core Retail Sales m/m | High | 雲垂 MES、人手 EW、金絲雀 |
 | 11-17（二） | 21:30 | USD | 數據 | Retail Sales m/m | High | 雲垂 MES、人手 EW、金絲雀 |
 | 11-18（三） | 15:00 | GBP | 數據 | CPI y/y | High |  |
-| 11-18（三） | 15:30 | GBP | 數據 | BOE Gov Bailey Speaks | High |  |
 | 11-18（三） | 23:00 | GBP | 數據 | BOE Gov Bailey Speaks | High |  |
 | 11-19（四） | 03:00 | USD | 數據 | FOMC Meeting Minutes | High | 雲垂 MES、人手 EW、金絲雀 |
 | 11-19（四） | 08:30 | AUD | 數據 | Employment Change | High |  |

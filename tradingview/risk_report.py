@@ -127,6 +127,32 @@ def merge_cme_quotes(Q, path, now_ts=None):
     return n
 
 
+def longfei_real_qty(pattern=None):
+    """[R381] 龍飛陣真倉（zhuge-longfei-real@<產品>）自己記低嘅持倉：{code: 有正負號手數}。
+    讀 VM 上 ~/zhuge/ai_trader_real_*/state.json 嘅 pos（side × qty）；冇檔／讀唔到就當冇（例如雲端、Windows 部機）。
+    11-17 事故：HK.MHI2611 −1 係龍飛真倉（09:40 沽 1），報告標咗「人手」。"""
+    import glob
+    out = {}
+    for f in sorted(glob.glob(pattern or os.environ.get("LONGFEI_REAL_STATE_GLOB")
+                              or str(Path.home() / "zhuge" / "ai_trader_real_*" / "state.json"))):
+        try:
+            pos = json.loads(Path(f).read_text(encoding="utf-8")).get("pos") or {}
+            code, q = pos.get("code"), float(pos.get("qty") or 0) * (1 if int(pos.get("side") or 0) > 0 else -1)
+        except (OSError, ValueError, TypeError, AttributeError):
+            continue
+        if code and q:
+            out[code] = out.get(code, 0) + q
+    return out
+
+
+def split_longfei(code, actual, longfei):
+    """[R381] 富途實際手數入面有幾多係龍飛陣：同方向先計，最多到實際手數（龍飛狀態舊咗都唔會多計）。"""
+    lf = longfei.get(code, 0)
+    if not lf or not actual or lf * actual < 0:
+        return 0
+    return lf if abs(lf) <= abs(actual) else actual
+
+
 def load(book_path, quotes_path=None):
     b = json.loads(Path(book_path).read_text(encoding="utf-8"))
     qf = json.loads(Path(quotes_path).read_text(encoding="utf-8")) if quotes_path else {}
@@ -137,6 +163,7 @@ def load(book_path, quotes_path=None):
     merge_cme_quotes(Q, Path(book_path).with_name("cme_quotes.json"))
     # 富途實際恒指期貨淨手數 vs book（例如人手即日 MHI）：多出／少咗嘅當一條「人手」期貨腿計入模型
     b["fut_lots"] = {}
+    LF = longfei_real_qty()
     for code, r in FP.items():
         m = re.match(r"^HK\.(MHI|HSI)\d{4}$", code)
         if not m or not r.get("qty"):
@@ -144,8 +171,16 @@ def load(book_path, quotes_path=None):
         b["fut_lots"][code] = r["qty"]
         booked = sum(p["qty"] for p in b["positions"] if p["type"] == "fut" and derive_code(p) == code)
         extra = r["qty"] - booked
+        lf = split_longfei(code, extra, LF)                     # [R381] 龍飛陣真倉另列，唔當人手
+        if lf:
+            b["positions"].append({"id": f"{code[3:]} 龍飛陣真倉（富途實際 {r['qty']:+g}、龍飛 {lf:+g}）", "und": "HSI",
+                                   "type": "fut", "qty": lf, "mult": 10 if m.group(1) == "MHI" else 50, "ccy": "HKD",
+                                   "open": r.get("open_price") or r.get("last") or 0, "price": r.get("last") or 0,
+                                   "code": code, "group": "恒指期貨龍飛陣"})
+            extra -= lf
         if extra:
-            b["positions"].append({"id": f"{code[3:]} 人手（富途實際 {r['qty']:+g}、book {booked:+g}）", "und": "HSI",
+            b["positions"].append({"id": f"{code[3:]} 人手（富途實際 {r['qty']:+g}、book {booked:+g}"
+                                         + (f"、龍飛 {r['qty'] - booked - extra:+g}" if r["qty"] - booked - extra else "") + "）", "und": "HSI",
                                    "type": "fut", "qty": extra, "mult": 10 if m.group(1) == "MHI" else 50, "ccy": "HKD",
                                    "open": r.get("open_price") or r.get("last") or 0, "price": r.get("last") or 0,
                                    "code": code, "group": "恒指期貨人手"})
