@@ -26,3 +26,4 @@
 - GDPNow 歷史（#11074）：www.atlantafed.org GDPTrackingModelDataAndForecasts.xlsx；條款唔清楚，**唔入 repo**；用 `GDPNOW_XLSX=<本機>`。
 - `hkma_deposits_by_currency.csv`：金管局月度統計公報客戶存款按貨幣（港元、美元、其他外幣），1997-04 起，11-17 下載（#11075）。
 - `eastmoney_cn_new_loans.csv`：東方財富轉載人民銀行每月新增人民幣貸款（億元），2008 起，11-17 下載（#11076）。
+- `fred_ICSA.csv`：首次申領失業救濟（每週，季調，1967 起），11-17 下載（#11078）。
