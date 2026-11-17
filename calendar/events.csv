@@ -8,7 +8,6 @@ date,time_hkt,market,category,event,impact,affects,event_week,source
 2026-11-17,21:30,USD,數據,Core Retail Sales m/m,High,雲垂 MES、人手 EW、金絲雀,Y,ForexFactory
 2026-11-17,21:30,USD,數據,Retail Sales m/m,High,雲垂 MES、人手 EW、金絲雀,Y,ForexFactory
 2026-11-18,15:00,GBP,數據,CPI y/y,High,,Y,ForexFactory
-2026-11-18,15:30,GBP,數據,BOE Gov Bailey Speaks,High,,Y,ForexFactory
 2026-11-18,23:00,GBP,數據,BOE Gov Bailey Speaks,High,,Y,ForexFactory
 2026-11-19,03:00,USD,數據,FOMC Meeting Minutes,High,雲垂 MES、人手 EW、金絲雀,Y,ForexFactory
 2026-11-19,08:30,AUD,數據,Employment Change,High,,Y,ForexFactory
@@ -16,7 +15,6 @@ date,time_hkt,market,category,event,impact,affects,event_week,source
 2026-11-19,21:30,USD,數據,Philly Fed Manufacturing Index,Medium,雲垂 MES、人手 EW、金絲雀,Y,ForexFactory
 2026-11-19,21:30,USD,數據,Unemployment Claims,Medium,雲垂 MES、人手 EW、金絲雀,Y,ForexFactory
 2026-11-20,04:00+1,US,US 期權到期,美股月度期權到期（第三個週五）,Medium,雲垂 MES、人手 EW,Y,規則推算
-2026-11-20,21:25,USD,數據,FOMC Member Waller Speaks,Medium,雲垂 MES、人手 EW、金絲雀,Y,ForexFactory
 2026-11-20,23:00,USD,數據,Revised UoM Consumer Sentiment,Medium,雲垂 MES、人手 EW、金絲雀,Y,ForexFactory
 2026-11-20,23:00,USD,數據,Revised UoM Inflation Expectations,Medium,雲垂 MES、人手 EW、金絲雀,Y,ForexFactory
 2026-11-23,全日,JP,JP 假期,JP 休市：勤勞感謝之日,Holiday,,,claude/gifted-carson-v2tvhw universes/calendars
