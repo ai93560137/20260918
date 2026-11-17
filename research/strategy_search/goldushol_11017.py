@@ -12,13 +12,14 @@ sys.path.insert(0, HERE)
 import direction_1445 as DR  # noqa: E402
 
 OUT = os.path.join(HERE, "GOLDUSHOL_11017.md")
+END = os.environ.get("OBS_END", "2026-10-31")   # 預設＝原報告終點（可重現）；前向影子用環境變數 OBS_END 延長
 MD = os.path.join(HERE, "..", "macro_data")
 COST = 0.00025
 
 
 def stooq(n):
     s = pd.read_csv(os.path.join(MD, f"stooq_{n}_d.csv"), parse_dates=["Date"]).set_index("Date").Close
-    s = s[(s.index >= "1989-12-01") & (s.index <= "2026-10-31")]; s = s[s.index.dayofweek < 5]
+    s = s[(s.index >= "1989-12-01") & (s.index <= END)]; s = s[s.index.dayofweek < 5]
     return s.pct_change().where(lambda r: r.abs() < 0.2).dropna()
 
 
