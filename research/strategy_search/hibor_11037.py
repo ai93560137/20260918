@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import hdiv_1651 as H     # noqa: E402  Yahoo 日線
 import hkctrl_1661 as HC  # noqa: E402  nw
+import premia_1453 as PM  # noqa: E402  完整歷史日線
 
 OUT = os.path.join(HERE, "HIBOR_11037.md")
 CSV = os.path.join(HERE, "..", "macro_data", "hkma_interbank_daily.csv")
@@ -20,7 +21,8 @@ START, END, SPLIT, TC, THR, N = "2002-03-01", "2026-10-31", "2014-01-01", 0.0010
 
 def frame():
     m = pd.read_csv(CSV, parse_dates=["end_of_date"]).set_index("end_of_date").sort_index()
-    hsi, _ = H.fetch("^HSI"); etf, _ = H.fetch("2800.HK")
+    # 11-17 修正：第一次跑用 hdiv_1651.fetch，寫死由 2007 年先下載，恒指樣本變咗 2007 起（登記係 2002-03 起）；改用完整歷史重跑，門檻冇改
+    hsi = PM.series("^HSI"); etf = PM.series("2800.HK")
     d = pd.concat([hsi.rename("h"), etf.rename("e")], axis=1); d = d[d.h.notna()]
     d = d.join(m[["hibor_fixing_1m", "closing_balance"]].astype(float), how="left").ffill(limit=3)
     d["H"] = d.hibor_fixing_1m - d.hibor_fixing_1m.shift(N); d["A"] = d.closing_balance - d.closing_balance.shift(N)
@@ -49,7 +51,7 @@ def main():
     dd = d.dropna(subset=["A", "fwd"]); dn, up = dd[dd.A < 0].fwd, dd[dd.A >= 0].fwd; c3 = dn.mean() < up.mean()
     ok = c1 and c2 and c3
     out = ["# #11037：假設 R38 港元拆息急升之後恒指偏弱", "",
-           f"- 更新 {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC；金管局每日 1 個月 HIBOR 定價、總結餘；H＝HIBOR 20 個交易日變動（百分點）；恒指 Yahoo ^HSI；{START[:7]}–{END[:7]}；只讀研究，只測一次", "",
+           f"- 更新 {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC；金管局每日 1 個月 HIBOR 定價、總結餘；H＝HIBOR 20 個交易日變動（百分點）；恒指 Yahoo ^HSI（完整歷史；第一次跑樣本錯咗只得 2007 起，修正後重跑、門檻冇改）；{START[:7]}–{END[:7]}；只讀研究，只測一次", "",
            "## 統計關：之後 20 日恒指回報對 H（每 20 日抽一次，唔重疊）", "", "| 樣本 | 樣本數 | 斜率（每 1 個百分點） | t |", "|---|---|---|---|",
            f"| **全期** | {n} | {pc(b)} | {t:+.2f} |", f"| 前半（–2013） | {nA} | {pc(bA)} | {tA:+.2f} |", f"| 後半（2014 起） | {nB} | {pc(bB)} | {tB:+.2f} |", "",
            "- 五個起點斜率：" + "、".join(pc(x) for x in offs), f"- H ≥ +0.50 嘅日子佔 {100 * (d.H >= THR).mean():.1f}%", "",
