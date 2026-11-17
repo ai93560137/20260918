@@ -1,4 +1,4 @@
-"""[IDEAS #11033] 假設 R34：布蘭特同 WTI 油價差偏離之後回歸（BNO、USO 一長一短）。規格同門檻以 IDEAS 預先登記為準（11-17 12:35 UTC），只測一次。
+"""[IDEAS #11033] 假設 R34：布蘭特同 WTI 油價差偏離之後回歸（BNO、USO 一長一短）。規格同門檻以 IDEAS 預先登記為準（11-17 11:53 UTC），只測一次。
 用法：python3 research/strategy_search/oilpair_11033.py → OILPAIR_11033.md"""
 import datetime as dt
 import os

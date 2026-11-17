@@ -1,4 +1,4 @@
-"""[IDEAS #11031] 假設 R32：投機盤一週加倉嘅市場，下週回吐（期貨持倉每週變動做反向）。規格同門檻以 IDEAS 預先登記為準（11-17 12:00 UTC），只測一次。
+"""[IDEAS #11031] 假設 R32：投機盤一週加倉嘅市場，下週回吐（期貨持倉每週變動做反向）。規格同門檻以 IDEAS 預先登記為準（11-17 11:47 UTC），只測一次。
 用法：python3 research/strategy_search/cotflow_11031.py → COTFLOW_11031.md"""
 import datetime as dt
 import os

@@ -1,4 +1,4 @@
-"""[IDEAS #11034] 假設 R35：美債拍賣需求強弱 → 拍賣後 3 日債價漂移。規格同門檻以 IDEAS 預先登記為準（11-17 12:50 UTC），只測一次。
+"""[IDEAS #11034] 假設 R35：美債拍賣需求強弱 → 拍賣後 3 日債價漂移。規格同門檻以 IDEAS 預先登記為準（11-17 11:55 UTC），只測一次。
 用法：python3 research/strategy_search/aucdemand_11034.py → AUCDEMAND_11034.md（拍賣記錄由 api.fiscaldata.treasury.gov 公開 API 讀，快取喺 UST_DIR）"""
 import datetime as dt
 import os

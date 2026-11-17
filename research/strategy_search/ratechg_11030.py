@@ -1,4 +1,4 @@
-"""[IDEAS #11030] 假設 R31：利率差嘅變化預測匯率（息差擴闊嘅貨幣下個月升）。規格同門檻以 IDEAS 預先登記為準（11-17 11:50 UTC），只測一次。
+"""[IDEAS #11030] 假設 R31：利率差嘅變化預測匯率（息差擴闊嘅貨幣下個月升）。規格同門檻以 IDEAS 預先登記為準（11-17 11:44 UTC），只測一次。
 用法：python3 research/strategy_search/ratechg_11030.py → RATECHG_11030.md"""
 import datetime as dt
 import os
