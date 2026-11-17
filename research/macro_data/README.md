@@ -14,3 +14,4 @@
 - GLD 每日持金（#11050）：SPDR 官方歷史檔（api.spdrgoldshares.com）條款禁止轉載，**唔入 repo**；用 `GLD_XLSX=<本機路徑>` 指向自己下載嘅檔。
 - `fred_DEXCHUS.csv`、`fred_DEXHKUS.csv`：FRED 人民幣、港元兌美元，11-17 下載（#11051 計 A／H 溢價）。
 - `fred_BAA10Y.csv`：穆迪 Baa 企業債孳息減 10 年國債（每日，1986 起），11-17 下載（#11054）。
+- `eastmoney_cn_pmi.csv`：東方財富中國官方製造業／非製造業 PMI（月度，2008-01 起），11-17 下載（#11055）。
