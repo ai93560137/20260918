@@ -1,5 +1,5 @@
 """[IDEAS #11032] 假設 R33：港股派息增減公佈之後嘅股價漂移（加息股之後 20 日跑贏、減息股跑輸）。
-規格同門檻以 IDEAS 預先登記為準（11-17 12:20 UTC），只測一次。
+規格同門檻以 IDEAS 預先登記為準（11-17 11:51 UTC），只測一次。
 用法：DIV_DIR=<快取> python3 research/strategy_search/hkdivchg_11032.py → HKDIVCHG_11032.md
 富途派息公告 CSV 由 GCS 讀（只讀），唔入 repo。"""
 import datetime as dt
