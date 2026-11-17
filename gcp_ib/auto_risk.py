@@ -138,6 +138,13 @@ def add_to_loser(rows, state_f):
             qty[code] = qty.get(code, 0) + r["qty"]
             if r.get("futu_pl") is not None:
                 pl[code] = pl.get(code, 0) + r["futu_pl"]
+    lf = risk_report.longfei_real_qty()                   # [R381] 龍飛陣真倉唔係人手，唔計入守則①
+    for code in list(qty):
+        own = risk_report.split_longfei(code, qty[code], lf)
+        if own:
+            qty[code] -= own
+            if not qty[code]:
+                del qty[code]
     try:
         st = json.loads(state_f.read_text(encoding="utf-8"))
     except Exception:
@@ -170,7 +177,7 @@ def telegram(text):
         return False
 
 
-SCRIPT_VERSION = "R377"   # [R377] 戶口冇倉（持倉查詢成功但 0 行）照推，唔再報「讀富途失敗」；[R374] 加 06:40 匯出時段（美期收市後、港股開市前，複式記帳分界用）；[R373] 推富途盈虧口徑同戶口 realized／unrealized；[R372] futu_positions_quote 唔計已到期合約；[R262] R260 買賣差／R261 白話之後 bump，GCS script_version 睇得出部機跑緊邊版
+SCRIPT_VERSION = "R381"   # [R381] 龍飛陣真倉（~/zhuge/ai_trader_real_*/state.json）唔再標「人手」、唔計人手守則①；[R377] 戶口冇倉（持倉查詢成功但 0 行）照推，唔再報「讀富途失敗」；[R374] 加 06:40 匯出時段（美期收市後、港股開市前，複式記帳分界用）；[R373] 推富途盈虧口徑同戶口 realized／unrealized；[R372] futu_positions_quote 唔計已到期合約；[R262] R260 買賣差／R261 白話之後 bump，GCS script_version 睇得出部機跑緊邊版
 # 香港時間匯出時段：03:05 夜盤成交（恒指夜市 03:00 收）、05:30 基金報告（美期權 04:00–05:00 收之後）、
 # 06:40 美期收市後、港股開市前再推一次（CME 冬令 06:00 收；複式記帳開市前分界之後要有齊成交同資金明細）、16:35 日盤成交（16:30 收）
 PNL_SLOTS = ((3, 5), (5, 30), (6, 40), (16, 35))
