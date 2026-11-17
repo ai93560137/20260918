@@ -12,6 +12,7 @@ import os
 import sys
 
 import numpy as np
+import pandas as pd
 
 ARGV = list(sys.argv)            # rev15_session 匯入時會改 sys.argv，先保存
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -64,6 +65,32 @@ def _h4(kind, xi):
     return fn
 
 
+def r11084(d, n=3, cost=0.5):
+    """[IDEAS #1739] 黃金 3 日通道反手、永遠在場（研究助手 #11084；規則同 snakegold_11084.sim）。→ [(入場 ts, 方向, R, 出場 ts)]；最後一張未平用最新收市價計、出場 ts＝最後一根。"""
+    t, o, h, l, c = (np.asarray(d[k]) for k in ("t", "o", "h", "l", "c"))
+    day = t // 86400; u, idx = np.unique(day, return_index=True); ends = np.r_[idx[1:], len(t)]
+    D = pd.DataFrame({"d": u, "h": [h[a:b].max() for a, b in zip(idx, ends)], "l": [l[a:b].min() for a, b in zip(idx, ends)], "c": [c[b - 1] for b in ends], "n": ends - idx})
+    D = D[D.n >= 300].reset_index(drop=True); pc = D.c.shift(1)
+    D["atr"] = pd.concat([D.h - D.l, (D.h - pc).abs(), (D.l - pc).abs()], axis=1).max(axis=1).rolling(14).mean().shift(1)
+    D["hi"] = D.h.rolling(n).max().shift(1); D["lo"] = D.l.rolling(n).min().shift(1)
+    info = {int(r.d): (r.hi, r.lo, r.atr) for r in D.itertuples() if np.isfinite(r.hi) and np.isfinite(r.atr)}
+    pos, entry, eatr, etime, out = 0, 0.0, 0.0, 0, []
+    for i in range(len(t)):
+        x = info.get(int(day[i]))
+        if x is None:
+            continue
+        hi, lo, atr = x; up = h[i] >= hi and pos != 1; dn = l[i] <= lo and pos != -1
+        if up == dn:
+            continue
+        new = 1 if up else -1; px = max(o[i], hi) if up else min(o[i], lo)
+        if pos:
+            out.append((etime, pos, (px - entry) * pos / eatr - cost / eatr, int(t[i])))
+        pos, entry, eatr, etime = new, px, atr, int(t[i])
+    if pos:
+        out.append((etime, pos, (c[-1] - entry) * pos / eatr - cost / eatr, int(t[-1])))
+    return out
+
+
 def _fr(idea):
     rule = next(r for r in FR.RULES if r[0] == idea)
     return lambda d: FR.simulate(_M3.d1ctx(d), rule)
@@ -97,6 +124,7 @@ STRATS = [("rev15", "933 rev15 E6S4（實倉同時有影子）（⚠ 同根止�
           ("mom1165", "D1 急動順勢＋SMA50 同向（✅ 嚴格 M1 版合格；11-10 起 …69 937 真倉）", "#1165", MS3.r1165, 10 * 86400),
           ("mom1174", "D1 寬幅日順勢（✅ 嚴格 M1 版合格；11-10 起 …69 938 真倉）", "#1174", MS4.r1174, 5 * 86400),
           ("mom1178", "D1 Keltner 突破順勢（✅ 嚴格 M1 版合格；11-10 起 …69 939 真倉）", "#1178", MS5.r1178, 20 * 86400),
+          ("snake11084", "黃金 3 日通道反手、永遠在場（#11084：使用者 11-17 豁免 t ≥ 2.5 同減弱兩關「當過」；t 2.47、2018–22 連蝕；同真倉 7 條月度相關 +0.38；成本敏感度未做）", "#11084／#1739", lambda d: [x for x in r11084(d) if x[0] >= 1794873600], 0),   # 前向由 2026-11-17 00:00 UTC 起（#1739 登記日；之前開嘅唔計）
           ("h4sar1232", "H4 拋物線 SAR＋D1 SMA100（B2 合格：剔最好 3 張三段都正；t 1.30）", "#1232", SB2.RULES[4][2], 10 * 86400),
           ("h1brk1234", "H1 100 根突破＋D1 SMA50（B2 合格：剔最好 3 張三段都正；t 1.05）", "#1234", SB2.RULES[6][2], 5 * 86400),
           ("macross1263", "均線交叉合成 10／50、20／100、50／200（#1267 方向一致合格；每筆＝一個子倉，R 已 ÷3）", "#1263", O2.r1263, 250 * 86400),
