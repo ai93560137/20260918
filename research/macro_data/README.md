@@ -18,3 +18,4 @@
 - `fred_USEPUINDXM.csv`：美國經濟政策不確定性指數（月度，1985 起），11-17 下載（#11057）。
 - GPR 地緣政治風險指數（#11059）：www.matteoiacoviello.com 下載（.xls，用 LibreOffice 轉 CSV）；條款未明，**唔入 repo**；用 `GPR_CSV=<本機路徑>`。
 - `wikipedia_pageviews_daily.csv`：英文維基「Bitcoin」「Ethereum」頁每日真人瀏覽量（wikimedia.org pageviews API，CC0），2015-07 起，11-17 下載（#11060）。
+- 瑞士央行活期存款（#11063）：data.snb.ch cube `snbgwdchfsgw`；條款頁要 JS 睇唔到，**唔入 repo**；用 `SNB_CSV=<本機路徑>`。
