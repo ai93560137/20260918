@@ -147,6 +147,7 @@
 #   * 2026-10-13 — [R172] 每日成交紀錄：action=futu_pnl 收到成交後，另計當日逐筆成交、按合約彙總、FIFO 平倉（點數、幣值），
 #     存 futu/deals/<香港日期>.json（今日＋前一日，夜盤跨日）。總指揮 16:45／03:15 讀嚟入收市摘要同通報雲垂。本機 auto_risk 加 03:05／16:35 匯出時段。
 #   * 2026-11-15 — [R374] 🗂️ action=futu_research_upload：富途數據 VM 用 webhook 權杖上載研究數據到 GCS futu/research/（只准文字檔、可分段；唔改 IAM）。
+#   * 2026-11-17 — [R386] ✍️ action=breadth_push：TradingView Pine Script 警報推 MMTW／S5TW／SPX／RSP（要權杖），按日存 GCS ops/longfei/analyst/breadth/mmtw/history.json＋latest.json（分析專欄寬度週報用）。
 #   * 2026-11-17 — [R385] 人手守則刪「4 小時至 1 日最好」（樣本外冇重現，#11086）；FUTU_TEAM_RULES_SINCE＋futu_team_on 按日分簿（使用者「加生效日」）。
 #   * 2026-11-17 — [R384] 📜 守真心法：山崎→山路崎嶇、手民之誤→手誤；前言、鐵律篇、第 1–5 節同後記逐條補典故／出處。
 #   * 2026-11-17 — [R383] 📜 守真心法錯別字：後掖→後學、安車→安居平五路、彎徑→彎路、有緻→有致、蘿底→籮底、穩打穩紮→穩紮穩打、信命→使命、浮沉→沉浮、風高→風吹草低等。
@@ -10110,6 +10111,56 @@ def _response_info(response):
     return code, (body or {}).get("status") if isinstance(body, dict) else None
 
 
+# =============================================================================
+# [R386] ✍️ 分析專欄：TradingView Pine Script 警報推上嚟嘅市場寬度（MMTW／S5TW），只存 GCS。
+# 使用者 11-17：「Claude in Chrome 寫 pine script alert send 你需要嘅資料俾你，Upload 去 GCS」。
+# =============================================================================
+BREADTH_DIR = ANALYST_PREFIX + "breadth/mmtw"
+BREADTH_FIELDS = ("mmtw", "s5tw", "spx", "rsp")
+BREADTH_HISTORY_MAX = 3000
+
+
+def _breadth_num(value):
+    try:
+        x = float(value)
+    except (TypeError, ValueError):
+        return None
+    return x if math.isfinite(x) else None
+
+
+def handle_breadth_push(payload):
+    """權杖已在 _dispatch_post 驗過。date 取 payload 'date' 或 'time' 頭 10 字（YYYY-MM-DD）；
+    mmtw 必須係 0-100 數字，其餘欄可缺。按日去重（同日以最新覆蓋），存 history.json 同 latest.json。"""
+    day = str(payload.get("date") or payload.get("time") or "")[:10]
+    if not ARCHIVE_DATE_RE.match(day):
+        return jsonify({"status": "error", "message": "breadth_push: bad date"}), 422
+    row = {"date": day}
+    for k in BREADTH_FIELDS:
+        v = _breadth_num(payload.get(k))
+        if v is not None:
+            row[k] = round(v, 4)
+    if not (0 <= row.get("mmtw", -1) <= 100):
+        return jsonify({"status": "error", "message": "breadth_push: mmtw 0-100 required"}), 422
+    if "s5tw" in row and not 0 <= row["s5tw"] <= 100:
+        row.pop("s5tw")
+    row["received_utc"] = fmt_utc()
+    row["source"] = _futu_text(payload.get("source") or "tradingview_alert", 40)
+
+    def mutate(existing):
+        kept = [r for r in (existing if isinstance(existing, list) else [])
+                if isinstance(r, dict) and r.get("date") != day]
+        rows = sorted(kept + [row], key=lambda r: str(r.get("date")))[-BREADTH_HISTORY_MAX:]
+        return rows, len(rows)
+    try:
+        n = gcs_update(f"{BREADTH_DIR}/history.json", mutate, default_factory=list)
+        gcs_write_text(f"{BREADTH_DIR}/latest.json", json.dumps(row, ensure_ascii=False))
+    except StorageError as exc:
+        log_event(f"⚠️ [寬度寫入失敗] {exc}", severity="ERROR", component="breadth")
+        return jsonify({"status": "error", "message": "storage write failed"}), 503
+    log_event(f"📊 [市場寬度] {day} MMTW={row['mmtw']} S5TW={row.get('s5tw')}", component="breadth")
+    return jsonify({"status": "stored", "date": day, "rows": n}), 200
+
+
 def _dispatch_post(payload):
     action = payload.get("action")
     token = payload.get("token")
@@ -10141,6 +10192,8 @@ def _dispatch_post(payload):
         return handle_longfei_push(payload)
     if action == "longfei_bars":                     # [R218] 龍飛陣 1 分鐘 K 線收市存檔（只存）
         return handle_longfei_bars(payload)
+    if action == "breadth_push":                     # [R386] ✍️ 分析專欄 TradingView 寬度警報（MMTW，只存）
+        return handle_breadth_push(payload)
     return jsonify({"status": "ignored", "message": "No handler for this payload"}), 200
 
 

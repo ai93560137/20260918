@@ -1,0 +1,20 @@
+//@version=6
+// ✍️ 分析專欄：每日收市推 MMTW／S5TW／SPX／RSP 去 GCS（webhook action=breadth_push，main.py [R386]）
+// 用法：加落 SP:SPX 日線圖 → 建立警報：條件揀本指標「每日寬度推送」、Once Per Bar Close、勾 Webhook URL。
+// 警報訊息入面 <填權杖> 由使用者自己換成 webhook 權杖；權杖唔好寫入呢個程式。
+indicator("分析專欄 MMTW 寬度推送", overlay = false)
+
+mmtw = request.security("INDEX:MMTW", "D", close)
+s5tw = request.security("INDEX:S5TW", "D", close)
+rsp  = request.security("AMEX:RSP", "D", close)
+
+plot(mmtw, "MMTW", color.new(color.blue, 0), 2)
+plot(s5tw, "S5TW", color.new(color.orange, 0), 1)
+plot(rsp,  "RSP",  color.new(color.purple, 0), display = display.data_window)
+hline(85, "Euphoria", color.green, hline.style_dashed)
+hline(75, "Greed", color.green, hline.style_dashed)
+hline(25, "Fear", color.red, hline.style_dashed)
+hline(15, "Capitulation", color.red, hline.style_dashed)
+
+alertcondition(true, "每日寬度推送",
+     '{"action":"breadth_push","token":"<填權杖>","time":"{{time}}","mmtw":{{plot("MMTW")}},"s5tw":{{plot("S5TW")}},"spx":{{close}},"rsp":{{plot("RSP")}},"source":"tradingview_alert"}')
