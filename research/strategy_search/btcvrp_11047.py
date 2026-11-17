@@ -18,6 +18,7 @@ import direction_1445 as DR  # noqa: E402
 import hkctrl_1661 as HC     # noqa: E402
 
 OUT = os.path.join(HERE, "BTCVRP_11047.md")
+LOCAL = os.environ.get("LOCAL_DATA_DIR", "/tmp/local_data")   # 11-17：條款未核實／有版權嘅數據只放本機、唔入 repo
 MD = os.path.join(HERE, "..", "macro_data")
 COST, SPLIT, END = 0.0012, "2024-07-01", "2026-10-26"
 
@@ -32,11 +33,11 @@ def fetch(ccy):
             break
         end = r["continuation"]
     d = pd.DataFrame(rows, columns=["ms", "o", "h", "l", "c"]).drop_duplicates("ms").sort_values("ms"); d["date"] = pd.to_datetime(d.ms, unit="ms").dt.normalize()
-    fn = os.path.join(MD, f"deribit_dvol_{ccy}.csv"); d[["date", "c"]].rename(columns={"c": "dvol"}).to_csv(fn, index=False); print(ccy, len(d), d.date.iloc[0].date(), d.date.iloc[-1].date(), "→", fn)
+    fn = os.path.join(LOCAL, f"deribit_dvol_{ccy}.csv"); d[["date", "c"]].rename(columns={"c": "dvol"}).to_csv(fn, index=False); print(ccy, len(d), d.date.iloc[0].date(), d.date.iloc[-1].date(), "→", fn)
 
 
 def weekly(ccy, tk):
-    v = pd.read_csv(os.path.join(MD, f"deribit_dvol_{ccy}.csv"), parse_dates=["date"]).set_index("date").dvol
+    v = pd.read_csv(os.path.join(LOCAL, f"deribit_dvol_{ccy}.csv"), parse_dates=["date"]).set_index("date").dvol
     t, c = DR.load(tk); px = pd.Series(np.asarray(c, float), index=pd.to_datetime(np.asarray(t, "int64"), unit="s").normalize()); px = px[~px.index.duplicated()].sort_index()
     rv = px.pct_change().rolling(30).std() * np.sqrt(365) * 100; vrp = (v - rv.reindex(v.index)).dropna(); rows = []
     for m in pd.date_range("2021-01-04", END, freq="W-MON"):

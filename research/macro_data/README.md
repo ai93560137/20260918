@@ -7,8 +7,16 @@
 - `hkma_interbank_daily.csv`：金管局公開 API 每日銀行同業流動性（隔夜同 1 個月 HIBOR、總結餘、兌換保證），2002-01 起，11-17 下載（#11037；總指揮批准主機）。
 - `eastmoney_margin_daily.csv`：東方財富 A 股融資融券每日合計（融資餘額、融資淨買入），2010-03 起，11-17 下載（#11036）。
 - `eastmoney_cn_money_supply.csv`：東方財富中國 M1、M2 按年增速（月度，2008-01 起），11-17 下載（#11046）。
-- `deribit_funding_{BTC,ETH}-PERPETUAL.csv`：Deribit 公開 API 永續合約每小時資金費率（interest_1h）加總成每日，2019-04-30 起，11-17 下載（#11015；總指揮批主機）。
+- Deribit 永續資金費率（#11015）同 DVOL（#11047）：www.deribit.com 公開 API；條款未核實，**唔入 repo**（11-17 一度 commit 咗，已移除）；腳本 `--fetch` 寫去 `LOCAL_DATA_DIR`。
 - `hkma_interbank_daily.csv` 見上；`eastmoney_*` 係東方財富數據中心公開報表。
-- `deribit_dvol_{BTC,ETH}.csv`：Deribit DVOL 隱含波幅指數每日收市，2021-03-24 起，11-17 下載（#11047）。
 - `ust_dts_withheld_daily.csv`：美國財政部每日報表預扣入息及社保稅（百萬美元），2005-10 起（2023-02-13 前 federal_tax_deposits 表、之後 deposits 表），11-17 下載（#11048）。
 - GLD 每日持金（#11050）：SPDR 官方歷史檔（api.spdrgoldshares.com）條款禁止轉載，**唔入 repo**；用 `GLD_XLSX=<本機路徑>` 指向自己下載嘅檔。
+- `fred_DEXCHUS.csv`、`fred_DEXHKUS.csv`：FRED 人民幣、港元兌美元，11-17 下載（#11051 計 A／H 溢價）。
+- FRED BAA10Y（#11054）：FRED 註明 Moody's 版權，**唔入 repo**（11-17 一度 commit 咗，已移除）；放 `LOCAL_DATA_DIR`。
+- `eastmoney_cn_pmi.csv`：東方財富中國官方製造業／非製造業 PMI（月度，2008-01 起），11-17 下載（#11055）。
+- `fred_USEPUINDXM.csv`：美國經濟政策不確定性指數（月度，1985 起），11-17 下載（#11057）。
+- GPR 地緣政治風險指數（#11059）：www.matteoiacoviello.com 下載（.xls，用 LibreOffice 轉 CSV）；條款未明，**唔入 repo**；用 `GPR_CSV=<本機路徑>`。
+- `wikipedia_pageviews_daily.csv`：英文維基「Bitcoin」「Ethereum」頁每日真人瀏覽量（wikimedia.org pageviews API，CC0），2015-07 起，11-17 下載（#11060）。
+- 瑞士央行活期存款（#11063）：data.snb.ch cube `snbgwdchfsgw`；條款頁要 JS 睇唔到，**唔入 repo**；用 `SNB_CSV=<本機路徑>`。
+- Upbit KRW-BTC／KRW-ETH 每日收市（#11065）：api.upbit.com 公開 candles；條款未核實，**唔入 repo**（11-17 一度 commit 咗，已移除）；用 `UPBIT_CSV=<本機路徑>`、`--fetch` 會寫去嗰度。`fred_DEXKOUS.csv`：美元兌韓元。
+- AAII 散戶情緒調查（#11066）：www.aaii.com/files/surveys/sentiment.xls；版權屬 AAII，**唔入 repo**；用 `AAII_CSV=<本機 CSV>`（LibreOffice 轉檔）。

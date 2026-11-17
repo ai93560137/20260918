@@ -21,6 +21,7 @@ import direction_1445 as DR  # noqa: E402  Yahoo 日線
 import hkctrl_1661 as HC     # noqa: E402  Newey-West
 
 OUT = os.path.join(HERE, "BTCFUND_11015.md")
+LOCAL = os.environ.get("LOCAL_DATA_DIR", "/tmp/local_data")   # 11-17：條款未核實／有版權嘅數據只放本機、唔入 repo
 MD = os.path.join(HERE, "..", "macro_data")
 COST = 0.0012
 SPLIT = "2023-10-01"
@@ -53,11 +54,11 @@ def fetch_deribit(inst):
         rows += [(d["timestamp"], d["interest_1h"]) for d in data]; t0 = t1; time.sleep(0.5)
     df = pd.DataFrame(rows, columns=["ms", "rate"]).drop_duplicates("ms"); df["date"] = pd.to_datetime(df.ms, unit="ms").dt.normalize()
     out = df.groupby("date").rate.sum().reset_index(); out.columns = ["timestamp", "rate"]
-    fn = os.path.join(MD, f"deribit_funding_{inst}.csv"); out.to_csv(fn, index=False); print(inst, len(df), "小時 →", len(out), "日", out.timestamp.iloc[0].date(), out.timestamp.iloc[-1].date(), "→", fn)
+    fn = os.path.join(LOCAL, f"deribit_funding_{inst}.csv"); out.to_csv(fn, index=False); print(inst, len(df), "小時 →", len(out), "日", out.timestamp.iloc[0].date(), out.timestamp.iloc[-1].date(), "→", fn)
 
 
 def weekly(sym_f, tk):
-    f = pd.read_csv(os.path.join(MD, f"deribit_funding_{sym_f}.csv"), parse_dates=["timestamp"]).set_index("timestamp").rate
+    f = pd.read_csv(os.path.join(LOCAL, f"deribit_funding_{sym_f}.csv"), parse_dates=["timestamp"]).set_index("timestamp").rate
     f.index = f.index.tz_convert(None) if f.index.tz is not None else f.index
     fd = f.resample("D").sum(min_count=1).fillna(0)
     f7 = fd.rolling(7).sum()                                  # 每日滾動 7 日總和
