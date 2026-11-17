@@ -24,3 +24,4 @@
 - 比特幣算力（#11071）：api.blockchain.info charts/hash-rate；條款唔清楚，**唔入 repo**；放 `LOCAL_DATA_DIR/hashrate.json`。
 - 國際足球賽果（#11073）：raw.githubusercontent.com/martj42/international_results/master/results.csv（只下載呢一個檔，當數據讀；CC0）；**唔入 repo**，用 `SOCCER_CSV=<本機路徑>`。
 - GDPNow 歷史（#11074）：www.atlantafed.org GDPTrackingModelDataAndForecasts.xlsx；條款唔清楚，**唔入 repo**；用 `GDPNOW_XLSX=<本機>`。
+- `hkma_deposits_by_currency.csv`：金管局月度統計公報客戶存款按貨幣（港元、美元、其他外幣），1997-04 起，11-17 下載（#11075）。
