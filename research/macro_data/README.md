@@ -27,3 +27,4 @@
 - `hkma_deposits_by_currency.csv`：金管局月度統計公報客戶存款按貨幣（港元、美元、其他外幣），1997-04 起，11-17 下載（#11075）。
 - `eastmoney_cn_new_loans.csv`：東方財富轉載人民銀行每月新增人民幣貸款（億元），2008 起，11-17 下載（#11076）。
 - `fred_ICSA.csv`：首次申領失業救濟（每週，季調，1967 起），11-17 下載（#11078）。
+- `wikipedia_pageviews_alt.csv`：英文維基 Dogecoin、Litecoin、Monero、Cardano、XRP Ledger 頁每日真人瀏覽量（CC0），11-17 下載（#11061）。
