@@ -1,25 +1,18 @@
-# 數據品質比對報告（2026-11-16 UTC）
+# 數據品質比對報告（2026-11-17 UTC）
 
 每類數據各一個閘門。**只取 PASS 的類別**；🟡 僅同源 = 日期與抄錄沒錯、數值未經獨立來源驗證；FAIL 先看下面「未解釋的差異」。規則見 `data/external/README.md` 第六節與 `data/external/SOP.md`。
 
 | 類別 | 閘門 | ✅ 一致 | 其中獨立來源 | ℹ️ 記錄 | ⏭️ 略過 | ⚠️ 已知 | ❌ 未解釋 |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `futu_vs_web` | ❌ FAIL | 12097 | 12097 | 3449 | 146 | 0 | 1933 |
-| `ibkr_vs_web` | ❌ FAIL | 91 | 91 | 0 | 9 | 0 | 14 |
-| `web_vs_web` | ❌ FAIL | 1 | 1 | 0 | 0 | 0 | 149 |
-| `canary_inputs` | ❌ FAIL | 370 | 132 | 0 | 1 | 0 | 2 |
-| `internal` | ✅ PASS | 339 | 339 | 169 | 0 | 0 | 0 |
+| `futu_vs_web` | ❌ FAIL | 12299 | 12299 | 3508 | 149 | 0 | 1996 |
+| `ibkr_vs_web` | ❌ FAIL | 93 | 93 | 0 | 9 | 0 | 12 |
+| `web_vs_web` | ❌ FAIL | 2 | 2 | 0 | 0 | 0 | 148 |
+| `canary_inputs` | ✅ PASS | 372 | 136 | 0 | 2 | 0 | 0 |
+| `internal` | ✅ PASS | 348 | 348 | 174 | 0 | 0 | 0 |
 
 ## 未解釋的差異（按原因歸類，每類最多列 8 筆，全部見 results_latest.csv）
 
-### canary_inputs｜hsi_daily.csv（同源 Yahoo：只驗抄錄與日期）｜數值不同：2 筆
-
-| 代號 | 日期 | 欄位 | 甲 | 乙 | 差 % | 說明 |
-|---|---|---|---|---|---:|---|
-| _HSI | 2026-11-13 | low | canary 23595.359375 | web_yahoo 23822.1309 | -0.9519 | 第三來源：canary_hsi 23595.359375、futu 23595.36 |
-| _HSI | 2026-11-13 | close | canary 23637.599609375 | web_yahoo 23892.0 | -1.0648 | 第三來源：canary_hsi 23637.599609375、futu 23637.6 |
-
-### futu_vs_web｜5分K合成日線｜數值不同：7 筆
+### futu_vs_web｜5分K合成日線｜數值不同：8 筆
 
 | 代號 | 日期 | 欄位 | 甲 | 乙 | 差 % | 說明 |
 |---|---|---|---|---|---:|---|
@@ -29,9 +22,10 @@
 | US.QQQ | 2026-10-15 | low | futu_5m 715.435 | web_yahoo 715.44 | -0.0007 |  |
 | US.QQQ | 2026-10-20 | high | futu_5m 722.7465 | web_yahoo 722.75 | -0.0005 |  |
 | US.QQQ | 2026-11-11 | low | futu_5m 683.5617 | web_yahoo 683.56 | 0.0002 |  |
-| US.QQQ | 2026-11-13 | low | futu_5m 671.71 | web_yahoo 671.68 | 0.0045 |  |
+| US.QQQ | 2026-11-13 | low | futu_5m 671.681 | web_yahoo 671.68 | 0.0001 |  |
+| US.QQQ | 2026-11-16 | high | futu_5m 672.14 | web_yahoo 672.15 | -0.0015 |  |
 
-### futu_vs_web｜日線抽樣｜數值不同：1506 筆
+### futu_vs_web｜日線抽樣｜數值不同：1534 筆
 
 | 代號 | 日期 | 欄位 | 甲 | 乙 | 差 % | 說明 |
 |---|---|---|---|---|---:|---|
@@ -44,18 +38,18 @@
 | HK.01288 | 2026-10-06 | open | futu_kday 6.36505 | web_yahoo 6.515 | -2.3016 |  |
 | HK.01288 | 2026-10-06 | high | futu_kday 6.40005 | web_yahoo 6.55 | -2.2893 |  |
 
-### futu_vs_web｜日線抽樣｜日期缺漏：413 筆
+### futu_vs_web｜日線抽樣｜日期缺漏：447 筆
 
 | 代號 | 日期 | 欄位 | 甲 | 乙 | 差 % | 說明 |
 |---|---|---|---|---|---:|---|
-| HK.00005 | 2026-10-06 | date | futu_kday  | web_yahoo  |  | 日期缺漏：只有 web_yahoo 有這一天 |
-| HK.00005 | 2026-10-07 | date | futu_kday  | web_yahoo  |  | 日期缺漏：只有 web_yahoo 有這一天 |
-| HK.00005 | 2026-10-08 | date | futu_kday  | web_yahoo  |  | 日期缺漏：只有 web_yahoo 有這一天 |
-| HK.00005 | 2026-10-09 | date | futu_kday  | web_yahoo  |  | 日期缺漏：只有 web_yahoo 有這一天 |
-| HK.00012 | 2026-10-12 | date | futu_kday  | web_yahoo  |  | 日期缺漏：只有 web_yahoo 有這一天 |
-| HK.00012 | 2026-10-13 | date | futu_kday  | web_yahoo  |  | 日期缺漏：只有 web_yahoo 有這一天 |
-| HK.00012 | 2026-10-14 | date | futu_kday  | web_yahoo  |  | 日期缺漏：只有 web_yahoo 有這一天 |
-| HK.00012 | 2026-10-15 | date | futu_kday  | web_yahoo  |  | 日期缺漏：只有 web_yahoo 有這一天 |
+| HK.00001 | 2026-10-13 | date | futu_kday  | web_yahoo  |  | 日期缺漏：只有 web_yahoo 有這一天 |
+| HK.00001 | 2026-10-14 | date | futu_kday  | web_yahoo  |  | 日期缺漏：只有 web_yahoo 有這一天 |
+| HK.00001 | 2026-10-15 | date | futu_kday  | web_yahoo  |  | 日期缺漏：只有 web_yahoo 有這一天 |
+| HK.00001 | 2026-10-16 | date | futu_kday  | web_yahoo  |  | 日期缺漏：只有 web_yahoo 有這一天 |
+| HK.00001 | 2026-10-20 | date | futu_kday  | web_yahoo  |  | 日期缺漏：只有 web_yahoo 有這一天 |
+| HK.00001 | 2026-10-21 | date | futu_kday  | web_yahoo  |  | 日期缺漏：只有 web_yahoo 有這一天 |
+| HK.00001 | 2026-10-22 | date | futu_kday  | web_yahoo  |  | 日期缺漏：只有 web_yahoo 有這一天 |
+| HK.00001 | 2026-10-23 | date | futu_kday  | web_yahoo  |  | 日期缺漏：只有 web_yahoo 有這一天 |
 
 ### futu_vs_web｜日線抽樣｜日期錯位：7 筆
 
@@ -69,7 +63,7 @@
 | US.OGN | 2026-11-04 | high | futu_kday 13.85998557 | web_yahoo 13.88 | -0.1442 | 日期錯位：futu_kday 的值等於 web_yahoo 的後一交易日 2026-11-05 |
 | US.OGN | 2026-11-06 | close | futu_kday 13.84999999 | web_yahoo 13.87 | -0.1442 | 日期錯位：futu_kday 的值等於 web_yahoo 的後一交易日 2026-11-09 |
 
-### ibkr_vs_web｜股票收市｜數值不同：14 筆
+### ibkr_vs_web｜股票收市｜數值不同：12 筆
 
 | 代號 | 日期 | 欄位 | 甲 | 乙 | 差 % | 說明 |
 |---|---|---|---|---|---:|---|
@@ -82,31 +76,31 @@
 | 2269.HK | 2026-09-24 | open | ibkr 52.4 | web_yahoo 52.5 | -0.1905 |  |
 | 2359.HK | 2026-09-24 | open | ibkr 207.0 | web_yahoo 206.8 | 0.0967 |  |
 
-### web_vs_web｜Nasdaq↔Yahoo｜數值不同：97 筆
+### web_vs_web｜Nasdaq↔Yahoo｜數值不同：88 筆
 
 | 代號 | 日期 | 欄位 | 甲 | 乙 | 差 % | 說明 |
 |---|---|---|---|---|---:|---|
-| ALAB | 2026-11-06 | close | web_nasdaq 178.42 | web_yahoo 190.71 | -6.4443 | 快照 quotes_2026-11-06.json |
-| ASML | 2026-11-06 | close | web_nasdaq 1357.97 | web_yahoo 1424.75 | -4.6871 | 快照 quotes_2026-11-06.json |
-| AVGO | 2026-11-06 | close | web_nasdaq 292.43 | web_yahoo 293.69 | -0.429 | 快照 quotes_2026-11-06.json |
+| ABT | 2026-11-06 | close | web_nasdaq 113.74 | web_yahoo 109.93 | 3.4658 | 快照 quotes_2026-11-06.json |
+| AME | 2026-11-06 | close | web_nasdaq 222.555 | web_yahoo 228.67 | -2.6742 | 快照 quotes_2026-11-06.json；第三來源：futu 228.67 |
+| AMGN | 2026-11-06 | close | web_nasdaq 460.66 | web_yahoo 460.42 | 0.0521 | 快照 quotes_2026-11-06.json |
+| AXP | 2026-11-06 | close | web_nasdaq 325.31 | web_yahoo 320.99 | 1.3458 | 快照 quotes_2026-11-06.json |
 | BMRN | 2026-11-06 | close | web_nasdaq 56.26 | web_yahoo 56.03 | 0.4105 | 快照 quotes_2026-11-06.json |
-| CARR | 2026-11-06 | close | web_nasdaq 53.185 | web_yahoo 52.38 | 1.5368 | 快照 quotes_2026-11-06.json |
-| DHI | 2026-11-06 | close | web_nasdaq 157.525 | web_yahoo 152.28 | 3.4443 | 快照 quotes_2026-11-06.json |
-| DLR | 2026-11-06 | close | web_nasdaq 175.13 | web_yahoo 174.2 | 0.5339 | 快照 quotes_2026-11-06.json |
-| EBAY | 2026-11-06 | close | web_nasdaq 123.59 | web_yahoo 121.96 | 1.3365 | 快照 quotes_2026-11-06.json |
+| CDW | 2026-11-06 | close | web_nasdaq 158.6 | web_yahoo 157.0 | 1.0191 | 快照 quotes_2026-11-06.json |
+| CHTR | 2026-11-06 | close | web_nasdaq 125.695 | web_yahoo 118.07 | 6.458 | 快照 quotes_2026-11-06.json |
+| COF | 2026-11-06 | close | web_nasdaq 204.545 | web_yahoo 201.87 | 1.3251 | 快照 quotes_2026-11-06.json；第三來源：futu 201.87 |
 
-### web_vs_web｜Nasdaq↔Yahoo｜日期錯位：52 筆
+### web_vs_web｜Nasdaq↔Yahoo｜日期錯位：60 筆
 
 | 代號 | 日期 | 欄位 | 甲 | 乙 | 差 % | 說明 |
 |---|---|---|---|---|---:|---|
-| WFC | 2026-11-06 | close | web_nasdaq 84.8 | web_yahoo 83.94 | 1.0245 | 快照 quotes_2026-11-06.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-05 |
+| DVN | 2026-11-06 | close | web_nasdaq 42.88 | web_yahoo 42.21 | 1.5873 | 快照 quotes_2026-11-06.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-05 |
+| ALAB | 2026-11-10 | close | web_nasdaq 216.87 | web_yahoo 216.18 | 0.3192 | 快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09 |
+| AMAT | 2026-11-10 | close | web_nasdaq 370.55 | web_yahoo 372.53 | -0.5315 | 快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09 |
+| BATRA | 2026-11-10 | close | web_nasdaq 57.5 | web_yahoo 57.425 | 0.1306 | 快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09 |
 | BIDU | 2026-11-10 | close | web_nasdaq 81.03 | web_yahoo 79.71 | 1.656 | 快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09 |
-| CDNS | 2026-11-10 | close | web_nasdaq 336.53 | web_yahoo 331.64 | 1.4745 | 快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09；第三來源：futu 331.64 |
-| FER | 2026-11-10 | close | web_nasdaq 61.39 | web_yahoo 60.99 | 0.6558 | 快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09 |
-| HONA | 2026-11-10 | close | web_nasdaq 164.77 | web_yahoo 166.47 | -1.0212 | 快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09 |
-| MSFT | 2026-11-10 | close | web_nasdaq 545.18 | web_yahoo 533.16 | 2.2545 | 快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09 |
-| PNW | 2026-11-10 | close | web_nasdaq 105.26 | web_yahoo 105.96 | -0.6606 | 快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09 |
-| TCOM | 2026-11-10 | close | web_nasdaq 44.04 | web_yahoo 44.08 | -0.0907 | 快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09 |
+| COIN | 2026-11-10 | close | web_nasdaq 136.1 | web_yahoo 132.13 | 3.0046 | 快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09；第三來源：futu 132.13 |
+| DLR | 2026-11-10 | close | web_nasdaq 180.1 | web_yahoo 180.88 | -0.4312 | 快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09 |
+| DXCM | 2026-11-10 | close | web_nasdaq 81.07 | web_yahoo 79.92 | 1.4389 | 快照 quotes_2026-11-10.json；日期錯位：web_nasdaq 的值等於 web_yahoo 的前一交易日 2026-11-09 |
 
 查明原因後，把 `代號,日期,欄位,原因,登記人` 加進 `known_issues.csv`（代號或日期可填 `*`），下次就會列為 ⚠️ 已知。查不出原因的不要登記，數據先不要用。
 
@@ -137,7 +131,6 @@
 
 ## 封存內部檢查
 
-- `US.QQQ` 2026-10-19：期權清洗規則（手冊 §10），bid>0 2760/2780；價差≤20%中價 2718/2780；|delta| 0.10–0.90 2773/2780
 - `US.QQQ` 2026-10-20：期權清洗規則（手冊 §10），bid>0 2740/2760；價差≤20%中價 2715/2760；|delta| 0.10–0.90 2760/2760
 - `US.QQQ` 2026-10-21：期權清洗規則（手冊 §10），bid>0 2738/2760；價差≤20%中價 2572/2760；|delta| 0.10–0.90 2742/2760
 - `US.QQQ` 2026-10-22：期權清洗規則（手冊 §10），bid>0 2750/2770；價差≤20%中價 2750/2770；|delta| 0.10–0.90 2767/2770
@@ -156,11 +149,12 @@
 - `US.QQQ` 2026-11-10：期權清洗規則（手冊 §10），bid>0 2730/2750；價差≤20%中價 2630/2750；|delta| 0.10–0.90 2743/2750
 - `US.QQQ` 2026-11-11：期權清洗規則（手冊 §10），bid>0 2740/2760；價差≤20%中價 2677/2760；|delta| 0.10–0.90 2759/2760
 - `US.QQQ` 2026-11-12：期權清洗規則（手冊 §10），bid>0 2740/2760；價差≤20%中價 2740/2760；|delta| 0.10–0.90 2760/2760
-- `US.QQQ` 2026-11-13：期權清洗規則（手冊 §10），bid>0 7340/7350；價差≤20%中價 7340/7350；|delta| 0.10–0.90 7350/7350
+- `US.QQQ` 2026-11-13：期權清洗規則（手冊 §10），bid>0 8260/8280；價差≤20%中價 8143/8280；|delta| 0.10–0.90 8280/8280
+- `US.QQQ` 2026-11-16：期權清洗規則（手冊 §10），bid>0 2000/2010；價差≤20%中價 2000/2010；|delta| 0.10–0.90 2008/2010
 
 ## 抽樣
 
-- 種子 = 2026-11-16；IBKR 每市場 20 檔、Yahoo↔Nasdaq 30 檔。明細：`results_latest.csv`。
-- 明天給 Futu 抓日線的清單（`futu_sample.txt`）：429 個代號，已排優先順序，本地取前 FUTU_DAILY_MAX 個。
+- 種子 = 2026-11-17；IBKR 每市場 20 檔、Yahoo↔Nasdaq 30 檔。明細：`results_latest.csv`。
+- 明天給 Futu 抓日線的清單（`futu_sample.txt`）：431 個代號，已排優先順序，本地取前 FUTU_DAILY_MAX 個。
 - 明天給 IBKR 的請求清單（`ibkr_sample.txt`）：7 個指數錨點＋美股 30＋港股 15。
 - `canary_inputs` 裡標「同源 Yahoo」的只驗抄錄與日期；數值真偽要看「IBKR 獨立來源」與 Futu 恒指兩項。
