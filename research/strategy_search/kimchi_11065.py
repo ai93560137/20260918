@@ -1,5 +1,5 @@
 """[IDEAS #11065] 假設 R66：韓國泡菜溢價高 → 之後一週比特幣偏弱。規格同門檻以 IDEAS 預先登記為準（11-17 12:57 UTC），只測一次。
-數據：Upbit 公開 candles（每次 200 根、停 0.5 秒）→ research/macro_data/upbit_krw_daily.csv；Yahoo BTC-USD／ETH-USD；FRED DEXKOUS。
+數據：Upbit 公開 candles（每次 200 根、停 0.5 秒）→ 本機 UPBIT_CSV（唔入 repo）；Yahoo BTC-USD／ETH-USD；FRED DEXKOUS。
 用法：python3 research/strategy_search/kimchi_11065.py [--fetch] → KIMCHI_11065.md"""
 import argparse
 import datetime as dt
@@ -19,7 +19,7 @@ import hkctrl_1661 as HC     # noqa: E402
 
 OUT = os.path.join(HERE, "KIMCHI_11065.md")
 MD = os.path.join(HERE, "..", "macro_data")
-CSV = os.path.join(MD, "upbit_krw_daily.csv")
+CSV = os.environ.get("UPBIT_CSV", "/tmp/upbit_krw_daily.csv")   # 11-17：條款未核實，只放本機、唔入 repo
 COST, SPLIT, END = 0.0012, "2022-01-01", "2026-10-26"
 
 
