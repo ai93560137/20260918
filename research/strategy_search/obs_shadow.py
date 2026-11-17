@@ -25,6 +25,9 @@ COST = 0.00025
 NY = "America/New_York"
 CNY_START = {2027: "2027-02-05"}   # 春節休市開始日（上交所公佈；2027 暫定＝除夕，公佈後核對）；之後每年加一行
 N_PRE = 15
+COINS = ["LTC-USD", "XRP-USD", "DOGE-USD", "BNB-USD", "ADA-USD", "SOL-USD"]   # [IDEAS #1737] B1：同 #1665 六隻
+EU = ["^GDAXI", "^FTSE", "^STOXX50E"]                                           # [IDEAS #1737] B2：#1643 可交易三隻
+C_COST, E_COST, THR = 0.0010, 0.0003, 0.01
 
 
 def bars():
@@ -84,6 +87,34 @@ def leg_cny(dc):
     return rows, nxt
 
 
+def leg_crypto():
+    """#1665：星期四＋五對數回報合計 |.| ≥ 1% → 星期六順方向持有一日；Yahoo 日線標籤日 D＝D 00:00 → D+1 00:00 UTC；最後一根（未收）唔用。"""
+    X = {}
+    for tk in COINS:
+        try:
+            s = CF.daily(tk).iloc[:-1]
+        except Exception:  # noqa: BLE001
+            continue
+        r = np.log(s).diff().dropna(); full = r.reindex(pd.date_range(r.index[0], r.index[-1])); sig = full.shift(1) + full.shift(2)
+        J = pd.DataFrame({"s": sig, "m": full}).dropna(); J = J[(J.index.dayofweek == 5) & (J.s.abs() >= THR) & (J.index >= START)]
+        X[tk] = np.sign(J.s) * J.m - C_COST
+    P = pd.DataFrame(X).mean(axis=1).dropna() if X else pd.Series(dtype=float)
+    return [(d, float(v)) for d, v in P.items()], len(X)
+
+
+def leg_eu():
+    """#1643：平日、美股休市（截到 ^GSPC 最後一日）而該指數有開市：前收 → 當日收，扣成本；三隻等權。"""
+    spx = CF.daily("^GSPC"); last = spx.index.max(); H = {}
+    for tk in EU:
+        try:
+            r = CF.daily(tk).pct_change().dropna()
+        except Exception:  # noqa: BLE001
+            continue
+        r = r[(r.index >= START) & (r.index <= last) & (r.index.dayofweek < 5)]; H[tk] = r[~r.index.isin(spx.index)] - E_COST
+    P = pd.DataFrame(H).mean(axis=1).dropna() if H else pd.Series(dtype=float)
+    return [(d, float(v)) for d, v in P.items()], len(H)
+
+
 def ts(x):
     x = np.asarray(x, float); return float(x.mean() / x.std(ddof=1) * np.sqrt(len(x))) if len(x) > 2 and x.std(ddof=1) > 0 else float("nan")
 
@@ -113,7 +144,17 @@ def main():
         out += ["| 日期 | 腳 | 扣成本回報 |", "|---|---|---|"]
         out += [f"| {d.date()} | {nm} | {pc(r)} |" for d, nm, r in sorted([(d, "A4", r) for d, r in A4] + [(d, "A5", r) for d, r in A5] + [(d, "A6", r) for d, r in A6])]
         out += [""]
-    out += [f"- 議息日來源：{src}；之後幾個：" + "、".join(str(d.date()) for d in fd[:6])]
+    out += [f"- 議息日來源：{src}；之後幾個：" + "、".join(str(d.date()) for d in fd[:6]), ""]
+    B1, nc1 = leg_crypto(); B2, ne = leg_eu(); b1, b2 = [r for _, r in B1], [r for _, r in B2]
+    out += ["## 第二批（IDEAS #1737；同上面黃金腳分開判）", "",
+            "| 腳 | 規則 | 次數 | 合計 | 平均 | t |", "|---|---|---|---|---|---|",
+            f"| B1 #1665 | 加密貨幣六隻等權：星期四五方向 → 星期六順勢（每隻扣 {100 * C_COST:.2f}%；有數據 {nc1}／{len(COINS)} 隻） | {len(b1)}／30 | {pc(sum(b1)) if b1 else '—'} | {pc(np.mean(b1)) if b1 else '—'} | {f'{ts(b1):+.2f}' if len(b1) > 2 else '—'} |",
+            f"| B2 #1643 | 美國休市日做多 DAX／富時 100／歐元區 50 等權（扣 {100 * E_COST:.2f}%；有數據 {ne}／{len(EU)} 隻） | {len(b2)} | {pc(sum(b2)) if b2 else '—'} | {pc(np.mean(b2)) if b2 else '—'} | — |", "",
+            f"- 判：B1 滿 30 次或者 {END.date()}——扣成本平均 > 0 而且 t ≥ 2 先當有前向支持，否則停記；B2 次數太少，{END.date()} 只報數。兩條都唔可以直接提上真倉。",
+            "- 已知弱點：B1 扣走比特幣後唔顯著、逐年唔穩；B2 一年得 6–8 日。", ""]
+    if B1 or B2:
+        out += ["| 日期 | 腳 | 扣成本回報 |", "|---|---|---|"]
+        out += [f"| {d.date()} | {nm} | {pc(r)} |" for d, nm, r in sorted([(d, "B1", r) for d, r in B1] + [(d, "B2", r) for d, r in B2])]
     open(OUT, "w", encoding="utf-8").write("\n".join(out) + "\n"); print("\n".join(out))
 
 
