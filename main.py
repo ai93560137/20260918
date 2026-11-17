@@ -147,6 +147,7 @@
 #   * 2026-10-13 — [R172] 每日成交紀錄：action=futu_pnl 收到成交後，另計當日逐筆成交、按合約彙總、FIFO 平倉（點數、幣值），
 #     存 futu/deals/<香港日期>.json（今日＋前一日，夜盤跨日）。總指揮 16:45／03:15 讀嚟入收市摘要同通報雲垂。本機 auto_risk 加 03:05／16:35 匯出時段。
 #   * 2026-11-15 — [R374] 🗂️ action=futu_research_upload：富途數據 VM 用 webhook 權杖上載研究數據到 GCS futu/research/（只准文字檔、可分段；唔改 IAM）。
+#   * 2026-11-17 — [R385] 人手守則刪「4 小時至 1 日最好」（樣本外冇重現，#11086）；FUTU_TEAM_RULES_SINCE＋futu_team_on 按日分簿（使用者「加生效日」）。
 #   * 2026-11-17 — [R384] 📜 守真心法：山崎→山路崎嶇、手民之誤→手誤；前言、鐵律篇、第 1–5 節同後記逐條補典故／出處。
 #   * 2026-11-17 — [R383] 📜 守真心法錯別字：後掖→後學、安車→安居平五路、彎徑→彎路、有緻→有致、蘿底→籮底、穩打穩紮→穩紮穩打、信命→使命、浮沉→沉浮、風高→風吹草低等。
 #   * 2026-11-17 — [R382] 📜 守真心法：芻稿→初稿、目錄改無編號清單（唔再同章節號重疊）、4.1「天亦往往不從人願」→「造物往往弄人」＋出處、加 6.18／6.19、6.1 出處改毛澤東。
@@ -1057,6 +1058,35 @@ FUTU_TEAM_RULES = (   # (代碼正則, 陣, 用途, 最多手數；超出嘅當�
     (r"^US\.SPCX$", FUTU_TEAM_GIFT, "SpaceX 碎股（券商送）", None),     # 2026-10-11 使用者確認
     (r"^US\.(SPY|QQQ|DIA|IWM|TLT|HYG|GLD|USO|EWJ|FXI|EWT|INDA|EZU|EWU|EWZ|EWC|AAPL|MSFT|NVDA|GOOGL|AMZN|META|TSLA)$", "龍飛陣", "美股 ETF／個股（AI 自動；真倉產品以 settings.env LONGFEI_REAL_PRODUCTS 為準）", None),   # [R238] 使用者 10-19：龍飛陣全部 23 隻候選一次過歸龍飛陣，之後加減真倉產品只改 settings.env＋更新部機，唔使再改呢度同部署
 )
+
+# [R385] 使用者 11-17「加生效日」：每條配對規則由邊日起生效，之前同類持倉歸邊（研究按日分簿用，唔影響現行配對）。
+# 日期取自 R 編號註腳；「R151 初版」即 2026-10-11 配對功能上線時已有。
+FUTU_TEAM_RULES_SINCE = {
+    r"^HK\.MHI\d{6}[CP]\d+$": ("2026-10-11", None, "R151 初版"),
+    r"^HK\.MHI\d{4}$": ("2026-10-23", FUTU_TEAM_MANUAL, "R257 使用者方案 a：之前 MHI 期貨歸人手"),
+    r"^US\.EX\d{5}[CP]\d+x\d$": ("2026-10-11", None, "R151 初版"),
+    r"^HK\.HSI\d{6}[CP]\d+$": ("2026-10-11", None, "R151 初版"),
+    r"^HK\.HSI\d{4}$": ("2026-10-14", None, "使用者 10-14 預設人手"),
+    r"^US\.EW\d{4}[CP]\d+x\d$": ("2026-10-11", None, "R151 初版"),
+    r"^US\.(MES|MNQ)\d{4}$": ("2026-11-09", FUTU_TEAM_MANUAL, "R264 使用者 11-09 交龍飛：之前 MNQ／MES 歸人手"),
+    r"^US\.(ES|NQ)\d{4}$": ("2026-10-14", None, "ES 10-14；NQ 10-31（R364）"),
+    r"^US\.[A-Z]{1,6}\d{6}[CP]\d+$": ("2026-10-31", FUTU_TEAM_MANUAL, "R364 加虎翼"),
+    r"^US\.SPCX$": ("2026-10-11", None, "R151 初版"),
+}
+FUTU_TEAM_RULES_SINCE[FUTU_TEAM_RULES[-1][0]] = ("2026-10-19", None, "R238 龍飛陣美股 ETF／個股")
+
+
+def futu_team_on(code, day):
+    """[R385] 按日期分簿：code 喺 day（YYYY-MM-DD）屬邊個陣。規則生效日之前用「之前歸邊」（冇記就當人手）。"""
+    for pat, team, use, _cap in FUTU_TEAM_RULES:
+        if re.match(pat, code):
+            since, before, _note = FUTU_TEAM_RULES_SINCE.get(pat, ("2026-10-11", None, ""))
+            if day < since:
+                return before or FUTU_TEAM_MANUAL
+            if team == FUTU_MHI_BY_MONTH:
+                return futu_mhi_team(code, date.fromisoformat(day))[0]
+            return team
+    return FUTU_TEAM_MANUAL
 FUTU_TSM_LONG_ONLY_RE = re.compile(r"^US\.(MES|MNQ)\d{4}$")   # [R265] 使用者 11-09 人手沽 MNQ2612 −2：龍飛陣 tsm 只做好，淡倉歸人手
 FUTU_ALERT_TEAMS = {"stop:HSI 月跨式": "雲垂陣", "stop:MES 跨式": "雲垂陣", "stop:EW P7750": FUTU_TEAM_MANUAL}
 
@@ -7125,8 +7155,8 @@ MANUAL_RULES = [
      "落單嗰刻就決定止蝕位；之後只可以向有利方向移（收緊），唔好因為「等佢返嚟」而移遠。",
      "勝率約七成，但平均輸係平均贏嘅 3 至 8 倍：輸單冇及早止蝕。"),
     ("蝕緊嘅倉唔好拖過 1 日、唔好帶過夜", False,
-     "揸超過 1 日嘅單整體大蝕；揸 4 小時至 1 日嘅單最好。蝕緊就喺當日處理。",
-     "持倉 > 1 日：獲利因子 0.25；4 小時至 1 日：獲利因子 4.9（94 筆，t 4.2）。"),
+     "揸超過 1 日嘅蝕倉整體大蝕。蝕緊就喺當日處理。",
+     "持倉 > 1 日：獲利因子 0.25（10-22 前）；10-23 後樣本外 0.37（21 筆），方向重現。[R385] 原本「4 小時至 1 日最好」樣本外冇重現（4.9 → 1.1），使用者 11-17 決定刪走（IDEAS #11086）。"),
     ("贏單要揸，用移動止蝕跟住", False,
      "有浮賺、走勢未轉，就唔好賺少少就走；用移動止蝕鎖利。最賺錢嘅單多數係順勢沽空 HSI 揸 1 至 3 日。",
      "頭 10 大贏單有 9 筆係 HSI 順勢沽空，揸過夜。"),
