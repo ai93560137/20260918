@@ -20,3 +20,12 @@
 - 瑞士央行活期存款（#11063）：data.snb.ch cube `snbgwdchfsgw`；條款頁要 JS 睇唔到，**唔入 repo**；用 `SNB_CSV=<本機路徑>`。
 - Upbit KRW-BTC／KRW-ETH 每日收市（#11065）：api.upbit.com 公開 candles；條款未核實，**唔入 repo**（11-17 一度 commit 咗，已移除）；用 `UPBIT_CSV=<本機路徑>`、`--fetch` 會寫去嗰度。`fred_DEXKOUS.csv`：美元兌韓元。
 - AAII 散戶情緒調查（#11066）：www.aaii.com/files/surveys/sentiment.xls；版權屬 AAII，**唔入 repo**；用 `AAII_CSV=<本機 CSV>`（LibreOffice 轉檔）。
+- FRED UMCSENT（#11068）：版權屬密歇根大學，**唔入 repo**；放 `LOCAL_DATA_DIR`。
+- 比特幣算力（#11071）：api.blockchain.info charts/hash-rate；條款唔清楚，**唔入 repo**；放 `LOCAL_DATA_DIR/hashrate.json`。
+- 國際足球賽果（#11073）：raw.githubusercontent.com/martj42/international_results/master/results.csv（只下載呢一個檔，當數據讀；CC0）；**唔入 repo**，用 `SOCCER_CSV=<本機路徑>`。
+- GDPNow 歷史（#11074）：www.atlantafed.org GDPTrackingModelDataAndForecasts.xlsx；條款唔清楚，**唔入 repo**；用 `GDPNOW_XLSX=<本機>`。
+- `hkma_deposits_by_currency.csv`：金管局月度統計公報客戶存款按貨幣（港元、美元、其他外幣），1997-04 起，11-17 下載（#11075）。
+- `eastmoney_cn_new_loans.csv`：東方財富轉載人民銀行每月新增人民幣貸款（億元），2008 起，11-17 下載（#11076）。
+- `fred_ICSA.csv`：首次申領失業救濟（每週，季調，1967 起），11-17 下載（#11078）。
+- `wikipedia_pageviews_alt.csv`：英文維基 Dogecoin、Litecoin、Monero、Cardano、XRP Ledger 頁每日真人瀏覽量（CC0），11-17 下載（#11061）。
+- CBOE 認沽認購比率（#11064）：cdn.cboe.com 歷史 CSV（到 2019-10）＋每日統計 JSON；**唔入 repo**；用 `CBOE_DIR=<本機>`。兩段冇重疊，駁接處水平有差。
