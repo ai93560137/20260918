@@ -27,7 +27,7 @@
 //|       先掛 demo 戶口；InpToken 填 Cloud Run 嘅 WEBHOOK_SECRET_TOKEN  |
 //+------------------------------------------------------------------+
 #property copyright "zhuge / 天覆陣"
-#property version   "0.40"
+#property version   "0.41"
 #property strict
 #include <Trade\Trade.mqh>
 
@@ -318,6 +318,7 @@ void Execute(string line)
    { Reject(id, line, "trade not allowed: " + TradeBlockedReason()); return; }
    trade.SetExpertMagicNumber(g_magic);
    trade.SetDeviationInPoints(InpSlippagePts);
+   trade.SetTypeFillingBySymbol(_Symbol);                 // [v0.41] 按品種允許嘅成交方式（HK50 只准 IOC；CTrade 預設 FOK 會被拒「Unsupported filling mode」）
 
    if(op == "open")
    {
