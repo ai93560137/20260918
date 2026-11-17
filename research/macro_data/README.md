@@ -16,3 +16,4 @@
 - `fred_BAA10Y.csv`：穆迪 Baa 企業債孳息減 10 年國債（每日，1986 起），11-17 下載（#11054）。
 - `eastmoney_cn_pmi.csv`：東方財富中國官方製造業／非製造業 PMI（月度，2008-01 起），11-17 下載（#11055）。
 - `fred_USEPUINDXM.csv`：美國經濟政策不確定性指數（月度，1985 起），11-17 下載（#11057）。
+- GPR 地緣政治風險指數（#11059）：www.matteoiacoviello.com 下載（.xls，用 LibreOffice 轉 CSV）；條款未明，**唔入 repo**；用 `GPR_CSV=<本機路徑>`。
