@@ -40,7 +40,11 @@ def report(name, js, df, is_end, base, stress):
             O=best['OOS']; ex=best['exposure']
             bench=f" | 同曝險買入持有 ≈{ex*bh_oos:+.0f}" if mode=="long" else ""
             print(f"{tf:>6} {mode:>4}: 揀 K={best['k']}（樣本內 t {best['IS']['t']:+.2f}）→ 樣本外 n={O['n']} 總 {O['tot']:+.0f} t {O['t']:+.2f} PF {O['pf']:.2f}{bench}")
-if sys.argv[1]=="nqmin":
+if sys.argv[1]=="spm1":
+    report("ES／SP500（MT5 M1 2022-08–2026-11，樣本內 ≤2023）","spm1.json",load('data_local/SP500_M1_MAX.csv','mt5'),2023,0.6,1.2)
+elif sys.argv[1]=="sp":
+    report("ES／SP500（MT5 M5 2022-08–2026-11，樣本內 ≤2023）","sp.json",load('data_local/sp500_m5.csv','mt5'),2023,0.6,1.2)
+elif sys.argv[1]=="nqmin":
     report("NQ 分鐘（MT5 NAS100 M1 2022-08–2026-09，樣本內 ≤2023）","nqmin.json",load('data_local/nas_m1.csv','mt5'),2023,0.75,1.5)
 elif sys.argv[1]=="es":
     report("ES（Dukascopy 2016–2026，樣本內 ≤2021）","es.json",load('data_local/es_m15.csv.gz','duka'),2021,0.6,1.2)
