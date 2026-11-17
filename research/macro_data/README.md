@@ -7,3 +7,5 @@
 - `hkma_interbank_daily.csv`：金管局公開 API 每日銀行同業流動性（隔夜同 1 個月 HIBOR、總結餘、兌換保證），2002-01 起，11-17 下載（#11037；總指揮批准主機）。
 - `eastmoney_margin_daily.csv`：東方財富 A 股融資融券每日合計（融資餘額、融資淨買入），2010-03 起，11-17 下載（#11036）。
 - `eastmoney_cn_money_supply.csv`：東方財富中國 M1、M2 按年增速（月度，2008-01 起），11-17 下載（#11046）。
+- `deribit_funding_{BTC,ETH}-PERPETUAL.csv`：Deribit 公開 API 永續合約每小時資金費率（interest_1h）加總成每日，2019-04-30 起，11-17 下載（#11015；總指揮批主機）。
+- `hkma_interbank_daily.csv` 見上；`eastmoney_*` 係東方財富數據中心公開報表。

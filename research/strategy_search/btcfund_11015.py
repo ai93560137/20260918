@@ -1,7 +1,8 @@
 """[IDEAS #11015] 假設 R16：比特幣永續合約資金費率極端 → 之後一週反轉。規格同門檻以 IDEAS 預先登記為準（11-16 23:10 UTC），只測一次。
-資金費率來源：原定 Binance（回 451 地區限制，冇繞過）；改用 BitMEX 公開 /api/v1/funding（XBTUSD、ETHUSD；總指揮另批主機）。
+資金費率來源：原定 Binance（回 451 地區限制，冇繞過）；BitMEX（CloudFront 403，冇繞過）；11-17 改用 Deribit 公開
+/api/v2/public/get_funding_rate_history（BTC-PERPETUAL、ETH-PERPETUAL 每小時 interest_1h；總指揮 11-17 批主機），加總成每日。
 用法：
-  python3 research/strategy_search/btcfund_11015.py --fetch   # → research/macro_data/bitmex_funding_<SYM>.csv（每 8 小時）
+  python3 research/strategy_search/btcfund_11015.py --fetch   # → research/macro_data/deribit_funding_<SYM>.csv（每日合計）
   python3 research/strategy_search/btcfund_11015.py           # → BTCFUND_11015.md"""
 import argparse
 import datetime as dt
@@ -42,8 +43,21 @@ def fetch(sym):
     fn = os.path.join(MD, f"bitmex_funding_{sym}.csv"); df.to_csv(fn, index=False); print(sym, len(df), df.timestamp.iloc[0], df.timestamp.iloc[-1], "→", fn)
 
 
+def fetch_deribit(inst):
+    """每次最多拎 30 日（每小時 720 筆），由 2018-08 行到而家；每次停 0.5 秒。存每日合計。"""
+    rows, t0, now = [], pd.Timestamp("2018-08-01", tz="UTC"), pd.Timestamp.now(tz="UTC")
+    while t0 < now:
+        t1 = min(t0 + pd.Timedelta(days=30), now)
+        url = f"https://www.deribit.com/api/v2/public/get_funding_rate_history?instrument_name={inst}&start_timestamp={int(t0.timestamp() * 1000)}&end_timestamp={int(t1.timestamp() * 1000)}"
+        data = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "research"}), timeout=60).read())["result"]
+        rows += [(d["timestamp"], d["interest_1h"]) for d in data]; t0 = t1; time.sleep(0.5)
+    df = pd.DataFrame(rows, columns=["ms", "rate"]).drop_duplicates("ms"); df["date"] = pd.to_datetime(df.ms, unit="ms").dt.normalize()
+    out = df.groupby("date").rate.sum().reset_index(); out.columns = ["timestamp", "rate"]
+    fn = os.path.join(MD, f"deribit_funding_{inst}.csv"); out.to_csv(fn, index=False); print(inst, len(df), "小時 →", len(out), "日", out.timestamp.iloc[0].date(), out.timestamp.iloc[-1].date(), "→", fn)
+
+
 def weekly(sym_f, tk):
-    f = pd.read_csv(os.path.join(MD, f"bitmex_funding_{sym_f}.csv"), parse_dates=["timestamp"]).set_index("timestamp").rate
+    f = pd.read_csv(os.path.join(MD, f"deribit_funding_{sym_f}.csv"), parse_dates=["timestamp"]).set_index("timestamp").rate
     f.index = f.index.tz_convert(None) if f.index.tz is not None else f.index
     fd = f.resample("D").sum(min_count=1).fillna(0)
     f7 = fd.rolling(7).sum()                                  # 每日滾動 7 日總和
@@ -73,7 +87,7 @@ def slope(W):
 
 def main():
     pc = lambda v: f"{100 * v:+.2f}%"  # noqa: E731
-    B = weekly("XBTUSD", "BTC-USD"); E = weekly("ETHUSD", "ETH-USD")
+    B = weekly("BTC-PERPETUAL", "BTC-USD"); E = weekly("ETH-PERPETUAL", "ETH-USD")
     B_all = B[B.index <= "2026-10-26"]; E = E[E.index >= "2020-09-01"]
     B = B_all[B_all.index >= "2020-09-01"]          # 照登記樣本（原 Binance 可用期）；2016–2020 只報
     pre = B_all[B_all.index < "2020-09-01"]; bp_, tp_ = slope(pre) if len(pre) > 30 else (float("nan"), float("nan"))
@@ -84,7 +98,7 @@ def main():
     c3 = ba < 0 and bb < 0 and abs(bb) >= 0.8 * abs(ba); c4 = be < 0
     ok = c1 and c2 and c3 and c4
     out = ["# #11015：假設 R16 比特幣資金費率極端 → 之後一週反轉", "",
-           f"- 更新 {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC；BitMEX 每 8 小時資金費率（XBTUSD／ETHUSD）＋Yahoo BTC-USD／ETH-USD；每週一取樣 {len(B)} 週（{B.index[0]:%Y-%m}–{B.index[-1]:%Y-%m}）；z＝7 日資金費率總和喺之前 365 日嘅百分位；只讀研究，只測一次", "",
+           f"- 更新 {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC；Deribit 每小時資金費率加總（BTC-PERPETUAL／ETH-PERPETUAL）＋Yahoo BTC-USD／ETH-USD；每週一取樣 {len(B)} 週（{B.index[0]:%Y-%m}–{B.index[-1]:%Y-%m}）；z＝7 日資金費率總和喺之前 365 日嘅百分位；只讀研究，只測一次", "",
            "| 檢驗 | 斜率 | NW t |", "|---|---|---|",
            f"| BTC 全期 | {b:+.4f} | {t:+.2f} |", f"| BTC 前半（–2023-09） | {ba:+.4f} | {ta:+.2f} |", f"| BTC 後半（2023-10 起） | {bb:+.4f} | {tb:+.2f} |", f"| ETH（跨市場） | {be:+.4f} | {te:+.2f} |", f"| 只報：BTC 2016–2020-08（BitMEX 先有，登記樣本以外） | {bp_:+.4f} | {tp_:+.2f} |", "",
            f"- 交易版（z ≥ 90% 做空、≤ 10% 做多，持 7 日，扣 0.12%）：{len(T)} 次，每次淨 {pc(T.mean())}（t {ts(T):+.2f}）；做空 {int((pos < 0).sum())} 次、做多 {int((pos > 0).sum())} 次；最近 3 年 {pc(l3.sum())}（{len(l3)}）；最近 12 個月 {pc(l12.sum())}（{len(l12)}）",
@@ -97,6 +111,6 @@ def main():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--fetch", action="store_true")
     if ap.parse_args().fetch:
-        fetch("XBTUSD"); fetch("ETHUSD")
+        fetch_deribit("BTC-PERPETUAL"); fetch_deribit("ETH-PERPETUAL")
     else:
         main()
