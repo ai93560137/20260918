@@ -23,6 +23,7 @@ import trend_d1rules as D1R
 import trend_h4rules as H4R
 import trend_merebal as MR
 import trend_nisafix as NX
+import trend_hkhol as HH
 import merebal_feed
 from storage import StorageError
 
@@ -31,7 +32,7 @@ STATE_FILE = PREFIX + "state.json"
 ACCOUNT_FILE = PREFIX + "account.json"
 MAX_DAYS = 420
 MAX_ORDERS = 200
-NAMES = {"qbrk": "上季突破（#1107）", "lvbrk": "低波幅 20 日突破（#1113）", "mobrk": "月初三日區間突破（#1114）", **D1R.NAMES, **H4R.NAMES, **MR.NAMES, **NX.NAMES}
+NAMES = {"qbrk": "上季突破（#1107）", "lvbrk": "低波幅 20 日突破（#1113）", "mobrk": "月初三日區間突破（#1114）", **D1R.NAMES, **H4R.NAMES, **MR.NAMES, **NX.NAMES, **HH.NAMES}
 BACKFILL_DAYS = 10       # [11-10] 每本簿每日一次：用本服務 M1 存檔（<PREFIX>bars/<UTC 日>.jsonl）補返最近 10 日日線
 
 
@@ -341,6 +342,8 @@ def exit_due(pos, days, now, h4=None):
         if mk > int(pos.get("period") or 0):
             return "交易日已過，平"
         return "東京定盤前平" if ph == "exit" else None
+    if pos.get("rule") in HH.RULES:                      # [IDEAS #1638] 最後一個內地休市日香港收市前 10 分鐘平；過咗出場日即平（唔可以揸過內地重開日）
+        return HH.exit_due(pos.get("period") or 0, now, config.TREND_HKHOL_LEAD_MIN)
     if pos.get("rule") in H4R.RULES:                     # [IDEAS #1421] H4 收市規則：已完成 H4 判追蹤出場；新一日判日線狀態
         if not days or h4 is None:
             return None
@@ -478,6 +481,17 @@ def plan(state, days, pos, price, now, block, pending):
             if block:
                 return None, f"{NAMES[rule]} 有訊號但暫時唔開：{block}"
             return ("open", sig), f"{NAMES[rule]}：第 {NX.N_DAY} 個日本營業日東京 09:00 → 做多"
+        if rule in HH.RULES:                             # [IDEAS #1638] 內地休市前最後一個香港交易日收市前 10 分鐘入、只做多；一段只試一次
+            key = HH.enter_key(now, config.TREND_HKHOL_LEAD_MIN)
+            if key is None or used.get(rule) == key or price is None:
+                continue
+            halt = HH.stopped(state.get("book"), config.TREND_HKHOL_STOP_PCT, config.TREND_HKHOL_MAX_SEG)
+            sig = {"rule": rule, "side": 1, "sl": round(price * (1 - config.TREND_HKHOL_SL_PCT / 100.0), config.PRICE_DIGITS), "period": key}
+            if halt:                                     # 使用者 11-17「蝕 10% 就停」：停咗就唔再開，呢段記已用
+                return ("used", sig), f"{NAMES[rule]}：{halt}"
+            if block:
+                return None, f"{NAMES[rule]} 有訊號但暫時唔開：{block}"
+            return ("open", sig), f"{NAMES[rule]}：內地休市前最後一個香港交易日收市前 → 做多，揸到 {dt.date.fromordinal(key).isoformat()} 收市前"
         if rule in H4R.RULES:                            # [IDEAS #1421] H4 收市規則：上一根 H4 啱啱完成、新一根開咗 15 分鐘內先入；一根只試一次
             done, st, fa, key = h4
             if not done or done[-1][0] != key - 1 or used.get(rule) == key or int(now) - key * H4R.H4 > H4R.LATE_SEC:
@@ -596,6 +610,14 @@ def status_extra():
     return [status(b) for b in (bs[1:] if bs and bs[0].magic == config.TREND_MAGIC else bs)]
 
 
+def _hkhol_status(st):
+    now = dt.datetime.now(dt.timezone.utc).timestamp(); seg = HH.next_segment(now); n, tot = HH.stats(st.get("book"))
+    return {"next": ({"enter": seg[0].isoformat(), "exit": seg[1].isoformat(), "days": seg[2]} if seg else None),      # None＝未有下一段嘅官方日曆表（唔會落單）
+            "calendar_years": sorted(y for y in HH.HK_CLOSED if HH.ready(y)), "lead_min": config.TREND_HKHOL_LEAD_MIN, "sl_pct": config.TREND_HKHOL_SL_PCT,
+            "stop_pct": config.TREND_HKHOL_STOP_PCT, "max_seg": config.TREND_HKHOL_MAX_SEG, "segments_done": n, "cum_pct": round(100 * tot, 3),
+            "stopped": HH.stopped(st.get("book"), config.TREND_HKHOL_STOP_PCT, config.TREND_HKHOL_MAX_SEG)}
+
+
 def _status():
     bk = cur(); st = load_state()
     try:
@@ -616,7 +638,8 @@ def _status():
                          "data": st.get("mr"), "probe": st.get("mr_probe")} if "merebal" in bk.rules else None),
             "nisafix": ({"next_trade_day_jst": (lambda d: d.isoformat() if d else None)(NX.next_trade_day(dt.datetime.now(dt.timezone.utc).timestamp())),
                          "enter_min_jst": config.TREND_NISAFIX_ENTER_MIN, "window": config.TREND_NISAFIX_WINDOW, "exit_min_jst": config.TREND_NISAFIX_EXIT_MIN,
-                         "sl_pct": config.TREND_NISAFIX_SL_PCT} if "nisafix" in bk.rules else None), "pos": st.get("pos"), "used": st.get("used"),
+                         "sl_pct": config.TREND_NISAFIX_SL_PCT} if "nisafix" in bk.rules else None),
+            "hkhol": (_hkhol_status(st) if "hkhol" in bk.rules else None), "pos": st.get("pos"), "used": st.get("used"),
             "account": {k: acct.get(k) for k in ("received_utc", "positions", "daily_pnl", "realized_total", "trade_allowed", "dry_run")},
             "orders": [{**o, "id": executor.mask_id(o.get("id"))} for o in (st.get("orders") or [])[-20:][::-1]],
             "book": (st.get("book") or [])[-50:][::-1], "last": st.get("last"),
