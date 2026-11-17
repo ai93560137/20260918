@@ -19,3 +19,4 @@
 - `wikipedia_pageviews_daily.csv`：英文維基「Bitcoin」「Ethereum」頁每日真人瀏覽量（wikimedia.org pageviews API，CC0），2015-07 起，11-17 下載（#11060）。
 - 瑞士央行活期存款（#11063）：data.snb.ch cube `snbgwdchfsgw`；條款頁要 JS 睇唔到，**唔入 repo**；用 `SNB_CSV=<本機路徑>`。
 - Upbit KRW-BTC／KRW-ETH 每日收市（#11065）：api.upbit.com 公開 candles；條款未核實，**唔入 repo**（11-17 一度 commit 咗，已移除）；用 `UPBIT_CSV=<本機路徑>`、`--fetch` 會寫去嗰度。`fred_DEXKOUS.csv`：美元兌韓元。
+- AAII 散戶情緒調查（#11066）：www.aaii.com/files/surveys/sentiment.xls；版權屬 AAII，**唔入 repo**；用 `AAII_CSV=<本機 CSV>`（LibreOffice 轉檔）。
