@@ -33,7 +33,17 @@
 
 - HK50 合約大小 1：1 手＝指數 × 1 港元名義；**4 手名義＝4 × 指數**（每點 4 港元）；最細 0.1 手。
 - 保險止蝕 −8%、歷史最差一段約 −7.8%、累計停線 −10%，全部係對名義值計。
+- 停線點計（使用者 11-17 確認「蝕 10%」係指持倉名義嘅 10%）：每段回報＝（出場 − 入場）÷ 入場，即係對**嗰段入場時嘅名義**計，逐段相加；唔寫死金額。
+- **一次 −8% 保險止蝕已經用咗停線嘅八成**：實際上大約兩次止蝕（或者一次止蝕再加細蝕合共 2% 以上）就會停。
 - **🔴 佔戶口幾多成要上線前由使用者確認**：戶口淨值唔寫入公開 repo，實數由天覆陣喺對話／send_message 報畀總指揮。計法：名義值 ÷ 戶口淨值＝槓桿倍數 L；最差一段佔戶口約 7.8% × L、累計停線約 10% × L。**L 大過約 3.8 倍，最差一段就超過戶口三成。**
+
+## 券商規格（使用者 11-17 截圖，…69）
+
+- HK50＝Hang Seng Index Cash CFD（港元）；合約大小 1（1 手＝每點 1 港元）；報價 0 位小數；Stops level 1。
+- 手數最少 0.1、最多 500、每格 0.1；市價成交；**成交方式 Immediate or Cancel（IOC）**。
+- 買入庫存費 −3.7983／手／晚、賣出 +0.4587（港元；星期五三倍）。差價浮動，未有實數。
+- 交易時段（伺服器時間＋6＝香港時間）：09:15–12:00、13:00–16:30、17:00–03:00。
+- **EA 要用 v0.41 或以上**：舊版冇設成交方式，MT5 預設 Fill or Kill，喺只准 IOC 嘅品種會被拒（「Unsupported filling mode」）。v0.41 加咗 `SetTypeFillingBySymbol`，要重新編譯再掛。
 
 ## 部署（總指揮；全部先 dry-run，使用者親口批）
 
@@ -51,7 +61,7 @@
 2. 機密同戶口（唔好打明文）：`--profile hk50 env copy --from-profile xausig WEBHOOK_SECRET_TOKEN TG_BOT_TOKEN TG_CHAT_ID XAU_ACCOUNT`。
 3. `env set`：`XAU_TREND_MAGIC=948`、`XAU_TREND_LOTS=4`、`XAU_TREND_MAX_LOTS=4`、`XAU_ACTIVE_HOURS_UTC=00-00`、`XAU_ACK_REQUIRE_ACCOUNT=1`、`XAU_TEST_CMDS=0`、`XAU_QUOTE_PER_USD=7.8`、`XAU_TREND_LIVE=0`（先關）。
 4. 使用者喺控制台開 `zhuge-hk50` 嘅「允許未經驗證的叫用」。
-5. 使用者喺 …69 開一張 **HK50** 圖掛 `TianfuExecutor`：`InpUrl` 手填服務網址、`InpMagic=948`、`InpDryRun=false`、`InpIntervalSec=60`、**`InpMaxLots=4.00`**（預設 0.10 會拒絕 4 手）；網址加入「允許 WebRequest」清單；MT5 開住「自動交易」。
+5. 使用者喺 …69 開一張 **HK50** 圖掛 `TianfuExecutor`（**v0.41 或以上，先重新編譯**）：`InpUrl` 手填服務網址、`InpMagic=948`、`InpDryRun=false`、`InpIntervalSec=60`、**`InpMaxLots=4.00`**（預設 0.10 會拒絕 4 手）；網址加入「允許 WebRequest」清單；MT5 開住「自動交易」。
 6. 天覆陣核實：心跳、symbol＝HK50、戶口尾號、報價小數位 0、`hkhol.next` 嘅入場／出場日同官方日曆一致、`hkhol.stopped` 係 `null`；試掛一張遠價單確認 4 手夠按金（之後刪）。
 7. 落單前：`POSITIONS.md` 由「未上線」改做上線、通知總指揮加配對；使用者再講一次先 `env set XAU_TREND_LIVE=1`。
 - 停：`env set XAU_TREND_LIVE=0`（有倉先平）。
