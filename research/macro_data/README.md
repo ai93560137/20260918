@@ -10,3 +10,4 @@
 - `deribit_funding_{BTC,ETH}-PERPETUAL.csv`：Deribit 公開 API 永續合約每小時資金費率（interest_1h）加總成每日，2019-04-30 起，11-17 下載（#11015；總指揮批主機）。
 - `hkma_interbank_daily.csv` 見上；`eastmoney_*` 係東方財富數據中心公開報表。
 - `deribit_dvol_{BTC,ETH}.csv`：Deribit DVOL 隱含波幅指數每日收市，2021-03-24 起，11-17 下載（#11047）。
+- `ust_dts_withheld_daily.csv`：美國財政部每日報表預扣入息及社保稅（百萬美元），2005-10 起（2023-02-13 前 federal_tax_deposits 表、之後 deposits 表），11-17 下載（#11048）。
