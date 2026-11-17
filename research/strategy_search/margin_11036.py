@@ -65,7 +65,7 @@ def strat(d, direction, lag=2):
 
 def main():
     pc = lambda v: f"{100 * v:+.2f}%"  # noqa: E731
-    d = frame("510300.SS"); d = d[d.index >= "2011-01-01"]   # 11-17：Yahoo 000300.SS 冇歷史，改用滬深 300 ETF（跑之前登記）; f2 = d.F.shift(2)
+    d = frame("510300.SS"); d = d[d.index >= "2011-01-01"]; f2 = d.F.shift(2)   # 11-17：Yahoo 000300.SS 冇歷史，改用滬深 300 ETF（跑之前登記）
     A = d[d.index < SPLIT]; ok1 = f2.reindex(A.index).notna()
     z = (f2 / f2.std()); bA, tA = HC.nw(np.column_stack([np.ones(int(ok1.sum())), z.reindex(A.index)[ok1].values]), A.r[ok1].values, lag=10)
     direction = 1 if bA[1] > 0 else -1
