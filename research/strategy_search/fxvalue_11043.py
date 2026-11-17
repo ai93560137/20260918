@@ -1,4 +1,4 @@
-"""[IDEAS #11043] 假設 R44：外匯價值溢價——過去 5 年跌得最多嘅 G10 貨幣之後跑贏。規格同門檻以 IDEAS 預先登記為準（11-17 12:24 UTC），只測一次。
+"""[IDEAS #11043] 假設 R44：外匯價值溢價——過去 5 年跌得最多嘅 G10 貨幣之後跑贏。規格同門檻以 IDEAS 預先登記為準（11-17 12:09 UTC），只測一次。
 用法：python3 research/strategy_search/fxvalue_11043.py → FXVALUE_11043.md"""
 import datetime as dt
 import os

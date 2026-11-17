@@ -1,4 +1,4 @@
-"""[IDEAS #11035] 假設 R36：VIX 期貨升水時沽波幅 ETF（VIXY）。規格同門檻以 IDEAS 預先登記為準（11-17 11:58 UTC），只測一次。
+"""[IDEAS #11035] 假設 R36：VIX 期貨升水時沽波幅 ETF（VIXY）。規格同門檻以 IDEAS 預先登記為準（11-17 11:56 UTC），只測一次。
 用法：python3 research/strategy_search/vixcarry_11035.py → VIXCARRY_11035.md"""
 import datetime as dt
 import os

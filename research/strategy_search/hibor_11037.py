@@ -1,4 +1,4 @@
-"""[IDEAS #11037] 假設 R38：港元拆息急升（銀行體系收水）之後恒指偏弱。規格同門檻以 IDEAS 預先登記為準（11-17 12:04 UTC），只測一次。
+"""[IDEAS #11037] 假設 R38：港元拆息急升（銀行體系收水）之後恒指偏弱。規格同門檻以 IDEAS 預先登記為準（11-17 12:02 UTC），只測一次。
 數據：research/macro_data/hkma_interbank_daily.csv（金管局公開 API）；Yahoo 日線。
 用法：python3 research/strategy_search/hibor_11037.py → HIBOR_11037.md"""
 import datetime as dt

@@ -1,4 +1,4 @@
-"""[IDEAS #11044] 假設 R45：外匯三因子組合——價值＋動量＋套息等權。規格同門檻以 IDEAS 預先登記為準（11-17 12:27 UTC），只測一次。
+"""[IDEAS #11044] 假設 R45：外匯三因子組合——價值＋動量＋套息等權。規格同門檻以 IDEAS 預先登記為準（11-17 12:10 UTC），只測一次。
 用法：python3 research/strategy_search/fx3f_11044.py → FX3F_11044.md"""
 import datetime as dt
 import os

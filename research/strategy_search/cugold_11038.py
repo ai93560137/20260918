@@ -1,4 +1,4 @@
-"""[IDEAS #11038] 假設 R39：銅金比上升 → 下個月美債孳息升（債價跌）。規格同門檻以 IDEAS 預先登記為準（11-17 12:05 UTC），只測一次。
+"""[IDEAS #11038] 假設 R39：銅金比上升 → 下個月美債孳息升（債價跌）。規格同門檻以 IDEAS 預先登記為準（11-17 12:03 UTC），只測一次。
 用法：python3 research/strategy_search/cugold_11038.py → CUGOLD_11038.md"""
 import datetime as dt
 import os

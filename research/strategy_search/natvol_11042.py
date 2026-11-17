@@ -1,4 +1,4 @@
-"""[IDEAS #11042] 假設 R43：「國家隊」ETF 異常成交——510300 跌市日成交暴增之後 A 股偏強。規格同門檻以 IDEAS 預先登記為準（11-17 12:20 UTC），只測一次。
+"""[IDEAS #11042] 假設 R43：「國家隊」ETF 異常成交——510300 跌市日成交暴增之後 A 股偏強。規格同門檻以 IDEAS 預先登記為準（11-17 12:08 UTC），只測一次。
 用法：python3 research/strategy_search/natvol_11042.py → NATVOL_11042.md"""
 import datetime as dt
 import json

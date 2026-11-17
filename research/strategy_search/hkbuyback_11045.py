@@ -1,4 +1,4 @@
-"""[IDEAS #11045] 假設 R46：港股回購力度——上個月回購佔成交比例最高嘅恒指成分股，下個月跑贏恒指。規格同門檻以 IDEAS 預先登記為準（11-17 12:33 UTC），只測一次。
+"""[IDEAS #11045] 假設 R46：港股回購力度——上個月回購佔成交比例最高嘅恒指成分股，下個月跑贏恒指。規格同門檻以 IDEAS 預先登記為準（11-17 12:12 UTC），只測一次。
 數據：東方財富數據中心 RPT_HK_BUYBACK（只用 GET、每次請求停 1 秒、唔帶個人資料），快取喺 BB_DIR，唔入 repo；Yahoo 日線。
 用法：DIV_DIR=<富途派息快取> BB_DIR=<快取> python3 research/strategy_search/hkbuyback_11045.py → HKBUYBACK_11045.md"""
 import datetime as dt

@@ -1,4 +1,4 @@
-"""[IDEAS #11041] 假設 R42：孳息曲線斜率擇時長債（期限溢價）。規格同門檻以 IDEAS 預先登記為準（11-17 12:13 UTC），只測一次。
+"""[IDEAS #11041] 假設 R42：孳息曲線斜率擇時長債（期限溢價）。規格同門檻以 IDEAS 預先登記為準（11-17 12:07 UTC），只測一次。
 用法：python3 research/strategy_search/termprem_11041.py → TERMPREM_11041.md"""
 import datetime as dt
 import os
