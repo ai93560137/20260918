@@ -70,7 +70,7 @@ def nisa():
 def main():
     now = dt.datetime.now(dt.timezone.utc); w = eur(); m = (w - EUR_COST).groupby(w.index.to_period("M")).agg(["sum", "count"]); f = w[w.index >= START]; R = hk_runs(); RF = R[R["由"] >= START]
     L = ["# 日曆資金流：影子前向（唔落單）", "", f"- 更新 {now:%Y-%m-%d %H:%M} UTC；登記日 2026-11-15；前向由 {START:%Y-%m-%d} 起計", "",
-         "## (1) 歐元中午前做空 EURUSD（倫敦 11:00 沽、13:00 平；每日扣 0.008%）", "", "- 回測期望：每日約 +1.8 點子（未扣成本）、扣成本約 +1.0；TARGET 假期（歐洲央行冇定盤）唔應該做——呢度照計全部日子，另外標示", "",
+         "## (1) 歐元中午前做空 EURUSD（倫敦 11:00 沽、13:00 平；每日扣 0.008%）", "", "- **11-17 降級做留底**：照觀察級尺度（`research/OBSERVATION_TIER.md`）最近 12 個月扣成本為負；照記，但唔再當候選、唔會提上真倉。", "- 回測期望：每日約 +1.8 點子（未扣成本）、扣成本約 +1.0；TARGET 假期（歐洲央行冇定盤）唔應該做——呢度照計全部日子，另外標示", "",
          "| 月份 | 日數 | 扣成本合計 | 屬於 |", "|---|---|---|---|"]
     for p, row in m.tail(14).iterrows():
         L.append(f"| {p} | {int(row['count'])} | {100 * row['sum']:+.3f}% | {'**前向**' if p.to_timestamp(how='start') >= START else ('登記前後混合' if p.to_timestamp(how='end') >= START else '登記前（回看）')} |")
