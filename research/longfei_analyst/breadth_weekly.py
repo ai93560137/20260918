@@ -5,7 +5,7 @@
 以標普 500 現任＋歷史成分為主），排除指數（_ 開頭）同 ETF（SPY、RSP）。另計標普 500 當日成分（PIT 名單）做對照。
 MMTW 係全美幾千隻股票，所以呢個只係近似值，數字會有差距（11/16：近似 55.9% vs 使用者 MMTW 39.01%）。
 
-真 MMTW 讀數：寫入 research/longfei_analyst/breadth/mmtw_manual.json（[{"date": "YYYY-MM-DD", "mmtw": 39.01, "source": "..."}]），
+真 MMTW 讀數：TradingView 警報（action=breadth_push）存 GCS ops/longfei/analyst/breadth/mmtw/history.json；人手亦可寫 research/longfei_analyst/breadth/mmtw_manual.json（[{"date": "YYYY-MM-DD", "mmtw": 39.01, "source": "..."}]），
 週報會優先用、並排列出同近似值嘅差距。
 
 用法：
@@ -28,6 +28,25 @@ ROOT = Path(__file__).resolve().parents[2]
 MANUAL = ROOT / "research/longfei_analyst/breadth/mmtw_manual.json"
 LEVELS = [(85, "Euphoria"), (75, "Greed"), (25, "Fear"), (15, "Capitulation")]
 EXCLUDE = {"SPY", "RSP"}
+
+
+def load_mmtw():
+    """真 MMTW：GCS ops/longfei/analyst/breadth/mmtw/history.json（TradingView 警報經 breadth_push 存）
+    ＋ mmtw_manual.json（人手貼）；同日以 GCS 為準。"""
+    rows = {}
+    if MANUAL.exists():
+        for r in json.loads(MANUAL.read_text()):
+            rows[r["date"]] = r
+    try:
+        from google.cloud import storage
+        b = storage.Client().bucket("zhuge-risk-manager-bucket").blob("ops/longfei/analyst/breadth/mmtw/history.json")
+        if b.exists():
+            for r in json.loads(b.download_as_bytes()):
+                if isinstance(r, dict) and r.get("date") and r.get("mmtw") is not None:
+                    rows[r["date"]] = r
+    except Exception as exc:  # 冇憑證／網絡就只用人手檔
+        print(f"（讀唔到 GCS MMTW：{exc}）")
+    return [rows[d] for d in sorted(rows)]
 
 
 def extract(work: Path) -> Path:
@@ -105,8 +124,12 @@ def chart(series, px, out: Path, manual):
     fig.patch.set_facecolor("#131722"); ax.set_facecolor("#131722")
     ax.plot(dts, [s[1] for s in series], color="#2962ff", lw=1.3, label="寬度（近似 MMTW，收市高過 20 日線 %）")
     if manual:
-        ax.scatter([date.fromisoformat(m["date"]) for m in manual], [m["mmtw"] for m in manual],
-                   color="#ffeb3b", zorder=5, s=28, label="使用者 MMTW 讀數")
+        md = [date.fromisoformat(m["date"]) for m in manual if m["date"] >= series[0][0]]
+        mv = [m["mmtw"] for m in manual if m["date"] >= series[0][0]]
+        if len(md) > 3:
+            ax.plot(md, mv, color="#ffeb3b", lw=1.6, label="MMTW（TradingView）")
+        else:
+            ax.scatter(md, mv, color="#ffeb3b", zorder=5, s=28, label="MMTW（TradingView）")
     for lv, name in LEVELS:
         ax.axhline(lv, color="#26a69a" if lv > 50 else "#ef5350", ls="--", lw=1)
         ax.text(dts[-1], lv + 1, f" {'>' if lv > 50 else '<'}{lv}% {name}", color="#d1d4dc", fontsize=10, ha="right")
@@ -142,7 +165,7 @@ def main():
         src = Path(a.src) if a.src else extract(Path(tmp))
         px, mem = load(src)
         series = breadth(px, mem)
-        manual = json.loads(MANUAL.read_text()) if MANUAL.exists() else []
+        manual = load_mmtw()
         chart(series, px, out / "breadth.png", manual)
         spx = dict(px["_GSPC"]); rsp = dict(px["RSP"])
     last = series[-1]
