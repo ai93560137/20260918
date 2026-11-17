@@ -66,14 +66,16 @@ def silver():
 
 def main():
     pc = lambda v: f"{v:+.3f}R"  # noqa: E731
-    d = AS.load("duka", "2010-01-01", "2026-10-31"); t, o, h, l, c = (np.asarray(d[k]) for k in ("t", "o", "h", "l", "c")); t = t.astype(np.int64)
+    # 11-17 修正：第一次跑用 Dukascopy 到 2026，但佢 2023–2025 幾乎冇數據；repo 慣例（obs_rerun_strict.py）係 Dukascopy 到 2022、2023 起用券商 MT5。照慣例駁埋重跑，門檻冇改
+    ds = [AS.load("duka", "2010-01-01", "2022-12-31"), AS.load("mt5", "2023-01-01", "2026-10-30")]
+    t, o, h, l, c = (np.concatenate([np.asarray(d[k]) for d in ds]) for k in ("t", "o", "h", "l", "c")); t = t.astype(np.int64)
     X = sim(t, o, h, l, c, 3, 0.50); A, B = X[X.index < SPLIT], X[X.index >= SPLIT]; l3, l12 = X[X.index >= "2023-11-01"], X[X.index >= "2025-11-01"]
     NB = {n: sim(t, o, h, l, c, n, 0.50) for n in (2, 4, 5)}; XL = sim(t, o, h, l, c, 3, 0.50, late=True)
     st, so, sh_, sl_, sc = silver(); XS = sim(st, so, sh_, sl_, sc, 3, 0.05)   # 白銀成本按價比例（約 0.05 美元）
     c1 = X.mean() > 0 and ts(X) >= 2.5; c2 = A.mean() > 0 and B.mean() > 0 and B.mean() >= 0.8 * A.mean(); c3 = l3.sum() > 0 and l12.sum() > 0
     c4 = all(v.mean() > 0 for v in NB.values()); c5 = XL.mean() > 0; c6 = XS.mean() > 0; ok = c1 and c2 and c3 and c4 and c5 and c6
     out = ["# #11084：假設 R85 蛇蟠 3 日通道反手、永遠在場 → 黃金", "",
-           f"- 更新 {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC；Dukascopy XAUUSD 1 分鐘觸價成交（跳空用開市價）；每次反手扣 0.50 美元；R＝美元 ÷ 入場時日線 ATR14；只讀研究，只測一次", "",
+           f"- 更新 {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC；XAUUSD 1 分鐘觸價成交（Dukascopy 2010–2022＋券商 MT5 2023 起，repo 慣例；第一次跑只用 Dukascopy，2023–25 有缺口，修正後重跑、門檻冇改）（跳空用開市價）；每次反手扣 0.50 美元；R＝美元 ÷ 入場時日線 ATR14；只讀研究，只測一次", "",
            "| 組 | 筆數 | 每筆淨 | t | 為正 | 合計 |", "|---|---|---|---|---|---|"]
     rows = [("**N=3 全期**", X), ("前半（–2017）", A), ("後半（2018 起）", B), ("最近 3 年", l3), ("最近 12 個月", l12)] + [(f"N={n}", v) for n, v in NB.items()] + [("N=3 遲 1 分鐘成交", XL), ("XAGUSD N=3（MT5，2022 起）", XS)]
     for lab, x in rows:
