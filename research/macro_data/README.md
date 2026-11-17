@@ -21,3 +21,4 @@
 - Upbit KRW-BTC／KRW-ETH 每日收市（#11065）：api.upbit.com 公開 candles；條款未核實，**唔入 repo**（11-17 一度 commit 咗，已移除）；用 `UPBIT_CSV=<本機路徑>`、`--fetch` 會寫去嗰度。`fred_DEXKOUS.csv`：美元兌韓元。
 - AAII 散戶情緒調查（#11066）：www.aaii.com/files/surveys/sentiment.xls；版權屬 AAII，**唔入 repo**；用 `AAII_CSV=<本機 CSV>`（LibreOffice 轉檔）。
 - FRED UMCSENT（#11068）：版權屬密歇根大學，**唔入 repo**；放 `LOCAL_DATA_DIR`。
+- 比特幣算力（#11071）：api.blockchain.info charts/hash-rate；條款唔清楚，**唔入 repo**；放 `LOCAL_DATA_DIR/hashrate.json`。
