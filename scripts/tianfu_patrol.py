@@ -80,7 +80,9 @@ for _tag, _url in (("trend 926", "https://zhuge-xau-1056099871997.europe-west1.r
                    ("trend 945 SP500 月尾再平衡", "https://zhuge-sp500-1056099871997.europe-west1.run.app/?format=json"),
                    ("trend 946 UK100 月尾再平衡", "https://zhuge-uk100-1056099871997.europe-west1.run.app/?format=json"),
                    # 11-15 使用者「新 NISA 上真倉」「自動落單，0.01 手」：USDJPY 東京定盤（#1697）；服務未部署時會印「讀唔到」，屬正常
-                   ("trend 947 USDJPY 新 NISA 定盤", "https://zhuge-usdjpy-1056099871997.europe-west1.run.app/?format=json")):
+                   ("trend 947 USDJPY 新 NISA 定盤", "https://zhuge-usdjpy-1056099871997.europe-west1.run.app/?format=json"),
+                   # 11-18 使用者「開 948」：HK50 內地休市做多（#1638 hkhol，4 手，…69）；2027 第一段 02-04→02-12
+                   ("trend 948 HK50 內地休市", "https://zhuge-hk50-1056099871997.europe-west1.run.app/?format=json")):
     try:
         _js = json.loads(urllib.request.urlopen(_url, timeout=30).read())
         _TL_SRC.append((_tag, _js.get("trend_live")))
