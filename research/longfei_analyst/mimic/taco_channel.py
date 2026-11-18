@@ -27,12 +27,88 @@ def lower(day: str) -> float:
     return ANCHOR + SLOPE * (D.date.fromisoformat(day).toordinal() - D.date.fromisoformat(ANCHOR_DATE).toordinal())
 
 
+def ma4h_spx(es_path, spx_close):
+    """SPX 4 小時近似均線：TradingView SPX 4 小時 K 每日兩支（09:30-13:30、13:30-16:00）。
+    用 ES 1 小時線（美東時間）嘅 12:00 嗰支收市（≈13:00）同 15:00 嗰支收市（16:00）做兩支 K 嘅收市，
+    再用當日基差（ES 16:00 − SPX 收市）換算成 SPX，然後計 50／100／200 SMA。
+    核對：10/23 使用者 50/100/200＝7,729.31/7,700.64/7,605.83，近似＝7,729.49/7,701.45/7,605.79。
+    回傳 {日期: {50: v, 100: v, 200: v}}（取當日 16:00 嗰支）。"""
+    import json
+    h1 = json.load(open(es_path))["h1"]
+    by = {}
+    for t_, o, h, l, c in h1:
+        d, hh = t_.split(" ")
+        by.setdefault(d, {})[hh] = c
+    bars = []
+    for d in sorted(by):
+        if d not in spx_close or "15:00" not in by[d]:
+            continue
+        basis = by[d]["15:00"] - spx_close[d]
+        for hh in ("12:00", "15:00"):
+            if hh in by[d]:
+                bars.append((d, hh, by[d][hh] - basis))
+    out = {}
+    for i, (d, hh, _) in enumerate(bars):
+        if hh != "15:00":
+            continue
+        out[d] = {n: sum(b[2] for b in bars[i - n + 1:i + 1]) / n for n in (50, 100, 200) if i >= n - 1}
+    return out
+
+
+def notes(ax, rows, keep, alld, lower_fn):
+    """使用者 10/24、11/17 SPX 4 小時圖嘅標註同劇本箭咀（位置按日線重畫）。"""
+    days = [rows[i][0] for i in keep]
+    px = {rows[i][0]: rows[i] for i in keep}
+
+    def xi(d):
+        return next((k for k, x in enumerate(alld) if x >= d), len(alld) - 1)
+
+    def lo_of(d):
+        return px[days[xi(d)]][3] if xi(d) < len(days) else None
+
+    def hi_of(d):
+        return px[days[xi(d)]][2] if xi(d) < len(days) else None
+    Y = "#ffeb3b"
+    arrow = dict(arrowstyle="-|>", color=Y, lw=2.2)
+    items = [  # (日期, 指向價, 文字, 文字相對位移)
+        ("2026-02-25", hi_of("2026-02-25"), "2026年初\n橫盤後均線糾結\n往下跌破", +320),
+        ("2026-03-09", lo_of("2026-03-09"), "2026年3-4月\n跌破4小時200MA\n出現較強空方趨勢", -330, -22),
+        ("2026-09-16", lo_of("2026-09-16"), "9/16 低點 7,507\n今年反彈後第一次回測\n4小時200MA", -300),
+        ("2026-10-14", hi_of("2026-10-14"), "橫盤後均線糾結", +260),
+        ("2026-11-17", lo_of("2026-11-17"), "11/17 低點 7,288.34", -260),
+    ]
+    for it in items:
+        d, y, txt, dy = it[:4]
+        dx = it[4] if len(it) > 4 else 0
+        if y is None:
+            continue
+        x = xi(d)
+        ax.annotate(txt, (x, y), (x + dx, y + dy), color="#ffffff", ha="center", va="bottom" if dy > 0 else "top",
+                    fontsize=10.5, arrowprops=arrow)
+    # 10/23 收市劇本箭咀（使用者 10/24）
+    x0 = xi("2026-10-23")
+    y0 = px[days[x0]][4] if x0 < len(days) else None
+    if y0:
+        xu = x0 + 8
+        yu = lower_fn(alld[xu]) + WIDTH / 2
+        ax.annotate("", (xu, yu), (x0 + 1, y0 + 15), arrowprops=dict(arrowstyle="-|>", color="#26c6da", lw=2))
+        ax.text(xu + 1, yu + 10, "如守住4小時200MA\n目標是回測通道中線", color="#26c6da", fontsize=10.5, va="bottom")
+        xd = x0 + 20
+        ax.annotate("", (xd, (GAP[0] + GAP[1]) / 2), (x0 + 1, y0 - 15), arrowprops=dict(arrowstyle="-|>", color="#ec407a", lw=2))
+        ax.text(xd + 2, (GAP[0] + GAP[1]) / 2 + 160, "如跌破4小時200MA\n會出現較強空方趨勢", color="#ec407a", fontsize=10.5, va="bottom")
+    xe = len(alld) - 12
+    ax.text(xe, lower_fn(alld[xe]) - 620, "這條上升通道\n可稱為 TACO 通道", color="#ffffff", fontsize=15, ha="center",
+            va="top", style="italic")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--since", default="2025-03-01")
     ap.add_argument("--ahead", type=int, default=60, help="右邊延伸幾多個交易日")
+    ap.add_argument("--es", help="GCS ops/longfei/analyst/data/ES.json 本地副本：有就畫 SPX 4 小時近似均線（代替日線均線）")
+    ap.add_argument("--no-notes", action="store_true", help="唔畫使用者 10/24 嗰套標註同劇本箭咀")
     a = ap.parse_args()
     rows = []
     for y in (2025, 2026):
@@ -61,8 +137,14 @@ def main():
         col = "#26a69a" if c >= o else "#ef5350"
         ax.vlines(x, l, h, color=col, lw=0.8)
         ax.vlines(x, min(o, c), max(o, c), color=col, lw=2.6)
+    ma4 = ma4h_spx(a.es, {r[0]: r[4] for r in rows}) if a.es else None
     for n, col in ((50, "#ff9800"), (100, "#4caf50"), (200, "#e53935")):
-        ax.plot(xs, [sma[n][i] for i in keep], color=col, lw=1.2, label=f"SMA {n}  {sma[n][-1]:,.2f}")
+        if ma4:
+            ys = [ma4.get(rows[i][0], {}).get(n) for i in keep]
+            lastv = next((v for v in reversed(ys) if v), None)
+            ax.plot(xs, ys, color=col, lw=1.4, label=f"4H MA {n}（ES 換算近似）  {lastv:,.2f}")
+        else:
+            ax.plot(xs, [sma[n][i] for i in keep], color=col, lw=1.2, label=f"SMA {n}  {sma[n][-1]:,.2f}")
     # 交易日 → 日曆日：已知部分用真日期，右邊延伸按 7/5 推
     days = [rows[i][0] for i in keep]
     last = D.date.fromisoformat(days[-1])
@@ -82,6 +164,8 @@ def main():
             ax.annotate(txt, (x, y), (x, y - 260), color="#ffffff", ha="center", fontsize=11,
                         arrowprops=dict(arrowstyle="-|>", color="#ffeb3b", lw=2))
     xl = len(days) - 1
+    if not a.no_notes:
+        notes(ax, rows, keep, alld, lower)
     ax.text(len(allx) - 2, lo[-1] - 420, f"TACO 通道（2025/4/7－2026/3/31 低點）\n11/17 下緣 {ANCHOR:,.0f}　中線 {ANCHOR + WIDTH / 2:,.0f}　上緣 {ANCHOR + WIDTH:,.0f}",
             color="#ffffff", fontsize=12, ha="right", va="top", style="italic")
     lo_all = min(rows[i][3] for i in keep); hi_all = max(rows[i][2] for i in keep)

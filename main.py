@@ -6858,6 +6858,10 @@ def _longfei_one(doc):
             "decisions": [d for d in (doc.get("decisions") or []) if isinstance(d, dict)]}
 
 
+LONGFEI_REAL_EXTRA = ["MHI"]          # 唔喺 LONGFEI_PRODUCTS 嘅真倉產品（VM 用合約代號 MHI 存）
+LONGFEI_PAGE_REAL = ("MHI", "HSI")    # 使用者 11-18：龍飛陣頁真倉只顯示恒指；美股（10-19 QQQ／SPY）唔再顯示
+
+
 def longfei_data():
     products, real = {}, {}
     for p in LONGFEI_PRODUCTS:
@@ -6867,6 +6871,10 @@ def longfei_data():
         if isinstance(doc, dict):
             products[p] = _longfei_one(doc)
         rdoc = gcs_read_json(f"{_longfei_base(p, 'REAL')}/latest.json", None)   # [R209] 真倉
+        if isinstance(rdoc, dict):
+            real[p] = _longfei_one(rdoc)
+    for p in LONGFEI_REAL_EXTRA:                             # 使用者 11-18：MHI 真倉存 longfei/real/MHI/，之前頁面冇讀
+        rdoc = gcs_read_json(f"{_longfei_base(p, 'REAL')}/latest.json", None)
         if isinstance(rdoc, dict):
             real[p] = _longfei_one(rdoc)
     if not products and not real:
@@ -6961,7 +6969,7 @@ def _lf_product_section(p, d, real=False):
                      f"<td{color}>{_cn(pt, nd, sign=True)}</td><td>{esc(str(o.get('reason') or '')[:80])}</td>"
                      f"<td>{esc(str(t.get('reason') or '')[:60])}</td></tr>")
     trades_html = ("<h3>📒 成交紀錄</h3>"
-                   + ("<div style='overflow-x:auto'><table><tr><th>開倉</th><th>平倉</th><th>方向</th><th>開倉價</th><th>平倉價</th>"
+                   + ("<div class='lf-scroll'><table><tr><th>開倉</th><th>平倉</th><th>方向</th><th>開倉價</th><th>平倉價</th>"
                       "<th>點數</th><th>入場理由</th><th>出場原因</th></tr>" + rows + "</table></div>" if rows else
                       "<p class='muted'>未有平倉成交。</p>"))
     drows = "".join(
@@ -6970,7 +6978,7 @@ def _lf_product_section(p, d, real=False):
         f"<td>{_cn(d2.get('last'), nd)}</td><td>{esc(str(d2.get('reason') or '')[:120])}</td>"
         f"<td>{esc(str(d2.get('rejected') or ''))}</td></tr>" for d2 in reversed(d["decisions"][-5:]))
     dec_html = ("<h3>🧠 最近決策</h3>"
-                + ("<div style='overflow-x:auto'><table><tr><th>時間</th><th>決定</th><th>價</th><th>理由</th><th>風控紀錄</th></tr>"
+                + ("<div class='lf-scroll'><table><tr><th>時間</th><th>決定</th><th>價</th><th>理由</th><th>風控紀錄</th></tr>"
                    + drows + "</table></div>" if drows else "<p class='muted'>未有決策紀錄。</p>"))
     return (f"<div class='section' id='{sid}'><h2>{'💰 真倉・' if real else '🧪 模擬・'}{esc(p)}・"
             f"{esc(LONGFEI_PRODUCT_NAMES.get(p, p))}</h2>" + warn + top
@@ -7074,7 +7082,7 @@ def _lf_period_html(prods, real):
             "<div style='overflow-x:auto'><table><tr><th>期間</th><th>平倉筆數</th><th>勝率</th><th>合計</th>"
             "<th>最好產品</th><th>最差產品</th></tr>" + body + "</table></div>" if rows else "<p class='muted'>未有平倉成交。</p>"))
     return (f"<div class='section'><h2>🗓 {'真倉' if real else '模擬倉'}期間總結（全部產品合計，HK$）</h2>"
-            + _lf_rolling_html(prods) + "".join(parts)
+            + "<div class='lf-scroll'>" + _lf_rolling_html(prods) + "".join(parts) + "</div>"
             + "<p class='muted' style='font-size:13px'>按平倉時間計；香港時間凌晨 6 點前平倉計前一個交易日；每週由星期一起；"
               "未扣佣金；美股按 1 美元 = 7.8 港元。</p></div>")
 
@@ -7105,7 +7113,8 @@ def _lf_group(prods, total, real):
     hk = lambda v: "—" if v is None else f"HK${v:+,.0f}"
     pre = "lf-real-" if real else "lf-"
     orow = ""
-    for p in LONGFEI_PRODUCTS:
+    order = list(LONGFEI_REAL_EXTRA) + LONGFEI_PRODUCTS if real else LONGFEI_PRODUCTS
+    for p in order:
         d = prods.get(p)
         if not d:
             if not real:
@@ -7134,7 +7143,7 @@ def _lf_group(prods, total, real):
            + _lf_metric_cards(total, "HK$", lambda v: hk(v))
            + "<p class='muted' style='font-size:13px'>美股 ETF 按 1 美元 = 7.8 港元換算；未扣佣金"
            + ("" if real else "同滑價") + "；樣本少時只供參考。</p></div>")
-    secs = "".join(_lf_product_section(p, prods[p], real) for p in LONGFEI_PRODUCTS if p in prods)
+    secs = "".join(_lf_product_section(p, prods[p], real) for p in order if p in prods)
     kind = "real" if real else "sim"            # [R260] 真倉／模擬倉用唔同顏色框，一眼分得開
     banner = (f"<div class='lf-banner' id='lf-{kind}-top'>{'💰 真倉（真金白銀）' if real else '🧪 模擬倉（前向測試）'}</div>")
     return f"<div class='lf-grp lf-{kind}'>" + banner + overview + _lf_period_html(prods, real) + tot + secs + "</div>"
@@ -7142,6 +7151,8 @@ def _lf_group(prods, total, real):
 
 LONGFEI_CSS = (   # [R260] 使用者 10-20：真倉／模擬倉各區「全部都一樣款，好難搵」→ 分色框
     ".lf-grp{margin-bottom:28px}"
+    ".lf-scroll{max-height:420px;overflow:auto;border:1px solid #e5e7eb;border-radius:8px}"   # 使用者 11-18：期間總結、成交紀錄、最近決策加捲軸
+    ".lf-scroll th{position:sticky;top:0;background:#fff;z-index:1}"
     ".lf-banner{font-size:20px;font-weight:700;padding:10px 18px;border-radius:12px;margin:8px 0 14px;color:#fff}"
     ".lf-real .lf-banner{background:#b45309}.lf-sim .lf-banner{background:#1d4ed8}"
     ".lf-real .section{border-left:8px solid #d97706;background:#fffbeb}"
@@ -7877,6 +7888,99 @@ def _lf_rulesim_section():
     return f"<div class='section' id='lf-rulesim'>{title}{note}{tbl}{recent}{foot}</div>"
 
 
+_LF_TGT_HKD_PER_PT = {"ES": 5 * 7.8, "NQ": 2 * 7.8, "HSI": 10}   # MES US$5、MNQ US$2、MHI HK$10 一點；美元按 7.8 折
+
+
+def _lf_targets_section():
+    """[IDEAS #2046] 使用者 11-18：「將 23 隻美股嘅模擬倉從網頁剔除，變為目標價轉向測試模擬，重新再計過」。
+    讀 GCS longfei/forward/analyst_targets.json（Actions longfei_rulesim.yml 每日幾次跑 research/longfei_forward/analyst_targets.py）。"""
+    try:
+        sm = gcs_read_json("longfei/forward/analyst_targets.json", None)
+    except Exception:  # noqa: BLE001
+        sm = None
+    title = "<h2>🧪 模擬倉：專欄目標價當入市位（紙上前向）</h2>"
+    note = ("<p class='muted'>專欄文章寫嘅 ES、NQ 預測目標、支持、阻力位（冇發佈時間就當嗰日 23:59 先掛單；有條件嘅要條件成立先掛），當紙上限價入市位："
+            "目標價高過當時價就做淡（反彈到位沽）、低過就做好（跌到位買）；掛 5 個交易日；止蝕＝目標價外 1 個日線 ATR、止賺 1.5R、最長揸 5 日；"
+            "ES→MES、NQ→MNQ 各 1 張，扣富途收費加滑價；淨賺美元按 7.8 折港元。規則預先寫死（IDEAS #2046），11-19 起重新計，唔落真單。</p>")
+    if not sm:
+        return f"<div class='section' id='lf-targets'>{title}{note}<p class='muted'>未有數據。</p></div>"
+    rows = [r for r in (sm.get("rows") or []) if r.get("status") != "skip"]   # 離價太近（< 0.1 ATR）嘅唔計
+    tom = [r for r in rows if r.get("src") == "hsi_tom"]       # IDEAS #2050 HSI 月頭第 1 日日市
+    brk = [r for r in rows if r.get("src") == "hsi_brk"]       # IDEAS #2051 HSI 穿位追（使用者 11-18 豁免第 4 步）
+    rows = [r for r in rows if r.get("mkt") in ("ES", "NQ")]   # 使用者 11-18：HSI 係 AI 自己加，剔走
+    src = lambda r: r.get("src") or "ai"
+    fwd = [r for r in rows if r.get("phase") == "forward"]
+    back = [r for r in rows if r.get("phase") == "back"]
+
+    def stat(rs):
+        closed = [r for r in rs if r.get("status") == "closed"]
+        xs = [r.get("net_r") or 0 for r in closed]
+        n = len(xs)
+        win = sum(1 for x in xs if x > 0) / n if n else None
+        avg = sum(xs) / n if n else None
+        gain, loss = sum(x for x in xs if x > 0), -sum(x for x in xs if x < 0)
+        pf = gain / loss if loss else None
+        sd = (sum((x - avg) ** 2 for x in xs) / (n - 1)) ** 0.5 if n > 2 else 0
+        t = avg / (sd / n ** 0.5) if n > 2 and sd else None
+        done = sum(1 for r in rs if r.get("status") in ("closed", "nofill", "open"))
+        nofill = sum(1 for r in rs if r.get("status") == "nofill")
+        return {"calls": len(rs), "closed": n, "open": sum(1 for r in rs if r.get("status") == "open"),
+                "pending": sum(1 for r in rs if r.get("status") == "pending"), "nofill": nofill,
+                "nofill_pct": nofill / done if done else None, "win": win, "avg": avg, "pf": pf, "t": t,
+                "hkd": sum((r.get("net_pts") or 0) * _LF_TGT_HKD_PER_PT.get(r.get("mkt"), 0) for r in closed)}
+
+    def fmt(v, f):
+        return "—" if v is None else f.format(v)
+
+    def tr(name, st):
+        return (f"<tr><td>{esc(name)}</td><td>{st['calls']}</td><td>{st['closed']}</td><td>{st['open']}</td><td>{st['pending']}</td>"
+                f"<td>{fmt(st['nofill_pct'], '{:.0%}')}</td><td>{fmt(st['win'], '{:.0%}')}</td><td>{fmt(st['avg'], '{:+.2f}')}R</td>"
+                f"<td>{fmt(st['pf'], '{:.2f}')}</td><td>{fmt(st['t'], '{:.2f}')}</td><td>{st['hkd']:+,.0f}</td></tr>")
+    body = ""
+    for sk, sn in (("user", "✍️ 專欄"),):           # 使用者 11-18：網頁唔要 AI 專欄，得專欄（使用者自己文章）
+        f = [r for r in fwd if src(r) == sk]
+        body += tr(f"{sn}・全部", stat(f)) + "".join(tr(f"{sn}・{m}（{p}）", stat([r for r in f if r.get("mkt") == m]))
+                                                 for m, p in (("ES", "MES"), ("NQ", "MNQ")))
+    body += tr("回溯參考（10-30→11-18，唔計入判準）", stat([r for r in back if src(r) == "user"]))
+    tbl = ("<div style='overflow-x:auto'><table><tr><th>市場</th><th>目標數</th><th>已平</th><th>持倉</th><th>掛緊</th>"
+           "<th>冇成交</th><th>勝率</th><th>每筆平均</th><th>獲利因子</th><th>t 值</th><th>淨賺（港元）</th></tr>" + body + "</table></div>")
+    judge = ("<p><b>判準</b>：前向滿 30 筆成交，扣成本後每筆平均 &gt; 0R 而且 t ≥ 2.5，先交使用者決定；之後要過 IDEAS 規則 8 關卡先可以上真倉。"
+             f" 而家：已平 {stat([r for r in fwd if src(r) == 'user'])['closed']}／30。</p>")
+    show = [r for r in fwd if src(r) == "user" and r.get("status") in ("closed", "open", "pending", "nofill")][-15:]
+    st_name = {"closed": "已平", "open": "持倉中", "pending": "掛緊", "nofill": "冇成交"}
+    rec = "".join(f"<tr><td>{esc(r.get('date') or '')}</td><td>{esc(r.get('prod') or '')}</td><td>{'好' if r.get('side', 0) > 0 else '淡'}</td>"
+                  f"<td>{r.get('level', 0):g}</td><td>{esc(st_name.get(r.get('status'), ''))}</td>"
+                  f"<td>{esc(r.get('why_exit') or '')}</td><td>{fmt(r.get('net_r'), '{:+.2f}')}R</td></tr>" for r in reversed(show))
+    recent = ("<h3>最近目標價</h3><div style='overflow-x:auto'><table><tr><th>日期</th><th>產品</th><th>方向</th><th>目標價</th>"
+              "<th>狀態</th><th>出場</th><th>淨 R</th></tr>" + (rec or "<tr><td colspan='7' class='muted'>11-19 起先有</td></tr>") + "</table></div>")
+    tc = [r for r in tom if r.get("status") == "closed"]
+    tpts = [r.get("net_pts") or 0 for r in tc]
+    trow = "".join(f"<tr><td>{esc(r.get('date') or '')}</td><td>{r.get('fill', 0):,.0f}</td>"
+                   f"<td>{'—' if r.get('status') != 'closed' else format(r.get('exit') or 0, ',.0f')}</td>"
+                   f"<td>{'持倉中' if r.get('status') != 'closed' else format((r.get('net_pts') or 0) * 10, '+,.0f')}</td></tr>" for r in reversed(tom[-12:]))
+    tom_html = ("<h3>🐉 HSI 月頭第 1 日日市做好（IDEAS #2050，12-01 起）</h3>"
+                "<p class='muted'>每月第 1 個交易日 09:15 開市買 1 張 MHI、16:30 收市平，冇止蝕，扣 4.12 點。回測未過關（t 1.18），只係觀察級；每月 1 筆。"
+                "HSI 入市位方法 #2048（擺動位反手、順勢回撤）同 #2049（穿位追 1.5R）回測都唔過，冇放上嚟。</p>"
+                f"<p>已平 {len(tc)} 筆、勝率 {fmt(sum(x > 0 for x in tpts) / len(tpts) if tpts else None, '{:.0%}')}、合計 HK${sum(tpts) * 10:+,.0f}</p>"
+                "<div style='overflow-x:auto'><table><tr><th>日期</th><th>開市買</th><th>收市平</th><th>淨賺（港元）</th></tr>"
+                + (trow or "<tr><td colspan='4' class='muted'>12-01 起先有</td></tr>") + "</table></div>")
+    bst = stat(brk)
+    st_b = {"closed": "已平", "open": "持倉中", "pending": "掛緊"}
+    brow = "".join(f"<tr><td>{esc(r.get('date') or '')}</td><td>{'買（升穿）' if r.get('side', 0) > 0 else '沽（跌穿）'}</td><td>{r.get('level', 0):,.0f}</td>"
+                   f"<td>{esc(st_b.get(r.get('status'), ''))}</td><td>{esc(r.get('why_exit') or '')}</td>"
+                   f"<td>{fmt(r.get('net_r'), '{:+.2f}')}R</td><td>{'—' if r.get('net_pts') is None else format(r['net_pts'] * 10, '+,.0f')}</td></tr>"
+                   for r in reversed(brk[-12:]))
+    brk_html = ("<h3>🐉 HSI 穿位追（IDEAS #2051，11-19 起）</h3>"
+                "<p class='muted'>日線最近擺動高位升穿就買、擺動低位跌穿就沽，1 張 MHI；止蝕＝位另一邊 1.5 個 ATR、止賺＝0.5 個 ATR、最長 5 日，扣 4.12 點。"
+                "22 年回測 555 筆、勝率 68%、+0.05R、t 1.85，近 12 個月蝕；未過規則 8 第 4 步，使用者 11-18 豁免先做紙上前向。"
+                "每次止蝕約 HK$5,000–6,000、止賺約 HK$2,000。</p>"
+                f"<p>已平 {bst['closed']} 筆、勝率 {fmt(bst['win'], '{:.0%}')}、每筆平均 {fmt(bst['avg'], '{:+.2f}')}R、合計 HK${sum((r.get('net_pts') or 0) for r in brk if r.get('status') == 'closed') * 10:+,.0f}</p>"
+                "<div style='overflow-x:auto'><table><tr><th>日期</th><th>方向</th><th>突破位</th><th>狀態</th><th>出場</th><th>淨 R</th><th>淨賺（港元）</th></tr>"
+                + (brow or "<tr><td colspan='7' class='muted'>11-19 起先有</td></tr>") + "</table></div>")
+    foot = f"<p class='muted' style='font-size:13px'>更新 {esc(sm.get('updated_hkt') or '')}（香港時間）。紙上模擬，唔係真金白銀交易。</p>"
+    return f"<div class='section' id='lf-targets'>{title}{note}{tbl}{judge}{recent}{brk_html}{tom_html}{foot}</div>"
+
+
 def build_longfei_page(data):
     nav = page_nav("longfei")
     head = f"<div class='nav'><div class='brand'><h1 class='page-title'>🐉 龍飛陣・期貨 自動交易</h1></div>{nav}</div>"
@@ -7893,22 +7997,21 @@ def build_longfei_page(data):
             "（股指長期向上、熊市反彈又急），雙向版成績全部差過只做好，所以跌市只係空手，唔沽空。</p>"
             "<p class='muted' style='font-size:13px'>回測（2015 年起）：納指每月平均 +0.46R、t 3.24；標普 +0.40R、t 2.50；用 3、6、12 個月計都合格。"
             "R＝入場時 2 倍平均每日波幅。過往成績唔代表將來回報。</p></div>")
-    intro = ("<div class='section'><p>由 龍飛陣每 5 分鐘自己決定買賣恒指大期即月（最多 1 張）、16 隻美股上市 ETF（SPY、QQQ、DIA、IWM、TLT、HYG、GLD、USO，同日本、中國、台灣、印度、歐元區、英國、巴西、加拿大）同納指科技七雄（蘋果、微軟、輝達、Alphabet、亞馬遜、Meta、特斯拉）"
-             "（每次約 US$100,000，台灣、印度 US$50,000，歐元區、英國、加拿大 US$30,000；可沽空；包盤前盤後，但台灣、印度、歐元區、英國、加拿大只喺正常時段開新倉）；程式負責落單同硬性風控（每日虧損上限：HSI HK$10,000、每隻 ETF HK$100,000，"
-             "到咗即平倉停機）。"
-             "真倉同模擬倉分開計：模擬倉一直做前向測試，唔會因為開咗真倉而停。</p></div>")
+    intro = ("<div class='section'><p>龍飛陣而家只做 <b>MHI 小型恒指期貨即月真倉</b>：AI 每 5 分鐘按教學簿判斷，程式負責落單同硬性風控"
+             "（止蝕最少 120 點、日蝕上限、富途伺服器後備止蝕、最多揸 3 日）。模擬倉 11-19 起改為「分析專欄目標價當入市位」紙上前向測試；"
+             "23 隻美股模擬倉已經停止顯示（使用者 11-18）。</p></div>")
     if data.get("status") != "ok":
         return html_page("龍飛陣", head + core + intro + f"<div class='section'>{esc(data.get('message') or '暫時讀取失敗，請稍後再試。')}</div>")
-    real = data.get("real") or {}
-    body = (_lf_group(real, data["total_real_hkd"], True) if real else
+    real = {p: v for p, v in (data.get("real") or {}).items() if p in LONGFEI_PAGE_REAL}   # 使用者 11-18：美股（QQQ／SPY 10-19）真倉歷史都唔顯示，只留 MHI；GCS 數據保留
+    total_real = longfei_metrics([t for v in real.values() for t in v["trades"]], "pnl_hkd_gross")
+    body = (_lf_group(real, total_real, True) if real else
             "<div class='section'><h2>💰 真倉</h2><p class='muted'>未開始真倉。</p></div>")
-    body += _lf_rulesim_section()                       # [R295] 即日回測（規則版）
-    body += _lf_group(data["products"], data["total_hkd"], False)
+    body += _lf_targets_section()                       # [IDEAS #2046] 使用者 11-18：模擬倉改為目標價前向；23 隻美股模擬唔再顯示
     foot = ("<p class='muted' style='font-size:13px'>模擬倉成績唔係真金白銀交易；過往成績亦唔代表將來回報。"
-            "10-26 起模擬倉唔再叫 AI（R295），下面 🧪 模擬倉係之前 AI 模擬嘅成績。</p>")
+            "舊 AI 模擬倉（10-26 前）、即日回測（R295）同 10-19 美股真倉紀錄 11-18 起唔再顯示，數據仍然留喺 GCS。</p>")
     jump = ("<div class='section' style='padding:12px 18px'>跳去："
             + ("<a href='#lf-real-top'>💰 真倉</a>　｜　" if real else "")
-            + "<a href='#lf-rulesim'>📊 即日回測</a>　｜　<a href='#lf-sim-top'>🧪 模擬倉（AI，10-26 前）</a></div>")
+            + "<a href='#lf-targets'>🧪 模擬倉（目標價前向）</a></div>")
     return html_page("龍飛陣", head + core + intro + jump + body + foot,
                      "<meta http-equiv='refresh' content='300'><style>" + LONGFEI_CSS + "</style>")
 

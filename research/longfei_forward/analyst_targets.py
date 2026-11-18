@@ -119,14 +119,69 @@ def summarize(rows):
     t = None
     if len(rs) >= 3 and statistics.stdev(rs) > 0:
         t = statistics.mean(rs) / (statistics.stdev(rs) / len(rs) ** 0.5)
-    return {"calls": len(rows), "skip": sum(1 for r in rows if r["status"] == "skip"),
+    return {"calls": len(rows), "skip": sum(1 for r in rows if r["status"] in ("skip", "cond_fail")),
             "pending": sum(1 for r in rows if r["status"] == "pending"), "open": sum(1 for r in rows if r["status"] == "open"),
             "nofill": sum(1 for r in rows if r["status"] == "nofill"), "closed": len(closed),
             "nofill_ratio": round(sum(1 for r in rows if r["status"] == "nofill") / n_done, 2) if n_done else None,
             "avg_r": round(statistics.mean(rs), 3) if rs else None, "t": round(t, 2) if t is not None else None,
             "win": round(sum(1 for x in rs if x > 0) / len(rs), 2) if rs else None,
-            "sum_pts": {m: round(sum(r["net_pts"] for r in closed if r["mkt"] == m), 1) for m in COST},
+            "sum_pts": {m: round(sum(r["net_pts"] for r in closed if r["mkt"] == m), 1) for m in AI_MKTS},
             "pass": bool(len(rs) >= 30 and statistics.mean(rs) > 0 and (t or 0) >= 2.5)}
+
+
+AI_MKTS = ("ES", "NQ")   # 使用者 11-18：HSI 價位係 AI 自己加（使用者冇寫 HSI），剔走；只留 ES、NQ
+USER_CALLS = "research/longfei_analyst/user_calls.json"
+TOM_START = "2026-12"
+BRK_START = "2026-11-19"  # IDEAS #2051 SL 1.5／TP 0.5 ATR 紙上前向（使用者 11-18 豁免規則 8 第 4 步）
+
+
+def hsi_brk_rows(d1):
+    """#2051：HSI 穿位追，止蝕位另一邊 1.5 ATR、止賺 0.5 ATR，用 HSI 期貨日線（futu）；只計 11-19 起成交／掛單。"""
+    import hsi_breakout_2051 as brk
+    bars = [tuple(r[:5]) for r in d1]
+    rows = []
+    for t in brk.run(bars, 1.5, 0.5, with_open=True):
+        if t["date"] < BRK_START and t["status"] != "pending":   # 掛緊嘅單（信號日可以早過 11-19）照列，成交日一定 ≥ 11-19
+            continue
+        rows.append({"date": t["date"], "mkt": "HSI", "prod": "MHI", "src": "hsi_brk", "phase": "forward", "kind": "breakout",
+                     "side": t["side"], "level": t["lv"], "status": t["status"], "fill": t.get("fill"), "exit": t.get("exit"),
+                     "why_exit": t.get("why"), "net_pts": round(t["pts"], 1) if "pts" in t else None,
+                     "net_r": round(t["r"], 3) if "r" in t else None})
+    return rows   # IDEAS #2050：HSI 月頭第 1 日日市做好，12 月起前向
+
+
+def hsi_tom_rows(h1):
+    """#2050：每月第 1 個交易日 09:00 嗰支 1 小時 K 開市買、16:00 嗰支收市平（日市 09:15→16:30），1 張 MHI，扣 4.12 點。"""
+    days = {}
+    for t, o, h, l, c in h1:
+        d, hh = t[:10], int(t[11:13])
+        if 9 <= hh <= 16:
+            days.setdefault(d, []).append((hh, o, c))
+    firsts = {}
+    for d in sorted(days):
+        if any(hh == 9 for hh, _, _ in days[d]):
+            firsts.setdefault(d[:7], d)
+    rows = []
+    for mon, d in sorted(firsts.items()):
+        if mon < TOM_START:
+            continue
+        bs = sorted(days[d])
+        done = bs[-1][0] == 16 and any(t[:10] > d for t, *_ in h1)
+        o = bs[0][1]
+        r = {"date": d, "mkt": "HSI", "prod": "MHI", "src": "hsi_tom", "phase": "forward", "side": 1, "level": o, "kind": "tom"}
+        if done:
+            pts = bs[-1][2] - o - COST["HSI"]
+            r.update({"status": "closed", "fill": o, "exit": bs[-1][2], "why_exit": "日市收市", "net_pts": round(pts, 1), "net_r": None})
+        else:
+            r.update({"status": "open", "fill": o})
+        rows.append(r)
+    return rows
+
+
+def _row(r, date, m, c, src):
+    r.update({"date": date, "mkt": m, "prod": PROD[m], "kind": c["kind"], "why_call": (c.get("why") or c.get("note") or "")[:60],
+              "src": src, "phase": "forward" if date >= FWD_START else "back"})
+    return r
 
 
 def main():
@@ -135,8 +190,9 @@ def main():
     a = ap.parse_args()
     from google.cloud import storage
     b = storage.Client().bucket(BUCKET)
-    data = {m: json.loads(b.blob(f"ops/longfei/analyst/data/{m}.json").download_as_text()) for m in COST}
+    data = {m: json.loads(b.blob(f"ops/longfei/analyst/data/{m}.json").download_as_text()) for m in AI_MKTS}
     rows = []
+    # ① AI 分析專欄（每朝 08:20，學使用者寫法自動寫）
     for bl in sorted(b.list_blobs(prefix="ops/longfei/analyst/daily/"), key=lambda x: x.name):
         if not bl.name.endswith(".json"):
             continue
@@ -147,23 +203,51 @@ def main():
         pub = datetime.strptime(gen[:16], "%Y-%m-%d %H:%M").replace(tzinfo=HKT)
         for c in doc.get("calls", []):
             m = c.get("market")
-            if m not in COST or c.get("kind") not in KINDS or c.get("level") is None:
+            if m not in AI_MKTS or c.get("kind") not in KINDS or c.get("level") is None:
                 continue
-            r = simulate(m, c, pub, data[m]["h1"], data[m]["d1"])
-            r.update({"date": doc.get("date"), "mkt": m, "prod": PROD[m], "kind": c["kind"], "why_call": c.get("why", "")[:60],
-                      "phase": "forward" if doc.get("date", "") >= FWD_START else "back"})
-            rows.append(r)
+            rows.append(_row(simulate(m, c, pub, data[m]["h1"], data[m]["d1"]), doc.get("date", ""), m, c, "ai"))
+    # ② 使用者自己寫嘅價位（user_calls.json；冇發佈時間就當嗰日 23:59 香港時間先掛單，保守、唔偷睇）
+    try:
+        ucalls = json.load(open(USER_CALLS, encoding="utf-8")).get("calls", [])
+    except OSError:
+        ucalls = []
+    for c in ucalls:
+        m = c.get("market")
+        if m not in AI_MKTS or c.get("kind") not in KINDS or c.get("level") is None or not c.get("date"):
+            continue
+        pub = datetime.strptime(c.get("pub_hkt") or f"{c['date']} 23:59", "%Y-%m-%d %H:%M").replace(tzinfo=HKT)
+        if c.get("cond_type"):                      # 11-18 修訂：有條件嘅價位，cond_by 嗰日（美東）日線收市成立先掛單
+            closes = {r[0]: r[4] for r in data[m]["d1"]}
+            cb, cl = c.get("cond_by") or c["date"], float(c["cond_level"])
+            if cb not in closes:
+                rows.append(_row({"status": "pending", "why": "等條件日收市", "level": float(c["level"])}, c["date"], m, c, "user"))
+                continue
+            ok = closes[cb] < cl if c["cond_type"] == "close_below" else closes[cb] > cl
+            if not ok:
+                rows.append(_row({"status": "cond_fail", "why": f"{cb} 收 {closes[cb]:g} 條件唔成立", "level": float(c["level"])}, c["date"], m, c, "user"))
+                continue
+            act = datetime.strptime(f"{cb} 17:00", "%Y-%m-%d %H:%M").replace(tzinfo=TZ[m]).astimezone(HKT)
+            pub = max(pub, act)
+        rows.append(_row(simulate(m, c, pub, data[m]["h1"], data[m]["d1"]), c["date"], m, c, "user"))
+    # ③ #2050 HSI 月頭第 1 日日市（12 月起）
+    try:
+        hsi = json.loads(b.blob("ops/longfei/analyst/data/HSI.json").download_as_text())
+        rows += hsi_tom_rows(hsi["h1"])
+        rows += hsi_brk_rows(hsi["d1"])
+    except Exception as e:  # noqa: BLE001
+        print("HSI 月頭讀唔到：", e)
+    pick = lambda src, ph: [r for r in rows if r["src"] == src and r["phase"] == ph]
     out = {"updated_hkt": datetime.now(HKT).strftime("%Y-%m-%d %H:%M"), "ideas": 2046, "forward_start": FWD_START,
-           "forward": summarize([r for r in rows if r["phase"] == "forward"]),
-           "back": summarize([r for r in rows if r["phase"] == "back"]), "rows": rows}
+           "forward": summarize(pick("ai", "forward")), "back": summarize(pick("ai", "back")),
+           "user_forward": summarize(pick("user", "forward")), "user_back": summarize(pick("user", "back")), "rows": rows}
     b.blob("longfei/forward/analyst_targets.json").upload_from_string(json.dumps(out, ensure_ascii=False), content_type="application/json")
     if a.md:
-        for ph in ("forward", "back"):
+        for ph in ("forward", "back", "user_forward", "user_back"):
             s = out[ph]
             print(f"{ph}: calls {s['calls']}、skip {s['skip']}、等緊 {s['pending']}、持倉 {s['open']}、冇成交 {s['nofill']}（{s['nofill_ratio']}）、"
                   f"已平 {s['closed']}、平均 {s['avg_r']}R、t {s['t']}、勝率 {s['win']}、淨點 {s['sum_pts']}、過 {s['pass']}")
     else:
-        print(json.dumps({k: out[k] for k in ("forward", "back")}, ensure_ascii=False))
+        print(json.dumps({k: out[k] for k in ("forward", "back", "user_forward", "user_back")}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
