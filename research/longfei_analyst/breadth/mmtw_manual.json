@@ -1,1 +1,14 @@
-[{"date": "2026-11-16", "mmtw": 39.01, "source": "使用者 11/16 收盤寬度篇圖（TradingView）"}]
+[
+ {
+  "date": "2026-11-16",
+  "mmtw": 39.01,
+  "source": "使用者 11/16 收盤寬度篇圖（TradingView）"
+ },
+ {
+  "date": "2026-11-17",
+  "mmtw": 29.55,
+  "s5tw": 40.95,
+  "spx": 7340.53,
+  "source": "使用者經 Claude in Chrome 讀 TradingView（11/17 收市）"
+ }
+]
