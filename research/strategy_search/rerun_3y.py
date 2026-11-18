@@ -207,6 +207,49 @@ def b5_entries():
     return out
 
 
+# ---------- 第六批：天覆陣早期批次 #1015–#1078（obs_rerun_e6s4 嘅 e6s4o 39 條＋e6s4a 15 條，E6S4 一律換嚴格成交；fit_rules 嗰 15 條 e6s4f 唔可信，剔走） ----------
+def b6_entries():
+    import importlib
+    import warnings
+    warnings.filterwarnings("ignore"); sys.argv = sys.argv[:1]
+    sys.path.insert(0, os.path.join(HERE, "..", "student_offline"))
+    import ai_entry_forward as af
+
+    def strict(d, ts, side, entry, sl, tp, lo=None, hi=None):
+        t, o, h, l = d["t"], d["o"], d["h"], d["l"]; sgn = 1 if side == "BUY" else -1
+        lo = entry if lo is None else lo; hi = entry if hi is None else hi
+        a = int(np.searchsorted(t, ts)); fi = None
+        for j in range(a, len(t)):
+            if t[j] - ts > af.TTL:
+                break
+            if l[j] <= hi + af.TOL and h[j] >= lo - af.TOL:
+                near = hi if sgn > 0 else lo
+                fill = min(o[j], max(near, l[j])) if sgn > 0 else max(o[j], min(near, h[j])); fi = j; break
+        if fi is None:
+            return None
+        risk = abs(fill - sl) if lo == hi else abs((lo + hi) / 2 - sl)
+        for j in range(fi, len(t)):
+            if t[j] - t[fi] > af.HORIZON:
+                return None
+            if (l[j] <= sl) if sgn > 0 else (h[j] >= sl):
+                return (sgn * (sl - fill) - af.COST) / risk
+            if j > fi and ((h[j] >= tp) if sgn > 0 else (l[j] <= tp)):
+                return (sgn * (tp - fill) - af.COST) / risk
+        return None
+    af.sim = strict
+    rows = json.load(open(os.path.join(HERE, "obs_rerun_results.json"))); out = []
+    keep = sorted({(r["mod"], r["key"]) for r in rows if r.get("fam") in ("e6s4o", "e6s4a")})
+    for mod, key in keep:
+        M = importlib.import_module(mod); fn = getattr(M, "r" + key.lstrip("#"), None)
+        if fn is None:
+            continue
+
+        def f(fn=fn):
+            tr = list(fn(_m23())); return pd.Series([q[2] for q in tr], index=pd.to_datetime([q[0] for q in tr], unit="s")), "R", "原腳本成本；E6S4 換嚴格成交"
+        out.append((key, f"{mod}：{key}", "見 IDEAS（早期批次）", f))
+    return out
+
+
 def stats(x):
     x = win(x); n = len(x)
     if n < 2:
@@ -251,7 +294,7 @@ def report(db):
 
 def main():
     batch = sys.argv[1]; db = json.load(open(DB)) if os.path.exists(DB) else {}
-    for iid, name, orig, fn in (b2_entries() if batch == "b2" else b3_entries() if batch == "b3" else b4_entries() if batch == "b4" else b5_entries() if batch == "b5" else BATCHES[batch]):
+    for iid, name, orig, fn in (b2_entries() if batch == "b2" else b3_entries() if batch == "b3" else b4_entries() if batch == "b4" else b5_entries() if batch == "b5" else b6_entries() if batch == "b6" else BATCHES[batch]):
         try:
             x, unit, cost = fn(); s = stats(x)
             db[iid] = dict(id=iid, name=name, orig=orig, unit=unit, cost=cost, s=s, batch=batch)
