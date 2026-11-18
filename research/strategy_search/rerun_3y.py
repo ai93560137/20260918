@@ -329,7 +329,7 @@ def report(db):
         out.append(f"| {v['id']} | {v['name']} | {v['orig']} | {v['unit']} | {s['n']}（{s.get('first', '')}） | {s['mean']:+.4f} | {s['t']:+.2f} | {s['l12']:+.3f}（{s['n12']}） | {f(s['a'])}／{f(s['b'])} | {('🟢 近 %d 年候選' % WIN) if s['ok'] else '❌'} | {'✓' if h else '✗'} | {'✓' if bb else '✗'} | {v['cost']} |")
     bad = [v for v in db.values() if "t" not in v["s"]]
     if bad:
-        out += ["", "## 未能重跑／樣本唔夠", ""] + [f"- {v['id']} {v['name']}：{v.get('err', '近 3 年筆數唔夠')}" for v in bad]
+        out += ["", "## 未能重跑／樣本唔夠", ""] + [f"- {v['id']} {v['name']}：{v.get('err', f'近 {WIN} 年筆數唔夠')}" for v in bad]
     out += ["", "（單位：R＝÷ 入場 ATR；點＝指數點；比例＝回報（0.01＝1%）。逐批加入。）", ""]
     open(OUT, "w").write("\n".join(out) + "\n"); print("\n".join(out))
 
