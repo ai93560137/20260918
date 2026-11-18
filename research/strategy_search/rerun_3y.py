@@ -176,6 +176,37 @@ def b4_entries():
     return out
 
 
+# ---------- 第五批：龍飛陣 MHI 日內／夜市（#2032–#2038，mhi_intraday*.py；原成本每次來回 4 點≈富途 MHI 手續費 1.06 點／邊＋1 tick） ----------
+def b5_entries():
+    import importlib
+    import json as _json
+    sys.path.insert(0, os.path.join(HERE, "..", "longfei_search")); sys.argv = sys.argv[:1]
+    mi = importlib.import_module("mhi_intraday"); days = mi.load_bars(); S = mi.sessions(days); out = []
+    def add(tag, fam, p, tr):  # noqa: E306
+        x = pd.Series([q["r"] for q in tr], index=pd.to_datetime([q["d"] for q in tr]))
+        out.append((f"{tag} {fam} {_json.dumps(p, ensure_ascii=False)}"[:60], f"龍飛 {tag}：{fam}", "見 IDEAS #2032–#2038（原判：樣本外 2023 起）", lambda x=x: (x, "點", "MHI 每次來回 4 點（原腳本）")))
+    for i, name in ((1, "mhi_intraday"), (2, "mhi_intraday2"), (3, "mhi_intraday3"), (4, "mhi_intraday4"), (5, "mhi_intraday5"), (6, "mhi_intraday6"), (7, "mhi_intraday7")):
+        try:
+            M = importlib.import_module(name); tag = f"MHI{i}"
+            if i in (1, 3):
+                ctx = (S,)
+            elif i in (2, 4, 5):
+                m2 = importlib.import_module("mhi_intraday2"); ctx = (S, m2.day_bars(S))
+            elif i == 6:
+                sret, cintra = M.a_share(); ctx = None
+            else:
+                b, mins = M.h4(days); ctx = (b, mins)
+            for fam, p in M.grid():
+                if i == 6:
+                    tr = M.run(S, cintra if fam == "A3" else sret, fam, p)
+                else:
+                    tr = M.run(*ctx, fam, p)
+                add(tag, fam, p, tr)
+        except Exception as exc:  # noqa: BLE001
+            out.append((f"MHI{i}", f"龍飛 {name}", "—", lambda e=exc: (_ for _ in ()).throw(e)))
+    return out
+
+
 def stats(x):
     x = win(x); n = len(x)
     if n < 2:
@@ -220,7 +251,7 @@ def report(db):
 
 def main():
     batch = sys.argv[1]; db = json.load(open(DB)) if os.path.exists(DB) else {}
-    for iid, name, orig, fn in (b2_entries() if batch == "b2" else b3_entries() if batch == "b3" else b4_entries() if batch == "b4" else BATCHES[batch]):
+    for iid, name, orig, fn in (b2_entries() if batch == "b2" else b3_entries() if batch == "b3" else b4_entries() if batch == "b4" else b5_entries() if batch == "b5" else BATCHES[batch]):
         try:
             x, unit, cost = fn(); s = stats(x)
             db[iid] = dict(id=iid, name=name, orig=orig, unit=unit, cost=cost, s=s, batch=batch)
