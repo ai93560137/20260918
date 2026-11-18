@@ -57,7 +57,7 @@
 2. 機密同戶口（唔好打明文）：`--profile sp500 env copy --from-profile xausig WEBHOOK_SECRET_TOKEN TG_BOT_TOKEN TG_CHAT_ID XAU_ACCOUNT`（…69 嘅服務係 zhuge-xau-sig）；uk100 一樣。
 3. `env set`：`XAU_TREND_MAGIC`、`XAU_TREND_LOTS`、`XAU_TREND_MAX_LOTS`、`XAU_ACTIVE_HOURS_UTC=00-00`、`XAU_ACK_REQUIRE_ACCOUNT=1`、`XAU_TEST_CMDS=0`、`XAU_TREND_LIVE=0`（先關）；uk100 加 `XAU_QUOTE_PER_USD=0.76`。
 4. 使用者喺控制台開兩個服務嘅「允許未經驗證的叫用」。
-> **EA v0.43（11-18）起**：`InpUrl`、`InpBotMagics` 留空即可（自動）；非黃金圖 `InpMagic` 亦可留 0（自動）。見 `xau/mt5/README.md` §3a3。舊圖保留原本手填值都得。
+> **EA v0.44（11-18）起零設定**：升版＝覆蓋 `TianfuExecutor.mq5` → 編譯 → 完；新開圖只要拖 EA 上圖，唔使填任何嘢（自動搵簿、一圖一簿）。見 `xau/mt5/README.md` §3a4。
 
 5. 使用者喺 …69 開 **SP500** 同 **UK100** 兩張圖掛 `TianfuExecutor`：`InpUrl` 手填各自服務網址、`InpMagic` 945／946、`InpDryRun=false`；
    **SP500 嗰張 `InpMaxLots` 要改 `0.20`**（預設 0.10 會拒絕 0.2 手）；兩個網址都要加入「允許 WebRequest」清單。

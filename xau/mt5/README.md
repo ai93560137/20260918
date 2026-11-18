@@ -43,6 +43,16 @@ v0.34 價格按 `_Digits` 送（EURUSD 5 位），舊版 v0.33 以下送 2 位�
 ## 3a2. v0.35 起：戶口總階梯
 心跳多送天覆陣全部產品嘅合計日蝕／浮動／累計，服務用佢計階梯。**v0.43 起內建完整清單**（921–927、931–948），`InpBotMagics` 留空即可、唔使逐次改；手填嘅值只會再加（舊圖保留舊值都冇問題）。加新簿要改 EA 入面 `BOT_MAGICS`。
 
+## 3a4. v0.44 起：零設定（使用者 11-18「所有嘢都係 EA 裏面 set 好晒，人手乜嘢都唔使整」）
+- **升版一行**：覆蓋 `MQL5/Experts/TianfuExecutor.mq5` → MetaEditor 編譯 → 完（已掛嘅圖自動用新版，唔使開輸入欄）。
+- 每張圖開機向本商品候選服務送 `discover`（XAUUSD 問 zhuge-xau 同 zhuge-xau-sig；其他商品問自己服務），服務按 env 戶口回「呢個戶口有邊啲 magic」。
+- 每張圖用終端全域變數鎖 `TIANFU_LOCK_<magic>` 搶一本（原子），一本只會有一張圖負責；重新編譯後優先搶返上次嗰本。搶唔到就閒置（專家分頁印「💤 閒置」）。
+- 有 magic 冇圖負責（例如新增簿）→ 心跳報 `unclaimed`，服務記 WARNING、巡檢會見到 → **唯一人手步驟：喺 MT5 開多一張同商品圖、拖 TianfuExecutor（唔使填任何嘢）**。
+- 冇 dry-run：落唔落單由服務 env 控制（影子簿唔出指令）。EA 硬鎖：一定要 SL、按商品單張上限、每 magic 最多兩張（942 加倉）。
+- **緊急掣**：MT5 撳 F3（全域變數）→ 加 `TIANFU_HALT`＝1 → 即刻唔開新倉（平倉照做、心跳報 dry_run=true），刪咗或者改 0 就恢復。
+- 輸入只剩 `InpToken`（舊圖保存值照用）同 `InpTestUrl`（demo／排錯用，平時留空）。
+- WebRequest 白名單要有該商品嘅候選服務網址（XAUUSD 兩個都要加）。
+
 ## 3a3. v0.43 起：一般唔使郁任何欄位（使用者 11-18「EA 可以自動決定網址同埋最尾一行」）
 - 新圖：只填 `InpToken`、`InpDryRun`（真倉 false）；黃金圖另外手填 `InpMagic`。其他（`InpUrl`、`InpBotMagics`、非黃金 `InpMagic`）留空／0。
 - 舊圖：重新編譯後照用原本手填值（MT5 會保留圖表參數），唔使改；想清空都得。

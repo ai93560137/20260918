@@ -48,7 +48,7 @@
 2. 機密同戶口（唔好打明文）：…69 → `--profile usdjpy env copy --from-profile xausig WEBHOOK_SECRET_TOKEN TG_BOT_TOKEN TG_CHAT_ID XAU_ACCOUNT`；…63 → `--from-profile xau`。
 3. `env set`：`XAU_TREND_MAGIC=947`、`XAU_TREND_LOTS=0.01`、`XAU_TREND_MAX_LOTS=0.01`、`XAU_ACTIVE_HOURS_UTC=00-00`、`XAU_ACK_REQUIRE_ACCOUNT=1`、`XAU_TEST_CMDS=0`、`XAU_QUOTE_PER_USD=155`、`XAU_TREND_LIVE=0`（先關）。
 4. 使用者喺控制台開 `zhuge-usdjpy` 嘅「允許未經驗證的叫用」。
-> **EA v0.43（11-18）起**：`InpUrl`、`InpBotMagics` 留空即可（自動）；非黃金圖 `InpMagic` 亦可留 0（自動）。見 `xau/mt5/README.md` §3a3。舊圖保留原本手填值都得。
+> **EA v0.44（11-18）起零設定**：升版＝覆蓋 `TianfuExecutor.mq5` → 編譯 → 完；新開圖只要拖 EA 上圖，唔使填任何嘢（自動搵簿、一圖一簿）。見 `xau/mt5/README.md` §3a4。
 
 5. 使用者喺揀定嘅戶口開一張 **USDJPY** 圖掛 `TianfuExecutor`：`InpUrl` 手填服務網址、`InpMagic=947`、`InpDryRun=false`、`InpIntervalSec=60`；網址加入「允許 WebRequest」清單；MT5 要開住「自動交易」。
 6. 天覆陣核實：心跳、symbol＝USDJPY、戶口尾號、status 嘅 `nisafix.next_trade_day_jst`＝`2026-12-02`。
