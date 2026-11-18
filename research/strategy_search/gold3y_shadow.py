@@ -1,4 +1,4 @@
-"""[IDEAS #1745–#1747] 觀察級紙上影子（唔落單）：研究助手 #11108 近 3 年候選 #1214、#1215、#1192（黃金 D1，嚴格 M1 成交）。
+"""[IDEAS #1745–#1748] 觀察級紙上影子（唔落單）：研究助手 #11108 近 3 年候選 #1214、#1215、#1192（黃金 D1，嚴格 M1 成交）、#1410（日線方向＋H4 RSI(2) 回調，TP 5R；h4wide_1402 引擎，同影子板 _h4）。
 規則同成交照原腳本（tsmom_1213.r1214／r1215、pullback_1192.r1192；momo_strict_1157.trade_m1）；只係多咗分開「已平」同「未完（浮動）」。
 數據：MT5 M1 存檔（2024-06 起，夠 252 日預熱）接券商 M1（GCS xau/sig/bars/，只讀）。
 重疊：同 7 條黃金真倉規則等權組合嘅月度 R 相關（近 3 年回測）——`--corr` 計一次寫入 GOLD3Y_CORR.json；> 0.7 就算前向過關都唔建議另開真倉。
@@ -28,7 +28,19 @@ START = "2026-11-19T00:00"
 END = "2027-11-19T00:00"
 CANDS = [("#1745", "#1214", "12 個月時間序列動量（每月）", TS.r1214, 12, 6),
          ("#1746", "#1215", "SMA20／SMA100 每週再平衡", TS.r1215, 30, 8),
-         ("#1747", "#1192", "D1 兩日回調後恢復", PB.r1192, 15, 6)]
+         ("#1747", "#1192", "D1 兩日回調後恢復", PB.r1192, 15, 6),
+         ("#1748", "#1410", "日線方向＋H4 RSI(2) 回調、TP 5R（⚠ 長歷史唔合格、輸隨機第 12 百分位、待隨機對照；冇得作真倉候選）", "h4dip", 30, 10)]
+
+
+def h4dip(d):
+    """#1410：h4wide_1402 kind DIP、EXITS X1（同 shadow_board._h4）。→ [(入場 ts, 方向, R, 未完?)]"""
+    import h4wide_1402 as H4W
+    st, fl, _ = H4W.I.daily(d); E = H4W.Eng(d, st, fl)
+    tl = {sg: H4W.I.trig("DIP", q, E.a) for sg, q in ((1, E.b), (-1, H4W.I.neg(E.b)))}
+    _, _, tp_r, mb, trail = H4W.EXITS[0]
+    cand = np.flatnonzero(E.elig & (((E.st > 0) & tl[1]) | ((E.st < 0) & tl[-1])))
+    last = int(E.b["t"][-1])
+    return [(int(t0), sg, float(r), int(t1) >= last) for t0, t1, sg, r in E.go(cand, tp_r, mb, trail)]
 
 
 def load_data():
@@ -42,6 +54,8 @@ def load_data():
 
 def trades(fn, d):
     """→ [(入場 ts, 方向, R, 未完?)]：同 M.run_m1 一樣（一次一張），但記低係咪去到最後一根 D1（可能未收）先完。"""
+    if fn == "h4dip":
+        return h4dip(d)
     cap = {}
     orig = M.run_m1
     M.run_m1 = lambda cx, sigs: cap.update(cx=cx, sigs=sigs) or []
@@ -90,11 +104,20 @@ def corr():
     d = A.load("mt5", "2023-01-01", "2026-10-30")
     tr1114 = [e for e in T.RULES if e[0] == "#1114"][0][2]; H.NRAND = 0; _, _, tr1421, _ = H.work(("MACD", 3))
     legs.update({"933 #1114": ms(tr1114(d)), "937 #1165": ms(M3.r1165(d)), "939 #1178": ms(M5.r1178(d)), "944 #1421": ms(tr1421, 3)})
+    _, _, tr1410, _ = H.work(("DIP", 0))
+    restore = F.OG.patch("gold")
+    try:
+        extra = {"#1748": ms(tr1410, 3), "#1314（已喺影子板）": ms(F.simulate(cx, fr["#1314"]))}
+    finally:
+        try:
+            restore()
+        except Exception:  # noqa: BLE001
+            pass
     P = pd.period_range("2023-01", "2026-10", freq="M")
     Z = pd.DataFrame({k: v.reindex(P).fillna(0.0) for k, v in legs.items()}); port = (Z / Z.std(ddof=1)).mean(axis=1)
     res = {"window": "2023-01→2026-10（MT5，近 3 年回測）", "computed": f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC", "cands": {}}
-    for key, idea, _, fn, _, _ in CANDS:
-        s = ms([(a, b, c) for a, b, c in fn(d)]).reindex(P).fillna(0.0)
+    for key, idea, _, fn, _, _ in CANDS + [("#1314（已喺影子板）", "#1314", None, None, 0, 0)]:
+        s = (extra[key] if key in extra else ms([(a, b, c) for a, b, c in fn(d)])).reindex(P).fillna(0.0)
         res["cands"][key] = {"7 本等權組合": round(float(np.corrcoef(s, port)[0, 1]), 2), **{k: round(float(np.corrcoef(s, Z[k])[0, 1]), 2) for k in Z}}
     json.dump(res, open(CORR, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return res
@@ -106,7 +129,7 @@ def main():
         corr()
     C = json.load(open(CORR, encoding="utf-8")) if os.path.exists(CORR) else None
     d = load_data(); t0, t1 = fr.ts_of(START), fr.ts_of(END); now = dt.datetime.now(dt.timezone.utc)
-    out = ["# 觀察級影子：黃金近 3 年候選 #1214／#1215／#1192（IDEAS #1745–#1747）", "",
+    out = ["# 觀察級影子：黃金近 3 年候選 #1214／#1215／#1192／#1410（IDEAS #1745–#1748）", "",
            f"- 更新 {now:%Y-%m-%d %H:%M} UTC；M1 到 {dt.datetime.fromtimestamp(int(d['t'][-1]), dt.timezone.utc):%m-%d %H:%M} UTC；前向由 {START} UTC 起（入場時間計）；嚴格 M1 成交、每張扣 0.5 美元；**唔落單**",
            "- 觀察級（研究助手 #11108：Holm／BH 都唔過、似食 2023–26 牛市）：**無論結果都唔可以直接上真倉**；同真倉月度相關 > 0.7 就算過關都唔建議另開真倉", "",
            "| IDEAS | 規則 | 已平 | 平均 | ΣR | PF | 連敗 | 浮動 | 判（目標） | 同 7 本真倉組合相關（近 3 年） |", "|---|---|---|---|---|---|---|---|---|---|"]
