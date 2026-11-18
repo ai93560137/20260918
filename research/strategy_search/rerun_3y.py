@@ -71,17 +71,17 @@ def a_11104():
 
 def a_11105():
     import btcofi_11105 as B
-    return B.sim(B.windows(B.load("BTCUSDT")), 0.0005), "%", "來回 0.05%"
+    return B.sim(B.windows(B.load("BTCUSDT")), 0.0005), "比例", "來回 0.05%"
 
 
 def a_11107():
     import btclsr_11107 as B
-    return B.run("BTCUSDT")[0], "%", "來回 0.05%＋過夜 0.05%"
+    return B.run("BTCUSDT")[0], "比例", "來回 0.05%＋過夜 0.05%"
 
 
 def a_11100():
     import nqeu_11100 as E
-    return E.sim(E.h1("usatechidxusd")), "%", "spread 0.0115%＋swap 0.03%／晚"
+    return E.sim(E.h1("usatechidxusd")), "比例", "spread 0.0115%＋swap 0.03%／晚"
 
 
 BATCHES = {"b1": [("#11084", "黃金 3 日通道反手（使用者豁免當過）", "✅（豁免）", a_11084), ("#2", "蛇蟠 HSI 3 日通道反手（研究助手實作）", "有希望未證實（t 1.58）", a_2),
@@ -159,7 +159,7 @@ def report(db):
     bad = [v for v in db.values() if "t" not in v["s"]]
     if bad:
         out += ["", "## 未能重跑／樣本唔夠", ""] + [f"- {v['id']} {v['name']}：{v.get('err', '近 3 年筆數唔夠')}" for v in bad]
-    out += ["", "（單位：R＝÷ 入場 ATR；點＝指數點；%＝回報百分比。逐批加入。）", ""]
+    out += ["", "（單位：R＝÷ 入場 ATR；點＝指數點；比例＝回報（0.01＝1%）。逐批加入。）", ""]
     open(OUT, "w").write("\n".join(out) + "\n"); print("\n".join(out))
 
 
