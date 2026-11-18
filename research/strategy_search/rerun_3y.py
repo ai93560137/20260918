@@ -111,7 +111,7 @@ def b2_entries():
     warnings.filterwarnings("ignore"); sys.argv = sys.argv[:1]; out = []
     for m in B2_MODS:
         M = importlib.import_module(m)
-        for e in M.RULES:
+        for e in (M.RULES if hasattr(M, "RULES") else M.NEW):
             fn = [x for x in e if callable(x)][0]; key = str(e[0]); name = str(e[1]) if not callable(e[1]) else key
 
             def f(fn=fn):
