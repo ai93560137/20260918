@@ -7896,13 +7896,17 @@ def _lf_targets_section():
         sm = gcs_read_json("longfei/forward/analyst_targets.json", None)
     except Exception:  # noqa: BLE001
         sm = None
-    title = "<h2>🧪 模擬倉：分析專欄目標價當入市位（紙上前向）</h2>"
-    note = ("<p class='muted'>每朝 08:20 分析專欄（ES、NQ、HSI）寫嘅預測目標、反彈目標、支持、阻力位，當紙上限價入市位："
+    title = "<h2>🧪 模擬倉：目標價當入市位（紙上前向，你 vs AI）</h2>"
+    note = ("<p class='muted'>兩條線分開計：✍️ 你自己文章寫嘅 ES、NQ 價位（冇發佈時間就當嗰日 23:59 先掛單）；"
+            "🤖 AI 每朝 08:20 學你寫法自動寫嘅分析專欄 ES、NQ 價位（HSI 係 AI 自己加，11-18 剔走）。預測目標、支持、阻力位當紙上限價入市位："
             "目標價高過當時價就做淡（反彈到位沽）、低過就做好（跌到位買）；掛 5 個交易日；止蝕＝目標價外 1 個日線 ATR、止賺 1.5R、最長揸 5 日；"
-            "ES→MES、NQ→MNQ、HSI→MHI 各 1 張，扣富途收費加滑價；淨賺美元按 7.8 折港元。規則預先寫死（IDEAS #2046），11-19 起重新計，唔落真單。</p>")
+            "ES→MES、NQ→MNQ 各 1 張，扣富途收費加滑價；淨賺美元按 7.8 折港元。規則預先寫死（IDEAS #2046），11-19 起重新計，唔落真單。</p>")
     if not sm:
         return f"<div class='section' id='lf-targets'>{title}{note}<p class='muted'>未有數據。</p></div>"
     rows = [r for r in (sm.get("rows") or []) if r.get("status") != "skip"]   # 離價太近（< 0.1 ATR）嘅唔計
+    tom = [r for r in rows if r.get("src") == "hsi_tom"]       # IDEAS #2050 HSI 月頭第 1 日日市
+    rows = [r for r in rows if r.get("mkt") in ("ES", "NQ")]   # 使用者 11-18：HSI 係 AI 自己加，剔走
+    src = lambda r: r.get("src") or "ai"
     fwd = [r for r in rows if r.get("phase") == "forward"]
     back = [r for r in rows if r.get("phase") == "back"]
 
@@ -7930,22 +7934,37 @@ def _lf_targets_section():
         return (f"<tr><td>{esc(name)}</td><td>{st['calls']}</td><td>{st['closed']}</td><td>{st['open']}</td><td>{st['pending']}</td>"
                 f"<td>{fmt(st['nofill_pct'], '{:.0%}')}</td><td>{fmt(st['win'], '{:.0%}')}</td><td>{fmt(st['avg'], '{:+.2f}')}R</td>"
                 f"<td>{fmt(st['pf'], '{:.2f}')}</td><td>{fmt(st['t'], '{:.2f}')}</td><td>{st['hkd']:+,.0f}</td></tr>")
-    body = tr("全部", stat(fwd)) + "".join(tr(f"{m}（{p}）", stat([r for r in fwd if r.get("mkt") == m]))
-                                         for m, p in (("ES", "MES"), ("NQ", "MNQ"), ("HSI", "MHI")))
-    body += tr("回溯參考（10-23→11-18，唔計入判準）", stat(back))
+    body = ""
+    for sk, sn in (("user", "✍️ 你寫嘅價位"), ("ai", "🤖 AI 專欄")):
+        f = [r for r in fwd if src(r) == sk]
+        body += tr(f"{sn}・全部", stat(f)) + "".join(tr(f"{sn}・{m}（{p}）", stat([r for r in f if r.get("mkt") == m]))
+                                                 for m, p in (("ES", "MES"), ("NQ", "MNQ")))
+    body += tr("回溯參考：✍️ 你（10-30→11-18）", stat([r for r in back if src(r) == "user"]))
+    body += tr("回溯參考：🤖 AI（10-23→11-18）", stat([r for r in back if src(r) == "ai"]))
     tbl = ("<div style='overflow-x:auto'><table><tr><th>市場</th><th>目標數</th><th>已平</th><th>持倉</th><th>掛緊</th>"
            "<th>冇成交</th><th>勝率</th><th>每筆平均</th><th>獲利因子</th><th>t 值</th><th>淨賺（港元）</th></tr>" + body + "</table></div>")
-    judge = ("<p><b>判準</b>：前向滿 30 筆成交，扣成本後每筆平均 &gt; 0R 而且 t ≥ 2.5，先交使用者決定；之後要過 IDEAS 規則 8 關卡先可以上真倉。"
-             f" 而家：已平 {stat(fwd)['closed']}／30。</p>")
+    judge = ("<p><b>判準</b>（兩條線各自計）：前向滿 30 筆成交，扣成本後每筆平均 &gt; 0R 而且 t ≥ 2.5，先交使用者決定；之後要過 IDEAS 規則 8 關卡先可以上真倉。"
+             f" 而家：你已平 {stat([r for r in fwd if src(r) == 'user'])['closed']}／30、AI 已平 {stat([r for r in fwd if src(r) == 'ai'])['closed']}／30。</p>")
     show = [r for r in fwd if r.get("status") in ("closed", "open", "pending", "nofill")][-15:]
     st_name = {"closed": "已平", "open": "持倉中", "pending": "掛緊", "nofill": "冇成交"}
-    rec = "".join(f"<tr><td>{esc(r.get('date') or '')}</td><td>{esc(r.get('prod') or '')}</td><td>{'好' if r.get('side', 0) > 0 else '淡'}</td>"
+    rec = "".join(f"<tr><td>{esc(r.get('date') or '')}</td><td>{'✍️ 你' if src(r) == 'user' else '🤖 AI'}</td><td>{esc(r.get('prod') or '')}</td><td>{'好' if r.get('side', 0) > 0 else '淡'}</td>"
                   f"<td>{r.get('level', 0):g}</td><td>{esc(st_name.get(r.get('status'), ''))}</td>"
                   f"<td>{esc(r.get('why_exit') or '')}</td><td>{fmt(r.get('net_r'), '{:+.2f}')}R</td></tr>" for r in reversed(show))
-    recent = ("<h3>最近目標價</h3><div style='overflow-x:auto'><table><tr><th>專欄日期</th><th>產品</th><th>方向</th><th>目標價</th>"
-              "<th>狀態</th><th>出場</th><th>淨 R</th></tr>" + (rec or "<tr><td colspan='7' class='muted'>11-19 起先有</td></tr>") + "</table></div>")
+    recent = ("<h3>最近目標價</h3><div style='overflow-x:auto'><table><tr><th>日期</th><th>邊個寫</th><th>產品</th><th>方向</th><th>目標價</th>"
+              "<th>狀態</th><th>出場</th><th>淨 R</th></tr>" + (rec or "<tr><td colspan='8' class='muted'>11-19 起先有</td></tr>") + "</table></div>")
+    tc = [r for r in tom if r.get("status") == "closed"]
+    tpts = [r.get("net_pts") or 0 for r in tc]
+    trow = "".join(f"<tr><td>{esc(r.get('date') or '')}</td><td>{r.get('fill', 0):,.0f}</td>"
+                   f"<td>{'—' if r.get('status') != 'closed' else format(r.get('exit') or 0, ',.0f')}</td>"
+                   f"<td>{'持倉中' if r.get('status') != 'closed' else format((r.get('net_pts') or 0) * 10, '+,.0f')}</td></tr>" for r in reversed(tom[-12:]))
+    tom_html = ("<h3>🐉 HSI 月頭第 1 日日市做好（IDEAS #2050，12-01 起）</h3>"
+                "<p class='muted'>每月第 1 個交易日 09:15 開市買 1 張 MHI、16:30 收市平，冇止蝕，扣 4.12 點。回測未過關（t 1.18），只係觀察級；每月 1 筆。"
+                "HSI 入市位方法 #2048（擺動位反手、順勢回撤）同 #2049（穿位追）用 22 年數據回測都唔過，冇放上嚟。</p>"
+                f"<p>已平 {len(tc)} 筆、勝率 {fmt(sum(x > 0 for x in tpts) / len(tpts) if tpts else None, '{:.0%}')}、合計 HK${sum(tpts) * 10:+,.0f}</p>"
+                "<div style='overflow-x:auto'><table><tr><th>日期</th><th>開市買</th><th>收市平</th><th>淨賺（港元）</th></tr>"
+                + (trow or "<tr><td colspan='4' class='muted'>12-01 起先有</td></tr>") + "</table></div>")
     foot = f"<p class='muted' style='font-size:13px'>更新 {esc(sm.get('updated_hkt') or '')}（香港時間）。紙上模擬，唔係真金白銀交易。</p>"
-    return f"<div class='section' id='lf-targets'>{title}{note}{tbl}{judge}{recent}{foot}</div>"
+    return f"<div class='section' id='lf-targets'>{title}{note}{tbl}{judge}{recent}{tom_html}{foot}</div>"
 
 
 def build_longfei_page(data):
