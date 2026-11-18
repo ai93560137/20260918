@@ -1,0 +1,150 @@
+"""[IDEAS #11108] 近 3 年重跑（使用者 11-18）。規格同判準以 IDEAS #11108 預先登記為準（11-18 18:37 UTC）。
+每條原規則原參數唔改，只係睇 2023-11-01–2026-10-31；成本換實際渠道。結果累積入 rerun_3y_results.json，報告 RERUN_3Y.md。
+用法：LOCAL_DATA_DIR=<本機> python3 research/strategy_search/rerun_3y.py <批次名>"""
+import datetime as dt
+import json
+import os
+import sys
+
+import numpy as np
+import pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+OUT = os.path.join(HERE, "RERUN_3Y.md")
+DB = os.path.join(HERE, "rerun_3y_results.json")
+W0, W1, MID, L12 = "2023-11-01", "2026-11-01", "2025-05-01", "2025-11-01"
+
+
+def win(x):
+    x = x.sort_index(); return x[(x.index >= W0) & (x.index < W1)]
+
+
+# ---------- 第一批：研究助手自己嘅腳本（有函數可直接用） ----------
+def a_11084():
+    import asia_sweep as AS
+    import snakegold_11084 as S
+    d = AS.load("mt5", "2023-01-01", "2026-10-31"); t, o, h, l, c = (np.asarray(d[k]) for k in ("t", "o", "h", "l", "c"))
+    return S.sim(t.astype(np.int64), o, h, l, c, 3, 0.50), "R", "每次反手 0.50 美元（MT5 XAU spread 0.30＋滑價）"
+
+
+def a_2():
+    import snakegold_11084 as S
+    import volspike_11094 as VS
+    m = VS.load("m"); t = (m.index.values.astype("datetime64[s]").astype(np.int64)); x = S.sim(t, m.open.values, m.high.values, m.low.values, m.close.values, 3, 3.0)
+    return x, "R", "恒指期貨每次反手 3 點（0.47／邊手續費＋1 tick 滑價×2）；富途 HSImain 1 分鐘；R＝點 ÷ 日線 ATR14（研究助手實作，唔係蛇蟠陣原 TradingView 引擎）"
+
+
+def a_11096():
+    import nq15rth_11098 as R8
+    t, o, h, l, c = R8.load(); U, D = R8.bands(t, h, l); F = R8.sim(t, o, h, l, c, U, D, False)
+    x = pd.Series((F.g - 2.3 - R8.rollovers(F, 4)).values, index=pd.to_datetime(F.xt, unit="s")); return x, "點", "spread 2.3＋swap 6 點／晚（三倍日星期五）"
+
+
+def a_11098():
+    import nq15rth_11098 as R8
+    t, o, h, l, c = R8.load(); U, D = R8.bands(t, h, l); F = R8.sim(t, o, h, l, c, U, D, True)
+    return pd.Series((F.g - 2.3).values, index=pd.to_datetime(F.xt, unit="s")), "點", "spread 2.3（唔過夜）"
+
+
+def a_11094():
+    import volspike_11094 as VS
+    return VS.run(VS.load("m"), 5, lambda p: 3.0), "R", "恒指期貨來回 3 點"
+
+
+def a_11095():
+    import rvolorb_11095 as RV
+    import volspike_11094 as VS
+    return RV.sim(VS.load("m"), (9, 15), (16, 29), 2.0, lambda p: 3.0), "R", "恒指期貨來回 3 點"
+
+
+def a_11102():
+    import nqorb5_11102 as N
+    return N.sim(N.load("NAS100"), "America/New_York", (9, 30), (15, 59), 2.3), "點", "spread 2.3（唔過夜）"
+
+
+def a_11104():
+    import eiaoil_11104 as E
+    import nqorb5_11102 as N
+    return E.run(N.load("CL-OIL"), [2], 0.05), "R", "來回 0.05 美元"
+
+
+def a_11105():
+    import btcofi_11105 as B
+    return B.sim(B.windows(B.load("BTCUSDT")), 0.0005), "%", "來回 0.05%"
+
+
+def a_11107():
+    import btclsr_11107 as B
+    return B.run("BTCUSDT")[0], "%", "來回 0.05%＋過夜 0.05%"
+
+
+def a_11100():
+    import nqeu_11100 as E
+    return E.sim(E.h1("usatechidxusd")), "%", "spread 0.0115%＋swap 0.03%／晚"
+
+
+BATCHES = {"b1": [("#11084", "黃金 3 日通道反手（使用者豁免當過）", "✅（豁免）", a_11084), ("#2", "蛇蟠 HSI 3 日通道反手（研究助手實作）", "有希望未證實（t 1.58）", a_2),
+                  ("#11096", "NQ 15 分鐘 K=8 只做多（全時段）", "🟡 觀察級", a_11096), ("#11098", "同上，只做美股時段", "❌", a_11098),
+                  ("#11094", "恒指成交量急增延續", "❌", a_11094), ("#11095", "恒指開市成交量 ≥ 2 倍開市方向", "❌（觀察級）", a_11095),
+                  ("#11102", "納指 5 分鐘開市區間", "❌", a_11102), ("#11104", "EIA 原油公布後延續", "❌", a_11104),
+                  ("#11105", "比特幣主動買賣不平衡", "❌", a_11105), ("#11107", "比特幣多空帳戶比率反轉", "❌", a_11107),
+                  ("#11100", "NAS100 歐洲時段 2 小時通道", "❌", a_11100)]}
+
+
+def stats(x):
+    x = win(x); n = len(x)
+    if n < 2:
+        return dict(n=n)
+    a, b, l12 = x[x.index < MID], x[x.index >= MID], x[x.index >= L12]
+    t = float(x.mean() / x.std(ddof=1) * np.sqrt(n)) if x.std() > 0 else 0.0
+    from scipy.stats import t as T
+    p = float(T.sf(t, n - 1))
+    ok = x.mean() > 0 and t >= 2.5 and l12.sum() > 0 and np.sign(a.mean()) == np.sign(b.mean()) and n >= 20
+    return dict(n=n, mean=float(x.mean()), t=t, p=p, l12=float(l12.sum()), n12=len(l12), a=float(a.mean()) if len(a) else None, b=float(b.mean()) if len(b) else None, ok=bool(ok))
+
+
+def holm_bh(ps):
+    m = len(ps); order = sorted(range(m), key=lambda i: ps[i]); holm = [False] * m; bh = [False] * m
+    for r, i in enumerate(order):
+        if ps[i] <= 0.05 / (m - r):
+            holm[i] = True
+        else:
+            break
+    k = max([r + 1 for r, i in enumerate(order) if ps[i] <= 0.05 * (r + 1) / m], default=0)
+    for r, i in enumerate(order):
+        bh[i] = r < k
+    return holm, bh
+
+
+def report(db):
+    rows = [v for v in db.values() if "t" in v["s"]]; ps = [v["s"]["p"] for v in rows]; holm, bh = holm_bh(ps) if ps else ([], [])
+    N = len(rows); cand = [v for v in rows if v["s"]["ok"]]
+    out = ["# 近 3 年重跑（IDEAS #11108）", "",
+           f"- 更新 {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC；窗口 {W0} – 2026-10-31；前 18 個月至 2025-04、後 18 個月 2025-05 起；最近 12 個月 2025-11 起；原規則原參數、實際渠道成本",
+           f"- **已重跑 N = {N} 條；預期純靠運氣過 t ≥ 2.5 約 {N * 0.006:.2f} 條**；近 3 年候選 {len(cand)} 條（候選唔當合格，一律要紙上前向）", "",
+           "| IDEAS | 想法 | 原判 | 單位 | 近 3 年筆數 | 每筆淨 | t | 最近 12 個月 | 前／後 18 個月 | 近 3 年判 | Holm | BH | 成本口徑 |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for v, h, bb in zip(rows, holm, bh):
+        s = v["s"]; f = (lambda z: "—" if z is None else f"{z:+.4f}")
+        out.append(f"| {v['id']} | {v['name']} | {v['orig']} | {v['unit']} | {s['n']} | {s['mean']:+.4f} | {s['t']:+.2f} | {s['l12']:+.3f}（{s['n12']}） | {f(s['a'])}／{f(s['b'])} | {'🟢 近 3 年候選' if s['ok'] else '❌'} | {'✓' if h else '✗'} | {'✓' if bb else '✗'} | {v['cost']} |")
+    bad = [v for v in db.values() if "t" not in v["s"]]
+    if bad:
+        out += ["", "## 未能重跑／樣本唔夠", ""] + [f"- {v['id']} {v['name']}：{v.get('err', '近 3 年筆數唔夠')}" for v in bad]
+    out += ["", "（單位：R＝÷ 入場 ATR；點＝指數點；%＝回報百分比。逐批加入。）", ""]
+    open(OUT, "w").write("\n".join(out) + "\n"); print("\n".join(out))
+
+
+def main():
+    batch = sys.argv[1]; db = json.load(open(DB)) if os.path.exists(DB) else {}
+    for iid, name, orig, fn in BATCHES[batch]:
+        try:
+            x, unit, cost = fn(); s = stats(x)
+            db[iid] = dict(id=iid, name=name, orig=orig, unit=unit, cost=cost, s=s, batch=batch)
+        except Exception as exc:  # noqa: BLE001
+            db[iid] = dict(id=iid, name=name, orig=orig, unit="—", cost="—", s={}, batch=batch, err=f"{type(exc).__name__}: {str(exc)[:80]}")
+        print(iid, db[iid]["s"], flush=True); json.dump(db, open(DB, "w"), ensure_ascii=False, indent=1)
+    report(db)
+
+
+if __name__ == "__main__":
+    main()
