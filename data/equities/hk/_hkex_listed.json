@@ -1,5 +1,5 @@
 {
- "asof": "17/11/2026",
+ "asof": "18/11/2026",
  "listed": {
   "0001.HK": {
    "category": "股本",
@@ -6160,11 +6160,6 @@
    "category": "股本",
    "name_en": "CR BLDG MAT TEC",
    "name_zh": "華潤建材科技"
-  },
-  "13130.HK": {
-   "category": "衍生權證",
-   "name_en": "CTBYDEI@EC2611A",
-   "name_zh": "比電花旗六甲購A"
   },
   "13131.HK": {
    "category": "衍生權證",
@@ -29311,11 +29306,6 @@
    "name_en": "HUALUCO@EC2707A",
    "name_zh": "中鋁華泰七七購A"
   },
-  "18898.HK": {
-   "category": "衍生權證",
-   "name_en": "HUBEONE@EC2708A",
-   "name_zh": "百濟華泰七八購A"
-  },
   "18899.HK": {
    "category": "衍生權證",
    "name_en": "JP-HSBC@EP2706A",
@@ -31936,10 +31926,55 @@
    "name_en": "JPXJGST@EC2707A",
    "name_zh": "金風摩通七七購A"
   },
+  "19509.HK": {
+   "category": "衍生權證",
+   "name_en": "GJ-ZAI @EC2706A",
+   "name_zh": "智譜國君七六購A"
+  },
   "1951.HK": {
    "category": "股本",
    "name_en": "JXR",
    "name_zh": "錦欣生殖"
+  },
+  "19511.HK": {
+   "category": "衍生權證",
+   "name_en": "JP-KBLH@EC2709A",
+   "name_zh": "建板摩通七九購A"
+  },
+  "19513.HK": {
+   "category": "衍生權證",
+   "name_en": "HSALIBA@EC2705D",
+   "name_zh": "阿里匯豐七五購D"
+  },
+  "19514.HK": {
+   "category": "衍生權證",
+   "name_en": "HS-VGT @EC2705A",
+   "name_zh": "勝宏匯豐七五購A"
+  },
+  "19515.HK": {
+   "category": "衍生權證",
+   "name_en": "CI-KBLH@EC2705B",
+   "name_zh": "建板信證七五購B"
+  },
+  "19516.HK": {
+   "category": "衍生權證",
+   "name_en": "CI-WUXI@EC2705A",
+   "name_zh": "藥明信證七五購A"
+  },
+  "19517.HK": {
+   "category": "衍生權證",
+   "name_en": "CI-HSI @EC2705A",
+   "name_zh": "恒指信證七五購A"
+  },
+  "19518.HK": {
+   "category": "衍生權證",
+   "name_en": "CI-GIGA@EC2705A",
+   "name_zh": "兆易信證七五購A"
+  },
+  "19519.HK": {
+   "category": "衍生權證",
+   "name_en": "MSKINGB@EC2705A",
+   "name_zh": "建滔摩利七五購A"
   },
   "1952.HK": {
    "category": "股本",
@@ -31956,10 +31991,100 @@
    "name_en": "MSPINAN@EC2810A",
    "name_zh": "平安摩利八十購A"
   },
+  "19523.HK": {
+   "category": "衍生權證",
+   "name_en": "MS-KBLH@EC2705A",
+   "name_zh": "建板摩利七五購A"
+  },
+  "19527.HK": {
+   "category": "衍生權證",
+   "name_en": "MSLENOV@EC2705B",
+   "name_zh": "聯想摩利七五購B"
+  },
+  "19529.HK": {
+   "category": "衍生權證",
+   "name_en": "MSALIBA@EC2708A",
+   "name_zh": "阿里摩利七八購A"
+  },
   "1953.HK": {
    "category": "股本",
    "name_en": "SFQ GLOBAL",
    "name_zh": "賽孚迅國際"
+  },
+  "19530.HK": {
+   "category": "衍生權證",
+   "name_en": "JPKINGB@EC2707A",
+   "name_zh": "建滔摩通七七購A"
+  },
+  "19531.HK": {
+   "category": "衍生權證",
+   "name_en": "CIALIBA@EC2707B",
+   "name_zh": "阿里信證七七購B"
+  },
+  "19532.HK": {
+   "category": "衍生權證",
+   "name_en": "BPTENCT@EC2809A",
+   "name_zh": "騰訊法巴八九購A"
+  },
+  "19533.HK": {
+   "category": "衍生權證",
+   "name_en": "BPTENCT@EC2704D",
+   "name_zh": "騰訊法巴七四購D"
+  },
+  "19534.HK": {
+   "category": "衍生權證",
+   "name_en": "BPALIBA@EC2705C",
+   "name_zh": "阿里法巴七五購C"
+  },
+  "19535.HK": {
+   "category": "衍生權證",
+   "name_en": "BPMTUAN@EC2706A",
+   "name_zh": "美團法巴七六購A"
+  },
+  "19536.HK": {
+   "category": "衍生權證",
+   "name_en": "JPGEELY@EC2706A",
+   "name_zh": "吉利摩通七六購A"
+  },
+  "19537.HK": {
+   "category": "衍生權證",
+   "name_en": "JPALIBA@EC2809A",
+   "name_zh": "阿里摩通八九購A"
+  },
+  "19538.HK": {
+   "category": "衍生權證",
+   "name_en": "SG-YOFC@EC2705B",
+   "name_zh": "長飛法興七五購B"
+  },
+  "19539.HK": {
+   "category": "衍生權證",
+   "name_en": "SG-GIGA@EC2708A",
+   "name_zh": "兆易法興七八購A"
+  },
+  "19540.HK": {
+   "category": "衍生權證",
+   "name_en": "SGCLIFE@EC2707A",
+   "name_zh": "中壽法興七七購A"
+  },
+  "19541.HK": {
+   "category": "衍生權證",
+   "name_en": "SG-KBLH@EC2707B",
+   "name_zh": "建板法興七七購B"
+  },
+  "19542.HK": {
+   "category": "衍生權證",
+   "name_en": "SG-VGT @EC2706A",
+   "name_zh": "勝宏法興七六購A"
+  },
+  "19544.HK": {
+   "category": "衍生權證",
+   "name_en": "UBALIBA@EC2706C",
+   "name_zh": "阿里瑞銀七六購C"
+  },
+  "19545.HK": {
+   "category": "衍生權證",
+   "name_en": "JPBYDEI@EC2707A",
+   "name_zh": "比電摩通七七購A"
   },
   "1955.HK": {
    "category": "股本",
@@ -39546,11 +39671,6 @@
    "name_en": "R&F PROPERTIES",
    "name_zh": "富力地產"
   },
-  "27772.HK": {
-   "category": "衍生權證",
-   "name_en": "UBKUASO@EC2611B",
-   "name_zh": "快手瑞銀六甲購B"
-  },
   "27776.HK": {
    "category": "衍生權證",
    "name_en": "UBALIBA@EC2612B",
@@ -41976,11 +42096,6 @@
    "name_en": "HUPINAN@EC2612A",
    "name_zh": "平安華泰六乙購A"
   },
-  "29024.HK": {
-   "category": "衍生權證",
-   "name_en": "JPLENOV@EP2611A",
-   "name_zh": "聯想摩通六甲沽A"
-  },
   "29025.HK": {
    "category": "衍生權證",
    "name_en": "MB-ZLAB@EC2611A",
@@ -42431,25 +42546,10 @@
    "name_en": "CI-LINK@EC2701A",
    "name_zh": "領展信證七一購A"
   },
-  "29206.HK": {
-   "category": "衍生權證",
-   "name_en": "CICMOLY@EC2611A",
-   "name_zh": "洛鉬信證六甲購A"
-  },
   "29207.HK": {
    "category": "衍生權證",
    "name_en": "CIMTUAN@EP2612B",
    "name_zh": "美團信證六乙沽B"
-  },
-  "29208.HK": {
-   "category": "衍生權證",
-   "name_en": "MB-CTIH@EC2611A",
-   "name_zh": "太保麥銀六甲購A"
-  },
-  "29210.HK": {
-   "category": "衍生權證",
-   "name_en": "MBASMPT@EC2611A",
-   "name_zh": "太科麥銀六甲購A"
   },
   "29211.HK": {
    "category": "衍生權證",
@@ -42461,45 +42561,10 @@
    "name_en": "BI-CTEL@EC2612A",
    "name_zh": "國信中銀六乙購A"
   },
-  "29213.HK": {
-   "category": "衍生權證",
-   "name_en": "BIHAESH@EC2611A",
-   "name_zh": "海智中銀六甲購A"
-  },
-  "29214.HK": {
-   "category": "衍生權證",
-   "name_en": "CTGEELY@EC2611A",
-   "name_zh": "吉利花旗六甲購A"
-  },
-  "29216.HK": {
-   "category": "衍生權證",
-   "name_en": "UBALIBA@EP2611B",
-   "name_zh": "阿里瑞銀六甲沽B"
-  },
   "29218.HK": {
    "category": "衍生權證",
    "name_en": "UB-AIA @EP2702A",
    "name_zh": "友邦瑞銀七二沽A"
-  },
-  "29219.HK": {
-   "category": "衍生權證",
-   "name_en": "CTFITHT@EC2611A",
-   "name_zh": "鴻騰花旗六甲購A"
-  },
-  "29221.HK": {
-   "category": "衍生權證",
-   "name_en": "MS-GEG @EC2611A",
-   "name_zh": "銀河摩利六甲購A"
-  },
-  "29223.HK": {
-   "category": "衍生權證",
-   "name_en": "MSJDCOM@EP2611A",
-   "name_zh": "京東摩利六甲沽A"
-  },
-  "29224.HK": {
-   "category": "衍生權證",
-   "name_en": "CT-LINK@EC2611A",
-   "name_zh": "領展花旗六甲購A"
   },
   "29225.HK": {
    "category": "衍生權證",
@@ -42520,16 +42585,6 @@
    "category": "衍生權證",
    "name_en": "CT-SBPH@EC2705A",
    "name_zh": "中藥花旗七五購A"
-  },
-  "29232.HK": {
-   "category": "衍生權證",
-   "name_en": "HS-KBLH@EC2611B",
-   "name_zh": "建板匯豐六甲購B"
-  },
-  "29236.HK": {
-   "category": "衍生權證",
-   "name_en": "HSKINGB@EC2611B",
-   "name_zh": "建滔匯豐六甲購B"
   },
   "29237.HK": {
    "category": "衍生權證",
@@ -42556,11 +42611,6 @@
    "name_en": "HU-SZIG@EC2612A",
    "name_zh": "申洲華泰六乙購A"
   },
-  "29244.HK": {
-   "category": "衍生權證",
-   "name_en": "HUFITHT@EC2611B",
-   "name_zh": "鴻騰華泰六甲購B"
-  },
   "29247.HK": {
    "category": "衍生權證",
    "name_en": "HULENOV@EC2701A",
@@ -42581,16 +42631,6 @@
    "name_en": "JP-HSBC@EP2611A",
    "name_zh": "匯豐摩通六甲沽A"
   },
-  "29251.HK": {
-   "category": "衍生權證",
-   "name_en": "JPBYDEI@EC2611A",
-   "name_zh": "比電摩通六甲購A"
-  },
-  "29254.HK": {
-   "category": "衍生權證",
-   "name_en": "JPBSSCG@EC2611A",
-   "name_zh": "耀才摩通六甲購A"
-  },
   "29255.HK": {
    "category": "衍生權證",
    "name_en": "JP-SFMG@EC2611A",
@@ -42600,11 +42640,6 @@
    "category": "衍生權證",
    "name_en": "JPPHANC@EC2612A",
    "name_zh": "範式摩通六乙購A"
-  },
-  "29257.HK": {
-   "category": "衍生權證",
-   "name_en": "JP-CSPC@EC2611A",
-   "name_zh": "石藥摩通六甲購A"
   },
   "29259.HK": {
    "category": "衍生權證",
@@ -43640,11 +43675,6 @@
    "category": "衍生權證",
    "name_en": "BIHUAHO@EP2611B",
    "name_zh": "華虹中銀六甲沽B"
-  },
-  "2955.HK": {
-   "category": "股本",
-   "name_en": "JINXUN RES-200",
-   "name_zh": "金潯資源（二百）"
   },
   "29550.HK": {
    "category": "衍生權證",
@@ -46158,7 +46188,7 @@
   },
   "3636.HK": {
    "category": "股本",
-   "name_en": "JINXUN RES-500",
+   "name_en": "JINXUN RESOURCE",
    "name_zh": "金潯資源"
   },
   "3638.HK": {
@@ -48166,11 +48196,6 @@
    "name_en": "BAUHINIA N4510B",
    "name_zh": "BAUHINIA N4510B"
   },
-  "40920.HK": {
-   "category": "債券",
-   "name_en": "SF HLDG N2611",
-   "name_zh": "SF HLDG N2611"
-  },
   "40921.HK": {
    "category": "債券",
    "name_en": "SF HLDG N2811",
@@ -49710,11 +49735,6 @@
    "category": "牛熊證",
    "name_en": "SG#NQ100RP28127",
    "name_zh": "納指法興八乙熊7"
-  },
-  "49674.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#NQ100RC2706D",
-   "name_zh": "納指法巴七六牛D"
   },
   "49675.HK": {
    "category": "牛熊證",
@@ -51316,11 +51336,6 @@
    "name_en": "UB#MTUANRP2811B",
    "name_zh": "美團瑞銀八甲熊B"
   },
-  "53019.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#HSI  RC2808C",
-   "name_zh": "恒指瑞銀八八牛C"
-  },
   "53021.HK": {
    "category": "牛熊證",
    "name_en": "SG#HSI  RP29033",
@@ -51385,11 +51400,6 @@
    "category": "牛熊證",
    "name_en": "BI#TENCTRP2812I",
    "name_zh": "騰訊中銀八乙熊I"
-  },
-  "53053.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#ALIBARC2707P",
-   "name_zh": "阿里瑞銀七七牛P"
   },
   "53055.HK": {
    "category": "牛熊證",
@@ -52000,11 +52010,6 @@
    "category": "牛熊證",
    "name_en": "BI#HSI  RP2803M",
    "name_zh": "恒指中銀八三熊M"
-  },
-  "53386.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#HSI  RC2812J",
-   "name_zh": "恒指法巴八乙牛J"
   },
   "53388.HK": {
    "category": "牛熊證",
@@ -52911,11 +52916,6 @@
    "name_en": "UB#HSI  RP2811J",
    "name_zh": "恒指瑞銀八甲熊J"
   },
-  "53936.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#ALIBARC2707M",
-   "name_zh": "阿里摩通七七牛M"
-  },
   "53938.HK": {
    "category": "牛熊證",
    "name_en": "SG#HSI  RP2902M",
@@ -53066,30 +53066,10 @@
    "name_en": "YANKUANG B2801",
    "name_zh": "YANKUANG B2801"
   },
-  "54034.HK": {
-   "category": "牛熊證",
-   "name_en": "HS#HSI  RC2810E",
-   "name_zh": "恒指匯豐八十牛E"
-  },
-  "54038.HK": {
-   "category": "牛熊證",
-   "name_en": "HS#HSI  RC2810R",
-   "name_zh": "恒指匯豐八十牛R"
-  },
   "5404.HK": {
    "category": "債券",
    "name_en": "BOCOM N2801",
    "name_zh": "BOCOM N2801"
-  },
-  "54042.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#HSI  RC2910U",
-   "name_zh": "恒指摩通九十牛U"
-  },
-  "54046.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#HSI  RC2910V",
-   "name_zh": "恒指摩通九十牛V"
   },
   "54049.HK": {
    "category": "牛熊證",
@@ -53125,11 +53105,6 @@
    "category": "牛熊證",
    "name_en": "UB#KUASORP2804F",
    "name_zh": "快手瑞銀八四熊F"
-  },
-  "54064.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#HSI  RC2910W",
-   "name_zh": "恒指摩通九十牛W"
   },
   "54068.HK": {
    "category": "牛熊證",
@@ -53216,11 +53191,6 @@
    "name_en": "SANDS N2903A",
    "name_zh": "SANDS N2903A"
   },
-  "54146.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#TENCTRC2707S",
-   "name_zh": "騰訊摩通七七牛S"
-  },
   "5415.HK": {
    "category": "債券",
    "name_en": "SANDS N3108A",
@@ -53230,11 +53200,6 @@
    "category": "牛熊證",
    "name_en": "UB#SMIC RP2703F",
    "name_zh": "中芯瑞銀七三熊F"
-  },
-  "54155.HK": {
-   "category": "牛熊證",
-   "name_en": "HS#HSI  RC2810S",
-   "name_zh": "恒指匯豐八十牛S"
   },
   "54157.HK": {
    "category": "牛熊證",
@@ -53250,11 +53215,6 @@
    "category": "債券",
    "name_en": "HANRUI OS B2801",
    "name_zh": "HANRUI OS B2801"
-  },
-  "54162.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#HSI  RC2910X",
-   "name_zh": "恒指摩通九十牛X"
   },
   "54164.HK": {
    "category": "牛熊證",
@@ -53290,11 +53250,6 @@
    "category": "牛熊證",
    "name_en": "UB#TENCTRP2807K",
    "name_zh": "騰訊瑞銀八七熊K"
-  },
-  "54175.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#ALIBARC27078",
-   "name_zh": "阿里摩通七七牛8"
   },
   "5418.HK": {
    "category": "債券",
@@ -53416,11 +53371,6 @@
    "name_en": "JP#ALIBARC27079",
    "name_zh": "阿里摩通七七牛9"
   },
-  "54217.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#ALIBARC2701M",
-   "name_zh": "阿里法興七一牛M"
-  },
   "54219.HK": {
    "category": "牛熊證",
    "name_en": "SG#HSI  RP2803M",
@@ -53431,16 +53381,6 @@
    "name_en": "SINOPEC N2704",
    "name_zh": "SINOPEC N2704"
   },
-  "54221.HK": {
-   "category": "牛熊證",
-   "name_en": "CI#HSI  RC29011",
-   "name_zh": "恒指信證九一牛1"
-  },
-  "54222.HK": {
-   "category": "牛熊證",
-   "name_en": "CI#HSI  RC2812T",
-   "name_zh": "恒指信證八乙牛T"
-  },
   "54223.HK": {
    "category": "牛熊證",
    "name_en": "SG#HSI  RP28047",
@@ -53450,11 +53390,6 @@
    "category": "牛熊證",
    "name_en": "SG#HSI  RP28048",
    "name_zh": "恒指法興八四熊8"
-  },
-  "54226.HK": {
-   "category": "牛熊證",
-   "name_en": "CI#HSI  RC2812U",
-   "name_zh": "恒指信證八乙牛U"
   },
   "54227.HK": {
    "category": "牛熊證",
@@ -53516,20 +53451,10 @@
    "name_en": "BP#HSI  RC29018",
    "name_zh": "恒指法巴九一牛8"
   },
-  "54258.HK": {
-   "category": "牛熊證",
-   "name_en": "GJ#HSI  RC28104",
-   "name_zh": "恒指國君八十牛4"
-  },
   "54259.HK": {
    "category": "牛熊證",
    "name_en": "UB#HSBC RP2812B",
    "name_zh": "匯豐瑞銀八乙熊B"
-  },
-  "54260.HK": {
-   "category": "牛熊證",
-   "name_en": "GJ#HSI  RC28107",
-   "name_zh": "恒指國君八十牛7"
   },
   "54261.HK": {
    "category": "牛熊證",
@@ -53545,11 +53470,6 @@
    "category": "牛熊證",
    "name_en": "GJ#HSI  RP2904P",
    "name_zh": "恒指國君九四熊P"
-  },
-  "54264.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#HSI  RC2910Y",
-   "name_zh": "恒指摩通九十牛Y"
   },
   "54265.HK": {
    "category": "牛熊證",
@@ -53596,25 +53516,10 @@
    "name_en": "JP#AIA  RP2810C",
    "name_zh": "友邦摩通八十熊C"
   },
-  "54273.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#HSI  RC2910Z",
-   "name_zh": "恒指摩通九十牛Z"
-  },
-  "54275.HK": {
-   "category": "牛熊證",
-   "name_en": "DS#HSI  RC28094",
-   "name_zh": "恒指星展八九牛4"
-  },
   "54276.HK": {
    "category": "牛熊證",
    "name_en": "JP#HKEX RP2709B",
    "name_zh": "港交摩通七九熊B"
-  },
-  "54277.HK": {
-   "category": "牛熊證",
-   "name_en": "DS#HSI  RC28096",
-   "name_zh": "恒指星展八九牛6"
   },
   "54278.HK": {
    "category": "牛熊證",
@@ -53625,11 +53530,6 @@
    "category": "牛熊證",
    "name_en": "CT#HSI  RP28029",
    "name_zh": "恒指花旗八二熊9"
-  },
-  "54280.HK": {
-   "category": "牛熊證",
-   "name_en": "DS#HSI  RC28099",
-   "name_zh": "恒指星展八九牛9"
   },
   "54281.HK": {
    "category": "牛熊證",
@@ -53661,16 +53561,6 @@
    "name_en": "UB#HSI  RP2808X",
    "name_zh": "恒指瑞銀八八熊X"
   },
-  "54293.HK": {
-   "category": "牛熊證",
-   "name_en": "CT#HSI  RC2810P",
-   "name_zh": "恒指花旗八十牛P"
-  },
-  "54294.HK": {
-   "category": "牛熊證",
-   "name_en": "CT#HSI  RC2810S",
-   "name_zh": "恒指花旗八十牛S"
-  },
   "54295.HK": {
    "category": "牛熊證",
    "name_en": "UB#HSI  RP29018",
@@ -53695,16 +53585,6 @@
    "category": "牛熊證",
    "name_en": "BP#HKEX RP2707I",
    "name_zh": "港交法巴七七熊I"
-  },
-  "54301.HK": {
-   "category": "牛熊證",
-   "name_en": "CT#HSI  RC2810T",
-   "name_zh": "恒指花旗八十牛T"
-  },
-  "54302.HK": {
-   "category": "牛熊證",
-   "name_en": "HU#HSI  RC28109",
-   "name_zh": "恒指華泰八十牛9"
   },
   "54303.HK": {
    "category": "牛熊證",
@@ -53756,11 +53636,6 @@
    "name_en": "HU#KB LHRP2810D",
    "name_zh": "建板華泰八十熊D"
   },
-  "54317.HK": {
-   "category": "牛熊證",
-   "name_en": "BI#ALIBARC2706A",
-   "name_zh": "阿里中銀七六牛A"
-  },
   "54318.HK": {
    "category": "牛熊證",
    "name_en": "BI#ALIBARP2812A",
@@ -53796,11 +53671,6 @@
    "name_en": "HS#HSI  RP2903E",
    "name_zh": "恒指匯豐九三熊E"
   },
-  "54325.HK": {
-   "category": "牛熊證",
-   "name_en": "BI#HSI  RC28097",
-   "name_zh": "恒指中銀八九牛7"
-  },
   "54326.HK": {
    "category": "牛熊證",
    "name_en": "UB#KUASORP2807B",
@@ -53811,25 +53681,10 @@
    "name_en": "BI#HSI  RP2904O",
    "name_zh": "恒指中銀九四熊O"
   },
-  "54329.HK": {
-   "category": "牛熊證",
-   "name_en": "MS#HSI  RC28096",
-   "name_zh": "恒指摩利八九牛6"
-  },
   "5433.HK": {
    "category": "債券",
    "name_en": "BOCL N2704",
    "name_zh": "BOCL N2704"
-  },
-  "54332.HK": {
-   "category": "牛熊證",
-   "name_en": "MS#HSI  RC28097",
-   "name_zh": "恒指摩利八九牛7"
-  },
-  "54333.HK": {
-   "category": "牛熊證",
-   "name_en": "MS#HSI  RC2809I",
-   "name_zh": "恒指摩利八九牛I"
   },
   "54334.HK": {
    "category": "牛熊證",
@@ -53845,11 +53700,6 @@
    "category": "牛熊證",
    "name_en": "HS#XIAMIRP2811K",
    "name_zh": "小米匯豐八甲熊K"
-  },
-  "54338.HK": {
-   "category": "牛熊證",
-   "name_en": "MS#HSI  RC2809R",
-   "name_zh": "恒指摩利八九牛R"
   },
   "54340.HK": {
    "category": "牛熊證",
@@ -53891,11 +53741,6 @@
    "name_en": "MS#HSI  RP2901S",
    "name_zh": "恒指摩利九一熊S"
   },
-  "54349.HK": {
-   "category": "牛熊證",
-   "name_en": "MS#HSI  RC2809D",
-   "name_zh": "恒指摩利八九牛D"
-  },
   "54351.HK": {
    "category": "牛熊證",
    "name_en": "JP#TENCTRC2707G",
@@ -53920,16 +53765,6 @@
    "category": "牛熊證",
    "name_en": "JP#HUAHORC2704G",
    "name_zh": "華虹摩通七四牛G"
-  },
-  "54360.HK": {
-   "category": "牛熊證",
-   "name_en": "MS#HSI  RC2809M",
-   "name_zh": "恒指摩利八九牛M"
-  },
-  "54362.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#HSI  RC27077",
-   "name_zh": "恒指法巴七七牛7"
   },
   "54366.HK": {
    "category": "牛熊證",
@@ -53966,11 +53801,6 @@
    "name_en": "CI#HSI  RC2802M",
    "name_zh": "恒指信證八二牛M"
   },
-  "54378.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#HSI  RC27078",
-   "name_zh": "恒指法巴七七牛8"
-  },
   "54379.HK": {
    "category": "牛熊證",
    "name_en": "JP#YOFC RP2812F",
@@ -53980,11 +53810,6 @@
    "category": "債券",
    "name_en": "DQCT CTD N2702",
    "name_zh": "DQCT CTD N2702"
-  },
-  "54381.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#HSI  RC2812R",
-   "name_zh": "恒指法巴八乙牛R"
   },
   "54382.HK": {
    "category": "牛熊證",
@@ -54041,11 +53866,6 @@
    "name_en": "BP#XIAMIRP2907F",
    "name_zh": "小米法巴九七熊F"
   },
-  "54397.HK": {
-   "category": "牛熊證",
-   "name_en": "HS#HSI  RC2810V",
-   "name_zh": "恒指匯豐八十牛V"
-  },
   "54401.HK": {
    "category": "牛熊證",
    "name_en": "HU#CATL RP2812H",
@@ -54056,11 +53876,6 @@
    "name_en": "BI#HSI  RP2803R",
    "name_zh": "恒指中銀八三熊R"
   },
-  "54405.HK": {
-   "category": "牛熊證",
-   "name_en": "HS#HSI  RC28107",
-   "name_zh": "恒指匯豐八十牛7"
-  },
   "54406.HK": {
    "category": "牛熊證",
    "name_en": "BI#HSI  RP28032",
@@ -54070,11 +53885,6 @@
    "category": "牛熊證",
    "name_en": "CI#HSI  RP2808G",
    "name_zh": "恒指信證八八熊G"
-  },
-  "54408.HK": {
-   "category": "牛熊證",
-   "name_en": "HS#HSI  RC28102",
-   "name_zh": "恒指匯豐八十牛2"
   },
   "5441.HK": {
    "category": "債券",
@@ -54166,16 +53976,6 @@
    "name_en": "UB#HKEX RC2704E",
    "name_zh": "港交瑞銀七四牛E"
   },
-  "54435.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#HSI  RC2812Z",
-   "name_zh": "恒指法興八乙牛Z"
-  },
-  "54436.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#HSI  RC28112",
-   "name_zh": "恒指法興八甲牛2"
-  },
   "54439.HK": {
    "category": "牛熊證",
    "name_en": "SG#HSI  RP2902U",
@@ -54215,11 +54015,6 @@
    "category": "牛熊證",
    "name_en": "BP#HSI  RP2905G",
    "name_zh": "恒指法巴九五熊G"
-  },
-  "54451.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#HSI  RC2812U",
-   "name_zh": "恒指法興八乙牛U"
   },
   "54452.HK": {
    "category": "牛熊證",
@@ -54281,16 +54076,6 @@
    "name_en": "DS#HSI  RP2803I",
    "name_zh": "恒指星展八三熊I"
   },
-  "54474.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#HSI  RC2809M",
-   "name_zh": "恒指法興八九牛M"
-  },
-  "54475.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#HSI  RC2810L",
-   "name_zh": "恒指法興八十牛L"
-  },
   "5448.HK": {
    "category": "債券",
    "name_en": "ZHOUKOU B2803",
@@ -54321,11 +54106,6 @@
    "name_en": "UB#CLIFERC2808A",
    "name_zh": "中壽瑞銀八八牛A"
   },
-  "54486.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#HSI  RC28116",
-   "name_zh": "恒指法興八甲牛6"
-  },
   "54487.HK": {
    "category": "牛熊證",
    "name_en": "SG#JDCOMRP2712E",
@@ -54355,11 +54135,6 @@
    "category": "牛熊證",
    "name_en": "UB#BYD  RP2811A",
    "name_zh": "比迪瑞銀八甲熊A"
-  },
-  "54495.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#HSI  RC2811B",
-   "name_zh": "恒指法興八甲牛B"
   },
   "54498.HK": {
    "category": "牛熊證",
@@ -54481,35 +54256,15 @@
    "name_en": "SG#HSI  RP2909C",
    "name_zh": "恒指法興九九熊C"
   },
-  "54525.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#HUAHORC2706C",
-   "name_zh": "華虹法興七六牛C"
-  },
-  "54526.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#HSI  RC2810G",
-   "name_zh": "恒指瑞銀八十牛G"
-  },
   "54527.HK": {
    "category": "牛熊證",
    "name_en": "SG#HSI  RP2904Z",
    "name_zh": "恒指法興九四熊Z"
   },
-  "54528.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#HSI  RC2810T",
-   "name_zh": "恒指瑞銀八十牛T"
-  },
   "54531.HK": {
    "category": "牛熊證",
    "name_en": "SG#CCB  RC2709B",
    "name_zh": "建行法興七九牛B"
-  },
-  "54532.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#HSI  RC2810U",
-   "name_zh": "恒指瑞銀八十牛U"
   },
   "54533.HK": {
    "category": "牛熊證",
@@ -54535,11 +54290,6 @@
    "category": "牛熊證",
    "name_en": "UB#NTES RC2612B",
    "name_zh": "網易瑞銀六乙牛B"
-  },
-  "54545.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#HSI  RC2810Y",
-   "name_zh": "恒指瑞銀八十牛Y"
   },
   "54548.HK": {
    "category": "牛熊證",
@@ -54571,16 +54321,6 @@
    "name_en": "SG#HKEX RP2811A",
    "name_zh": "港交法興八甲熊A"
   },
-  "54556.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#HSI  RC2808A",
-   "name_zh": "恒指瑞銀八八牛A"
-  },
-  "54558.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#ALIBARC2707Q",
-   "name_zh": "阿里瑞銀七七牛Q"
-  },
   "54559.HK": {
    "category": "牛熊證",
    "name_en": "UB#HSI  RP2910E",
@@ -54600,11 +54340,6 @@
    "category": "牛熊證",
    "name_en": "UB#XIAMIRC2706A",
    "name_zh": "小米瑞銀七六牛A"
-  },
-  "54564.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#YOFC RC2707A",
-   "name_zh": "長飛瑞銀七七牛A"
   },
   "54565.HK": {
    "category": "牛熊證",
@@ -54671,11 +54406,6 @@
    "name_en": "BP#HSI  RP2905Q",
    "name_zh": "恒指法巴九五熊Q"
   },
-  "54593.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#HUAHORC2706B",
-   "name_zh": "華虹瑞銀七六牛B"
-  },
   "54594.HK": {
    "category": "牛熊證",
    "name_en": "SG#BYD  RP2812A",
@@ -54690,11 +54420,6 @@
    "category": "牛熊證",
    "name_en": "HS#HSI  RC27107",
    "name_zh": "恒指匯豐七十牛7"
-  },
-  "54597.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#HSI  RC28109",
-   "name_zh": "恒指瑞銀八十牛9"
   },
   "54598.HK": {
    "category": "牛熊證",
@@ -54741,11 +54466,6 @@
    "name_en": "UB#MTUANRC2705E",
    "name_zh": "美團瑞銀七五牛E"
   },
-  "54612.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#HSI  RC2810P",
-   "name_zh": "恒指瑞銀八十牛P"
-  },
   "54613.HK": {
    "category": "牛熊證",
    "name_en": "HS#HSI  RC27108",
@@ -54761,6 +54481,11 @@
    "name_en": "UB#ALIBARP2812R",
    "name_zh": "阿里瑞銀八乙熊R"
   },
+  "54616.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#HSI  RC29101",
+   "name_zh": "恒指摩通九十牛1"
+  },
   "54619.HK": {
    "category": "牛熊證",
    "name_en": "UB#YOFC RP2811A",
@@ -54771,10 +54496,25 @@
    "name_en": "ZJCX B2803",
    "name_zh": "ZJCX B2803"
   },
+  "54621.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#HSI  RC29102",
+   "name_zh": "恒指摩通九十牛2"
+  },
   "54625.HK": {
    "category": "牛熊證",
    "name_en": "DS#HSI  RP2901K",
    "name_zh": "恒指星展九一熊K"
+  },
+  "54626.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#TENCTRC2707T",
+   "name_zh": "騰訊摩通七七牛T"
+  },
+  "54631.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#HSI  RC2809L",
+   "name_zh": "恒指匯豐八九牛L"
   },
   "54635.HK": {
    "category": "牛熊證",
@@ -54821,15 +54561,30 @@
    "name_en": "KNWL CTY B2803",
    "name_zh": "KNWL CTY B2803"
   },
+  "54650.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#HSI  RC2809H",
+   "name_zh": "恒指匯豐八九牛H"
+  },
   "54651.HK": {
    "category": "牛熊證",
    "name_en": "JP#HSI  RP2906L",
    "name_zh": "恒指摩通九六熊L"
   },
+  "54652.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#HSI  RC29104",
+   "name_zh": "恒指摩通九十牛4"
+  },
   "54653.HK": {
    "category": "牛熊證",
    "name_en": "SG#TENCTRP2812B",
    "name_zh": "騰訊法興八乙熊B"
+  },
+  "54659.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#HSI  RC29105",
+   "name_zh": "恒指摩通九十牛5"
   },
   "5466.HK": {
    "category": "債券",
@@ -54840,6 +54595,21 @@
    "category": "牛熊證",
    "name_en": "MS#HSI  RP29025",
    "name_zh": "恒指摩利九二熊5"
+  },
+  "54663.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#HSI  RC28092",
+   "name_zh": "恒指匯豐八九牛2"
+  },
+  "54664.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#HSI  RC2809O",
+   "name_zh": "恒指匯豐八九牛O"
+  },
+  "54666.HK": {
+   "category": "牛熊證",
+   "name_en": "BI#ZAI  RC2706F",
+   "name_zh": "智譜中銀七六牛F"
   },
   "54668.HK": {
    "category": "牛熊證",
@@ -54861,10 +54631,30 @@
    "name_en": "HU#HSI  RP2803U",
    "name_zh": "恒指華泰八三熊U"
   },
+  "54677.HK": {
+   "category": "牛熊證",
+   "name_en": "BI#ZAI  RC2706G",
+   "name_zh": "智譜中銀七六牛G"
+  },
+  "54681.HK": {
+   "category": "牛熊證",
+   "name_en": "BI#HUAHORP2812P",
+   "name_zh": "華虹中銀八乙熊P"
+  },
   "54684.HK": {
    "category": "牛熊證",
    "name_en": "BP#HSI  RP2804B",
    "name_zh": "恒指法巴八四熊B"
+  },
+  "54686.HK": {
+   "category": "牛熊證",
+   "name_en": "BI#XIAMIRP2812J",
+   "name_zh": "小米中銀八乙熊J"
+  },
+  "54687.HK": {
+   "category": "牛熊證",
+   "name_en": "BI#XIAMIRP2812K",
+   "name_zh": "小米中銀八乙熊K"
   },
   "54688.HK": {
    "category": "牛熊證",
@@ -54890,6 +54680,16 @@
    "category": "牛熊證",
    "name_en": "SG#HSI  RC2802A",
    "name_zh": "恒指法興八二牛A"
+  },
+  "54694.HK": {
+   "category": "牛熊證",
+   "name_en": "BI#SMIC RC2706A",
+   "name_zh": "中芯中銀七六牛A"
+  },
+  "54695.HK": {
+   "category": "牛熊證",
+   "name_en": "BI#SMIC RP2812K",
+   "name_zh": "中芯中銀八乙熊K"
   },
   "54696.HK": {
    "category": "牛熊證",
@@ -54931,6 +54731,11 @@
    "name_en": "BP#HSI  RP2804V",
    "name_zh": "恒指法巴八四熊V"
   },
+  "54706.HK": {
+   "category": "牛熊證",
+   "name_en": "BI#HSI  RC2809O",
+   "name_zh": "恒指中銀八九牛O"
+  },
   "54707.HK": {
    "category": "牛熊證",
    "name_en": "BP#CATL RC2808I",
@@ -54956,15 +54761,45 @@
    "name_en": "UB#HSI  RP2810C",
    "name_zh": "恒指瑞銀八十熊C"
   },
+  "54714.HK": {
+   "category": "牛熊證",
+   "name_en": "BI#HSI  RP2904Q",
+   "name_zh": "恒指中銀九四熊Q"
+  },
+  "54716.HK": {
+   "category": "牛熊證",
+   "name_en": "CI#HSI  RC28097",
+   "name_zh": "恒指信證八九牛7"
+  },
   "54717.HK": {
    "category": "牛熊證",
    "name_en": "UB#CCB  RC2808E",
    "name_zh": "建行瑞銀八八牛E"
   },
+  "54719.HK": {
+   "category": "牛熊證",
+   "name_en": "CI#HSI  RP2905K",
+   "name_zh": "恒指信證九五熊K"
+  },
   "5472.HK": {
    "category": "債券",
    "name_en": "YZ ETDZ B2803",
    "name_zh": "YZ ETDZ B2803"
+  },
+  "54721.HK": {
+   "category": "牛熊證",
+   "name_en": "CI#HSI  RP2905L",
+   "name_zh": "恒指信證九五熊L"
+  },
+  "54723.HK": {
+   "category": "牛熊證",
+   "name_en": "CI#HSI  RC2810C",
+   "name_zh": "恒指信證八十牛C"
+  },
+  "54724.HK": {
+   "category": "牛熊證",
+   "name_en": "CI#HSI  RP2904H",
+   "name_zh": "恒指信證九四熊H"
   },
   "54726.HK": {
    "category": "牛熊證",
@@ -54975,6 +54810,11 @@
    "category": "牛熊證",
    "name_en": "UB#HSI  RC28126",
    "name_zh": "恒指瑞銀八乙牛6"
+  },
+  "54728.HK": {
+   "category": "牛熊證",
+   "name_en": "CI#HSI  RP2902Y",
+   "name_zh": "恒指信證九二熊Y"
   },
   "5473.HK": {
    "category": "債券",
@@ -55016,6 +54856,11 @@
    "name_en": "BP#HSI  RP28047",
    "name_zh": "恒指法巴八四熊7"
   },
+  "54737.HK": {
+   "category": "牛熊證",
+   "name_en": "GJ#HSI  RC2810B",
+   "name_zh": "恒指國君八十牛B"
+  },
   "54738.HK": {
    "category": "牛熊證",
    "name_en": "SG#HSBC RC2809A",
@@ -55056,15 +54901,35 @@
    "name_en": "JP#HSI  RP2902R",
    "name_zh": "恒指摩通九二熊R"
   },
+  "54750.HK": {
+   "category": "牛熊證",
+   "name_en": "GJ#HSI  RC2810E",
+   "name_zh": "恒指國君八十牛E"
+  },
   "54754.HK": {
    "category": "牛熊證",
    "name_en": "SG#HKEX RP2712A",
    "name_zh": "港交法興七乙熊A"
   },
+  "54756.HK": {
+   "category": "牛熊證",
+   "name_en": "GJ#HSI  RP2904Q",
+   "name_zh": "恒指國君九四熊Q"
+  },
+  "54759.HK": {
+   "category": "牛熊證",
+   "name_en": "GJ#HSI  RP2904T",
+   "name_zh": "恒指國君九四熊T"
+  },
   "54761.HK": {
    "category": "牛熊證",
    "name_en": "UB#TENCTRP2704A",
    "name_zh": "騰訊瑞銀七四熊A"
+  },
+  "54762.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#HSI  RC2707P",
+   "name_zh": "恒指法巴七七牛P"
   },
   "54763.HK": {
    "category": "牛熊證",
@@ -55080,6 +54945,11 @@
    "category": "牛熊證",
    "name_en": "JP#POMRTRP2808N",
    "name_zh": "泡瑪摩通八八熊N"
+  },
+  "54766.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#HSI  RC2707Q",
+   "name_zh": "恒指法巴七七牛Q"
   },
   "54767.HK": {
    "category": "牛熊證",
@@ -55106,6 +54976,16 @@
    "name_en": "UB#HSI  RP2811E",
    "name_zh": "恒指瑞銀八甲熊E"
   },
+  "54771.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#HSI  RC2812T",
+   "name_zh": "恒指法巴八乙牛T"
+  },
+  "54772.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#SMIC RC2706F",
+   "name_zh": "中芯法巴七六牛F"
+  },
   "54774.HK": {
    "category": "牛熊證",
    "name_en": "BP#TENCTRP2807F",
@@ -55131,20 +55011,55 @@
    "name_en": "BI#HSI  RP2804K",
    "name_zh": "恒指中銀八四熊K"
   },
+  "54784.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#HUAHORC2706F",
+   "name_zh": "華虹法巴七六牛F"
+  },
+  "54788.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#HSI  RC28127",
+   "name_zh": "恒指法巴八乙牛7"
+  },
+  "54789.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#HSI  RC28128",
+   "name_zh": "恒指法巴八乙牛8"
+  },
   "5479.HK": {
    "category": "債券",
    "name_en": "HN AIG B2803",
    "name_zh": "HN AIG B2803"
+  },
+  "54791.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#HSI  RC2812B",
+   "name_zh": "恒指法巴八乙牛B"
   },
   "54794.HK": {
    "category": "牛熊證",
    "name_en": "HS#HSI  RP2904B",
    "name_zh": "恒指匯豐九四熊B"
   },
+  "54797.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#ALIBARC2706N",
+   "name_zh": "阿里法巴七六牛N"
+  },
+  "54799.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#TENCTRC2706J",
+   "name_zh": "騰訊法巴七六牛J"
+  },
   "5480.HK": {
    "category": "債券",
    "name_en": "FSGAOMING B2803",
    "name_zh": "FSGAOMING B2803"
+  },
+  "54800.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#LENOVRC2706D",
+   "name_zh": "聯想法巴七六牛D"
   },
   "54801.HK": {
    "category": "牛熊證",
@@ -55216,6 +55131,11 @@
    "name_en": "JP#XIAMIRP2809E",
    "name_zh": "小米摩通八九熊E"
   },
+  "54823.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#BYD  RC2706D",
+   "name_zh": "比迪法巴七六牛D"
+  },
   "54824.HK": {
    "category": "牛熊證",
    "name_en": "SG#HSI  RP29024",
@@ -55230,6 +55150,11 @@
    "category": "牛熊證",
    "name_en": "HS#YOFC RP2712E",
    "name_zh": "長飛匯豐七乙熊E"
+  },
+  "54829.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#HSI  RP2909B",
+   "name_zh": "恒指法巴九九熊B"
   },
   "54831.HK": {
    "category": "牛熊證",
@@ -55246,6 +55171,11 @@
    "name_en": "JP#POMRTRP2808R",
    "name_zh": "泡瑪摩通八八熊R"
   },
+  "54834.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#HSI  RP2909C",
+   "name_zh": "恒指法巴九九熊C"
+  },
   "54836.HK": {
    "category": "牛熊證",
    "name_en": "UB#HSCEIRP2712C",
@@ -55260,6 +55190,11 @@
    "category": "牛熊證",
    "name_en": "UB#HSCEIRP2712D",
    "name_zh": "中企瑞銀七乙熊D"
+  },
+  "54839.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#HSI  RP2909D",
+   "name_zh": "恒指法巴九九熊D"
   },
   "5484.HK": {
    "category": "債券",
@@ -55276,6 +55211,11 @@
    "name_en": "HS#XIAMIRC2612E",
    "name_zh": "小米匯豐六乙牛E"
   },
+  "54843.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#HSI  RP2909E",
+   "name_zh": "恒指法巴九九熊E"
+  },
   "54844.HK": {
    "category": "牛熊證",
    "name_en": "JP#HSI  RP2903Q",
@@ -55286,6 +55226,11 @@
    "name_en": "HS#HKEX RC2612D",
    "name_zh": "港交匯豐六乙牛D"
   },
+  "54846.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#HSI  RP2909F",
+   "name_zh": "恒指法巴九九熊F"
+  },
   "54847.HK": {
    "category": "牛熊證",
    "name_en": "SG#HSBC RC2611A",
@@ -55295,6 +55240,21 @@
    "category": "牛熊證",
    "name_en": "BP#HSI  RP29054",
    "name_zh": "恒指法巴九五熊4"
+  },
+  "54851.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#HSI  RP2909G",
+   "name_zh": "恒指法巴九九熊G"
+  },
+  "54852.HK": {
+   "category": "牛熊證",
+   "name_en": "BP#HSI  RP2909H",
+   "name_zh": "恒指法巴九九熊H"
+  },
+  "54854.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#ALIBARC2708G",
+   "name_zh": "阿里摩通七八牛G"
   },
   "54856.HK": {
    "category": "牛熊證",
@@ -55316,6 +55276,11 @@
    "name_en": "XIANGYU B2803",
    "name_zh": "XIANGYU B2803"
   },
+  "54861.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#KUASORC2707H",
+   "name_zh": "快手摩通七七牛H"
+  },
   "54862.HK": {
    "category": "牛熊證",
    "name_en": "BP#HSI  RP2812Z",
@@ -55331,10 +55296,40 @@
    "name_en": "BP#HSI  RP29056",
    "name_zh": "恒指法巴九五熊6"
   },
+  "54867.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#ALIBARC2708H",
+   "name_zh": "阿里摩通七八牛H"
+  },
+  "54868.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#KINGBRC2707A",
+   "name_zh": "建滔摩通七七牛A"
+  },
+  "54869.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#ALIBARP28123",
+   "name_zh": "阿里摩通八乙熊3"
+  },
   "5487.HK": {
    "category": "債券",
    "name_en": "CHQ B3003",
    "name_zh": "CHQ B3003"
+  },
+  "54870.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#TENCTRP28123",
+   "name_zh": "騰訊摩通八乙熊3"
+  },
+  "54871.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#LENOVRC2708C",
+   "name_zh": "聯想摩通七八牛C"
+  },
+  "54872.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#ALIBARC2707B",
+   "name_zh": "阿里摩通七七牛B"
   },
   "54873.HK": {
    "category": "牛熊證",
@@ -55346,10 +55341,25 @@
    "name_en": "HS#HSI  RP29043",
    "name_zh": "恒指匯豐九四熊3"
   },
+  "54878.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#KB LHRC2707D",
+   "name_zh": "建板摩通七七牛D"
+  },
+  "54879.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#HSI  RP2910U",
+   "name_zh": "恒指摩通九十熊U"
+  },
   "5488.HK": {
    "category": "債券",
    "name_en": "TZHY TTI B2803",
    "name_zh": "TZHY TTI B2803"
+  },
+  "54880.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#HSI  RC29106",
+   "name_zh": "恒指摩通九十牛6"
   },
   "54881.HK": {
    "category": "牛熊證",
@@ -55406,10 +55416,35 @@
    "name_en": "SOAR WISE N2803",
    "name_zh": "SOAR WISE N2803"
   },
+  "54900.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#HSI  RP2910V",
+   "name_zh": "恒指摩通九十熊V"
+  },
   "54902.HK": {
    "category": "牛熊證",
    "name_en": "UB#HSBC RC2809K",
    "name_zh": "匯豐瑞銀八九牛K"
+  },
+  "54903.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#HSI  RC29107",
+   "name_zh": "恒指摩通九十牛7"
+  },
+  "54905.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#HSI  RP2910W",
+   "name_zh": "恒指摩通九十熊W"
+  },
+  "54907.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#HSI  RP2910X",
+   "name_zh": "恒指摩通九十熊X"
+  },
+  "54909.HK": {
+   "category": "牛熊證",
+   "name_en": "JP#HSI  RP29101",
+   "name_zh": "恒指摩通九十熊1"
   },
   "5491.HK": {
    "category": "債券",
@@ -55431,6 +55466,11 @@
    "name_en": "UB#MTUANRC2702A",
    "name_zh": "美團瑞銀七二牛A"
   },
+  "54918.HK": {
+   "category": "牛熊證",
+   "name_en": "HU#HSI  RC2810Y",
+   "name_zh": "恒指華泰八十牛Y"
+  },
   "54919.HK": {
    "category": "牛熊證",
    "name_en": "HS#PINANRP2807C",
@@ -55450,6 +55490,11 @@
    "category": "牛熊證",
    "name_en": "HU#MTUANRC2701A",
    "name_zh": "美團華泰七一牛A"
+  },
+  "54926.HK": {
+   "category": "牛熊證",
+   "name_en": "HU#HSI  RC2710J",
+   "name_zh": "恒指華泰七十牛J"
   },
   "54927.HK": {
    "category": "牛熊證",
@@ -55471,6 +55516,11 @@
    "name_en": "BP#HSTECRP2901M",
    "name_zh": "恒科法巴九一熊M"
   },
+  "54932.HK": {
+   "category": "牛熊證",
+   "name_en": "HU#HSI  RP2902J",
+   "name_zh": "恒指華泰九二熊J"
+  },
   "54933.HK": {
    "category": "牛熊證",
    "name_en": "HS#HSI  RP2804S",
@@ -55485,6 +55535,11 @@
    "category": "牛熊證",
    "name_en": "HS#HSI  RP28042",
    "name_zh": "恒指匯豐八四熊2"
+  },
+  "54937.HK": {
+   "category": "牛熊證",
+   "name_en": "HU#HSI  RP2902K",
+   "name_zh": "恒指華泰九二熊K"
   },
   "54938.HK": {
    "category": "牛熊證",
@@ -55511,6 +55566,11 @@
    "name_en": "HS#HSTECRP2612A",
    "name_zh": "恒科匯豐六乙熊A"
   },
+  "54946.HK": {
+   "category": "牛熊證",
+   "name_en": "HU#SMIC RP2811F",
+   "name_zh": "中芯華泰八甲熊F"
+  },
   "54947.HK": {
    "category": "牛熊證",
    "name_en": "CT#HSI  RP2803Z",
@@ -55530,6 +55590,36 @@
    "category": "牛熊證",
    "name_en": "HS#HSTECRP2612B",
    "name_zh": "恒科匯豐六乙熊B"
+  },
+  "54953.HK": {
+   "category": "牛熊證",
+   "name_en": "HU#ZAI  RC2706B",
+   "name_zh": "智譜華泰七六牛B"
+  },
+  "54954.HK": {
+   "category": "牛熊證",
+   "name_en": "HU#ALIBARC2707A",
+   "name_zh": "阿里華泰七七牛A"
+  },
+  "54955.HK": {
+   "category": "牛熊證",
+   "name_en": "HU#LENOVRC2710A",
+   "name_zh": "聯想華泰七十牛A"
+  },
+  "54956.HK": {
+   "category": "牛熊證",
+   "name_en": "HU#KB LHRC2710A",
+   "name_zh": "建板華泰七十牛A"
+  },
+  "54957.HK": {
+   "category": "牛熊證",
+   "name_en": "MS#HSI  RC28103",
+   "name_zh": "恒指摩利八十牛3"
+  },
+  "54958.HK": {
+   "category": "牛熊證",
+   "name_en": "MS#HSI  RC2810A",
+   "name_zh": "恒指摩利八十牛A"
   },
   "5496.HK": {
    "category": "債券",
@@ -55566,6 +55656,16 @@
    "name_en": "HS#XIAMIRP2807C",
    "name_zh": "小米匯豐八七熊C"
   },
+  "54973.HK": {
+   "category": "牛熊證",
+   "name_en": "MS#HSI  RC2810L",
+   "name_zh": "恒指摩利八十牛L"
+  },
+  "54975.HK": {
+   "category": "牛熊證",
+   "name_en": "MS#HSI  RC28105",
+   "name_zh": "恒指摩利八十牛5"
+  },
   "54978.HK": {
    "category": "牛熊證",
    "name_en": "HU#CATL RC2706B",
@@ -55591,10 +55691,20 @@
    "name_en": "GJ#HSI  RP2903X",
    "name_zh": "恒指國君九三熊X"
   },
+  "54985.HK": {
+   "category": "牛熊證",
+   "name_en": "MS#ALIBARC2710B",
+   "name_zh": "阿里摩利七十牛B"
+  },
   "54987.HK": {
    "category": "牛熊證",
    "name_en": "HS#BYD  RP2811B",
    "name_zh": "比迪匯豐八甲熊B"
+  },
+  "54988.HK": {
+   "category": "牛熊證",
+   "name_en": "MS#ALIBARC2710C",
+   "name_zh": "阿里摩利七十牛C"
   },
   "54989.HK": {
    "category": "牛熊證",
@@ -55611,10 +55721,20 @@
    "name_en": "CI#HSI  RP2805D",
    "name_zh": "恒指信證八五熊D"
   },
+  "54995.HK": {
+   "category": "牛熊證",
+   "name_en": "MS#ALIBARC2710D",
+   "name_zh": "阿里摩利七十牛D"
+  },
   "54996.HK": {
    "category": "牛熊證",
    "name_en": "JP#HSI  RP2905X",
    "name_zh": "恒指摩通九五熊X"
+  },
+  "54997.HK": {
+   "category": "牛熊證",
+   "name_en": "MS#HSI  RP2902T",
+   "name_zh": "恒指摩利九二熊T"
   },
   "54998.HK": {
    "category": "牛熊證",
@@ -55631,6 +55751,21 @@
    "name_en": "BP#ALIBARP2805G",
    "name_zh": "阿里法巴八五熊G"
   },
+  "55001.HK": {
+   "category": "牛熊證",
+   "name_en": "MS#HSI  RP2902U",
+   "name_zh": "恒指摩利九二熊U"
+  },
+  "55002.HK": {
+   "category": "牛熊證",
+   "name_en": "MS#HSI  RP29022",
+   "name_zh": "恒指摩利九二熊2"
+  },
+  "55003.HK": {
+   "category": "牛熊證",
+   "name_en": "MS#HSI  RP2902K",
+   "name_zh": "恒指摩利九二熊K"
+  },
   "55004.HK": {
    "category": "牛熊證",
    "name_en": "JP#HSI  RP29051",
@@ -55646,10 +55781,50 @@
    "name_en": "HS#XIAMIRP2711A",
    "name_zh": "小米匯豐七甲熊A"
   },
+  "55008.HK": {
+   "category": "牛熊證",
+   "name_en": "MS#HSI  RP2902L",
+   "name_zh": "恒指摩利九二熊L"
+  },
+  "55009.HK": {
+   "category": "牛熊證",
+   "name_en": "MS#HSI  RC28104",
+   "name_zh": "恒指摩利八十牛4"
+  },
+  "55013.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#TENCTRC2708F",
+   "name_zh": "騰訊匯豐七八牛F"
+  },
+  "55014.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#LENOVRP2810F",
+   "name_zh": "聯想匯豐八十熊F"
+  },
   "5502.HK": {
    "category": "債券",
    "name_en": "SINOPEC N4504",
    "name_zh": "SINOPEC N4504"
+  },
+  "55020.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#TENCTRP2811U",
+   "name_zh": "騰訊匯豐八甲熊U"
+  },
+  "55021.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#BYD  RP2811E",
+   "name_zh": "比迪匯豐八甲熊E"
+  },
+  "55022.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#BYD  RC2708B",
+   "name_zh": "比迪匯豐七八牛B"
+  },
+  "55024.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#ZAI  RC2708A",
+   "name_zh": "智譜匯豐七八牛A"
   },
   "55029.HK": {
    "category": "牛熊證",
@@ -55671,10 +55846,35 @@
    "name_en": "CT#HSI  RP2902F",
    "name_zh": "恒指花旗九二熊F"
   },
+  "55033.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#XIAMIRP2810H",
+   "name_zh": "小米匯豐八十熊H"
+  },
   "55034.HK": {
    "category": "牛熊證",
    "name_en": "CI#HSI  RP2903U",
    "name_zh": "恒指信證九三熊U"
+  },
+  "55035.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#ALIBARP2810L",
+   "name_zh": "阿里匯豐八十熊L"
+  },
+  "55036.HK": {
+   "category": "牛熊證",
+   "name_en": "CT#HSI  RP2902S",
+   "name_zh": "恒指花旗九二熊S"
+  },
+  "55037.HK": {
+   "category": "牛熊證",
+   "name_en": "CT#HSI  RP2902T",
+   "name_zh": "恒指花旗九二熊T"
+  },
+  "55038.HK": {
+   "category": "牛熊證",
+   "name_en": "CT#HSI  RP2902U",
+   "name_zh": "恒指花旗九二熊U"
   },
   "55039.HK": {
    "category": "牛熊證",
@@ -55686,6 +55886,16 @@
    "name_en": "CGWIH VI B2804",
    "name_zh": "CGWIH VI B2804"
   },
+  "55042.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#ZIJINRC2711C",
+   "name_zh": "紫金匯豐七甲牛C"
+  },
+  "55043.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#HSI  RC2809S",
+   "name_zh": "恒指匯豐八九牛S"
+  },
   "55044.HK": {
    "category": "牛熊證",
    "name_en": "UB#CATL RC2705I",
@@ -55696,15 +55906,35 @@
    "name_en": "JP#XIAMIRC2701I",
    "name_zh": "小米摩通七一牛I"
   },
+  "55046.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#HSI  RP29015",
+   "name_zh": "恒指匯豐九一熊5"
+  },
+  "55050.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#HSI  RP2901W",
+   "name_zh": "恒指匯豐九一熊W"
+  },
   "55051.HK": {
    "category": "牛熊證",
    "name_en": "MS#HSI  RP2904A",
    "name_zh": "恒指摩利九四熊A"
   },
+  "55052.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#HSI  RP29013",
+   "name_zh": "恒指匯豐九一熊3"
+  },
   "55053.HK": {
    "category": "牛熊證",
    "name_en": "MS#HSI  RP2904B",
    "name_zh": "恒指摩利九四熊B"
+  },
+  "55054.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#HSI  RP2901X",
+   "name_zh": "恒指匯豐九一熊X"
   },
   "55055.HK": {
    "category": "牛熊證",
@@ -55716,6 +55946,16 @@
    "name_en": "MS#HSI  RP2903L",
    "name_zh": "恒指摩利九三熊L"
   },
+  "55058.HK": {
+   "category": "牛熊證",
+   "name_en": "HS#HSI  RC2809Y",
+   "name_zh": "恒指匯豐八九牛Y"
+  },
+  "55059.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#HSI  RC2811D",
+   "name_zh": "恒指法興八甲牛D"
+  },
   "55060.HK": {
    "category": "牛熊證",
    "name_en": "SG#HSI  RP2904S",
@@ -55726,6 +55966,16 @@
    "name_en": "SG#HSI  RP2902B",
    "name_zh": "恒指法興九二熊B"
   },
+  "55063.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#HSI  RC28124",
+   "name_zh": "恒指法興八乙牛4"
+  },
+  "55065.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#HSI  RP2901V",
+   "name_zh": "恒指法興九一熊V"
+  },
   "55066.HK": {
    "category": "牛熊證",
    "name_en": "UB#XIAMIRP2809B",
@@ -55735,6 +55985,16 @@
    "category": "債券",
    "name_en": "CNOOCF15A N4505",
    "name_zh": "CNOOCF15A N4505"
+  },
+  "55074.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#HSI  RP2901W",
+   "name_zh": "恒指法興九一熊W"
+  },
+  "55076.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#HSI  RC2812W",
+   "name_zh": "恒指法興八乙牛W"
   },
   "55077.HK": {
    "category": "牛熊證",
@@ -55776,6 +56036,21 @@
    "name_en": "CI#HSI  RP2905Q",
    "name_zh": "恒指信證九五熊Q"
   },
+  "55086.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#HSI  RC28122",
+   "name_zh": "恒指法興八乙牛2"
+  },
+  "55087.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#MTUANRP2811E",
+   "name_zh": "美團法興八甲熊E"
+  },
+  "55088.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#TENCTRP2810H",
+   "name_zh": "騰訊法興八十熊H"
+  },
   "55089.HK": {
    "category": "牛熊證",
    "name_en": "CI#HSI  RP2905R",
@@ -55791,10 +56066,30 @@
    "name_en": "SG#HSBC RP2801D",
    "name_zh": "匯豐法興八一熊D"
   },
+  "55094.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#BYD  RC2711A",
+   "name_zh": "比迪法興七甲牛A"
+  },
+  "55098.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#XIAMIRP2811M",
+   "name_zh": "小米法興八甲熊M"
+  },
+  "55099.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#HSI  RC2812B",
+   "name_zh": "恒指法興八乙牛B"
+  },
   "55100.HK": {
    "category": "牛熊證",
    "name_en": "GJ#HSI  RP2804H",
    "name_zh": "恒指國君八四熊H"
+  },
+  "55104.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#HSI  RC2812D",
+   "name_zh": "恒指法興八乙牛D"
   },
   "55106.HK": {
    "category": "牛熊證",
@@ -55811,10 +56106,20 @@
    "name_en": "JP#HSI  RP2906S",
    "name_zh": "恒指摩通九六熊S"
   },
+  "55109.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#HSI  RC2810R",
+   "name_zh": "恒指法興八十牛R"
+  },
   "55114.HK": {
    "category": "牛熊證",
    "name_en": "BP#C MOBRC2809C",
    "name_zh": "中移法巴八九牛C"
+  },
+  "55115.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#HSI  RC2809Q",
+   "name_zh": "恒指法興八九牛Q"
   },
   "55116.HK": {
    "category": "牛熊證",
@@ -55836,10 +56141,30 @@
    "name_en": "RUYI B3004",
    "name_zh": "RUYI B3004"
   },
+  "55121.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#HSI  RP2909F",
+   "name_zh": "恒指法興九九熊F"
+  },
+  "55122.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#HSI  RP2901N",
+   "name_zh": "恒指法興九一熊N"
+  },
+  "55124.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#HSI  RP2909M",
+   "name_zh": "恒指法興九九熊M"
+  },
   "55125.HK": {
    "category": "牛熊證",
    "name_en": "UB#HSI  RP2810P",
    "name_zh": "恒指瑞銀八十熊P"
+  },
+  "55127.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#TENCTRC2708B",
+   "name_zh": "騰訊法興七八牛B"
   },
   "55129.HK": {
    "category": "牛熊證",
@@ -55855,6 +56180,21 @@
    "category": "牛熊證",
    "name_en": "MS#BAIDURP2612C",
    "name_zh": "百度摩利六乙熊C"
+  },
+  "55131.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#TENCTRC2710G",
+   "name_zh": "騰訊法興七十牛G"
+  },
+  "55133.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#HSI  RC2812U",
+   "name_zh": "恒指瑞銀八乙牛U"
+  },
+  "55134.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#TENCTRC2707Q",
+   "name_zh": "騰訊瑞銀七七牛Q"
   },
   "55137.HK": {
    "category": "牛熊證",
@@ -55891,10 +56231,20 @@
    "name_en": "SG#HSI  RP2902J",
    "name_zh": "恒指法興九二熊J"
   },
+  "55158.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#HSI  RC28125",
+   "name_zh": "恒指瑞銀八乙牛5"
+  },
   "55159.HK": {
    "category": "牛熊證",
    "name_en": "SG#HSI  RP2902P",
    "name_zh": "恒指法興九二熊P"
+  },
+  "55162.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#HSI  RC2808Z",
+   "name_zh": "恒指瑞銀八八牛Z"
   },
   "55165.HK": {
    "category": "牛熊證",
@@ -55906,6 +56256,21 @@
    "name_en": "SG#HSI  RP29043",
    "name_zh": "恒指法興九四熊3"
   },
+  "55171.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#HSI  RC28081",
+   "name_zh": "恒指瑞銀八八牛1"
+  },
+  "55172.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#HSI  RP2904U",
+   "name_zh": "恒指瑞銀九四熊U"
+  },
+  "55173.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#LENOVRC2705D",
+   "name_zh": "聯想瑞銀七五牛D"
+  },
   "55174.HK": {
    "category": "牛熊證",
    "name_en": "UB#AIA  RP2812G",
@@ -55915,6 +56280,11 @@
    "category": "牛熊證",
    "name_en": "MS#HSTECRP2812C",
    "name_zh": "恒科摩利八乙熊C"
+  },
+  "55177.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#HSI  RC2808F",
+   "name_zh": "恒指瑞銀八八牛F"
   },
   "55178.HK": {
    "category": "牛熊證",
@@ -55941,10 +56311,30 @@
    "name_en": "BP#TENCTRP2807K",
    "name_zh": "騰訊法巴八七熊K"
   },
+  "55182.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#GIGA RC2707A",
+   "name_zh": "兆易瑞銀七七牛A"
+  },
   "55187.HK": {
    "category": "牛熊證",
    "name_en": "SG#HUAHORP2810A",
    "name_zh": "華虹法興八十熊A"
+  },
+  "55188.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#KB LHRC2707B",
+   "name_zh": "建板瑞銀七七牛B"
+  },
+  "55189.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#ALIBARP2812S",
+   "name_zh": "阿里瑞銀八乙熊S"
+  },
+  "55190.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#HSI  RP29041",
+   "name_zh": "恒指瑞銀九四熊1"
   },
   "55191.HK": {
    "category": "牛熊證",
@@ -55960,6 +56350,11 @@
    "category": "牛熊證",
    "name_en": "HS#TENCTRP2811B",
    "name_zh": "騰訊匯豐八甲熊B"
+  },
+  "55196.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#HSI  RP2910J",
+   "name_zh": "恒指瑞銀九十熊J"
   },
   "55197.HK": {
    "category": "牛熊證",
@@ -55996,6 +56391,11 @@
    "name_en": "BP#HSI  RP2905N",
    "name_zh": "恒指法巴九五熊N"
   },
+  "55207.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#HSI  RC2808G",
+   "name_zh": "恒指瑞銀八八牛G"
+  },
   "55208.HK": {
    "category": "牛熊證",
    "name_en": "SG#HSI  RC2802I",
@@ -56016,10 +56416,30 @@
    "name_en": "UB#ZIJINRP2812H",
    "name_zh": "紫金瑞銀八乙熊H"
   },
+  "55212.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#HSI  RP2910K",
+   "name_zh": "恒指瑞銀九十熊K"
+  },
   "55213.HK": {
    "category": "牛熊證",
    "name_en": "BP#HSI  RP29055",
    "name_zh": "恒指法巴九五熊5"
+  },
+  "55216.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#MTUANRP2811C",
+   "name_zh": "美團瑞銀八甲熊C"
+  },
+  "55218.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#KUASORP2907E",
+   "name_zh": "快手瑞銀九七熊E"
+  },
+  "55221.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#HSI  RP29045",
+   "name_zh": "恒指瑞銀九四熊5"
   },
   "55222.HK": {
    "category": "牛熊證",
@@ -56031,10 +56451,30 @@
    "name_en": "MS#HSI  RP2810P",
    "name_zh": "恒指摩利八十熊P"
   },
+  "55224.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#HUAHORP2812K",
+   "name_zh": "華虹瑞銀八乙熊K"
+  },
+  "55225.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#ALIBARC2707R",
+   "name_zh": "阿里瑞銀七七牛R"
+  },
   "55227.HK": {
    "category": "牛熊證",
    "name_en": "CT#HSI  RP2811G",
    "name_zh": "恒指花旗八甲熊G"
+  },
+  "55228.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#TENCTRP28127",
+   "name_zh": "騰訊瑞銀八乙熊7"
+  },
+  "55230.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#BYD  RC2707G",
+   "name_zh": "比迪瑞銀七七牛G"
   },
   "55231.HK": {
    "category": "牛熊證",
@@ -56051,15 +56491,50 @@
    "name_en": "GJ#HSI  RP2903T",
    "name_zh": "恒指國君九三熊T"
   },
+  "55235.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#HSI  RP29046",
+   "name_zh": "恒指瑞銀九四熊6"
+  },
   "55237.HK": {
    "category": "牛熊證",
    "name_en": "SG#MTUANRP2712X",
    "name_zh": "美團法興七乙熊X"
   },
+  "55238.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#HSI  RP2904B",
+   "name_zh": "恒指瑞銀九四熊B"
+  },
+  "55239.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#XIAMIRP2811D",
+   "name_zh": "小米瑞銀八甲熊D"
+  },
+  "55240.HK": {
+   "category": "牛熊證",
+   "name_en": "UB#HSI  RP2904D",
+   "name_zh": "恒指瑞銀九四熊D"
+  },
+  "55241.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#KINGBRC2807G",
+   "name_zh": "建滔法興八七牛G"
+  },
+  "55243.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#ZAI  RC2710C",
+   "name_zh": "智譜法興七十牛C"
+  },
   "55245.HK": {
    "category": "牛熊證",
    "name_en": "JP#HSI  RP2906I",
    "name_zh": "恒指摩通九六熊I"
+  },
+  "55246.HK": {
+   "category": "牛熊證",
+   "name_en": "SG#LENOVRC2712A",
+   "name_zh": "聯想法興七乙牛A"
   },
   "55247.HK": {
    "category": "牛熊證",
@@ -57106,11 +57581,6 @@
    "name_en": "CDBL F1 N3005B",
    "name_zh": "CDBL F1 N3005B"
   },
-  "55823.HK": {
-   "category": "牛熊證",
-   "name_en": "MS#ALIBARC2701B",
-   "name_zh": "阿里摩利七一牛B"
-  },
   "55824.HK": {
    "category": "牛熊證",
    "name_en": "HS#HSI  RP28036",
@@ -57606,11 +58076,6 @@
    "name_en": "HS#PINANRP2802A",
    "name_zh": "平安匯豐八二熊A"
   },
-  "56117.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#BYD  RC2707D",
-   "name_zh": "比迪瑞銀七七牛D"
-  },
   "56119.HK": {
    "category": "牛熊證",
    "name_en": "UB#CATL RC2705J",
@@ -57935,11 +58400,6 @@
    "category": "牛熊證",
    "name_en": "SG#BAIDURP2809A",
    "name_zh": "百度法興八九熊A"
-  },
-  "56335.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#KUASORC2707D",
-   "name_zh": "快手法興七七牛D"
   },
   "5634.HK": {
    "category": "債券",
@@ -58281,11 +58741,6 @@
    "name_en": "BP#HSI  RP29051",
    "name_zh": "恒指法巴九五熊1"
   },
-  "56546.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#ALIBARC2710C",
-   "name_zh": "阿里法興七十牛C"
-  },
   "56551.HK": {
    "category": "牛熊證",
    "name_en": "BI#TENCTRP2812C",
@@ -58510,11 +58965,6 @@
    "category": "牛熊證",
    "name_en": "MS#HSBC RC2804A",
    "name_zh": "匯豐摩利八四牛A"
-  },
-  "56653.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#LENOVRC2710C",
-   "name_zh": "聯想法興七十牛C"
   },
   "56654.HK": {
    "category": "牛熊證",
@@ -58841,11 +59291,6 @@
    "name_en": "HU#BAIDURP2812A",
    "name_zh": "百度華泰八乙熊A"
   },
-  "56834.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#ZAI  RC2702E",
-   "name_zh": "智譜法巴七二牛E"
-  },
   "5684.HK": {
    "category": "債券",
    "name_en": "HENGJIAN B2806",
@@ -59030,11 +59475,6 @@
    "category": "牛熊證",
    "name_en": "DS#HSI  RC28114",
    "name_zh": "恒指星展八甲牛4"
-  },
-  "56955.HK": {
-   "category": "牛熊證",
-   "name_en": "HU#KUASORC2708A",
-   "name_zh": "快手華泰七八牛A"
   },
   "56956.HK": {
    "category": "牛熊證",
@@ -59310,11 +59750,6 @@
    "category": "債券",
    "name_en": "LNTDIG B2806",
    "name_zh": "LNTDIG B2806"
-  },
-  "57091.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#LENOVRC2708D",
-   "name_zh": "聯想瑞銀七八牛D"
   },
   "57100.HK": {
    "category": "牛熊證",
@@ -59631,11 +60066,6 @@
    "name_en": "JP#TENCTRC2707J",
    "name_zh": "騰訊摩通七七牛J"
   },
-  "57289.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#LENOVRC2704C",
-   "name_zh": "聯想摩通七四牛C"
-  },
   "57290.HK": {
    "category": "牛熊證",
    "name_en": "JP#MTUANRP2811C",
@@ -59815,11 +60245,6 @@
    "category": "債券",
    "name_en": "CNOOC F14 N4404",
    "name_zh": "CNOOC F14 N4404"
-  },
-  "57395.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#KUASORC2702C",
-   "name_zh": "快手法巴七二牛C"
   },
   "57396.HK": {
    "category": "牛熊證",
@@ -60436,11 +60861,6 @@
    "name_en": "SG#TENCTRP2812U",
    "name_zh": "騰訊法興八乙熊U"
   },
-  "57788.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#KUASORC2703C",
-   "name_zh": "快手摩通七三牛C"
-  },
   "57794.HK": {
    "category": "牛熊證",
    "name_en": "UB#HSI  RP28103",
@@ -60831,11 +61251,6 @@
    "name_en": "SHKP(CM)L N2902",
    "name_zh": "SHKP(CM)L N2902"
   },
-  "58070.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#BAIDURC2703H",
-   "name_zh": "百度摩通七三牛H"
-  },
   "58073.HK": {
    "category": "牛熊證",
    "name_en": "UB#HSI  RP28042",
@@ -61020,11 +61435,6 @@
    "category": "牛熊證",
    "name_en": "SG#HSI  RP29047",
    "name_zh": "恒指法興九四熊7"
-  },
-  "58207.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#BAIDURC2707A",
-   "name_zh": "百度法興七七牛A"
   },
   "58215.HK": {
    "category": "牛熊證",
@@ -64161,11 +64571,6 @@
    "name_en": "BP#HSI  RP2805D",
    "name_zh": "恒指法巴八五熊D"
   },
-  "60104.HK": {
-   "category": "牛熊證",
-   "name_en": "HS#ALIBARC2702A",
-   "name_zh": "阿里匯豐七二牛A"
-  },
   "60114.HK": {
    "category": "牛熊證",
    "name_en": "DS#HSI  RP28028",
@@ -64345,11 +64750,6 @@
    "category": "牛熊證",
    "name_en": "UB#TENCTRP2810E",
    "name_zh": "騰訊瑞銀八十熊E"
-  },
-  "60197.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#TENCTRC27062",
-   "name_zh": "騰訊摩通七六牛2"
   },
   "60200.HK": {
    "category": "牛熊證",
@@ -64615,11 +65015,6 @@
    "category": "牛熊證",
    "name_en": "JP#YOFC RP2812B",
    "name_zh": "長飛摩通八乙熊B"
-  },
-  "60352.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#ALIBARC2706H",
-   "name_zh": "阿里法巴七六牛H"
   },
   "60353.HK": {
    "category": "牛熊證",
@@ -65181,11 +65576,6 @@
    "name_en": "SG#HSI  RP28039",
    "name_zh": "恒指法興八三熊9"
   },
-  "60650.HK": {
-   "category": "牛熊證",
-   "name_en": "HS#ALIBARC2702B",
-   "name_zh": "阿里匯豐七二牛B"
-  },
   "60653.HK": {
    "category": "牛熊證",
    "name_en": "SG#BAIDURP2812E",
@@ -65560,11 +65950,6 @@
    "category": "牛熊證",
    "name_en": "UB#BOCL RC2808B",
    "name_zh": "中行瑞銀八八牛B"
-  },
-  "60846.HK": {
-   "category": "牛熊證",
-   "name_en": "BI#TENCTRC2702D",
-   "name_zh": "騰訊中銀七二牛D"
   },
   "60847.HK": {
    "category": "牛熊證",
@@ -66181,11 +66566,6 @@
    "name_en": "BITSTRAT HLDGS",
    "name_zh": "比特策略"
   },
-  "61133.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#TENCTRC2707J",
-   "name_zh": "騰訊瑞銀七七牛J"
-  },
   "61134.HK": {
    "category": "牛熊證",
    "name_en": "SG#CSPC RC2711I",
@@ -66411,11 +66791,6 @@
    "name_en": "UB#HSI  RP28025",
    "name_zh": "恒指瑞銀八二熊5"
   },
-  "61244.HK": {
-   "category": "牛熊證",
-   "name_en": "HS#TENCTRC2706H",
-   "name_zh": "騰訊匯豐七六牛H"
-  },
   "61250.HK": {
    "category": "牛熊證",
    "name_en": "SG#TENCTRP2811K",
@@ -66486,11 +66861,6 @@
    "name_en": "CI#HSI  RP2807G",
    "name_zh": "恒指信證八七熊G"
   },
-  "61283.HK": {
-   "category": "牛熊證",
-   "name_en": "CI#HSI  RC2810K",
-   "name_zh": "恒指信證八十牛K"
-  },
   "61285.HK": {
    "category": "牛熊證",
    "name_en": "CI#HSI  RC2901V",
@@ -66500,11 +66870,6 @@
    "category": "牛熊證",
    "name_en": "SG#ALIBARP2812J",
    "name_zh": "阿里法興八乙熊J"
-  },
-  "61295.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#HSI  RC2909I",
-   "name_zh": "恒指摩通九九牛I"
   },
   "61296.HK": {
    "category": "牛熊證",
@@ -66551,11 +66916,6 @@
    "name_en": "JP#HSI  RC2809U",
    "name_zh": "恒指摩通八九牛U"
   },
-  "61313.HK": {
-   "category": "牛熊證",
-   "name_en": "GJ#HSI  RC2810N",
-   "name_zh": "恒指國君八十牛N"
-  },
   "61316.HK": {
    "category": "牛熊證",
    "name_en": "GJ#HSI  RC2810S",
@@ -66590,11 +66950,6 @@
    "category": "股本",
    "name_en": "VITAL INNO",
    "name_zh": "維太創科"
-  },
-  "61330.HK": {
-   "category": "牛熊證",
-   "name_en": "DS#HSI  RC2809M",
-   "name_zh": "恒指星展八九牛M"
   },
   "61332.HK": {
    "category": "牛熊證",
@@ -66701,11 +67056,6 @@
    "name_en": "HARBIN BANK",
    "name_zh": "哈爾濱銀行"
   },
-  "61383.HK": {
-   "category": "牛熊證",
-   "name_en": "HS#HSI  RC28091",
-   "name_zh": "恒指匯豐八九牛1"
-  },
   "61384.HK": {
    "category": "牛熊證",
    "name_en": "SG#HSBC RC2712A",
@@ -66786,11 +67136,6 @@
    "name_en": "BP#BYD  RP2901D",
    "name_zh": "比迪法巴九一熊D"
   },
-  "61438.HK": {
-   "category": "牛熊證",
-   "name_en": "HU#HSI  RC2901A",
-   "name_zh": "恒指華泰九一牛A"
-  },
   "61439.HK": {
    "category": "牛熊證",
    "name_en": "HU#XIAMIRC2706A",
@@ -66821,11 +67166,6 @@
    "name_en": "MS#HSI  RC2812Z",
    "name_zh": "恒指摩利八乙牛Z"
   },
-  "61453.HK": {
-   "category": "牛熊證",
-   "name_en": "MS#HSI  RC28121",
-   "name_zh": "恒指摩利八乙牛1"
-  },
   "61458.HK": {
    "category": "牛熊證",
    "name_en": "BP#HSBC RP2901A",
@@ -66845,11 +67185,6 @@
    "category": "牛熊證",
    "name_en": "BP#HSI  RP2906M",
    "name_zh": "恒指法巴九六熊M"
-  },
-  "61471.HK": {
-   "category": "牛熊證",
-   "name_en": "MS#HSI  RC28123",
-   "name_zh": "恒指摩利八乙牛3"
   },
   "61473.HK": {
    "category": "牛熊證",
@@ -66956,11 +67291,6 @@
    "name_en": "HS#TENCTRP2810B",
    "name_zh": "騰訊匯豐八十熊B"
   },
-  "61527.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#HSI  RC2811E",
-   "name_zh": "恒指法巴八甲牛E"
-  },
   "61530.HK": {
    "category": "牛熊證",
    "name_en": "BP#HSI  RC2811L",
@@ -66980,11 +67310,6 @@
    "category": "牛熊證",
    "name_en": "BP#XIAMIRC2706D",
    "name_zh": "小米法巴七六牛D"
-  },
-  "61558.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#TENCTRC2706D",
-   "name_zh": "騰訊法巴七六牛D"
   },
   "61566.HK": {
    "category": "牛熊證",
@@ -67171,20 +67496,10 @@
    "name_en": "SG#CCB  RP2805C",
    "name_zh": "建行法興八五熊C"
   },
-  "61654.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#HSI  RC2810I",
-   "name_zh": "恒指法興八十牛I"
-  },
   "6166.HK": {
    "category": "股本",
    "name_en": "CIG",
    "name_zh": "劍橋科技"
-  },
-  "61661.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#TENCTRC2706U",
-   "name_zh": "騰訊法興七六牛U"
   },
   "61662.HK": {
    "category": "牛熊證",
@@ -67260,11 +67575,6 @@
    "category": "牛熊證",
    "name_en": "JP#ICBC RC2708B",
    "name_zh": "工行摩通七八牛B"
-  },
-  "61717.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#HSI  RC2809W",
-   "name_zh": "恒指瑞銀八九牛W"
   },
   "61718.HK": {
    "category": "牛熊證",
@@ -67361,11 +67671,6 @@
    "name_en": "HS#CLIFERC2712A",
    "name_zh": "中壽匯豐七乙牛A"
   },
-  "61774.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#HSI  RC2811O",
-   "name_zh": "恒指法巴八甲牛O"
-  },
   "61775.HK": {
    "category": "牛熊證",
    "name_en": "BP#HSI  RC2811R",
@@ -67396,11 +67701,6 @@
    "name_en": "BP#HSI  RC2811S",
    "name_zh": "恒指法巴八甲牛S"
   },
-  "61789.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#HSI  RC2811W",
-   "name_zh": "恒指法巴八甲牛W"
-  },
   "61791.HK": {
    "category": "牛熊證",
    "name_en": "SG#HSI  RC2708W",
@@ -67410,11 +67710,6 @@
    "category": "牛熊證",
    "name_en": "SG#HSI  RC2708X",
    "name_zh": "恒指法興七八牛X"
-  },
-  "61793.HK": {
-   "category": "牛熊證",
-   "name_en": "GJ#HSI  RC2810I",
-   "name_zh": "恒指國君八十牛I"
   },
   "61799.HK": {
    "category": "牛熊證",
@@ -67526,16 +67821,6 @@
    "name_en": "JP#HSI  RC2808F",
    "name_zh": "恒指摩通八八牛F"
   },
-  "61867.HK": {
-   "category": "牛熊證",
-   "name_en": "CI#HSI  RC2812K",
-   "name_zh": "恒指信證八乙牛K"
-  },
-  "61868.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#HSI  RC2909M",
-   "name_zh": "恒指摩通九九牛M"
-  },
   "61869.HK": {
    "category": "牛熊證",
    "name_en": "UB#ALIBARP2907B",
@@ -67560,11 +67845,6 @@
    "category": "牛熊證",
    "name_en": "JP#HSTECRP2812L",
    "name_zh": "恒科摩通八乙熊L"
-  },
-  "61878.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#HSI  RC2909P",
-   "name_zh": "恒指摩通九九牛P"
   },
   "61879.HK": {
    "category": "牛熊證",
@@ -67656,11 +67936,6 @@
    "name_en": "HS#HSI  RP2803A",
    "name_zh": "恒指匯豐八三熊A"
   },
-  "61920.HK": {
-   "category": "牛熊證",
-   "name_en": "HS#GIGA RC2707B",
-   "name_zh": "兆易匯豐七七牛B"
-  },
   "61922.HK": {
    "category": "牛熊證",
    "name_en": "HU#CNOOCRP2704A",
@@ -67730,11 +68005,6 @@
    "category": "牛熊證",
    "name_en": "JP#PINANRC2711G",
    "name_zh": "平安摩通七甲牛G"
-  },
-  "61955.HK": {
-   "category": "牛熊證",
-   "name_en": "HS#BAIDURC2709A",
-   "name_zh": "百度匯豐七九牛A"
   },
   "61957.HK": {
    "category": "牛熊證",
@@ -67851,11 +68121,6 @@
    "name_en": "BI#SMIC RC2702E",
    "name_zh": "中芯中銀七二牛E"
   },
-  "62025.HK": {
-   "category": "牛熊證",
-   "name_en": "DS#HSI  RC2811D",
-   "name_zh": "恒指星展八甲牛D"
-  },
   "62026.HK": {
    "category": "牛熊證",
    "name_en": "UB#KUASORP2812H",
@@ -67911,16 +68176,6 @@
    "name_en": "MS#PINANRC2710O",
    "name_zh": "平安摩利七十牛O"
   },
-  "62066.HK": {
-   "category": "牛熊證",
-   "name_en": "MS#HSI  RC28091",
-   "name_zh": "恒指摩利八九牛1"
-  },
-  "62070.HK": {
-   "category": "牛熊證",
-   "name_en": "HU#HSI  RC2901B",
-   "name_zh": "恒指華泰九一牛B"
-  },
   "62071.HK": {
    "category": "牛熊證",
    "name_en": "HU#HUAHORC2704C",
@@ -67951,11 +68206,6 @@
    "name_en": "SG#KUASORP2811C",
    "name_zh": "快手法興八甲熊C"
   },
-  "62095.HK": {
-   "category": "牛熊證",
-   "name_en": "HS#HSI  RC2810L",
-   "name_zh": "恒指匯豐八十牛L"
-  },
   "62101.HK": {
    "category": "牛熊證",
    "name_en": "UB#HSI  RP28108",
@@ -67965,11 +68215,6 @@
    "category": "牛熊證",
    "name_en": "SG#KINGBRC2807C",
    "name_zh": "建滔法興八七牛C"
-  },
-  "62105.HK": {
-   "category": "牛熊證",
-   "name_en": "HS#HSI  RC2810N",
-   "name_zh": "恒指匯豐八十牛N"
   },
   "62111.HK": {
    "category": "牛熊證",
@@ -67990,16 +68235,6 @@
    "category": "牛熊證",
    "name_en": "CT#HSI  RC2807P",
    "name_zh": "恒指花旗八七牛P"
-  },
-  "62128.HK": {
-   "category": "牛熊證",
-   "name_en": "CT#HSI  RC2901G",
-   "name_zh": "恒指花旗九一牛G"
-  },
-  "62129.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#HSI  RC2809E",
-   "name_zh": "恒指法興八九牛E"
   },
   "62134.HK": {
    "category": "牛熊證",
@@ -68081,11 +68316,6 @@
    "name_en": "SG#HSTECRP2812D",
    "name_zh": "恒科法興八乙熊D"
   },
-  "62173.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#HSI  RC2812C",
-   "name_zh": "恒指法興八乙牛C"
-  },
   "62175.HK": {
    "category": "牛熊證",
    "name_en": "JP#HSI  RP2903U",
@@ -68155,11 +68385,6 @@
    "category": "牛熊證",
    "name_en": "DS#HSI  RP2902M",
    "name_zh": "恒指星展九二熊M"
-  },
-  "62229.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#HSI  RC2809N",
-   "name_zh": "恒指瑞銀八九牛N"
   },
   "62235.HK": {
    "category": "牛熊證",
@@ -68296,11 +68521,6 @@
    "name_en": "UB#BYD  RP2812M",
    "name_zh": "比迪瑞銀八乙熊M"
   },
-  "62317.HK": {
-   "category": "牛熊證",
-   "name_en": "BI#HSI  RC2809E",
-   "name_zh": "恒指中銀八九牛E"
-  },
   "62321.HK": {
    "category": "牛熊證",
    "name_en": "SG#TENCTRP2812R",
@@ -68336,11 +68556,6 @@
    "name_en": "MS#HSI  RP2904Z",
    "name_zh": "恒指摩利九四熊Z"
   },
-  "62350.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#HSI  RC2811I",
-   "name_zh": "恒指法巴八甲牛I"
-  },
   "62352.HK": {
    "category": "牛熊證",
    "name_en": "MS#HSI  RP29041",
@@ -68355,11 +68570,6 @@
    "category": "牛熊證",
    "name_en": "BP#SMIC RC2706C",
    "name_zh": "中芯法巴七六牛C"
-  },
-  "62357.HK": {
-   "category": "牛熊證",
-   "name_en": "CT#HSI  RC2810R",
-   "name_zh": "恒指花旗八十牛R"
   },
   "62361.HK": {
    "category": "牛熊證",
@@ -68556,11 +68766,6 @@
    "name_en": "UB#MTUANRC2611H",
    "name_zh": "美團瑞銀六甲牛H"
   },
-  "62518.HK": {
-   "category": "牛熊證",
-   "name_en": "MS#HSI  RC2809Q",
-   "name_zh": "恒指摩利八九牛Q"
-  },
   "62533.HK": {
    "category": "牛熊證",
    "name_en": "SG#TENCTRP2812D",
@@ -68590,11 +68795,6 @@
    "category": "牛熊證",
    "name_en": "HS#C MOBRC2807C",
    "name_zh": "中移匯豐八七牛C"
-  },
-  "62557.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#ALIBARC2701D",
-   "name_zh": "阿里瑞銀七一牛D"
   },
   "62567.HK": {
    "category": "牛熊證",
@@ -68731,11 +68931,6 @@
    "name_en": "UB#ZIJINRP2812G",
    "name_zh": "紫金瑞銀八乙熊G"
   },
-  "62680.HK": {
-   "category": "牛熊證",
-   "name_en": "HS#HSI  RC2809G",
-   "name_zh": "恒指匯豐八九牛G"
-  },
   "62683.HK": {
    "category": "牛熊證",
    "name_en": "CI#HSI  RP29025",
@@ -68771,20 +68966,10 @@
    "name_en": "UB#HSI  RP28032",
    "name_zh": "恒指瑞銀八三熊2"
   },
-  "62699.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#HSI  RC2909S",
-   "name_zh": "恒指摩通九九牛S"
-  },
   "62700.HK": {
    "category": "牛熊證",
    "name_en": "UB#HSI  RP2802F",
    "name_zh": "恒指瑞銀八二熊F"
-  },
-  "62702.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#HSI  RC2909U",
-   "name_zh": "恒指摩通九九牛U"
   },
   "62705.HK": {
    "category": "牛熊證",
@@ -68946,20 +69131,10 @@
    "name_en": "SG#TENCTRC2701E",
    "name_zh": "騰訊法興七一牛E"
   },
-  "62799.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#HSI  RC2809N",
-   "name_zh": "恒指法興八九牛N"
-  },
   "62803.HK": {
    "category": "牛熊證",
    "name_en": "SG#HSBC RC2809F",
    "name_zh": "匯豐法興八九牛F"
-  },
-  "62807.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#HSI  RC28092",
-   "name_zh": "恒指法興八九牛2"
   },
   "62812.HK": {
    "category": "牛熊證",
@@ -69020,11 +69195,6 @@
    "category": "牛熊證",
    "name_en": "MS#HSI  RP28049",
    "name_zh": "恒指摩利八四熊9"
-  },
-  "62853.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#HSI  RC28101",
-   "name_zh": "恒指瑞銀八十牛1"
   },
   "62856.HK": {
    "category": "牛熊證",
@@ -69190,11 +69360,6 @@
    "category": "牛熊證",
    "name_en": "HS#ICBC RC2809A",
    "name_zh": "工行匯豐八九牛A"
-  },
-  "62931.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#HSI  RC2810J",
-   "name_zh": "恒指瑞銀八十牛J"
   },
   "62933.HK": {
    "category": "牛熊證",
@@ -69445,11 +69610,6 @@
    "category": "牛熊證",
    "name_en": "UB#ALIBARP2812K",
    "name_zh": "阿里瑞銀八乙熊K"
-  },
-  "63044.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#KUASORC2707C",
-   "name_zh": "快手瑞銀七七牛C"
   },
   "63045.HK": {
    "category": "牛熊證",
@@ -70086,11 +70246,6 @@
    "name_en": "JP#HSI  RC2809S",
    "name_zh": "恒指摩通八九牛S"
   },
-  "63440.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#HSI  RC2810W",
-   "name_zh": "恒指法巴八十牛W"
-  },
   "63441.HK": {
    "category": "牛熊證",
    "name_en": "UB#HSI  RP2802Q",
@@ -70105,11 +70260,6 @@
    "category": "牛熊證",
    "name_en": "UB#GEELYRC2707G",
    "name_zh": "吉利瑞銀七七牛G"
-  },
-  "63447.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#HSI  RC2810Q",
-   "name_zh": "恒指法巴八十牛Q"
   },
   "63448.HK": {
    "category": "牛熊證",
@@ -70445,11 +70595,6 @@
    "category": "牛熊證",
    "name_en": "SG#HSI  RP2902D",
    "name_zh": "恒指法興九二熊D"
-  },
-  "63677.HK": {
-   "category": "牛熊證",
-   "name_en": "HU#CATL RC2706C",
-   "name_zh": "寧德華泰七六牛C"
   },
   "63679.HK": {
    "category": "牛熊證",
@@ -70826,11 +70971,6 @@
    "name_en": "UB#MTUANRP2802J",
    "name_zh": "美團瑞銀八二熊J"
   },
-  "63898.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#XIAMIRC2706D",
-   "name_zh": "小米摩通七六牛D"
-  },
   "63901.HK": {
    "category": "牛熊證",
    "name_en": "HS#HSI  RP2802T",
@@ -70965,11 +71105,6 @@
    "category": "牛熊證",
    "name_en": "JP#HSI  RP2902V",
    "name_zh": "恒指摩通九二熊V"
-  },
-  "64025.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#HSI  RC2812I",
-   "name_zh": "恒指法興八乙牛I"
   },
   "64027.HK": {
    "category": "牛熊證",
@@ -71676,11 +71811,6 @@
    "name_en": "HS#HSI  RC27071",
    "name_zh": "恒指匯豐七七牛1"
   },
-  "64554.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#HSI  RC2808Y",
-   "name_zh": "恒指瑞銀八八牛Y"
-  },
   "64562.HK": {
    "category": "牛熊證",
    "name_en": "UB#HSI  RP2903H",
@@ -71951,11 +72081,6 @@
    "name_en": "CI#HSI  RP2807A",
    "name_zh": "恒指信證八七熊A"
   },
-  "64743.HK": {
-   "category": "牛熊證",
-   "name_en": "HS#GEELYRC2707A",
-   "name_zh": "吉利匯豐七七牛A"
-  },
   "64748.HK": {
    "category": "牛熊證",
    "name_en": "BP#HSI  RP29068",
@@ -72195,11 +72320,6 @@
    "category": "牛熊證",
    "name_en": "UB#CLIFERC2712A",
    "name_zh": "中壽瑞銀七乙牛A"
-  },
-  "64949.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#HSI  RC28098",
-   "name_zh": "恒指法巴八九牛8"
   },
   "64951.HK": {
    "category": "牛熊證",
@@ -73176,11 +73296,6 @@
    "name_en": "HS#HSI  RC2803I",
    "name_zh": "恒指匯豐八三牛I"
   },
-  "65535.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#BAIDURC2703A",
-   "name_zh": "百度瑞銀七三牛A"
-  },
   "65542.HK": {
    "category": "牛熊證",
    "name_en": "MS#HSI  RP29093",
@@ -73255,11 +73370,6 @@
    "category": "牛熊證",
    "name_en": "UB#C MOBRP2704C",
    "name_zh": "中移瑞銀七四熊C"
-  },
-  "65598.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#ALIBARC2701E",
-   "name_zh": "阿里法興七一牛E"
   },
   "65599.HK": {
    "category": "牛熊證",
@@ -73380,11 +73490,6 @@
    "category": "牛熊證",
    "name_en": "UB#HSI  RP2812N",
    "name_zh": "恒指瑞銀八乙熊N"
-  },
-  "65676.HK": {
-   "category": "牛熊證",
-   "name_en": "HU#GIGA RC2707B",
-   "name_zh": "兆易華泰七七牛B"
   },
   "65678.HK": {
    "category": "牛熊證",
@@ -75356,11 +75461,6 @@
    "name_en": "BP#SMIC RP2901C",
    "name_zh": "中芯法巴九一熊C"
   },
-  "66920.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#BYD  RC2702C",
-   "name_zh": "比迪法巴七二牛C"
-  },
   "66921.HK": {
    "category": "牛熊證",
    "name_en": "HS#HKEX RC2612C",
@@ -76041,11 +76141,6 @@
    "name_en": "UB#HSI  RC2612S",
    "name_zh": "恒指瑞銀六乙牛S"
   },
-  "67315.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#HSI  RC2812M",
-   "name_zh": "恒指法巴八乙牛M"
-  },
   "67316.HK": {
    "category": "牛熊證",
    "name_en": "UB#KUASORP2804H",
@@ -76365,11 +76460,6 @@
    "category": "牛熊證",
    "name_en": "HS#HSI  RC2709O",
    "name_zh": "恒指匯豐七九牛O"
-  },
-  "67446.HK": {
-   "category": "牛熊證",
-   "name_en": "HU#ALIBARC2701B",
-   "name_zh": "阿里華泰七一牛B"
   },
   "6745.HK": {
    "category": "股本",
@@ -77956,11 +78046,6 @@
    "name_en": "UB#GEELYRP2612F",
    "name_zh": "吉利瑞銀六乙熊F"
   },
-  "68192.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#ALIBARC2612U",
-   "name_zh": "阿里摩通六乙牛U"
-  },
   "68193.HK": {
    "category": "牛熊證",
    "name_en": "UB#HSI  RC2710W",
@@ -78045,11 +78130,6 @@
    "category": "牛熊證",
    "name_en": "SG#HSI  RC2708S",
    "name_zh": "恒指法興七八牛S"
-  },
-  "68228.HK": {
-   "category": "牛熊證",
-   "name_en": "BP#ALIBARC2611J",
-   "name_zh": "阿里法巴六甲牛J"
   },
   "6823.HK": {
    "category": "股本",
@@ -78165,11 +78245,6 @@
    "category": "牛熊證",
    "name_en": "BI#HUAHORC2710B",
    "name_zh": "華虹中銀七十牛B"
-  },
-  "68277.HK": {
-   "category": "牛熊證",
-   "name_en": "BI#XIAMIRC2706B",
-   "name_zh": "小米中銀七六牛B"
   },
   "68278.HK": {
    "category": "牛熊證",
@@ -79041,11 +79116,6 @@
    "name_en": "HS#HSI  RC27088",
    "name_zh": "恒指匯豐七八牛8"
   },
-  "68648.HK": {
-   "category": "牛熊證",
-   "name_en": "JP#ALIBARC2612L",
-   "name_zh": "阿里摩通六乙牛L"
-  },
   "6865.HK": {
    "category": "股本",
    "name_en": "FLAT GLASS",
@@ -79300,16 +79370,6 @@
    "category": "牛熊證",
    "name_en": "SG#CLIFERP2805G",
    "name_zh": "中壽法興八五熊G"
-  },
-  "68780.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#ALIBARC2701K",
-   "name_zh": "阿里法興七一牛K"
-  },
-  "68783.HK": {
-   "category": "牛熊證",
-   "name_en": "SG#ALIBARC2701L",
-   "name_zh": "阿里法興七一牛L"
   },
   "68786.HK": {
    "category": "牛熊證",
@@ -80971,11 +81031,6 @@
    "name_en": "UB#HSI  RC28099",
    "name_zh": "恒指瑞銀八九牛9"
   },
-  "69671.HK": {
-   "category": "牛熊證",
-   "name_en": "UB#ALIBARC2612Q",
-   "name_zh": "阿里瑞銀六乙牛Q"
-  },
   "69673.HK": {
    "category": "牛熊證",
    "name_en": "UB#CATL RP2812K",
@@ -82383,7 +82438,7 @@
   },
   "8206.HK": {
    "category": "股本",
-   "name_en": "S ROBOT EDU-NEW",
+   "name_en": "S ROBOT EDU",
    "name_zh": "神通機器人教育"
   },
   "8208.HK": {
@@ -83941,11 +83996,6 @@
    "name_en": "YZHJ B2711-R",
    "name_zh": "YZHJ B2711-R"
   },
-  "84585.HK": {
-   "category": "債券",
-   "name_en": "HKGB2.04 2611-R",
-   "name_zh": "HKGB2.04 2611-R"
-  },
   "84586.HK": {
    "category": "債券",
    "name_en": "HKGB2.46 3411-R",
@@ -85265,11 +85315,6 @@
    "category": "股本",
    "name_en": "CU VENTURE-OLD",
    "name_zh": "新華聯合投資"
-  },
-  "8556.HK": {
-   "category": "股本",
-   "name_en": "S ROBOT EDU-OLD",
-   "name_zh": "神通機器人教育"
   },
   "8557.HK": {
    "category": "股本",
