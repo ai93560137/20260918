@@ -1,5 +1,5 @@
 {
- "_doc": "使用者筆記嘅「可計分」calls（逐篇由 notes/ 抄，base＝起計收市日）。並排計分：side_by_side.py。新筆記加完 calls 要同步加入呢度。 11-18 起每條加 pub_hkt（使用者文章發出時間，香港時間 YYYY-MM-DD HH:MM；冇 Facebook 發文時間就用使用者貼俾分析專欄嘅時間，保守），🐉 龍飛陣 IDEAS #2046 前向測試用。",
+ "_doc": "使用者筆記嘅「可計分」calls（逐篇由 notes/ 抄，base＝起計收市日）。並排計分：side_by_side.py。新筆記加完 calls 要同步加入呢度。 11-18 起每條加 pub_hkt（使用者文章發出時間，香港時間 YYYY-MM-DD HH:MM；冇 Facebook 發文時間就用使用者貼俾分析專欄嘅時間，保守），🐉 龍飛陣 IDEAS #2046 前向測試用。 有條件嘅價位加 cond_type（close_below／close_above）、cond_level、cond_by（邊日收市計，美股按美東日線）：條件成立先由 cond_by 收市後掛單，唔成立＝cond_fail 唔計（IDEAS #2046 11-18 修訂）。cond 只係文字解釋嘅唔使加。",
  "calls": [
   {
    "note": "2026-10-30_ES_30m",
@@ -18,7 +18,10 @@
    "kind": "target",
    "level": 7565,
    "horizon": 10,
-   "cond": "10-30 收 7,614 < 7,629 成立"
+   "cond": "10-30 收 7,614 < 7,629 成立",
+   "cond_type": "close_below",
+   "cond_level": 7629,
+   "cond_by": "2026-10-30"
   },
   {
    "note": "2026-10-30_ES_30m",
@@ -28,7 +31,10 @@
    "kind": "resistance",
    "level": 7665,
    "horizon": 5,
-   "cond": "同上"
+   "cond": "同上",
+   "cond_type": "close_below",
+   "cond_level": 7629,
+   "cond_by": "2026-10-30"
   },
   {
    "note": "2026-10-30_NQ_4h_1d_fib618",
@@ -38,7 +44,10 @@
    "kind": "target",
    "level": 28148,
    "horizon": 10,
-   "cond": "10-30 收 28,534 < 28,891 成立"
+   "cond": "10-30 收 28,534 < 28,891 成立",
+   "cond_type": "close_below",
+   "cond_level": 28891,
+   "cond_by": "2026-10-30"
   },
   {
    "note": "2026-10-30_NQ_4h_1d_fib618",
@@ -48,7 +57,10 @@
    "kind": "resistance",
    "level": 28891,
    "horizon": 5,
-   "cond": "同上"
+   "cond": "同上",
+   "cond_type": "close_below",
+   "cond_level": 28891,
+   "cond_by": "2026-10-30"
   },
   {
    "note": "2026-10-31_ES_30m_close",
@@ -271,7 +283,10 @@
    "kind": "target",
    "level": 7665,
    "horizon": 5,
-   "cond": "7565 站穩"
+   "cond": "7565 站穩",
+   "cond_type": "close_above",
+   "cond_level": 7565,
+   "cond_by": "2026-11-11"
   },
   {
    "note": "2026-11-13_ES_4h_premarket_7665_twice_rejected",
@@ -291,7 +306,10 @@
    "kind": "target",
    "level": 7365,
    "horizon": 10,
-   "cond": "除非今日收盤站回 7565，否則要去 7365 測買盤支撐"
+   "cond": "除非今日收盤站回 7565，否則要去 7365 測買盤支撐",
+   "cond_type": "close_below",
+   "cond_level": 7565,
+   "cond_by": "2026-11-16"
   },
   {
    "note": "2026-11-17_ES_4h_intraday_7365_battle",
@@ -315,7 +333,10 @@
    "horizon": 10,
    "cond": "收在 7,340 之下、隔天又站不回，🟪🟦 兩條支撐同時失守，下一個短線支撐 6 月中低點區 7,230-7,250",
    "pub_hkt": "2026-11-18 06:04",
-   "pub_src": "使用者貼俾分析專欄嘅時間（圖表時間美東 11/17 11:35＝HKT 11/18 00:35，發文時間未知，取保守）"
+   "pub_src": "使用者貼俾分析專欄嘅時間（圖表時間美東 11/17 11:35＝HKT 11/18 00:35，發文時間未知，取保守）",
+   "cond_type": "close_below",
+   "cond_level": 7340,
+   "cond_by": "2026-11-18"
   }
  ]
 }
