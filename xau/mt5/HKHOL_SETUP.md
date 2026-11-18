@@ -72,7 +72,7 @@
 2. 機密同戶口（唔好打明文）：`--profile hk50 env copy --from-profile xausig WEBHOOK_SECRET_TOKEN TG_BOT_TOKEN TG_CHAT_ID XAU_ACCOUNT`。
 3. `env set`：`XAU_TREND_MAGIC=948`、`XAU_TREND_LOTS=4`、`XAU_TREND_MAX_LOTS=4`、`XAU_ACTIVE_HOURS_UTC=00-00`、`XAU_ACK_REQUIRE_ACCOUNT=1`、`XAU_TEST_CMDS=0`、`XAU_QUOTE_PER_USD=7.8`、`XAU_TREND_LIVE=0`（先關）。
 4. 使用者喺控制台開 `zhuge-hk50` 嘅「允許未經驗證的叫用」。
-> **EA v0.44（11-18）起零設定**：升版＝覆蓋 `TianfuExecutor.mq5` → 編譯 → 完；新開圖只要拖 EA 上圖，唔使填任何嘢（自動搵簿、一圖一簿、先搶真倉簿）。**最少圖數**：…69 XAUUSD 5 張（933／937／939／940／942 真倉；第 6 張先送 931 資料源）、…63 XAUUSD 2 張（926／944；第 3 張送 921）、其他商品各 1 張；…63／…69 兩個終端各自計，表見 `xau/mt5/README.md` §3a4。
+> **EA v0.44（11-18）起零設定**：升版＝覆蓋 `TianfuExecutor.mq5` → 編譯 → 完；新開圖只要拖 EA 上圖，唔使填任何嘢（自動搵簿、一圖一簿、先搶真倉簿）。**最少圖數**：…69 XAUUSD 5 張（933／937／939／940／942 真倉；全覆蓋 10 張連資料源）、…63 XAUUSD 2 張（926／944；全覆蓋 5 張）、…63 EURUSD 1 張（922）、其他商品各 1 張；升級唔使減圖；…63／…69 兩個終端各自計，表見 `xau/mt5/README.md` §3a4。
 
 5. 使用者喺 …69 開一張 **HK50** 圖掛 `TianfuExecutor`（**v0.41 或以上，先重新編譯**）：`InpUrl` 手填服務網址、`InpMagic=948`、`InpDryRun=false`、`InpIntervalSec=60`、**`InpMaxLots=4.00`**（預設 0.10 會拒絕 4 手）；網址加入「允許 WebRequest」清單；MT5 開住「自動交易」。
 6. 天覆陣核實：心跳、symbol＝HK50、戶口尾號、報價小數位 0、`hkhol.next` 嘅入場／出場日同官方日曆一致、`hkhol.stopped` 係 `null`；試掛一張遠價單確認 4 手夠按金（之後刪）。
