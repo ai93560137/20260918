@@ -92,6 +92,35 @@ BATCHES = {"b1": [("#11084", "黃金 3 日通道反手（使用者豁免當過�
                   ("#11100", "NAS100 歐洲時段 2 小時通道", "❌", a_11100)]}
 
 
+# ---------- 第二批：天覆陣嚴格 M1 版黃金規則（同 obs_rerun_strict.py 同一批模組；只用券商 MT5 2023 起） ----------
+B2_MODS = ("trend_strict_1128 fade_strict_1129 fade_strict_1136 fade_strict_1143 momo_strict_1150 momo_strict_1157 momo_strict_1164 "
+           "momo_strict_1171 momo_strict_1178 pullback_1185 pullback_1192 session_1199 fakeout_1206 tsmom_1213 strict_b_1220 strict_b_1228").split()
+_M23 = {}
+
+
+def _m23():
+    if "d" not in _M23:
+        import asia_sweep as A
+        _M23["d"] = A.load("mt5", "2023-01-01", "2026-10-30")
+    return _M23["d"]
+
+
+def b2_entries():
+    import importlib
+    import warnings
+    warnings.filterwarnings("ignore"); sys.argv = sys.argv[:1]; out = []
+    for m in B2_MODS:
+        M = importlib.import_module(m)
+        for e in M.RULES:
+            fn = [x for x in e if callable(x)][0]; key = str(e[0]); name = str(e[1]) if not callable(e[1]) else key
+
+            def f(fn=fn):
+                tr = list(fn(_m23())); x = pd.Series([q[2] for q in tr], index=pd.to_datetime([q[0] for q in tr], unit="s"))
+                return x, "R", "每張 0.5 美元（原腳本；MT5 XAU spread 0.30＋滑價）"
+            out.append((f"#{key.lstrip('#')}（{m.split('_')[-1]}）", f"{m}：{name}"[:60], "見 IDEAS（嚴格版）", f))
+    return out
+
+
 def stats(x):
     x = win(x); n = len(x)
     if n < 2:
@@ -136,7 +165,7 @@ def report(db):
 
 def main():
     batch = sys.argv[1]; db = json.load(open(DB)) if os.path.exists(DB) else {}
-    for iid, name, orig, fn in BATCHES[batch]:
+    for iid, name, orig, fn in (b2_entries() if batch == "b2" else BATCHES[batch]):
         try:
             x, unit, cost = fn(); s = stats(x)
             db[iid] = dict(id=iid, name=name, orig=orig, unit=unit, cost=cost, s=s, batch=batch)
