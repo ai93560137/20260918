@@ -22,9 +22,9 @@ https://zhuge-xau-1056099871997.europe-west1.run.app
 
 | 參數 | 填 |
 |---|---|
-| `InpUrl` | **留空＝按圖表商品自動**（v0.36：XAUUSD→zhuge-xau、EURUSD→zhuge-eurusd、其他→zhuge-<商品>）；手填就用手填值（結尾有 `/`） |
+| `InpUrl` | **留空＝自動**（v0.43：按 magic 揀服務——921／926／944→zhuge-xau、931–942→zhuge-xau-sig、922→zhuge-eurusd、943→zhuge-xag、945→zhuge-sp500、946→zhuge-uk100、947→zhuge-usdjpy、948→zhuge-hk50；冇對照先按商品）；手填就用手填值（結尾有 `/`） |
 | `InpToken` | zhuge-xau 嘅 `WEBHOOK_SECRET_TOKEN`（你喺控制台填嘅嗰個；唔好用舊服務嘅） |
-| `InpMagic` | **0＝按圖表商品自動**（XAUUSD 921、EURUSD 922、GBPUSD 923、AUDUSD 924、USDJPY 925；V23 係 920）；手填就用手填值 |
+| `InpMagic` | **0＝按圖表商品自動**（v0.43：XAGUSD 943、SP500 945、UK100 946、USDJPY 947、HK50 948、EURUSD 922；商品名有後綴，例如 `XAUUSD.r`、`HK50.cash` 都認得）。**XAUUSD 有幾本簿，真倉圖一定要手填**（…63：926、944；…69：933、937、939、940、942） |
 | `InpIntervalSec` | `60` |
 | `InpTimeoutMs` | `15000` |
 | **`InpDryRun`** | **`true`**（影子階段一定要 true：OnTimer 收到指令都唔會入 Execute，0 落單路徑） |
@@ -41,7 +41,13 @@ https://zhuge-xau-1056099871997.europe-west1.run.app
 v0.34 價格按 `_Digits` 送（EURUSD 5 位），舊版 v0.33 以下送 2 位會令外匯 K 線全部變 1.09，**外匯圖表一定要 v0.34**。
 
 ## 3a2. v0.35 起：戶口總階梯
-參數 `InpBotMagics`（預設 `921,922,923,924,925`）要兩張圖表一樣；心跳多送天覆陣全部產品嘅合計日蝕／浮動／累計，服務用佢計階梯。
+心跳多送天覆陣全部產品嘅合計日蝕／浮動／累計，服務用佢計階梯。**v0.43 起內建完整清單**（921–927、931–948），`InpBotMagics` 留空即可、唔使逐次改；手填嘅值只會再加（舊圖保留舊值都冇問題）。加新簿要改 EA 入面 `BOT_MAGICS`。
+
+## 3a3. v0.43 起：一般唔使郁任何欄位（使用者 11-18「EA 可以自動決定網址同埋最尾一行」）
+- 新圖：只填 `InpToken`、`InpDryRun`（真倉 false）；黃金圖另外手填 `InpMagic`。其他（`InpUrl`、`InpBotMagics`、非黃金 `InpMagic`）留空／0。
+- 舊圖：重新編譯後照用原本手填值（MT5 會保留圖表參數），唔使改；想清空都得。
+- MT5「工具 → 選項 → EA 交易 → 允許 WebRequest」要有該服務網址（一次過）。
+- 專家分頁會印「🔧 參數：url=… magic=…（按圖表商品自動）」，核對網址同 magic 啱唔啱。
 
 ## 3b. v0.33 起：回填歷史
 EA 首個心跳會送最近 330 根 M1＋60 根 M15（「專家」分頁印「📚 回填歷史」），服務即刻夠 20 根 M15 決策；之後服務回 `need_history:true`（例如歷史被重置）EA 就再送一次。

@@ -72,6 +72,8 @@
 2. 機密同戶口（唔好打明文）：`--profile hk50 env copy --from-profile xausig WEBHOOK_SECRET_TOKEN TG_BOT_TOKEN TG_CHAT_ID XAU_ACCOUNT`。
 3. `env set`：`XAU_TREND_MAGIC=948`、`XAU_TREND_LOTS=4`、`XAU_TREND_MAX_LOTS=4`、`XAU_ACTIVE_HOURS_UTC=00-00`、`XAU_ACK_REQUIRE_ACCOUNT=1`、`XAU_TEST_CMDS=0`、`XAU_QUOTE_PER_USD=7.8`、`XAU_TREND_LIVE=0`（先關）。
 4. 使用者喺控制台開 `zhuge-hk50` 嘅「允許未經驗證的叫用」。
+> **EA v0.43（11-18）起**：`InpUrl`、`InpBotMagics` 留空即可（自動）；非黃金圖 `InpMagic` 亦可留 0（自動）。見 `xau/mt5/README.md` §3a3。舊圖保留原本手填值都得。
+
 5. 使用者喺 …69 開一張 **HK50** 圖掛 `TianfuExecutor`（**v0.41 或以上，先重新編譯**）：`InpUrl` 手填服務網址、`InpMagic=948`、`InpDryRun=false`、`InpIntervalSec=60`、**`InpMaxLots=4.00`**（預設 0.10 會拒絕 4 手）；網址加入「允許 WebRequest」清單；MT5 開住「自動交易」。
 6. 天覆陣核實：心跳、symbol＝HK50、戶口尾號、報價小數位 0、`hkhol.next` 嘅入場／出場日同官方日曆一致、`hkhol.stopped` 係 `null`；試掛一張遠價單確認 4 手夠按金（之後刪）。
 7. 落單前：`POSITIONS.md` 由「未上線」改做上線、通知總指揮加配對；使用者再講一次先 `env set XAU_TREND_LIVE=1`。

@@ -63,12 +63,14 @@
 5. 退版：env 改返冇 `942:td` 嗰串，或者 rollback；有倉先 `close|all|magic=942`。
 
 
+> **EA v0.43（11-18）起**：`InpUrl`、`InpBotMagics` 留空即可（自動）；非黃金圖 `InpMagic` 亦可留 0（自動）。見 `xau/mt5/README.md` §3a3。舊圖保留原本手填值都得。
+
 ### 3b. 942 加倉（#1312；使用者 11-18 喺總指揮「改942」，跳過前向）
 - 規則（同 `frame_1272.simulate` add_atr、研究助手 #11112）：942 主倉持倉中，已完成 D1 收市 ≥ 入場價 ＋ 1×訊號日 ATR14（做空反轉）→ 下一個心跳市價加一張，**只加一次**；手數＝主倉手數；
   加倉止蝕＝max(3×ATR14（觸發日）, 最低止蝕) 由加倉價計（伺服器端）；冇 TP；出場同主倉一齊（規則出場／250 根到期 `close|all`）；主倉先止蝕咗就即刻平埋加倉；加倉自己止蝕咗主倉照揸。
 - 只由部署後新開嘅 942 主倉起生效（state 有 `atr` 欄位先加）；已經揸緊嘅舊倉唔追溯。
 - 開關：env `XAU_TREND_ADDON=942:1`（冇設＝唔加，行為同以前一樣）。網頁 `trend_books[].addon`；巡檢 942 准最多兩張。
-- EA 要 **v0.42**（open 指令 `add=1` 准喺剛好一張同方向自己倉上加第二張；舊 EA 會拒絕「already in position」＝唔會加，安全）。
+- EA 要 **v0.42 或以上（建議 v0.43）**（open 指令 `add=1` 准喺剛好一張同方向自己倉上加第二張；舊 EA 會拒絕「already in position」＝唔會加，安全）。
 - 成交簿：兩張一齊平時記一筆（主倉＋加倉合計損益）；加倉自己止蝕嗰筆會併入主倉平倉嗰筆。
 - 注意：研究口徑基準係 frame `#1268e`（事件版），942 真倉係 `td` 狀態機版；加倉條件只睇主倉入場價同訊號日 ATR，兩者一樣。
 - 上線：① PR 合併 → 總指揮 `gcp_agent.py --profile xausig deploy`（dry-run）② 使用者喺 …69 **所有** TianfuExecutor 圖換 v0.42（同一個 .ex5，重新編譯後各圖重載；只有 942 會用 add=1）③ 總指揮 `--profile xausig env set XAU_TREND_ADDON=942:1`（dry-run → 使用者批 → `--yes`）④ 核實 `trend_books` 942 `addon: 1.0`。
