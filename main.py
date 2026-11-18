@@ -149,6 +149,7 @@
 #   * 2026-11-15 — [R374] 🗂️ action=futu_research_upload：富途數據 VM 用 webhook 權杖上載研究數據到 GCS futu/research/（只准文字檔、可分段；唔改 IAM）。
 #   * 2026-11-17 — [R386] ✍️ action=breadth_push：TradingView Pine Script 警報推 MMTW／S5TW／SPX／RSP（要權杖），按日存 GCS ops/longfei/analyst/breadth/mmtw/history.json＋latest.json（分析專欄寬度週報用）。
 #   * 2026-11-17 — [R385] 人手守則刪「4 小時至 1 日最好」（樣本外冇重現，#11086）；FUTU_TEAM_RULES_SINCE＋futu_team_on 按日分簿（使用者「加生效日」）。
+#   * 2026-11-18 — [R387] 📝 龍飛陣分析頁：計分卡同每篇分析格都包捲動框（最高 520px）（使用者 11-18）。
 #   * 2026-11-18 — [R386] 📊 基金報告：週報／月報由最頂移去最底，每份加捲軸（最高 420px）（使用者 11-18）。
 #   * 2026-11-17 — [R384] 📜 守真心法：山崎→山路崎嶇、手民之誤→手誤；前言、鐵律篇、第 1–5 節同後記逐條補典故／出處。
 #   * 2026-11-17 — [R383] 📜 守真心法錯別字：後掖→後學、安車→安居平五路、彎徑→彎路、有緻→有致、蘿底→籮底、穩打穩紮→穩紮穩打、信命→使命、浮沉→沉浮、風高→風吹草低等。
@@ -7668,6 +7669,12 @@ def _analyst_day_tally(calls):
     return hit, len(done), len(calls) - len(done)
 
 
+def _analyst_scroll(html):
+    """[R387] 使用者 11-18「龍飛陣分析所有格都加捲軸」：每格內容包一個捲動框。"""
+    return ("<div style='max-height:520px; overflow:auto; border:1px solid rgba(128,128,128,.35); border-radius:6px; "
+            f"padding:4px 10px; margin:6px 0 0'>{html}</div>")
+
+
 def build_analyst_page(h, open_day=None, err=None):
     nav = page_nav("analyst")
     head = (f"<div class='nav'><div class='brand'><h1 class='page-title'>📝 龍飛陣分析</h1></div>{nav}</div>"
@@ -7687,14 +7694,14 @@ def build_analyst_page(h, open_day=None, err=None):
         trows += (f"<tr><td><a href='?view=analyst&day={esc(d.get('date'))}#d-{esc(d.get('date'))}'>{esc(d.get('date'))}</a></td>"
                   f"<td>{esc(d.get('title'))}</td><td style='text-align:right'>{hit}／{n}</td>"
                   f"<td style='text-align:right'>{_rate_pct(hit / n) if n else '—'}</td><td style='text-align:right'>{pend}</td></tr>")
-    top = ("<div class='section'><h2>🎯 學得點：計分卡</h2>"
+    top = ("<div class='section'><h2>🎯 學得點：計分卡</h2>" + _analyst_scroll(
            "<p class='muted' style='font-size:13px'>龍飛陣學你嘅思路每日寫（星期二至六 08:20 HKT），舊嘅全部保留；"
            "每篇嘅判斷到期後由程式對照真實收市自動計分。</p>"
            + _analyst_new_banner(sc)                                                     # [R360] 新計分結果提示
            + ANALYST_SCORECARD_HELP.format(status=esc(_analyst_scorecard_status(sc)))   # [R350b] 分析頁都加白話說明
            + _analyst_summary_table(sc)
            + "<h3>📈 逐篇命中</h3><table><tr><th>日期</th><th>標題</th><th style='text-align:right'>命中／已到期</th>"
-           f"<th style='text-align:right'>命中率</th><th style='text-align:right'>未到期</th></tr>{trows}</table></div>")
+           f"<th style='text-align:right'>命中率</th><th style='text-align:right'>未到期</th></tr>{trows}</table>") + "</div>")
     body = ""
     for d in docs:
         day = d.get("date")
@@ -7703,10 +7710,10 @@ def build_analyst_page(h, open_day=None, err=None):
                  + _analyst_md(d.get("markdown")) + (f"<h3>🎯 本篇判斷</h3>{calls}" if calls else ""))
         if day == open_day:
             body += (f"<div class='section' id='d-{esc(day)}'><h2>📝 {esc(day)}・{esc(d.get('title'))}</h2>"
-                     f"{inner}{_analyst_imgs(d)}</div>")
+                     + _analyst_scroll(f"{inner}{_analyst_imgs(d)}") + "</div>")
         else:
             body += (f"<div class='section' id='d-{esc(day)}'><details><summary><b>📝 {esc(day)}・{esc(d.get('title'))}</b></summary>"
-                     f"{inner}<p><a href='?view=analyst&day={esc(day)}#d-{esc(day)}'>🖼 睇當日圖</a></p></details></div>")
+                     + _analyst_scroll(f"{inner}<p><a href='?view=analyst&day={esc(day)}#d-{esc(day)}'>🖼 睇當日圖</a></p>") + "</details></div>")
     return html_page("龍飛陣分析", head + top + body, "<meta http-equiv='refresh' content='900'>")
 
 
