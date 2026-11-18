@@ -259,3 +259,8 @@ run_date,family,status,match,match_independent,info,skip,known,fail
 2026-11-17,web_vs_web,FAIL,2,2,0,0,0,148
 2026-11-17,canary_inputs,PASS,372,136,0,2,0,0
 2026-11-17,internal,PASS,348,348,174,0,0,0
+2026-11-18,futu_vs_web,FAIL,12627,12627,3601,153,0,2050
+2026-11-18,ibkr_vs_web,FAIL,92,92,0,9,0,13
+2026-11-18,web_vs_web,FAIL,1,1,0,1,0,148
+2026-11-18,canary_inputs,PASS,376,140,0,2,0,0
+2026-11-18,internal,PASS,357,357,179,0,0,0

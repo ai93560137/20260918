@@ -1,37 +1,37 @@
 {
-  "run_date": "2026-11-17",
+  "run_date": "2026-11-18",
   "families": {
     "futu_vs_web": {
       "status": "FAIL",
-      "match": 12299,
-      "match_independent": 12299,
-      "info": 3508,
-      "skip": 149,
+      "match": 12627,
+      "match_independent": 12627,
+      "info": 3601,
+      "skip": 153,
       "known": 0,
-      "fail": 1996
+      "fail": 2050
     },
     "ibkr_vs_web": {
       "status": "FAIL",
-      "match": 93,
-      "match_independent": 93,
+      "match": 92,
+      "match_independent": 92,
       "info": 0,
       "skip": 9,
       "known": 0,
-      "fail": 12
+      "fail": 13
     },
     "web_vs_web": {
       "status": "FAIL",
-      "match": 2,
-      "match_independent": 2,
+      "match": 1,
+      "match_independent": 1,
       "info": 0,
-      "skip": 0,
+      "skip": 1,
       "known": 0,
       "fail": 148
     },
     "canary_inputs": {
       "status": "PASS",
-      "match": 372,
-      "match_independent": 136,
+      "match": 376,
+      "match_independent": 140,
       "info": 0,
       "skip": 2,
       "known": 0,
@@ -39,9 +39,9 @@
     },
     "internal": {
       "status": "PASS",
-      "match": 348,
-      "match_independent": 348,
-      "info": 174,
+      "match": 357,
+      "match_independent": 357,
+      "info": 179,
       "skip": 0,
       "known": 0,
       "fail": 0

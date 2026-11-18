@@ -1,7 +1,6 @@
 {
   "gcp": {
     "days": [
-      "2026-11-08",
       "2026-11-09",
       "2026-11-10",
       "2026-11-11",
@@ -10,82 +9,85 @@
       "2026-11-14",
       "2026-11-15",
       "2026-11-16",
-      "2026-11-17"
+      "2026-11-17",
+      "2026-11-18"
     ],
     "errors": [],
-    "files_changed": 97,
+    "files_changed": 127,
     "ok": true,
     "rows_fetched": {
-      "futu_k_1m/HK.HSI_FRONT": 6164,
-      "futu_k_5m/HK.800000": 460,
-      "futu_k_5m/HK.800125": 460,
-      "futu_k_5m/HK.HSI_FRONT": 1237,
-      "futu_k_5m/HK.HSI_IV": 456,
-      "futu_k_5m/US.ES_FRONT": 1759,
-      "futu_k_5m/US.ES_IV": 429,
-      "futu_k_5m/US.NQ_FRONT": 1759,
-      "futu_k_5m/US.NQ_IV": 429,
-      "futu_k_5m/US.QQQ": 468,
+      "futu_k_1m/HK.HSI_FRONT": 7107,
+      "futu_k_5m/HK.800000": 520,
+      "futu_k_5m/HK.800125": 520,
+      "futu_k_5m/HK.HSI_FRONT": 1426,
+      "futu_k_5m/HK.HSI_IV": 454,
+      "futu_k_5m/US.ES_FRONT": 1958,
+      "futu_k_5m/US.ES_IV": 428,
+      "futu_k_5m/US.NQ_FRONT": 1958,
+      "futu_k_5m/US.NQ_IV": 428,
+      "futu_k_5m/US.QQQ": 546,
       "futu_k_day/HK.00001": 6,
       "futu_k_day/HK.00005": 6,
       "futu_k_day/HK.00017": 5,
       "futu_k_day/HK.00027": 4,
-      "futu_k_day/HK.00330": 6,
+      "futu_k_day/HK.00330": 7,
       "futu_k_day/HK.00700": 6,
       "futu_k_day/HK.00857": 3,
       "futu_k_day/HK.00881": 4,
       "futu_k_day/HK.00981": 2,
       "futu_k_day/HK.01044": 3,
       "futu_k_day/HK.01113": 2,
-      "futu_k_day/HK.01288": 6,
-      "futu_k_day/HK.01339": 6,
+      "futu_k_day/HK.01288": 7,
+      "futu_k_day/HK.01339": 7,
       "futu_k_day/HK.01876": 5,
-      "futu_k_day/HK.01880": 6,
+      "futu_k_day/HK.01880": 7,
       "futu_k_day/HK.01928": 5,
       "futu_k_day/HK.01929": 5,
-      "futu_k_day/HK.02003": 6,
+      "futu_k_day/HK.02003": 7,
       "futu_k_day/HK.02015": 2,
       "futu_k_day/HK.02382": 5,
       "futu_k_day/HK.02618": 5,
-      "futu_k_day/HK.02688": 6,
+      "futu_k_day/HK.02688": 7,
       "futu_k_day/HK.03988": 5,
-      "futu_k_day/HK.06098": 6,
-      "futu_k_day/HK.06862": 1,
+      "futu_k_day/HK.06098": 7,
+      "futu_k_day/HK.06862": 7,
       "futu_k_day/HK.09988": 5,
-      "futu_k_day/HK.800000": 6,
-      "futu_k_day/US.AAPL": 5,
-      "futu_k_day/US.ADBE": 5,
-      "futu_k_day/US.AEE": 5,
-      "futu_k_day/US.ALB": 5,
-      "futu_k_day/US.ALLE": 5,
-      "futu_k_day/US.AME": 5,
-      "futu_k_day/US.AON": 5,
-      "futu_k_day/US.APO": 5,
-      "futu_k_day/US.ASH": 5,
-      "futu_k_day/US.ATO": 5,
-      "futu_k_day/US.BAC": 5,
-      "futu_k_day/US.BALL": 5,
-      "futu_k_day/US.BF.B": 5,
-      "futu_k_day/US.BMY": 5,
-      "futu_k_day/US.BRK.B": 5,
-      "futu_k_day/US.BRO": 5,
-      "futu_k_day/US.BSX": 5,
-      "futu_k_day/US.BX": 5,
-      "futu_k_day/US.CAH": 5,
-      "futu_k_day/US.CBRE": 5,
-      "futu_k_day/US.CCL": 5,
-      "futu_k_day/US.CDNS": 5,
+      "futu_k_day/HK.09999": 7,
+      "futu_k_day/HK.800000": 7,
+      "futu_k_day/US.AAPL": 6,
+      "futu_k_day/US.ADBE": 6,
+      "futu_k_day/US.AEE": 6,
+      "futu_k_day/US.ALB": 6,
+      "futu_k_day/US.ALLE": 6,
+      "futu_k_day/US.AME": 6,
+      "futu_k_day/US.AON": 6,
+      "futu_k_day/US.APO": 6,
+      "futu_k_day/US.ASH": 6,
+      "futu_k_day/US.ATO": 6,
+      "futu_k_day/US.AVGO": 6,
+      "futu_k_day/US.BAC": 6,
+      "futu_k_day/US.BALL": 6,
+      "futu_k_day/US.BF.B": 6,
+      "futu_k_day/US.BMY": 6,
+      "futu_k_day/US.BRK.B": 6,
+      "futu_k_day/US.BRO": 6,
+      "futu_k_day/US.BSX": 6,
+      "futu_k_day/US.BX": 6,
+      "futu_k_day/US.CAH": 6,
+      "futu_k_day/US.CBRE": 6,
+      "futu_k_day/US.CCL": 6,
+      "futu_k_day/US.CDNS": 6,
       "futu_k_day/US.CEG": 5,
-      "futu_k_day/US.CHRW": 5,
-      "futu_k_day/US.CME": 5,
-      "futu_k_day/US.CNP": 5,
-      "futu_k_day/US.CNX": 5,
-      "futu_k_day/US.COF": 5,
-      "futu_k_day/US.COIN": 5,
-      "futu_k_day/US.COR": 5,
-      "futu_k_day/US.CPAY": 5,
-      "futu_k_day/US.CPB": 5,
-      "futu_k_day/US.CPRI": 5,
+      "futu_k_day/US.CHRW": 6,
+      "futu_k_day/US.CME": 6,
+      "futu_k_day/US.CNP": 6,
+      "futu_k_day/US.CNX": 6,
+      "futu_k_day/US.COF": 6,
+      "futu_k_day/US.COIN": 6,
+      "futu_k_day/US.COR": 6,
+      "futu_k_day/US.CPAY": 6,
+      "futu_k_day/US.CPB": 6,
+      "futu_k_day/US.CPRI": 6,
       "futu_k_day/US.CSGP": 4,
       "futu_k_day/US.CSRA": 3,
       "futu_k_day/US.CTAS": 1,
@@ -100,8 +102,10 @@
       "futu_k_day/US.GPC": 5,
       "futu_k_day/US.GWW": 1,
       "futu_k_day/US.HIG": 5,
+      "futu_k_day/US.HII": 6,
       "futu_k_day/US.KEY": 5,
       "futu_k_day/US.LIFE": 4,
+      "futu_k_day/US.MA": 6,
       "futu_k_day/US.MCHP": 5,
       "futu_k_day/US.MET": 4,
       "futu_k_day/US.MI": 4,
@@ -112,15 +116,18 @@
       "futu_k_day/US.OGN": 2,
       "futu_k_day/US.OXY": 3,
       "futu_k_day/US.PFE": 2,
-      "futu_k_day/US.QQQ": 5,
+      "futu_k_day/US.QQQ": 6,
       "futu_k_day/US.SLB": 5,
       "futu_k_day/US.SLM": 5,
       "futu_k_day/US.SPG": 4,
-      "futu_k_day/US.SPY": 5,
+      "futu_k_day/US.SPY": 6,
+      "futu_k_day/US.SRE": 6,
+      "futu_k_day/US.SSP": 6,
       "futu_k_day/US.STE": 3,
       "futu_k_day/US.STX": 5,
       "futu_k_day/US.TDC": 1,
       "futu_k_day/US.TGT": 1,
+      "futu_k_day/US.TNL": 6,
       "futu_k_day/US.WAT": 5,
       "futu_k_day/US.WDC": 5,
       "futu_k_day/US.WELL": 3,
@@ -128,41 +135,41 @@
       "futu_k_day/US.YUM": 5,
       "futu_k_day/US.ZM": 2,
       "futu_k_day/US.ZS": 2,
-      "futu_k_session/HK.HSI_FRONT": 7,
-      "futu_k_session/US.ES_FRONT": 6,
-      "futu_k_session/US.NQ_FRONT": 6,
-      "futu_options/HK.800000": 22890,
-      "futu_options/HK.HSI_IV": 66120,
-      "futu_options/US.ES_IV": 65880,
-      "futu_options/US.NQ_IV": 65820,
-      "futu_options/US.QQQ": 21330
+      "futu_k_session/HK.HSI_FRONT": 8,
+      "futu_k_session/US.ES_FRONT": 7,
+      "futu_k_session/US.NQ_FRONT": 7,
+      "futu_options/HK.800000": 25590,
+      "futu_options/HK.HSI_IV": 65880,
+      "futu_options/US.ES_IV": 68580,
+      "futu_options/US.NQ_IV": 68580,
+      "futu_options/US.QQQ": 24030
     },
     "unknown_sources": []
   },
   "ibkr": {
     "files": 11,
-    "files_changed": 1,
+    "files_changed": 0,
     "missing": [],
     "not_yet": [
       "tradingview/data_external/ib_daily_sample.csv"
     ],
     "ok": true,
     "source_branch": "claude/dazzling-curie-f3xzb8",
-    "source_commit": "2edb1a56fcf2f7c73197e127980d709b24dc1092 2026-11-17T07:37:01Z"
+    "source_commit": "ab9c339c769ca8d2617ce33e23ab75bd69a47769 2026-11-18T06:34:27Z"
   },
-  "run_utc": "2026-11-17 07:50:51",
+  "run_utc": "2026-11-18 07:21:11",
   "series": {
     "futu/HK.800000/K_5M": {
-      "latest_date": "2026-11-17",
-      "rows": 64
+      "latest_date": "2026-11-18",
+      "rows": 58
     },
     "futu/HK.800000/options": {
-      "latest_date": "2026-11-17",
-      "rows": 800
+      "latest_date": "2026-11-18",
+      "rows": 740
     },
     "futu/HK.800125/K_5M": {
-      "latest_date": "2026-11-17",
-      "rows": 64
+      "latest_date": "2026-11-18",
+      "rows": 58
     },
     "futu/HK.800700/K_60M": {
       "latest_date": "2026-10-09",
@@ -177,27 +184,27 @@
       "rows": 13
     },
     "futu/HK.HSI_FRONT/K_1M": {
-      "latest_date": "2026-11-17",
-      "rows": 516
+      "latest_date": "2026-11-18",
+      "rows": 485
     },
     "futu/HK.HSI_FRONT/K_5M": {
-      "latest_date": "2026-11-17",
-      "rows": 104
+      "latest_date": "2026-11-18",
+      "rows": 98
     },
     "futu/HK.HSI_FRONT/K_60M": {
       "latest_date": "2026-10-03",
       "rows": 4
     },
     "futu/HK.HSI_FRONT/K_SESSION": {
-      "latest_date": "2026-11-17",
+      "latest_date": "2026-11-18",
       "rows": 1
     },
     "futu/HK.HSI_IV/K_5M": {
-      "latest_date": "2026-11-17",
+      "latest_date": "2026-11-18",
       "rows": 30
     },
     "futu/HK.HSI_IV/options": {
-      "latest_date": "2026-11-17",
+      "latest_date": "2026-11-18",
       "rows": 3600
     },
     "futu/HK.HTI_FRONT/K_15M": {
@@ -209,19 +216,19 @@
       "rows": 1021
     },
     "futu/US.ES_FRONT/K_5M": {
-      "latest_date": "2026-11-17",
-      "rows": 32
+      "latest_date": "2026-11-18",
+      "rows": 26
     },
     "futu/US.ES_FRONT/K_SESSION": {
-      "latest_date": "2026-11-16",
+      "latest_date": "2026-11-17",
       "rows": 1
     },
     "futu/US.ES_IV/K_5M": {
-      "latest_date": "2026-11-17",
+      "latest_date": "2026-11-18",
       "rows": 5
     },
     "futu/US.ES_IV/options": {
-      "latest_date": "2026-11-17",
+      "latest_date": "2026-11-18",
       "rows": 900
     },
     "futu/US.NQ_FRONT/K_1M": {
@@ -229,32 +236,32 @@
       "rows": 1021
     },
     "futu/US.NQ_FRONT/K_5M": {
-      "latest_date": "2026-11-17",
-      "rows": 32
+      "latest_date": "2026-11-18",
+      "rows": 26
     },
     "futu/US.NQ_FRONT/K_SESSION": {
-      "latest_date": "2026-11-16",
+      "latest_date": "2026-11-17",
       "rows": 1
     },
     "futu/US.NQ_IV/K_5M": {
-      "latest_date": "2026-11-17",
+      "latest_date": "2026-11-18",
       "rows": 5
     },
     "futu/US.NQ_IV/options": {
-      "latest_date": "2026-11-17",
+      "latest_date": "2026-11-18",
       "rows": 900
     },
     "futu/US.QQQ/K_5M": {
-      "latest_date": "2026-11-16",
+      "latest_date": "2026-11-17",
       "rows": 78
     },
     "futu/US.QQQ/options": {
-      "latest_date": "2026-11-16",
-      "rows": 2010
+      "latest_date": "2026-11-17",
+      "rows": 1950
     },
     "futu/_K_DAY": {
-      "latest_date": "2026-11-16",
-      "rows": 11
+      "latest_date": "2026-11-17",
+      "rows": 10
     },
     "mt5/XAUUSD/M1": {
       "latest_date": "2026-10-20",
