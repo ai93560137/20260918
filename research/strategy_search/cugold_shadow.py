@@ -1,7 +1,8 @@
 """[IDEAS #1744] 觀察級紙上影子（唔落單）：銅金比 3 個月變動 → 下月美債 10 年期貨方向（#11038 規則原封不動）。
 數據：Yahoo HG=F、GC=F（回測用 Stooq 黃金現貨；3 個月變動差別細）、ZN=F 日線月尾值；只計完整月。
 前向＝2026-11-30 月尾訊號之後（2026-12 起）；判：滿 12 個月累計淨 > 0、月平均 > 0 → 前向冇反證（仍係觀察級）。
-用法：python3 research/strategy_search/cugold_shadow.py → CUGOLD_SHADOW.md（每月月頭排程跑）"""
+⏸ 11-18 暫停：使用者未選 #11038，唔排程；要重開先問使用者。
+用法：python3 research/strategy_search/cugold_shadow.py → CUGOLD_SHADOW.md"""
 import datetime as dt
 import os
 import sys
