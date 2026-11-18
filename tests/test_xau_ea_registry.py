@@ -68,6 +68,32 @@ class Matrix(unittest.TestCase):
         self.assertEqual(R.magics_for({"account": A69}, books, NOW), [])               # 冇設戶口：唔派趨勢簿（防 demo 搶真簿）
         self.assertEqual(R.magics_for({"account": ""}, books, NOW), [])
 
+    def test_live_feed_split(self):
+        """總指揮 #1081 🔴1：…69 XAUUSD → live＝933／937／939／940／942（xau-sig 趨勢簿），feed＝931；…63 → live 926／944，feed 921。"""
+        old = config.EXECUTE
+        try:
+            config.EXECUTE = False
+            for name, acct, live, feed in (("zhuge-xau-sig", A69, [933, 937, 939, 940, 942], [931]),
+                                           ("zhuge-xau", A63, [926, 944], [921]), ("zhuge-hk50", A69, [948], [])):
+                books, tacct, seen = SERVICES[name]
+                config.TREND_LIVE, config.TREND_ACCOUNT = True, tacct
+                data = {a: {str(m): NOW - 3600 for m in ms} for a, ms in seen.items()}
+                R.storage.read_json = lambda f, d, data=data: data
+                with self.subTest(service=name):
+                    self.assertEqual(R.books_for({"account": acct}, books, NOW), (live, feed))
+            config.TREND_LIVE = False                               # 趨勢簿關咗 → 全部降做 feed（唔會再派真倉）
+            self.assertEqual(R.books_for({"account": A69}, [948], NOW), ([], [948]))
+        finally:
+            config.EXECUTE = old
+
+    def test_books_for_storage_error_raises(self):
+        def boom(f, d):
+            raise RuntimeError("gcs down")
+        R.storage.read_json = boom
+        config.TREND_LIVE, config.TREND_ACCOUNT = True, A63
+        with self.assertRaises(R.SeenUnavailable):
+            R.books_for({"account": A63}, [926, 944], NOW)
+
     def test_seen_expiry_and_storage_error(self):
         config.TREND_LIVE, config.TREND_ACCOUNT = True, A63
         R.storage.read_json = lambda f, d: {A63: {"921": NOW - 8 * 86400, "926": NOW - 60}}

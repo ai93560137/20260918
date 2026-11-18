@@ -1279,9 +1279,18 @@ def entry(req):
     action = payload.get("action")
     if action == "discover":                                          # [EA v0.44] EA 自動搵簿：回呢個戶口喺本服務有邊啲 magic（唔落單、唔寫狀態）
         if not product_ok(payload):
-            return jsonify({"status": "ok", "magics": "", "message": f"symbol 唔係 {config.SYMBOL}"}), 200
+            return jsonify({"status": "ok", "live": "", "feed": "", "magics": "", "message": f"symbol 唔係 {config.SYMBOL}"}), 200
         tb = [b.magic for b in trend_live.books()] if config.TREND_MAGIC else []
-        return jsonify({"status": "ok", "magics": ",".join(str(m) for m in ea_registry.magics_for(payload, tb, now_ts()))}), 200
+        try:
+            live, feed = ea_registry.books_for(payload, tb, now_ts())
+        except ea_registry.SeenUnavailable:                           # 讀唔到 seen：回 error，EA 沿用呢個服務上次成功清單
+            return jsonify({"status": "error", "message": "registry unavailable"}), 503
+        try:
+            ea_registry.unclaimed_alert(payload, live, feed, log_event, notify.tg_send, now_ts())
+        except Exception:  # noqa: BLE001
+            pass
+        j = lambda xs: ",".join(str(m) for m in xs)   # noqa: E731
+        return jsonify({"status": "ok", "live": j(live), "feed": j(feed), "magics": j(sorted(set(live) | set(feed)))}), 200
     if payload.get("magic") is not None and ("equity" in payload or action in ("check_gate", "heartbeat")):
         try:                                                          # [EA v0.44] 記低（戶口, magic）見過；EA 報冇圖負責嘅 magic 就記 WARNING
             ea_registry.note(payload, now_ts())

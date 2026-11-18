@@ -8,7 +8,7 @@
 //| v0.42（11-18）：open 指令帶 add=1 → 准喺剛好一張同方向自己倉上加第二張（942 #1312）|
 //| v0.43（11-18）：網址按 magic／商品自動（全部現行服務）；magic 按商品自動補齊；戶口總階梯 magic 內建完整清單（InpBotMagics 只係額外加）|
 //| v0.44（11-18）：零設定（使用者「所有嘢都係 EA 裏面 set 好晒」）：開機向本商品候選服務 discover 攞呢個戶口嘅 magic，|
-//|       每張圖用終端全域變數鎖搶一本（TIANFU_LOCK_<magic>），一本一張圖、唔會兩張搶；冇圖負責嘅 magic 報 unclaimed。      |
+//|       每張圖用終端全域變數鎖搶一本（TIANFU_LOCK_<magic>），一本一張圖、唔會兩張搶；先搶 live（真倉）後搶 feed；冇圖負責嘅 live 即刻 Telegram。|
 //|       刪晒輸入（權杖內建、網址／magic 自動）；淨係留 demo 用 InpTestUrl。落唔落單由服務控制；緊急掣：F3 設 TIANFU_HALT=1。|
 //|       服務用 XAU_ACCOUNT 分辨 demo／真戶口，只向該登入號發指令。          |
 //|                                                                  |
@@ -85,8 +85,9 @@ double MaxLots()                                               // v0.44：按商
 }
 
 //---------------------------------------------------------------- v0.44 搵簿＋鎖
-long     g_disc_m[];                     // discover 返嚟嘅 magic
+long     g_disc_m[];                     // discover 返嚟嘅 magic（live 喺前、feed 喺後）
 string   g_disc_u[];                     // 對應服務網址
+bool     g_disc_l[];                     // true＝live（真倉／有落單權）；false＝feed（只送數據）
 datetime g_last_disc = 0;
 double   g_me = 0;                       // 呢個 EA 實例嘅鎖 id
 datetime g_last_idle_msg = 0;
@@ -129,61 +130,141 @@ string UrlFor(long m)
    return "";
 }
 
+bool IsLive(long m)
+{
+   for(int i = 0; i < ArraySize(g_disc_m); i++) if(g_disc_m[i] == m) return g_disc_l[i];
+   return false;
+}
+
+bool HasOwnPos(long m)                                         // 本圖商品有冇呢個 magic 嘅倉（升級第一分鐘優先搶返有倉嗰本）
+{
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      ulong t = PositionGetTicket(i);
+      if(t == 0) continue;
+      if(PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == m) return true;
+   }
+   return false;
+}
+
+string UnclaimedOf(bool live)                                  // 冇新鮮鎖嘅簿（頭 3 分鐘唔報：升級時各圖仲搶緊）
+{
+   string u = "";
+   if(TimeLocal() - g_start < LOCK_STALE_SEC) return u;
+   for(int i = 0; i < ArraySize(g_disc_m); i++)
+      if(g_disc_l[i] == live && !Fresh(g_disc_m[i])) u += (u == "" ? "" : ",") + IntegerToString(g_disc_m[i]);
+   return u;
+}
+
+int ParseList(string reply, string key, long &out[])           // "key":"1,2,3" → out；冇呢個 key → -1
+{
+   ArrayResize(out, 0);
+   string tag = "\"" + key + "\":\"";
+   int a = StringFind(reply, tag);
+   if(a < 0) return -1;
+   a += StringLen(tag);
+   int e = StringFind(reply, "\"", a);
+   if(e < 0) return -1;
+   string parts[]; int n = StringSplit(StringSubstr(reply, a, e - a), ',', parts);
+   for(int i = 0; i < n; i++)
+   {
+      long m = (long)StringToInteger(parts[i]);
+      if(m > 0) { int z = ArraySize(out); ArrayResize(out, z + 1); out[z] = m; }
+   }
+   return ArraySize(out);
+}
+
+void AddDisc(long &ms[], string &us[], bool &ls[], long m, string u, bool live)
+{
+   for(int i = 0; i < ArraySize(ms); i++) if(ms[i] == m) { if(live) ls[i] = true; return; }   // 兩個服務都報同一個 magic：取一次
+   int z = ArraySize(ms); ArrayResize(ms, z + 1); ArrayResize(us, z + 1); ArrayResize(ls, z + 1);
+   ms[z] = m; us[z] = u; ls[z] = live;
+}
+
 void Discover()
 {
    string c[]; int nc = Candidates(c);
-   long ms[]; string us[];
-   int ok = 0;
+   long ms[]; string us[]; bool ls[];
+   string ul = UnclaimedOf(true), uf = UnclaimedOf(false);    // 用上一輪清單計；服務只認自己清單入面嘅 magic，live 即刻 Telegram
    for(int k = 0; k < nc; k++)
    {
-      string body = StringFormat("{\"action\":\"discover\",\"token\":\"%s\",\"account\":\"%I64d\",\"server\":\"%s\",\"symbol\":\"%s\",\"ea\":\"TianfuExecutor/0.44\"}",
-                                 JsonEsc(EA_TOKEN), (long)AccountInfoInteger(ACCOUNT_LOGIN), JsonEsc(AccountInfoString(ACCOUNT_SERVER)), _Symbol);
+      string body = StringFormat("{\"action\":\"discover\",\"token\":\"%s\",\"account\":\"%I64d\",\"server\":\"%s\",\"symbol\":\"%s\",\"ea\":\"TianfuExecutor/0.44\",\"unclaimed_live\":\"%s\",\"unclaimed_feed\":\"%s\"}",
+                                 JsonEsc(EA_TOKEN), (long)AccountInfoInteger(ACCOUNT_LOGIN), JsonEsc(AccountInfoString(ACCOUNT_SERVER)), _Symbol, ul, uf);
       string reply;
-      if(!Post(c[k], body, reply)) continue;
-      int a = StringFind(reply, "\"magics\":\"");
-      if(a < 0) continue;
-      ok++;
-      a += 10;
-      int e = StringFind(reply, "\"", a);
-      if(e < 0) continue;
-      string parts[]; int n = StringSplit(StringSubstr(reply, a, e - a), ',', parts);
-      for(int i = 0; i < n; i++)
+      long lv[], fd[], al[];
+      bool ok = Post(c[k], body, reply) && StringFind(reply, "\"status\":\"ok\"") >= 0;
+      int nl = ok ? ParseList(reply, "live", lv) : -1;
+      int nf = ok ? ParseList(reply, "feed", fd) : -1;
+      if(ok && nl < 0 && ParseList(reply, "magics", al) >= 0)  // 舊版服務（冇 live／feed）：全部當 live（寧願多搶）
       {
-         long m = (long)StringToInteger(parts[i]);
-         if(m <= 0) continue;
-         int z = ArraySize(ms); ArrayResize(ms, z + 1); ArrayResize(us, z + 1); ms[z] = m; us[z] = c[k];
+         for(int i = 0; i < ArraySize(al); i++) AddDisc(ms, us, ls, al[i], c[k], true);
+         continue;
       }
+      if(!ok || nl < 0 || nf < 0)                              // 呢個服務今次失敗：沿用佢上次成功嘅清單（唔影響其他服務；總指揮 #1081 🟠3）
+      {
+         for(int i = 0; i < ArraySize(g_disc_m); i++)
+            if(g_disc_u[i] == c[k]) AddDisc(ms, us, ls, g_disc_m[i], g_disc_u[i], g_disc_l[i]);
+         continue;
+      }
+      for(int i = 0; i < nl; i++) AddDisc(ms, us, ls, lv[i], c[k], true);
+      for(int i = 0; i < nf; i++) AddDisc(ms, us, ls, fd[i], c[k], false);
    }
    g_last_disc = TimeLocal();
-   if(ok == 0 && ArraySize(g_disc_m) > 0) return;             // 全部服務一時連唔到：保留舊清單，唔好放低負責緊嘅簿
-   ArrayResize(g_disc_m, ArraySize(ms)); ArrayResize(g_disc_u, ArraySize(us));
-   for(int i = 0; i < ArraySize(ms); i++) { g_disc_m[i] = ms[i]; g_disc_u[i] = us[i]; }
+   int n = ArraySize(ms), z = 0;                               // 排好：live 喺前、feed 喺後（各自保持服務回嘅次序）
+   ArrayResize(g_disc_m, n); ArrayResize(g_disc_u, n); ArrayResize(g_disc_l, n);
+   for(int pass = 0; pass < 2; pass++)
+      for(int i = 0; i < n; i++)
+         if(ls[i] == (pass == 0)) { g_disc_m[z] = ms[i]; g_disc_u[z] = us[i]; g_disc_l[z] = ls[i]; z++; }
 }
 
 void SetMagic(long m)
 {
    g_magic = m; g_url = UrlFor(m); g_need_hist = true; g_seen_ids = "";
    if(m > 0) { LoadSeen(); GlobalVariableSet(PrefName(), (double)m); }
-   PrintFormat("🔧 v0.44 負責 magic=%I64d url=%s（%s）", g_magic, g_url, m > 0 ? "自動" : "閒置");
+   PrintFormat("🔧 v0.44 負責 magic=%I64d（%s）url=%s", g_magic, m > 0 ? (IsLive(m) ? "真倉簿" : "資料源簿") : "閒置", g_url);
 }
 
+long PickFree(bool live, bool need_pos)                        // 搵一本冇新鮮鎖、搶到嘅簿
+{
+   for(int i = 0; i < ArraySize(g_disc_m); i++)
+   {
+      long m = g_disc_m[i];
+      if(g_disc_l[i] != live || m == g_magic) continue;
+      if(need_pos && !HasOwnPos(m)) continue;
+      if(Fresh(m) && !Mine(m)) continue;
+      if(TryClaim(m)) return m;
+   }
+   return 0;
+}
+
+// 搶簿次序（總指揮 11-18 審 #1081）：
+//   ① 呢張圖上次負責、而鎖仲係自己（重新編譯唔換簿）
+//   ② live 而本商品有自己倉、冇新鮮鎖 → ③ 其他 live → ④ 上次負責嘅 feed → ⑤ feed 有倉 → ⑥ 其他 feed
+//   負責緊 feed 而有 live 冇人負責 → 先搶到 live 先放低 feed（真倉一定有圖管）
 void EnsureClaim()
 {
-   if(g_magic > 0 && Mine(g_magic) && UrlFor(g_magic) != "") { Touch(g_magic); return; }
+   if(g_magic > 0 && Mine(g_magic) && UrlFor(g_magic) != "")
+   {
+      Touch(g_magic);
+      if(IsLive(g_magic)) return;
+      long up = PickFree(true, true);
+      if(up == 0) up = PickFree(true, false);
+      if(up > 0)
+      {
+         PrintFormat("⬆️ 真倉簿 %I64d 冇圖負責：放低資料源簿 %I64d、轉做 %I64d", up, g_magic, up);
+         Release(); SetMagic(up);
+      }
+      return;
+   }
    if(g_magic > 0) { Release(); SetMagic(0); }
-   long pref = (long)Gv(PrefName());                           // 先試返呢張圖上次負責嘅 magic（重新編譯後唔會換簿）
-   if(pref > 0 && UrlFor(pref) != "" && TryClaim(pref)) { SetMagic(pref); return; }
-   for(int i = 0; i < ArraySize(g_disc_m); i++)
-      if(TryClaim(g_disc_m[i])) { SetMagic(g_disc_m[i]); return; }
-}
-
-string Unclaimed()
-{
-   string u = "";
-   if(TimeLocal() - g_start < LOCK_STALE_SEC) return u;
-   for(int i = 0; i < ArraySize(g_disc_m); i++)
-      if(!Fresh(g_disc_m[i])) u += (u == "" ? "" : ",") + IntegerToString(g_disc_m[i]);
-   return u;
+   long pref = (long)Gv(PrefName());
+   if(pref > 0 && UrlFor(pref) != "" && Mine(pref) && TryClaim(pref)) { SetMagic(pref); return; }
+   long m = PickFree(true, true);
+   if(m == 0) m = PickFree(true, false);
+   if(m == 0 && pref > 0 && UrlFor(pref) != "" && !IsLive(pref) && TryClaim(pref)) m = pref;
+   if(m == 0) m = PickFree(false, true);
+   if(m == 0) m = PickFree(false, false);
+   if(m > 0) SetMagic(m);
 }
 
 datetime g_last_m1 = 0;
@@ -363,11 +444,11 @@ string BuildHeartbeat()
    string cur = AccountInfoString(ACCOUNT_CURRENCY);
    string hist = g_need_hist ? BuildHist() : "";
    return StringFormat(
-      "{\"action\":\"heartbeat\",\"token\":\"%s\",\"ea\":\"TianfuExecutor/0.44\",\"unclaimed\":\"%s\",\"account\":\"%I64d\",\"server\":\"%s\",\"symbol\":\"%s\",\"currency\":\"%s\","
+      "{\"action\":\"heartbeat\",\"token\":\"%s\",\"ea\":\"TianfuExecutor/0.44\",\"account\":\"%I64d\",\"server\":\"%s\",\"symbol\":\"%s\",\"currency\":\"%s\","
       "\"balance\":%.2f,\"equity\":%.2f,\"credit\":%.2f,\"margin_level\":%.2f,\"floating\":%.2f,\"daily_pnl\":%.2f,\"realized_total\":%.2f,"
       "\"buy_lots\":%.2f,\"sell_lots\":%.2f,\"net_lots\":%.2f,\"magic\":%I64d,\"dry_run\":%s,\"server_time\":%I64d,\"trade_allowed\":%s,\"bots_daily_pnl\":%.2f,\"bots_floating\":%.2f,\"bots_realized_total\":%.2f,"
       "\"positions\":[%s],\"m1_ohlc\":%s,\"m15_ohlc\":%s%s}",
-      JsonEsc(EA_TOKEN), Unclaimed(), (long)AccountInfoInteger(ACCOUNT_LOGIN), JsonEsc(AccountInfoString(ACCOUNT_SERVER)), _Symbol, cur,
+      JsonEsc(EA_TOKEN), (long)AccountInfoInteger(ACCOUNT_LOGIN), JsonEsc(AccountInfoString(ACCOUNT_SERVER)), _Symbol, cur,
       AccountInfoDouble(ACCOUNT_BALANCE), AccountInfoDouble(ACCOUNT_EQUITY),
       AccountInfoDouble(ACCOUNT_CREDIT), AccountInfoDouble(ACCOUNT_MARGIN_LEVEL), floating, OwnRealizedToday(), OwnRealizedTotal(),
       buy, sell, buy - sell, g_magic, Halted() ? "true" : "false", (long)TimeCurrent(), TradeAllowedJson(), BotsRealizedToday(), BotsFloating(), BotsRealizedTotal(), pos_json, m1, m15, hist);
@@ -530,7 +611,7 @@ void OnTimer()
       if(TimeLocal() - g_last_idle_msg >= 600)
       {
          g_last_idle_msg = TimeLocal();
-         PrintFormat("💤 閒置：本商品 %d 本簿都有其他圖負責（或者未搵到簿）；冇圖負責：%s", ArraySize(g_disc_m), Unclaimed() == "" ? "冇" : Unclaimed());
+         PrintFormat("💤 閒置：本商品 %d 本簿都有其他圖負責（或者未搵到簿）；冇圖負責：真倉 %s／資料源 %s", ArraySize(g_disc_m), UnclaimedOf(true) == "" ? "冇" : UnclaimedOf(true), UnclaimedOf(false) == "" ? "冇" : UnclaimedOf(false));
       }
       return;
    }
