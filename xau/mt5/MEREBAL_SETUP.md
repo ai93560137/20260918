@@ -1,5 +1,7 @@
 # 月尾股債再平衡（#1463／#1466／#1469）上線步驟——**11-13 已上線**（945 SP500、946 UK100，…69）
 
+> **11-18：使用者確認 SP500（945）、UK100（946）兩張圖都換咗 EA v0.41**（按品種設成交方式；只准 IOC 嘅品種舊版會被拒「Unsupported filling mode」）。00:36 UTC 核實換完之後兩個服務心跳正常、dry_run false、三個自動交易開關 True、冇持倉。
+
 > 11-13 23:11 UTC：zhuge-sp500 00005-bpd、zhuge-uk100 00005-5mr，XAU_TREND_LIVE=1；心跳、戶口、數據連線檢查都通過，未有倉。關：`rollback --to zhuge-sp500-00004-cqw`／`zhuge-uk100-00004-pm4`。
 > 註：連線檢查（`merebal.probe`）要 LIVE=1 先會行。
 
