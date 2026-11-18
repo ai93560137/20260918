@@ -28,6 +28,14 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual(lr.exit_kind(rows[0]["reason"], rows[0]["points"]), "移動止蝕（鎖利）")
         self.assertEqual(lr.exit_kind("止蝕 718", -1.0), "止蝕")
 
+    def test_is_stale(self):  # [11-18] 已停真倉產品唔入報告
+        from datetime import datetime, timezone
+        now = datetime(2026, 11, 18, tzinfo=timezone.utc)
+        self.assertTrue(lr.is_stale({"received_utc": "2026-10-20 00:23:28"}, now))
+        self.assertFalse(lr.is_stale({"received_utc": "2026-11-18 00:18:20"}, now))
+        self.assertFalse(lr.is_stale({}, now))
+        self.assertIn("MHI", lr.PRODUCTS)
+
     def test_merge_decisions_dedupes_by_ts(self):
         a = [{"ts": "1", "final": "HOLD"}, {"ts": "2", "final": "HOLD"}]
         b = [{"ts": "2", "final": "HOLD"}, {"ts": "3", "final": "OPEN_SHORT"}]
