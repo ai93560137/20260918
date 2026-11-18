@@ -5,6 +5,7 @@
 //| v0.39（10-28）：open 指令可帶 note=…，寫入 MT5 註解（AI決策／跟單CTC）        |
 //| v0.40（10-28）：註解超 31 字先截 note、保留完整 id（服務端同時改 JSON 唔轉義）|
 //| v0.41（10-30）：open 指令帶 px=決策價｜dev=上限 → 不利偏離 > dev 唔開（#145 P3）|
+//| v0.42（11-18）：open 指令帶 add=1 → 准喺剛好一張同方向自己倉上加第二張（942 #1312）|
 //|       服務用 XAU_ACCOUNT 分辨 demo／真戶口，只向該登入號發指令。          |
 //|                                                                  |
 //| 影子階段用法（使用者 10-20：「EA 直接俾 K 線畀新服務」）：            |
@@ -27,7 +28,7 @@
 //|       先掛 demo 戶口；InpToken 填 Cloud Run 嘅 WEBHOOK_SECRET_TOKEN  |
 //+------------------------------------------------------------------+
 #property copyright "zhuge / 天覆陣"
-#property version   "0.41"
+#property version   "0.42"
 #property strict
 #include <Trade\Trade.mqh>
 
@@ -329,8 +330,17 @@ void Execute(string line)
       double tp = tp_s == "" ? 0.0 : StringToDouble(tp_s);
       if(lots <= 0 || lots > InpMaxLots) { Reject(id, line, StringFormat("lots out of range (%.2f, max %.2f)", lots, InpMaxLots)); return; }
       if(sl <= 0) { Reject(id, line, "no SL"); return; }                       // 冇止損唔開
-      // 只管一張：已有自己嘅倉就唔開
-      for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i); if(t != 0 && IsMine(t)) { Reject(id, line, StringFormat("already in position (ticket %I64u)", t)); return; } }
+      // 只管一張：已有自己嘅倉就唔開。[v0.42] 帶 add=1（#1312 加倉）：准喺「剛好一張、同方向」自己倉之上加第二張；兩張或以上、或者方向唔同一律拒絕
+      bool add = (Field(parts, n, "add") == "1");
+      int own = 0; long own_type = -1; ulong own_t = 0;
+      for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i); if(t != 0 && IsMine(t)) { own++; own_type = PositionGetInteger(POSITION_TYPE); own_t = t; } }
+      if(own > 0 && !add) { Reject(id, line, StringFormat("already in position (ticket %I64u)", own_t)); return; }
+      if(add)
+      {
+         long want = (side == "BUY") ? POSITION_TYPE_BUY : POSITION_TYPE_SELL;
+         if(own != 1) { Reject(id, line, StringFormat("add needs exactly 1 own position (have %d)", own)); return; }
+         if(own_type != want) { Reject(id, line, "add side differs from open position"); return; }
+      }
       double px = StringToDouble(Field(parts, n, "px")), dev = StringToDouble(Field(parts, n, "dev"));   // v0.41：服務決策價同偏離上限（舊服務唔帶＝唔查）
       if(px > 0 && dev > 0)
       {

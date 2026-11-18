@@ -534,6 +534,55 @@ def plan(state, days, pos, price, now, block, pending):
     return None, (f"冇倉；{block}" if block else "冇倉，等突破")
 
 
+def addon_mult():
+    """[IDEAS #1312／#11112，使用者 11-18「改942」] 呢本簿加倉倍數（XAU_TREND_ADDON「magic:倍數」）；冇＝唔加倉。"""
+    return getattr(config, "TREND_ADDON", {}).get(cur().magic)
+
+
+def addon_plan(state, days, positions, price, block, pending):
+    """主倉（D1 收市規則）持倉中：已完成 D1 收市 ≥ 入場價 ＋ 倍數 × 訊號日 ATR14（做空反轉）→ 加一張，只加一次。
+    同 research/strategy_search/frame_1272.simulate（add_atr）：加倉喺觸發嗰根 D1 之後下一根開市入（真倉＝之後第一個心跳市價）；
+    止蝕＝max(3×ATR14（觸發日）, 最低止蝕)，由加倉價計；手數＝主倉手數；出場同主倉一齊（規則出場／到期 CLOSE 全平；主倉止蝕咗就即平加倉）。
+    只限部署後開嘅主倉（state pos 有 atr）；已經揸緊嘅舊倉唔追溯。→ (sig, 說明) 或 (None, 說明)。純函數。"""
+    mult = addon_mult()
+    sp = state.get("pos") or {}
+    if not mult or sp.get("rule") not in D1R.RULES:
+        return None, ""
+    if sp.get("addon") is not None:
+        return None, {"sent": "加倉指令排緊", "filled": "已加倉", "rejected": "加倉被拒（唔再試）", "closed": "加倉已平"}.get(sp.get("addon"), "")
+    if sp.get("atr") is None:
+        return None, "舊倉（冇記訊號日 ATR），唔加倉"
+    if len(positions) != 1 or pending or price is None:
+        return None, ""
+    done = [x for x in days[:-1] if x[0] > int(sp.get("period") or 0)]          # 入場日起已完成嘅 D1
+    side, entry = int(sp.get("side") or 0), float(positions[0].get("entry") or 0)
+    if not done or not side or entry <= 0:
+        return None, ""
+    hit = next((d for d, r in done if side * (r["c"] - entry) >= mult * float(sp["atr"])), None)
+    if hit is None:
+        return None, f"未到加倉位（入場 {entry} {'+' if side > 0 else '−'} {mult:g}×ATR {float(sp['atr']):.2f}）"
+    full = days[:-1]
+    a = D1R.atr(full); fl = D1R.floor(full, config.TREND_MIN_SL_ABS)
+    if a[-1] is None or fl is None:
+        return None, ""
+    risk = max(3 * a[-1], fl)
+    if block:
+        return None, f"夠加倉位但暫時唔加：{block}"
+    sig = {"rule": sp["rule"], "side": side, "sl": round(price - side * risk, config.PRICE_DIGITS), "period": sp.get("period"), "addon": True}
+    return sig, f"加倉：{dt.datetime.fromtimestamp(hit * 86400, dt.timezone.utc):%m-%d} 收市賺 ≥ {mult:g}×ATR（入場 {entry}）"
+
+
+def addon_orphan(state, positions):
+    """加倉後主倉已平（例如伺服器端止蝕）而加倉仲喺度 → 要即平（同回測：加倉最遲同主倉一齊完）。→ 原因或 None。"""
+    sp = state.get("pos") or {}
+    if sp.get("addon") != "filled" or len(positions) != 1:
+        return None
+    t = str(positions[0].get("ticket"))
+    if sp.get("addon_ticket") is not None and t == str(sp["addon_ticket"]):
+        return "主倉已平，加倉一齊平"
+    return None
+
+
 STALE_SEC = 300          # 最新 M1 收市超過 5 分鐘＝休市／冇數據：唔開新倉
 RETRY_SEC = 600          # 開倉被 EA 拒絕之後 10 分鐘內唔再試
 
@@ -591,6 +640,8 @@ def ack(cid, payload, now):
                 if o.get("kind") == "open" and not payload.get("ok"):
                     state["pos"] = None                  # 開唔到：唔當有倉
                     revert_failed(state)                 # 唔當用咗訊號（例如休市被拒），開市再試
+                if o.get("kind") == "add" and state.get("pos"):   # [#1312] 加倉：成功記 ticket；被拒唔再試（只試一次），主倉照揸
+                    state["pos"] = {**state["pos"], "addon": "filled" if payload.get("ok") else "rejected", "addon_ticket": payload.get("ticket")}
         return (state if found else None), found
     for b in books() or [cur()]:                          # 指令 id 隨機，逐本簿搵
         with use(b):
@@ -630,7 +681,7 @@ def _status():
         today = days[-1][0]; mk = mkey(today); lv = mobrk_levels(days, today)
         levels["mobrk"] = {"month": f"{mk // 12}-{mk % 12 + 1:02d}", "used": (st.get("used") or {}).get("mobrk") == mk,
                            "hi": lv[0] if lv else None, "lo": lv[1] if lv else None}
-    return {"on": enabled(), "levels": levels, "names": {k: NAMES.get(k, k) for k in bk.rules}, "magic": bk.magic, "rules": list(bk.rules), "adopt": list(bk.adopt), "lots": lots(acct, acct.get("compound_peak")),
+    return {"on": enabled(), "levels": levels, "names": {k: NAMES.get(k, k) for k in bk.rules}, "magic": bk.magic, "rules": list(bk.rules), "adopt": list(bk.adopt), "addon": addon_mult(), "lots": lots(acct, acct.get("compound_peak")),
             "compound": {"on": bool(getattr(config, "TREND_COMPOUND", False)), "unit_hkd": getattr(config, "TREND_COMPOUND_UNIT_HKD", 0.0), "max_lots": getattr(config, "TREND_COMPOUND_MAX_LOTS", None), "mode": getattr(config, "TREND_COMPOUND_MODE", "ratchet"), "peak_ok": acct.get("compound_peak") is not None},
             "d1_days": len(days), "d1_last": days[-1][0] if days else None, "h4_bars": len(st.get("h4") or {}),
             "merebal": ({"cal": config.TREND_MEREBAL_CAL, "idx": config.TREND_MEREBAL_IDX, "utc_min": config.TREND_MEREBAL_UTC_MIN, "sl_pct": config.TREND_MEREBAL_SL_PCT,
@@ -660,9 +711,9 @@ def _unseen_meta(state):
 
 def _enqueue(m, state, kind, now, price, reason, sig=None, n_lots=None):
     cid = "w" + uuid.uuid4().hex[:7]
-    if kind == "open":
+    if kind in ("open", "add"):
         text = executor.enqueue(state, "OPEN_LONG" if sig["side"] > 0 else "OPEN_SHORT", sig["sl"], None, now, cid, lots=n_lots,
-                                magic=cur().magic, note="趨勢" + sig["rule"])
+                                magic=cur().magic, note=("加倉" if kind == "add" else "趨勢") + sig["rule"], add=(kind == "add"))
     else:
         text = executor.enqueue(state, "CLOSE", None, None, now, cid, magic=cur().magic)
     state["orders"] = [*state.get("orders", []), {"id": cid, "kind": kind, "ts": now, "utc": market.fmt_utc(now), "price": price,
@@ -757,7 +808,11 @@ def _handle_heartbeat(payload):
         except Exception as exc:  # noqa: BLE001
             m.log_event(f"⚠️ 趨勢簿 {cur().magic} 日線補數失敗（唔影響交易）：{type(exc).__name__}: {exc}", severity="WARNING", component="trend")
     import live_book
-    pos = (account.get("positions") or [None])[0]
+    _ps = account.get("positions") or []
+    _sp = state.get("pos") or {}
+    if _sp and len(_ps) == 1 and _sp.get("ticket") is None and _sp.get("addon") is None:
+        state["pos"] = _sp = {**_sp, "ticket": _ps[0].get("ticket")}          # [#1312] 記低主倉 ticket（加倉之前只得一張）
+    pos = next((p for p in _ps if _sp.get("ticket") is not None and str(p.get("ticket")) == str(_sp["ticket"])), None) or (_ps or [None])[0]
     try:
         for t in live_book.track(state, state.get("pos_seen"), pos, account.get("realized_total"), now=now,
                                  extra=lambda p: {"ch": "趨勢" + str((state.get("pos") or {}).get("rule") or "")},
@@ -840,7 +895,32 @@ def _decide(m, state, account, pos, price, now):
         _enqueue(m, state, "close", now, price, "control＝STOP")
         return "control＝STOP，排平倉"
     days = days_of(state.get("d1") or {})
-    act, why = plan(state, days, pos, price, now, open_block(control.get("mode"), account), _pending(state, now))
+    positions = account.get("positions") or []
+    orphan = addon_orphan(state, positions)
+    if orphan and not _pending(state, now):
+        _enqueue(m, state, "close", now, price, orphan)
+        return f"平倉（{orphan}）"
+    sp = state.get("pos") or {}
+    if sp.get("addon") == "filled" and len(positions) == 1 and str(positions[0].get("ticket")) == str(sp.get("ticket")):
+        state["pos"] = {**sp, "addon": "closed"}                               # 加倉自己止蝕咗，主倉照揸
+    elif sp.get("addon") == "sent" and len(positions) == 1 and now - float(sp.get("addon_ts") or 0) > executor.CMD_TTL_SEC + 120:
+        state["pos"] = {**sp, "addon": "rejected"}                             # 加倉指令過期冇回報（EA 冇收到）：當冇加，唔再試
+    block = open_block(control.get("mode"), account)
+    act, why = plan(state, days, pos, price, now, block, _pending(state, now))
+    if not act and pos:
+        sig, why2 = addon_plan(state, days, positions, price, block, _pending(state, now))
+        if sig:
+            n = float(positions[0].get("lots") or 0) or lots(account, account.get("compound_peak"))
+            _enqueue(m, state, "add", now, price, why2, sig=sig, n_lots=n)
+            state["pos"] = {**(state.get("pos") or {}), "addon": "sent", "addon_ts": now}
+            m.log_event(f"📈 [{config.TEAM_NAME}] 趨勢簿 {cur().magic} 加倉{'多' if sig['side'] > 0 else '空'} {n:.2f} 手 SL {sig['sl']}（{why2}）", component="trend")
+            try:
+                m.notify.tg_send(f"📈 趨勢簿（{cur().magic}）加倉{'多' if sig['side'] > 0 else '空'} {n:.2f} 手｜{why2}｜現價 {price}｜SL {sig['sl']}")
+            except Exception:  # noqa: BLE001
+                pass
+            return f"加倉 {n:.2f} 手（SL {sig['sl']}）"
+        if why2:
+            why = f"{why}；{why2}"
     if not act:
         return why
     kind, arg = act
@@ -861,6 +941,10 @@ def _decide(m, state, account, pos, price, now):
     _enqueue(m, state, "open", now, price, why, sig=sig, n_lots=n)
     state["pos"] = {"rule": sig["rule"], "side": sig["side"], "sl": sig["sl"], "period": sig["period"], "ts": now, "utc": market.fmt_utc(now),
                     "price": price, "adopt": bool(sig.get("adopt"))}
+    if addon_mult() and sig["rule"] in D1R.RULES and len(days) >= 2:              # [#1312] 記低訊號日 ATR14（加倉門檻用）；冇呢個欄位嘅舊倉唔加倉
+        a = D1R.atr(days[:-1])
+        if a and a[-1] is not None:
+            state["pos"]["atr"] = round(a[-1], 4)
     m.log_event(f"📈 [{config.TEAM_NAME}] 趨勢簿開{'多' if sig['side'] > 0 else '空'} {n:.2f} 手 SL {sig['sl']}（{why}）", component="trend")
     try:
         m.notify.tg_send(f"📈 趨勢簿（{cur().magic}）開{'多' if sig['side'] > 0 else '空'} {n:.2f} 手｜{why}｜現價 {price}｜SL {sig['sl']}")
