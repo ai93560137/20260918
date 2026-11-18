@@ -14,7 +14,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "NQ15K8_SHADOW.md")
 LEDGER = os.path.join(HERE, "NQ15K8_LEDGER.json")
 START = pd.Timestamp("2026-11-18", tz="UTC")
-K, TF, BASE_COST = 8, 900, 1.5        # 判準用 max(1.5 點, 實際差價＋過夜息)；實數未有
+K, TF, BASE_COST = 8, 900, 1.5        # 判準用 max(1.5 點, 實際差價＋過夜息)
+# [11-18 使用者截圖，…69 NAS100 Cash] 1 手每點 US$1；swap long −5.9907 US$／手／晚 ≈ 6.0 點／晚；差價：亞洲時段 2.30 點（美股時段未有，暫用同一個）
+SPREAD = {"asia": 2.30, "europe": 2.30, "us": 2.30}
+SWAP_PTS, TRIPLE_WD = 5.9907, 4   # 三倍日按券商慣例未核（HK50 係星期五），暫用星期五（weekday 4）
+ROLL_UTC_H = 22                   # 冬令伺服器 00:00＝UTC 22:00
 
 
 def bars():
@@ -47,6 +51,22 @@ def sim(df):
     return out, ((et, ent) if pos else None)
 
 
+def session(ts):
+    m = ts.hour * 60 + ts.minute
+    return "asia" if m < 7 * 60 else "europe" if m < 13 * 60 + 30 else "us" if m < 21 * 60 else "asia"
+
+
+def rolls(et, xt):
+    """持倉跨過幾多次伺服器換日（UTC 22:00），星期五嗰次計三晚。"""
+    n, d = 0, (et - pd.Timedelta(hours=ROLL_UTC_H)).normalize() + pd.Timedelta(hours=ROLL_UTC_H)
+    while True:
+        d += pd.Timedelta(days=1)
+        if d > xt:
+            return n
+        if d > et and d.weekday() < 5:
+            n += 3 if d.weekday() == TRIPLE_WD else 1
+
+
 def main():
     df = bars(); done, opn = sim(df)
     led = json.load(open(LEDGER)) if os.path.exists(LEDGER) else []
@@ -54,20 +74,27 @@ def main():
     for et, ep, xt, xp in done:
         if et >= START and et.strftime("%Y-%m-%d %H:%M") not in seen:
             led.append({"entry_utc": et.strftime("%Y-%m-%d %H:%M"), "entry": round(ep, 2), "exit_utc": xt.strftime("%Y-%m-%d %H:%M"), "exit": round(xp, 2),
-                        "gross_pts": round(xp - ep, 2), "nights": (xt.normalize() - et.normalize()).days})
+                        "gross_pts": round(xp - ep, 2), "nights": (xt.normalize() - et.normalize()).days, "session": session(et), "swap_nights": rolls(et, xt)})
     led.sort(key=lambda r: r["entry_utc"]); json.dump(led, open(LEDGER, "w"), ensure_ascii=False, indent=1)
-    g = np.array([r["gross_pts"] for r in led], float); n = len(g); net = g - BASE_COST
+    for r in led:                                                     # 舊入賬補欄位（唔改價）
+        r.setdefault("session", session(pd.Timestamp(r["entry_utc"], tz="UTC"))); r.setdefault("swap_nights", rolls(pd.Timestamp(r["entry_utc"], tz="UTC"), pd.Timestamp(r["exit_utc"], tz="UTC")))
+    json.dump(led, open(LEDGER, "w"), ensure_ascii=False, indent=1)
+    g = np.array([r["gross_pts"] for r in led], float); n = len(g)
+    real = np.array([SPREAD[r["session"]] + SWAP_PTS * r["swap_nights"] for r in led], float)
+    net = g - np.maximum(BASE_COST, real) if n else g
     s = c = 0
     for v in net:
         c = c + 1 if v < 0 else 0; s = max(s, c)
     L = ["# 觀察級紙上影子：NAS100 15 分鐘 K=8 只做多（IDEAS #1740／研究助手 #11096）", "",
          f"- 更新 {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC；前向由 {START.date()} 起；數據 Yahoo NQ=F 15 分鐘 K 到 {df.index[-1]:%Y-%m-%d %H:%M} UTC（**期貨替代券商 NAS100 CFD；15 分鐘近似 1 分鐘**）；**唔落單**",
-         f"- 判準（預先登記）：滿 50 筆、扣 max({BASE_COST} 點, 實際差價＋過夜息) 後每筆平均 > 0、最長連蝕 ≤ 25 → 報總指揮；轉真倉要使用者親口批。**券商差價同過夜息未有實數**（等使用者影 NAS100 規格），而家只用 {BASE_COST} 點。", "",
-         f"## 已平：{n}／50 筆" + (f"；毛 {g.sum():+.1f} 點、扣 {BASE_COST} 點後每筆 {net.mean():+.2f} 點（合計 {net.sum():+.1f}）、勝率 {100 * (net > 0).mean():.0f}%、最長連蝕 {s}、過夜筆數 {sum(r['nights'] > 0 for r in led)}" if n else "；未有交易"),
+         f"- 判準（預先登記）：滿 50 筆、扣 max({BASE_COST} 點, 實際差價＋過夜息) 後每筆平均 > 0、最長連蝕 ≤ 25 → 報總指揮；轉真倉要使用者親口批。",
+         f"- 成本（11-18 使用者截圖）：差價 {SPREAD['asia']} 點（亞洲時段實數；歐洲、美股時段未有，暫用同一個）；好倉隔夜 {SWAP_PTS:.1f} 點／晚（星期五計三晚，三倍日未核）。", "",
+         f"## 已平：{n}／50 筆" + (f"；毛 {g.sum():+.1f} 點、扣成本後每筆 {net.mean():+.2f} 點（合計 {net.sum():+.1f}；只扣 {BASE_COST} 點係 {(g - BASE_COST).mean():+.2f}）、勝率 {100 * (net > 0).mean():.0f}%、最長連蝕 {s}、過夜筆數 {sum(r['swap_nights'] > 0 for r in led)}" if n else "；未有交易"),
+         "- 按開倉時段：" + ("、".join(f"{k} {sum(1 for r in led if r['session'] == k)} 筆 每筆淨 {np.mean([x for x, r in zip(net, led) if r['session'] == k]):+.2f}" for k in ("asia", "europe", "us") if any(r["session"] == k for r in led)) if n else "—"),
          "", "- 未平：" + (f"{opn[0]:%m-%d %H:%M} UTC 買 {opn[1]:.2f}，而家 {df.c.iloc[-1]:.2f}，浮動 {df.c.iloc[-1] - opn[1]:+.1f} 點（未扣成本）" if opn and opn[0] >= START else "冇"), ""]
     if led:
-        L += ["| 入場 UTC | 入場價 | 出場 UTC | 出場價 | 毛點數 | 過夜晚數 |", "|---|---|---|---|---|---|"]
-        L += [f"| {r['entry_utc']} | {r['entry']} | {r['exit_utc']} | {r['exit']} | {r['gross_pts']:+.2f} | {r['nights']} |" for r in led[-30:][::-1]]
+        L += ["| 入場 UTC | 時段 | 入場價 | 出場 UTC | 出場價 | 毛點數 | swap 晚數 |", "|---|---|---|---|---|---|---|"]
+        L += [f"| {r['entry_utc']} | {r['session']} | {r['entry']} | {r['exit_utc']} | {r['exit']} | {r['gross_pts']:+.2f} | {r['swap_nights']} |" for r in led[-30:][::-1]]
     open(OUT, "w", encoding="utf-8").write("\n".join(L) + "\n"); print("\n".join(L))
 
 
