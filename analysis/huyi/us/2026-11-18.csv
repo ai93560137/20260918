@@ -1,0 +1,5 @@
+gap_pct,live,live_note,sector,oi,session,ah_px,date,market,ticker,name,drop_pct,close,rv63pre,expiry,dte,atm_iv,rho,leg,strike,moneyness,bid,ask,mid,fill,iv_leg,yield_ann_pct,rho_req,rho_ok,earnings,earnings_in_window,qualifies,paper,note
+0.00,N,唔做實倉：已滿 5 筆,Healthcare,212,,,2026-11-18,us,HUM,Humana Inc.,-12.98,385.8,0.3808,2026-12-18,30,0.5544,1.456,put95,360,0.933,9.1,14.6,11.85,9.1,0.5456,30.8,0.95,Y,2027-02-10,N,Y,Y,
+0.00,N,,Healthcare,170,,,2026-11-18,us,HUM,Humana Inc.,-12.98,385.8,0.3808,2026-12-18,30,0.5544,1.456,call105,410,1.063,13.8,18.1,15.95,13.8,0.5584,43.5,1.2,Y,2027-02-10,N,Y,Y,
+0.00,N,唔做實倉：已滿 5 筆,Healthcare,2407,,,2026-11-18,us,UNH,UnitedHealth Group Incorporated,-10.21,349.9,0.2602,2026-12-18,30,0.4172,1.604,put95,330,0.943,8.9,9.1,9,8.9,0.4353,32.8,0.95,Y,2027-01-12,N,Y,Y,
+0.00,N,,Healthcare,877,,,2026-11-18,us,UNH,UnitedHealth Group Incorporated,-10.21,349.9,0.2602,2026-12-18,30,0.4172,1.604,call105,370,1.057,7.55,7.65,7.6,7.55,0.3881,26.3,1.2,Y,2027-01-12,N,Y,Y,
