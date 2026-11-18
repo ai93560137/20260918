@@ -119,7 +119,7 @@ def summarize(rows):
     t = None
     if len(rs) >= 3 and statistics.stdev(rs) > 0:
         t = statistics.mean(rs) / (statistics.stdev(rs) / len(rs) ** 0.5)
-    return {"calls": len(rows), "skip": sum(1 for r in rows if r["status"] == "skip"),
+    return {"calls": len(rows), "skip": sum(1 for r in rows if r["status"] in ("skip", "cond_fail")),
             "pending": sum(1 for r in rows if r["status"] == "pending"), "open": sum(1 for r in rows if r["status"] == "open"),
             "nofill": sum(1 for r in rows if r["status"] == "nofill"), "closed": len(closed),
             "nofill_ratio": round(sum(1 for r in rows if r["status"] == "nofill") / n_done, 2) if n_done else None,
@@ -200,6 +200,18 @@ def main():
         if m not in AI_MKTS or c.get("kind") not in KINDS or c.get("level") is None or not c.get("date"):
             continue
         pub = datetime.strptime(c.get("pub_hkt") or f"{c['date']} 23:59", "%Y-%m-%d %H:%M").replace(tzinfo=HKT)
+        if c.get("cond_type"):                      # 11-18 修訂：有條件嘅價位，cond_by 嗰日（美東）日線收市成立先掛單
+            closes = {r[0]: r[4] for r in data[m]["d1"]}
+            cb, cl = c.get("cond_by") or c["date"], float(c["cond_level"])
+            if cb not in closes:
+                rows.append(_row({"status": "pending", "why": "等條件日收市", "level": float(c["level"])}, c["date"], m, c, "user"))
+                continue
+            ok = closes[cb] < cl if c["cond_type"] == "close_below" else closes[cb] > cl
+            if not ok:
+                rows.append(_row({"status": "cond_fail", "why": f"{cb} 收 {closes[cb]:g} 條件唔成立", "level": float(c["level"])}, c["date"], m, c, "user"))
+                continue
+            act = datetime.strptime(f"{cb} 17:00", "%Y-%m-%d %H:%M").replace(tzinfo=TZ[m]).astimezone(HKT)
+            pub = max(pub, act)
         rows.append(_row(simulate(m, c, pub, data[m]["h1"], data[m]["d1"]), c["date"], m, c, "user"))
     # ③ #2050 HSI 月頭第 1 日日市（12 月起）
     try:
