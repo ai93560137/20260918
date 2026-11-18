@@ -1,0 +1,2 @@
+date,market,ticker,close,pivot,pct_to_pivot,buy_limit,stop_at_pivot,n_contractions,depths_pct,market_filter
+2026-11-18,in,ONEPOINT.NS,72.98,78.21,7.2,82.1205,72.3443,2,23/10,成立
