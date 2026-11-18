@@ -191,7 +191,7 @@
 **虎翼（使用者 2026-10-30 命名）＝大跌股賣期權**（short put／short call；分支 `claude/huyi-bigdrop-options`，獨立工作階段，由鳥翔交出 handoff/虎翼.md）——
 對號理由：**雙向包抄**＝put、call 兩翼（八陣規範「雙向包抄類＝虎翼」），只喺大跌股開陣。研究同判決：stock_research/BIGDROP_OPTIONS_PREREG.md 第 9 部分
 （賣 95% put 🔍：損益平衡 ρ\* 美 0.90／港 ≤0.80、ρ₂ 0.95，但隨機日一樣 0.89–0.93，優勢唔係大跌特有、美股覆蓋只 55%；賣 105% call 不確定 → 只准紙上）。
-每日流程：`scripts/huyi_scan.py` ＋ `.github/workflows/huyi_daily.yml`（push `analysis/huyi/run_request.txt` 觸發；美股收市後香港 06:17、港股收市後香港 19:41），
+每日流程：`scripts/huyi_scan.py` ＋ `.github/workflows/huyi_daily.yml`（push `analysis/huyi/run_request.txt` 觸發；美股收市後香港 06:17、港股翌日早上香港 08:41（港交所日報當晚未出，2026-11-18 起）），
 掃現行 S&P 500／恒指成分股 ≤ −8%，抓期權鏈（美 Yahoo、港交所股票期權日報）算真實 ρ、95% put／105% call 報價與年化、業績窗 → 候選表＋紙上紀錄（`analysis/huyi/`），Telegram 🐯 虎翼。
 **使用者 2026-10-31 確認實倉規則照草案（analysis/huyi/LIVE_RULES.md），同日改「先做前向測試」：全部紙上，成功標準 analysis/huyi/FORWARD_TEST.md（N ≥ 30：勝率 ≥ 70% 且平均 > 0 達標；勝率 < 60% 或平均 ≤ −2.5% 或累計虧損 > 權利金即停；限期 2027-04-30），轉實倉要使用者再親口批**；確認後開實倉前先喺預設分支 POSITIONS.md 登記並通知總指揮。前向證偽（登記第 7 部分）：合資格 put 前 30 筆平均損益 ≤ 0，或累計虧損 > 已收權利金總和 → 停。
 
