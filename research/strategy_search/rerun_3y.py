@@ -121,6 +121,31 @@ def b2_entries():
     return out
 
 
+# ---------- 第三批：H4 入場＋放大止賺（#1402–#1421）、黃金日線框架（#1272–#1321＋基準） ----------
+def b3_entries():
+    import warnings
+    warnings.filterwarnings("ignore"); sys.argv = sys.argv[:1]; out = []
+    import h4wide_1402 as H
+    H.NRAND = 0; idea = 1402
+    for k in H.I.KINDS:
+        for x in range(len(H.EXITS)):
+            def f(k=k, x=x):
+                _, _, tr, _ = H.work((k, x)); s = pd.Series([q[3] for q in tr], index=pd.to_datetime([q[0] for q in tr], unit="s"))
+                return s, "R", "每張 0.5 美元（原腳本）"
+            out.append((f"#{idea}", f"h4wide：{k} {H.EXITS[x][1]}"[:60], "見 IDEAS #1402–#1421", f)); idea += 1
+    import frame_1272 as F
+    def fr(rule):  # noqa: E306
+        def f():
+            if "cx" not in _M23:
+                _M23["restore"] = F.OG.patch("gold"); _M23["cx"] = F.M3.d1ctx(F.RB.load())
+            tr = F.simulate(_M23["cx"], rule)
+            return pd.Series([q[2] for q in tr], index=pd.to_datetime([q[0] for q in tr], unit="s")), "R", "原日線引擎成本"
+        return f
+    for rule in [F.BASE] + F.RULES:
+        out.append((f"#{str(rule[0]).lstrip('#')}（日線）", f"frame：{rule[1]} {rule[2]}"[:60], "見 IDEAS #1272–#1321", fr(rule)))
+    return out
+
+
 def stats(x):
     x = win(x); n = len(x)
     if n < 2:
@@ -165,7 +190,7 @@ def report(db):
 
 def main():
     batch = sys.argv[1]; db = json.load(open(DB)) if os.path.exists(DB) else {}
-    for iid, name, orig, fn in (b2_entries() if batch == "b2" else BATCHES[batch]):
+    for iid, name, orig, fn in (b2_entries() if batch == "b2" else b3_entries() if batch == "b3" else BATCHES[batch]):
         try:
             x, unit, cost = fn(); s = stats(x)
             db[iid] = dict(id=iid, name=name, orig=orig, unit=unit, cost=cost, s=s, batch=batch)
