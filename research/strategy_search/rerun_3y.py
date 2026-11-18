@@ -146,6 +146,36 @@ def b3_entries():
     return out
 
 
+# ---------- 第四批：日線方向＋短週期入場（#1323–#1352）、極短止賺（#1353–#1361）、換入場點（#1362–#1381）、日線條件揀日子（#1382–#1401） ----------
+def b4_entries():
+    import warnings
+    warnings.filterwarnings("ignore"); sys.argv = sys.argv[:1]; out = []
+    def ser(tr, ri=3):  # noqa: E306
+        return pd.Series([q[ri] for q in tr], index=pd.to_datetime([q[0] for q in tr], unit="s"))
+    def add(iid, name, tr):  # noqa: E306
+        x = ser(tr); out.append((f"#{iid}", name[:60], "見 IDEAS（嚴格 M1）", lambda x=x: (x, "R", "原腳本成本（每張 0.5 美元）")))
+    import intraday_1323 as I
+    I.NRAND = 0; idea = 1323
+    for tf in I.TFS:
+        res, _ = I.work(tf)
+        for x in res:
+            add(idea, f"intraday：{tf[0]} {x.get('kind', '')}", x["trades"]); idea += 1
+    import scalp_1353 as SC
+    d = I.load(); st, fl, _ = I.daily(d); idea = 1353
+    for sl_k in SC.SLS:
+        for tp_k in SC.TPS:
+            add(idea, f"scalp：TP {tp_k} SL {sl_k}", SC.run(d, st, fl, tp_k, sl_k)); idea += 1
+    import entry_1362 as E
+    E.NRAND = 0
+    for k in range(len(E.RULES)):
+        idea, cat, name, tr, _, _ = E.work(k); add(idea, f"entry：{cat} {name}", tr)
+    import dayfilter_1382 as DF
+    E1 = DF.E1; E1.NRAND = 0; E1.RULES = DF.RULES
+    for k in range(len(DF.RULES)):
+        idea, cat, name, tr, _, _ = E1.work(k); add(idea, f"dayfilter：{cat} {name}", tr)
+    return out
+
+
 def stats(x):
     x = win(x); n = len(x)
     if n < 2:
@@ -190,7 +220,7 @@ def report(db):
 
 def main():
     batch = sys.argv[1]; db = json.load(open(DB)) if os.path.exists(DB) else {}
-    for iid, name, orig, fn in (b2_entries() if batch == "b2" else b3_entries() if batch == "b3" else BATCHES[batch]):
+    for iid, name, orig, fn in (b2_entries() if batch == "b2" else b3_entries() if batch == "b3" else b4_entries() if batch == "b4" else BATCHES[batch]):
         try:
             x, unit, cost = fn(); s = stats(x)
             db[iid] = dict(id=iid, name=name, orig=orig, unit=unit, cost=cost, s=s, batch=batch)
