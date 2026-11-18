@@ -149,6 +149,7 @@
 #   * 2026-11-15 — [R374] 🗂️ action=futu_research_upload：富途數據 VM 用 webhook 權杖上載研究數據到 GCS futu/research/（只准文字檔、可分段；唔改 IAM）。
 #   * 2026-11-17 — [R386] ✍️ action=breadth_push：TradingView Pine Script 警報推 MMTW／S5TW／SPX／RSP（要權杖），按日存 GCS ops/longfei/analyst/breadth/mmtw/history.json＋latest.json（分析專欄寬度週報用）。
 #   * 2026-11-17 — [R385] 人手守則刪「4 小時至 1 日最好」（樣本外冇重現，#11086）；FUTU_TEAM_RULES_SINCE＋futu_team_on 按日分簿（使用者「加生效日」）。
+#   * 2026-11-18 — [R386] 📊 基金報告：週報／月報由最頂移去最底，每份加捲軸（最高 420px）（使用者 11-18）。
 #   * 2026-11-17 — [R384] 📜 守真心法：山崎→山路崎嶇、手民之誤→手誤；前言、鐵律篇、第 1–5 節同後記逐條補典故／出處。
 #   * 2026-11-17 — [R383] 📜 守真心法錯別字：後掖→後學、安車→安居平五路、彎徑→彎路、有緻→有致、蘿底→籮底、穩打穩紮→穩紮穩打、信命→使命、浮沉→沉浮、風高→風吹草低等。
 #   * 2026-11-17 — [R382] 📜 守真心法：芻稿→初稿、目錄改無編號清單（唔再同章節號重疊）、4.1「天亦往往不從人願」→「造物往往弄人」＋出處、加 6.18／6.19、6.1 出處改毛澤東。
@@ -2056,7 +2057,7 @@ def build_fund_report_page(r):
             f"<p class='muted'>富途期貨戶口＋證券戶口全部產品嘅已實現盈虧，由 {esc(r['start'])} 起；先入先出計，美元按 {r['fx_usd_hkd']} 折港幣。"
             f"數據 {esc(r.get('fetched_hkt') or '—')} HKT（成交 {r['deals']} 筆，由 {esc(r.get('since') or '—')} 起攞，用嚟搵開倉成本）。</p>")
     n = lambda v: f"<span class='{'pos' if v >= 0 else 'neg'}'>{v:+,.0f}</span>"
-    body = ops_reports_html(r.get("reports") or {})                    # [R174] 週報／月報放最頂
+    body = ""                                                         # [R386] 週報／月報移去最底（使用者 11-18）
     yr = r["periods"].get("year") or {}
     tot = sum(v.get("合計", {}).get("net", 0) for v in yr.values())
     un = r.get("unrealized")                                           # [R207] 未實現＋總盈虧
@@ -2151,6 +2152,7 @@ def build_fund_report_page(r):
              "<li>手續費按富途每張單嘅收費，計喺第一筆成交嗰日。</li>"
              f"<li>富途成交時間：期貨戶口當香港時間、證券戶口美股由美東時間轉香港時間；月份按香港時間分。</li>"
              f"{notes}</ul></div>")
+    body += ops_reports_html(r.get("reports") or {})                     # [R386] 週報／月報放最底、加捲軸
     return html_page("基金報告", head + body + f"<p class='muted' style='font-size:12px'>JSON：<a href='?view=fund_report&amp;format=json'>"
                      "?view=fund_report&amp;format=json</a></p>")
 
@@ -2167,7 +2169,8 @@ def ops_reports_public():
 
 def ops_reports_html(idx):
     """[R174] 最新週報、月報各一份展開，舊份摺疊。"""
-    pre = "<pre style='white-space:pre-wrap; font-size:13px; line-height:1.65; margin:8px 0 0'>{}</pre>"
+    pre = ("<div style='max-height:420px; overflow-y:auto; border:1px solid rgba(128,128,128,.35); border-radius:6px; "   # [R386] 捲軸
+           "padding:4px 10px; margin:8px 0 0'><pre style='white-space:pre-wrap; font-size:13px; line-height:1.65; margin:4px 0'>{}</pre></div>")
     blocks = ""
     for kind, zh in (("weekly", "🗓 週報"), ("monthly", "📘 月報")):
         rows = [r for r in idx.get(kind) or [] if isinstance(r, dict) and r.get("text")]
