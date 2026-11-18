@@ -1,0 +1,4753 @@
+{
+ "n_market": 7278,
+ "quotes": {
+  "A": {
+   "close": 172.97,
+   "industry": "Biotechnology: Laboratory Analytical Instruments",
+   "market_cap": 48765233876.0,
+   "name": "Agilent Technologies Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "AAL": {
+   "close": 13.24,
+   "industry": "Air Freight/Delivery Services",
+   "market_cap": 8773068066.0,
+   "name": "American Airlines Group Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "AAP": {
+   "close": 44.73,
+   "industry": "Auto & Home Supply Stores",
+   "market_cap": 2701692000.0,
+   "name": "Advance Auto Parts Inc.",
+   "sector": "Consumer Discretionary"
+  },
+  "AAPL": {
+   "close": 352.78,
+   "industry": "Computer Manufacturing",
+   "market_cap": 5126663165960.0,
+   "name": "Apple Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "ABBV": {
+   "close": 294.64,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 520810468400.0,
+   "name": "AbbVie Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "ABNB": {
+   "close": 186.19,
+   "industry": "Diversified Commercial Services",
+   "market_cap": 109394481659.0,
+   "name": "Airbnb Inc. Class A Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "ABT": {
+   "close": 107.52,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 186218360940.0,
+   "name": "Abbott Laboratories Common Stock",
+   "sector": "Health Care"
+  },
+  "ACGL": {
+   "close": 110.89,
+   "industry": "Property-Casualty Insurers",
+   "market_cap": 36097504509.0,
+   "name": "Arch Capital Group Ltd. Common Stock",
+   "sector": "Finance"
+  },
+  "ACN": {
+   "close": 247.785,
+   "industry": "Business Services",
+   "market_cap": 165699482467.0,
+   "name": "Accenture plc Class A Ordinary Shares (Ireland)",
+   "sector": "Consumer Discretionary"
+  },
+  "ADBE": {
+   "close": 246.0,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 95743200000.0,
+   "name": "Adobe Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "ADI": {
+   "close": 383.17,
+   "industry": "Semiconductors",
+   "market_cap": 185670949224.0,
+   "name": "Analog Devices Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "ADM": {
+   "close": 70.62,
+   "industry": "Packaged Foods",
+   "market_cap": 33609413339.0,
+   "name": "Archer-Daniels-Midland Company Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "ADP": {
+   "close": 313.43,
+   "industry": "EDP Services",
+   "market_cap": 123729448772.0,
+   "name": "Automatic Data Processing Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "ADSK": {
+   "close": 265.53,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 55495770000.0,
+   "name": "Autodesk Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "ADT": {
+   "close": 9.925,
+   "industry": "Diversified Commercial Services",
+   "market_cap": 7250521287.0,
+   "name": "ADT Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "AEE": {
+   "close": 114.22,
+   "industry": "Power Generation",
+   "market_cap": 31631800222.0,
+   "name": "Ameren Corporation Common Stock",
+   "sector": "Utilities"
+  },
+  "AEP": {
+   "close": 129.34,
+   "industry": "Electric Utilities: Central",
+   "market_cap": 70429035522.0,
+   "name": "American Electric Power Company Inc. Common Stock",
+   "sector": "Utilities"
+  },
+  "AES": {
+   "close": 14.935,
+   "industry": "Electric Utilities: Central",
+   "market_cap": 10657088167.0,
+   "name": "The AES Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "AFL": {
+   "close": 128.08,
+   "industry": "Accident &Health Insurance",
+   "market_cap": 63349272245.0,
+   "name": "AFLAC Incorporated Common Stock",
+   "sector": "Finance"
+  },
+  "AIG": {
+   "close": 82.755,
+   "industry": "Property-Casualty Insurers",
+   "market_cap": 42903409349.0,
+   "name": "American International Group Inc. New Common Stock",
+   "sector": "Finance"
+  },
+  "AIV": {
+   "close": 1.355,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 197655517.0,
+   "name": "Apartment Investment and Management Company Common Stock",
+   "sector": "Real Estate"
+  },
+  "AIZ": {
+   "close": 323.81,
+   "industry": "Property-Casualty Insurers",
+   "market_cap": 15888337022.0,
+   "name": "Assurant Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "AJG": {
+   "close": 287.115,
+   "industry": "Specialty Insurers",
+   "market_cap": 73616286000.0,
+   "name": "Arthur J. Gallagher & Co. Common Stock",
+   "sector": "Finance"
+  },
+  "AKAM": {
+   "close": 84.15,
+   "industry": "Business Services",
+   "market_cap": 12136885076.0,
+   "name": "Akamai Technologies Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "ALAB": {
+   "close": 202.34,
+   "industry": "Semiconductors",
+   "market_cap": 35365405056.0,
+   "name": "Astera Labs Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "ALB": {
+   "close": 88.17,
+   "industry": "Major Chemicals",
+   "market_cap": 10404928386.0,
+   "name": "Albemarle Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "ALGN": {
+   "close": 165.98,
+   "industry": "Industrial Specialties",
+   "market_cap": 11699441057.0,
+   "name": "Align Technology Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "ALK": {
+   "close": 38.9,
+   "industry": "Air Freight/Delivery Services",
+   "market_cap": 4387002116.0,
+   "name": "Alaska Air Group Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "ALL": {
+   "close": 270.5,
+   "industry": "Property-Casualty Insurers",
+   "market_cap": 66935088668.0,
+   "name": "Allstate Corporation (The) Common Stock",
+   "sector": "Finance"
+  },
+  "ALLE": {
+   "close": 191.08,
+   "industry": "Diversified Commercial Services",
+   "market_cap": 16112139227.0,
+   "name": "Allegion plc Ordinary Shares",
+   "sector": "Consumer Discretionary"
+  },
+  "ALNY": {
+   "close": 159.73,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 21393849014.0,
+   "name": "Alnylam Pharmaceuticals Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "AMAT": {
+   "close": 350.25,
+   "industry": "Semiconductors",
+   "market_cap": 277957504411.0,
+   "name": "Applied Materials Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "AMCR": {
+   "close": 43.81,
+   "industry": "Miscellaneous manufacturing industries",
+   "market_cap": 20255364679.0,
+   "name": "Amcor plc Ordinary Shares",
+   "sector": "Consumer Discretionary"
+  },
+  "AMD": {
+   "close": 504.28,
+   "industry": "Semiconductors",
+   "market_cap": 827063198934.0,
+   "name": "Advanced Micro Devices Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "AME": {
+   "close": 235.83,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 54080063468.0,
+   "name": "AMETEK Inc.",
+   "sector": "Industrials"
+  },
+  "AMG": {
+   "close": 387.85,
+   "industry": "Investment Managers",
+   "market_cap": 9575581720.0,
+   "name": "Affiliated Managers Group Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "AMGN": {
+   "close": 462.32,
+   "industry": "Biotechnology: Biological Products (No Diagnostic Substances)",
+   "market_cap": 250074200057.0,
+   "name": "Amgen Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "AMP": {
+   "close": 514.29,
+   "industry": "Investment Managers",
+   "market_cap": 44646784682.0,
+   "name": "Ameriprise Financial Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "AMT": {
+   "close": 190.765,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 88469854570.0,
+   "name": "American Tower Corporation (REIT) Common Stock",
+   "sector": "Real Estate"
+  },
+  "AMTM": {
+   "close": 21.475,
+   "industry": "Business Services",
+   "market_cap": 5250775219.0,
+   "name": "Amentum Holdings Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "AMZN": {
+   "close": 257.75,
+   "industry": "Catalog/Specialty Distribution",
+   "market_cap": 2787086398372.0,
+   "name": "Amazon.com Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "AN": {
+   "close": 178.115,
+   "industry": "Retail-Auto Dealers and Gas Stations",
+   "market_cap": 5696750364.0,
+   "name": "AutoNation Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "ANET": {
+   "close": 187.11,
+   "industry": "Computer Communications Equipment",
+   "market_cap": 236395210902.0,
+   "name": "Arista Networks Inc. Common Stock",
+   "sector": "Telecommunications"
+  },
+  "ANF": {
+   "close": 145.73,
+   "industry": "Clothing/Shoe/Accessory Stores",
+   "market_cap": 6183961760.0,
+   "name": "Abercrombie & Fitch Company Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "AON": {
+   "close": 343.31,
+   "industry": "Specialty Insurers",
+   "market_cap": 72835680093.0,
+   "name": "Aon plc Class A Ordinary Shares (Ireland)",
+   "sector": "Finance"
+  },
+  "AOS": {
+   "close": 63.93,
+   "industry": "Consumer Electronics/Appliances",
+   "market_cap": 8587650157.0,
+   "name": "A.O. Smith Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "APA": {
+   "close": 47.3,
+   "industry": "Oil & Gas Production",
+   "market_cap": 15881259037.0,
+   "name": "APA Corporation Common Stock",
+   "sector": "Energy"
+  },
+  "APC": {
+   "close": 14.43,
+   "industry": "Oil Refining/Marketing",
+   "market_cap": 715561593.0,
+   "name": "ARKO Petroleum Corp. Class A Common Stock",
+   "sector": "Energy"
+  },
+  "APD": {
+   "close": 313.95,
+   "industry": "Major Chemicals",
+   "market_cap": 69912122144.0,
+   "name": "Air Products and Chemicals Inc. Common Stock",
+   "sector": "Basic Materials"
+  },
+  "APH": {
+   "close": 75.46,
+   "industry": "Electrical Products",
+   "market_cap": 186330449246.0,
+   "name": "Amphenol Corporation Common Stock",
+   "sector": "Technology"
+  },
+  "APO": {
+   "close": 119.99,
+   "industry": "Investment Managers",
+   "market_cap": 70846005754.0,
+   "name": "Apollo Global Management Inc. (New) Common Stock",
+   "sector": "Finance"
+  },
+  "APP": {
+   "close": 415.22,
+   "industry": "Computer Software: Programming Data Processing",
+   "market_cap": 137571549075.0,
+   "name": "Applovin Corporation Class A Common Stock",
+   "sector": "Technology"
+  },
+  "APTV": {
+   "close": 37.81,
+   "industry": "Auto Parts:O.E.M.",
+   "market_cap": 7653881098.0,
+   "name": "Aptiv PLC Ordinary Shares",
+   "sector": "Consumer Discretionary"
+  },
+  "ARE": {
+   "close": 43.54,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 7582954483.0,
+   "name": "Alexandria Real Estate Equities Inc. Common Stock",
+   "sector": "Real Estate"
+  },
+  "ARES": {
+   "close": 130.19,
+   "industry": "Investment Managers",
+   "market_cap": 43004221887.0,
+   "name": "Ares Management Corporation Class A Common Stock",
+   "sector": "Finance"
+  },
+  "ARM": {
+   "close": 175.05,
+   "industry": "Semiconductors",
+   "market_cap": 186262871863.0,
+   "name": "Arm Holdings plc American Depositary Shares",
+   "sector": "Technology"
+  },
+  "ASH": {
+   "close": 75.53,
+   "industry": "Specialty Chemicals",
+   "market_cap": 3458773236.0,
+   "name": "Ashland Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "ASML": {
+   "close": 1406.785,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 542199789857.0,
+   "name": "ASML Holding N.V. New York Registry Shares",
+   "sector": "Technology"
+  },
+  "ATI": {
+   "close": 173.201,
+   "industry": "Steel/Iron Ore",
+   "market_cap": 23524626943.0,
+   "name": "ATI Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "ATO": {
+   "close": 176.09,
+   "industry": "Oil/Gas Transmission",
+   "market_cap": 29972398817.0,
+   "name": "Atmos Energy Corporation Common Stock",
+   "sector": "Utilities"
+  },
+  "AVGO": {
+   "close": 333.4,
+   "industry": "Semiconductors",
+   "market_cap": 1591528196991.0,
+   "name": "Broadcom Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "AVY": {
+   "close": 187.395,
+   "industry": "Containers/Packaging",
+   "market_cap": 14150465737.0,
+   "name": "Avery Dennison Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "AWK": {
+   "close": 151.29,
+   "industry": "Water Supply",
+   "market_cap": 30122544163.0,
+   "name": "American Water Works Company Inc. Common Stock",
+   "sector": "Utilities"
+  },
+  "AXON": {
+   "close": 306.44,
+   "industry": "Ordnance And Accessories",
+   "market_cap": 24954240265.0,
+   "name": "Axon Enterprise Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "AXP": {
+   "close": 319.045,
+   "industry": "Finance: Consumer Services",
+   "market_cap": 213936268583.0,
+   "name": "American Express Company Common Stock",
+   "sector": "Finance"
+  },
+  "AYI": {
+   "close": 330.49,
+   "industry": "Building Products",
+   "market_cap": 9814072735.0,
+   "name": "Acuity Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "AZN": {
+   "close": 184.21,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 285659212328.0,
+   "name": "AstraZeneca PLC Ordinary Shares",
+   "sector": "Health Care"
+  },
+  "AZO": {
+   "close": 3269.78,
+   "industry": "Auto & Home Supply Stores",
+   "market_cap": 52624954315.0,
+   "name": "AutoZone Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "BA": {
+   "close": 165.255,
+   "industry": "Aerospace",
+   "market_cap": 130956314835.0,
+   "name": "Boeing Company (The) Common Stock",
+   "sector": "Industrials"
+  },
+  "BAC": {
+   "close": 50.11,
+   "industry": "Major Banks",
+   "market_cap": 345769473291.0,
+   "name": "Bank of America Corporation Common Stock",
+   "sector": "Finance"
+  },
+  "BALL": {
+   "close": 65.405,
+   "industry": "Containers/Packaging",
+   "market_cap": 17024368305.0,
+   "name": "Ball Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "BATRA": {
+   "close": 56.32,
+   "industry": "Services-Misc. Amusement & Recreation",
+   "market_cap": 3632584581.0,
+   "name": "Atlanta Braves Holdings Inc. Series A Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "BATRK": {
+   "close": 51.15,
+   "industry": "Services-Misc. Amusement & Recreation",
+   "market_cap": 3299124668.0,
+   "name": "Atlanta Braves Holdings Inc. Series C Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "BAX": {
+   "close": 25.545,
+   "industry": "Medical/Dental Instruments",
+   "market_cap": 13215659462.0,
+   "name": "Baxter International Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "BBWI": {
+   "close": 19.26,
+   "industry": "Other Specialty Stores",
+   "market_cap": 3883688728.0,
+   "name": "Bath & Body Works Inc.",
+   "sector": "Consumer Discretionary"
+  },
+  "BBY": {
+   "close": 103.335,
+   "industry": "Consumer Electronics/Video Chains",
+   "market_cap": 21672211673.0,
+   "name": "Best Buy Co. Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "BC": {
+   "close": 76.45,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 4910339235.0,
+   "name": "Brunswick Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "BDX": {
+   "close": 216.5,
+   "industry": "Medical/Dental Instruments",
+   "market_cap": 58971742200.0,
+   "name": "Becton Dickinson and Company Common Stock",
+   "sector": "Health Care"
+  },
+  "BEAM": {
+   "close": 20.94,
+   "industry": "Biotechnology: Biological Products (No Diagnostic Substances)",
+   "market_cap": 2167198785.0,
+   "name": "Beam Therapeutics Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "BEN": {
+   "close": 35.02,
+   "industry": "Investment Managers",
+   "market_cap": 17900699965.0,
+   "name": "Franklin Templeton Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "BF-B": {
+   "close": 30.915,
+   "industry": "",
+   "market_cap": null,
+   "name": "Brown Forman Corporation",
+   "sector": ""
+  },
+  "BFH": {
+   "close": 97.47,
+   "industry": "Finance: Consumer Services",
+   "market_cap": 3700082258.0,
+   "name": "Bread Financial Holdings Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "BG": {
+   "close": 99.045,
+   "industry": "Packaged Foods",
+   "market_cap": 19030881086.0,
+   "name": "Bunge Limited Common Shares",
+   "sector": "Consumer Staples"
+  },
+  "BHF": {
+   "close": 42.88,
+   "industry": "Life Insurance",
+   "market_cap": 2466125452.0,
+   "name": "Brighthouse Financial Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "BIDU": {
+   "close": 73.94,
+   "industry": "Computer Software: Programming Data Processing",
+   "market_cap": 25158281606.0,
+   "name": "Baidu Inc. ADS",
+   "sector": "Technology"
+  },
+  "BIIB": {
+   "close": 251.65,
+   "industry": "Biotechnology: Biological Products (No Diagnostic Substances)",
+   "market_cap": 37198959118.0,
+   "name": "Biogen Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "BIO": {
+   "close": 360.21,
+   "industry": "Biotechnology: Laboratory Analytical Instruments",
+   "market_cap": 9687107718.0,
+   "name": "Bio-Rad Laboratories Inc. Class A Common Stock",
+   "sector": "Industrials"
+  },
+  "BKNG": {
+   "close": 157.53,
+   "industry": "Transportation Services",
+   "market_cap": 117155259015.0,
+   "name": "Booking Holdings Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "BKR": {
+   "close": 47.94,
+   "industry": "Oil and Gas Field Machinery",
+   "market_cap": 47608181996.0,
+   "name": "Baker Hughes Company Class A Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "BLDR": {
+   "close": 60.19,
+   "industry": "RETAIL: Building Materials",
+   "market_cap": 6476824341.0,
+   "name": "Builders FirstSource Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "BLK": {
+   "close": 1199.17,
+   "industry": "Investment Bankers/Brokers/Service",
+   "market_cap": 185179933761.0,
+   "name": "BlackRock Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "BMRN": {
+   "close": 57.99,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 11232357625.0,
+   "name": "BioMarin Pharmaceutical Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "BMY": {
+   "close": 62.94,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 128654762203.0,
+   "name": "Bristol-Myers Squibb Company Common Stock",
+   "sector": "Health Care"
+  },
+  "BNY": {
+   "close": 151.73,
+   "industry": "Major Banks",
+   "market_cap": 102098887888.0,
+   "name": "The Bank of New York Mellon Corporation Common Stock",
+   "sector": "Finance"
+  },
+  "BR": {
+   "close": 195.23,
+   "industry": "Business Services",
+   "market_cap": 22081730454.0,
+   "name": "Broadridge Financial Solutions Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "BRK-B": {
+   "close": 593.17,
+   "industry": "",
+   "market_cap": 1308717715936.0,
+   "name": "Berkshire Hathaway Inc.",
+   "sector": ""
+  },
+  "BRO": {
+   "close": 73.52,
+   "industry": "Specialty Insurers",
+   "market_cap": 24385983268.0,
+   "name": "Brown & Brown Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "BSX": {
+   "close": 43.7,
+   "industry": "Medical/Dental Instruments",
+   "market_cap": 63341979801.0,
+   "name": "Boston Scientific Corporation Common Stock",
+   "sector": "Health Care"
+  },
+  "BUD": {
+   "close": 84.39,
+   "industry": "Beverages (Production/Distribution)",
+   "market_cap": 166428308427.0,
+   "name": "Anheuser-Busch Inbev SA Sponsored ADR (Belgium)",
+   "sector": "Consumer Staples"
+  },
+  "BWA": {
+   "close": 48.8,
+   "industry": "Auto Parts:O.E.M.",
+   "market_cap": 9799726128.0,
+   "name": "BorgWarner Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "BX": {
+   "close": 117.04,
+   "industry": "Investment Managers",
+   "market_cap": 87910536702.0,
+   "name": "Blackstone Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "BXP": {
+   "close": 63.92,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 10208871835.0,
+   "name": "BXP Inc. Common Stock",
+   "sector": "Real Estate"
+  },
+  "C": {
+   "close": 121.33,
+   "industry": "Major Banks",
+   "market_cap": 200825416000.0,
+   "name": "Citigroup Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "CAG": {
+   "close": 15.165,
+   "industry": "Packaged Foods",
+   "market_cap": 7239945655.0,
+   "name": "ConAgra Brands Inc. Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "CAH": {
+   "close": 283.87,
+   "industry": "Other Pharmaceuticals",
+   "market_cap": 65612762255.0,
+   "name": "Cardinal Health Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "CARR": {
+   "close": 51.7,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 42298882650.0,
+   "name": "Carrier Global Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "CASY": {
+   "close": 705.72,
+   "industry": "Retail-Auto Dealers and Gas Stations",
+   "market_cap": 26083529055.0,
+   "name": "Casey's General Stores Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "CAT": {
+   "close": 570.395,
+   "industry": "Construction/Ag Equipment/Trucks",
+   "market_cap": 261009428879.0,
+   "name": "Caterpillar Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "CB": {
+   "close": 381.3,
+   "industry": "Property-Casualty Insurers",
+   "market_cap": 145686807349.0,
+   "name": "Chubb Limited  Common Stock",
+   "sector": "Finance"
+  },
+  "CBOE": {
+   "close": 377.23,
+   "industry": "Investment Bankers/Brokers/Service",
+   "market_cap": 42181387063.0,
+   "name": "Cboe Global Markets Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "CBRE": {
+   "close": 133.18,
+   "industry": "Real Estate",
+   "market_cap": 38381977108.0,
+   "name": "CBRE Group Inc Common Stock Class A",
+   "sector": "Finance"
+  },
+  "CCEP": {
+   "close": 119.19,
+   "industry": "Beverages (Production/Distribution)",
+   "market_cap": 54110166189.0,
+   "name": "Coca-Cola Europacific Partners plc Ordinary Shares",
+   "sector": "Consumer Staples"
+  },
+  "CCI": {
+   "close": 89.38,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 38029508673.0,
+   "name": "Crown Castle Inc. Common Stock",
+   "sector": "Real Estate"
+  },
+  "CCL": {
+   "close": 29.035,
+   "industry": "Marine Transportation",
+   "market_cap": 39040755096.0,
+   "name": "Carnival Corporation Ltd. Common Shares",
+   "sector": "Consumer Discretionary"
+  },
+  "CDNS": {
+   "close": 309.43,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 84901093970.0,
+   "name": "Cadence Design Systems Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "CDW": {
+   "close": 165.82,
+   "industry": "Catalog/Specialty Distribution",
+   "market_cap": 20695881940.0,
+   "name": "CDW Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "CE": {
+   "close": 48.92,
+   "industry": "Major Chemicals",
+   "market_cap": 5369104628.0,
+   "name": "Celanese Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "CEG": {
+   "close": 277.82,
+   "industry": "Electric Utilities: Central",
+   "market_cap": 97683874581.0,
+   "name": "Constellation Energy Corporation Common Stock",
+   "sector": "Utilities"
+  },
+  "CF": {
+   "close": 119.82,
+   "industry": "Agricultural Chemicals",
+   "market_cap": 17527858036.0,
+   "name": "CF Industries Holdings Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "CFG": {
+   "close": 64.445,
+   "industry": "Major Banks",
+   "market_cap": 27015023644.0,
+   "name": "Citizens Financial Group Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "CHD": {
+   "close": 114.76,
+   "industry": "Package Goods/Cosmetics",
+   "market_cap": 27087038288.0,
+   "name": "Church & Dwight Company Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "CHKP": {
+   "close": 147.74,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 15084347667.0,
+   "name": "Check Point Software Technologies Ltd. Ordinary Shares",
+   "sector": "Technology"
+  },
+  "CHRW": {
+   "close": 134.67,
+   "industry": "Integrated Freight & Logistics",
+   "market_cap": 15613859177.0,
+   "name": "C.H. Robinson Worldwide Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "CHTR": {
+   "close": 138.95,
+   "industry": "Cable & Other Pay Television Services",
+   "market_cap": 15903414147.0,
+   "name": "Charter Communications Inc. Class A Common Stock New",
+   "sector": "Telecommunications"
+  },
+  "CI": {
+   "close": 300.145,
+   "industry": "Medical Specialities",
+   "market_cap": 79088976171.0,
+   "name": "The Cigna Group Common Stock",
+   "sector": "Health Care"
+  },
+  "CIEN": {
+   "close": 257.55,
+   "industry": "Telecommunications Equipment",
+   "market_cap": 36522785614.0,
+   "name": "Ciena Corporation Common Stock",
+   "sector": "Utilities"
+  },
+  "CINF": {
+   "close": 191.33,
+   "industry": "Property-Casualty Insurers",
+   "market_cap": 29371130291.0,
+   "name": "Cincinnati Financial Corporation Common Stock",
+   "sector": "Finance"
+  },
+  "CL": {
+   "close": 100.985,
+   "industry": "Package Goods/Cosmetics",
+   "market_cap": 80275048005.0,
+   "name": "Colgate-Palmolive Company Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "CLF": {
+   "close": 12.1,
+   "industry": "Metal Mining",
+   "market_cap": 6904078089.0,
+   "name": "Cleveland-Cliffs Inc. Common Stock",
+   "sector": "Basic Materials"
+  },
+  "CLX": {
+   "close": 110.17,
+   "industry": "Specialty Chemicals",
+   "market_cap": 13346808617.0,
+   "name": "Clorox Company (The) Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "CMCSA": {
+   "close": 25.6,
+   "industry": "Cable & Other Pay Television Services",
+   "market_cap": 90905762176.0,
+   "name": "Comcast Corporation Class A Common Stock",
+   "sector": "Telecommunications"
+  },
+  "CME": {
+   "close": 319.37,
+   "industry": "Investment Bankers/Brokers/Service",
+   "market_cap": 114312541956.0,
+   "name": "CME Group Inc. Class A Common Stock",
+   "sector": "Finance"
+  },
+  "CMG": {
+   "close": 35.955,
+   "industry": "Restaurants",
+   "market_cap": 45482176125.0,
+   "name": "Chipotle Mexican Grill Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "CMI": {
+   "close": 432.74,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 59319086119.0,
+   "name": "Cummins Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "CMS": {
+   "close": 70.81,
+   "industry": "Power Generation",
+   "market_cap": 22207830011.0,
+   "name": "CMS Energy Corporation Common Stock",
+   "sector": "Utilities"
+  },
+  "CNC": {
+   "close": 74.78,
+   "industry": "Medical Specialities",
+   "market_cap": 37021185040.0,
+   "name": "Centene Corporation Common Stock",
+   "sector": "Health Care"
+  },
+  "CNP": {
+   "close": 40.67,
+   "industry": "Electric Utilities: Central",
+   "market_cap": 26959313576.0,
+   "name": "CenterPoint Energy Inc (Holding Co) Common Stock",
+   "sector": "Utilities"
+  },
+  "CNX": {
+   "close": 36.175,
+   "industry": "Oil & Gas Production",
+   "market_cap": 5168001486.0,
+   "name": "CNX Resources Corporation Common Stock",
+   "sector": "Energy"
+  },
+  "COF": {
+   "close": 193.245,
+   "industry": "Major Banks",
+   "market_cap": 116243274151.0,
+   "name": "Capital One Financial Corporation Common Stock",
+   "sector": "Finance"
+  },
+  "COHR": {
+   "close": 203.4,
+   "industry": "Electronic Components",
+   "market_cap": 40061393275.0,
+   "name": "Coherent Corp. Common Stock",
+   "sector": "Technology"
+  },
+  "COIN": {
+   "close": 119.84,
+   "industry": "Finance: Consumer Services",
+   "market_cap": 31729248013.0,
+   "name": "Coinbase Global Inc. Class A Common Stock",
+   "sector": "Finance"
+  },
+  "COO": {
+   "close": 61.88,
+   "industry": "Ophthalmic Goods",
+   "market_cap": 11766809593.0,
+   "name": "The Cooper Companies Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "COP": {
+   "close": 140.53,
+   "industry": "Integrated oil Companies",
+   "market_cap": 166153545560.0,
+   "name": "ConocoPhillips Common Stock",
+   "sector": "Energy"
+  },
+  "COR": {
+   "close": 357.08,
+   "industry": "Other Pharmaceuticals",
+   "market_cap": 68140564078.0,
+   "name": "Cencora Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "COST": {
+   "close": 1113.74,
+   "industry": "Department/Specialty Retail Stores",
+   "market_cap": 493530881155.0,
+   "name": "Costco Wholesale Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "COTY": {
+   "close": 4.175,
+   "industry": "Package Goods/Cosmetics",
+   "market_cap": 3679607397.0,
+   "name": "Coty Inc. Class A Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "CPAY": {
+   "close": 461.92,
+   "industry": "Business Services",
+   "market_cap": 29549866328.0,
+   "name": "Corpay Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "CPB": {
+   "close": 23.45,
+   "industry": "Packaged Foods",
+   "market_cap": 6993603551.0,
+   "name": "The Campbell's Company Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "CPRI": {
+   "close": 20.54,
+   "industry": "Apparel",
+   "market_cap": 2122802941.0,
+   "name": "Capri Holdings Limited Ordinary Shares",
+   "sector": "Consumer Discretionary"
+  },
+  "CPRT": {
+   "close": 32.08,
+   "industry": "Retail-Auto Dealers and Gas Stations",
+   "market_cap": 29718206753.0,
+   "name": "Copart Inc. (DE) Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "CPT": {
+   "close": 99.15,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 9921908871.0,
+   "name": "Camden Property Trust Common Stock",
+   "sector": "Real Estate"
+  },
+  "CRH": {
+   "close": 92.38,
+   "industry": "Building Materials",
+   "market_cap": 61454016777.0,
+   "name": "CRH PLC Ordinary Shares",
+   "sector": "Industrials"
+  },
+  "CRL": {
+   "close": 335.46,
+   "industry": "Biotechnology: Commercial Physical & Biological Resarch",
+   "market_cap": 16074393480.0,
+   "name": "Charles River Laboratories International Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "CRM": {
+   "close": 214.87,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 176838010000.0,
+   "name": "Salesforce Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "CRWD": {
+   "close": 223.21,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 228552496083.0,
+   "name": "CrowdStrike Holdings Inc. Class A Common Stock",
+   "sector": "Technology"
+  },
+  "CRWV": {
+   "close": 49.88,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 27739551113.0,
+   "name": "CoreWeave Inc. Class A Common Stock",
+   "sector": "Technology"
+  },
+  "CSCO": {
+   "close": 94.52,
+   "industry": "Computer Communications Equipment",
+   "market_cap": 372653311236.0,
+   "name": "Cisco Systems Inc. Common Stock (DE)",
+   "sector": "Telecommunications"
+  },
+  "CSGP": {
+   "close": 31.24,
+   "industry": "Real Estate",
+   "market_cap": 12569018127.0,
+   "name": "CoStar Group Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "CSX": {
+   "close": 52.03,
+   "industry": "Railroads",
+   "market_cap": 95912008866.0,
+   "name": "CSX Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "CTAS": {
+   "close": 224.16,
+   "industry": "Garments and Clothing",
+   "market_cap": 89008352847.0,
+   "name": "Cintas Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "CTSH": {
+   "close": 62.29,
+   "industry": "EDP Services",
+   "market_cap": 27845525173.0,
+   "name": "Cognizant Technology Solutions Corporation Class A Common Stock",
+   "sector": "Technology"
+  },
+  "CTVA": {
+   "close": 9.04,
+   "industry": "Farming/Seeds/Milling",
+   "market_cap": 6032599920.0,
+   "name": "Corteva Inc. Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "CVNA": {
+   "close": 70.755,
+   "industry": "Retail-Auto Dealers and Gas Stations",
+   "market_cap": 78061239131.0,
+   "name": "Carvana Co. Class A Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "CVS": {
+   "close": 88.6,
+   "industry": "Retail-Drug Stores and Proprietary Stores",
+   "market_cap": 113361413057.0,
+   "name": "CVS Health Corporation Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "CVX": {
+   "close": 217.18,
+   "industry": "Integrated oil Companies",
+   "market_cap": 426850281765.0,
+   "name": "Chevron Corporation Common Stock",
+   "sector": "Energy"
+  },
+  "CZR": {
+   "close": 29.37,
+   "industry": "Hotels/Resorts",
+   "market_cap": 5985814762.0,
+   "name": "Caesars Entertainment Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "D": {
+   "close": 67.79,
+   "industry": "Electric Utilities: Central",
+   "market_cap": 59625784428.0,
+   "name": "Dominion Energy Inc. Common Stock",
+   "sector": "Utilities"
+  },
+  "DAL": {
+   "close": 86.605,
+   "industry": "Air Freight/Delivery Services",
+   "market_cap": 56978501670.0,
+   "name": "Delta Air Lines Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "DASH": {
+   "close": 169.78,
+   "industry": "Business Services",
+   "market_cap": 74020061477.0,
+   "name": "DoorDash Inc. Class A Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "DD": {
+   "close": 149.92,
+   "industry": "Major Chemicals",
+   "market_cap": 19869248113.0,
+   "name": "DuPont de Nemours Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "DDOG": {
+   "close": 172.86,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 62409814329.0,
+   "name": "Datadog Inc. Class A Common Stock",
+   "sector": "Technology"
+  },
+  "DE": {
+   "close": 654.0,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 176335019448.0,
+   "name": "Deere & Company Common Stock",
+   "sector": "Industrials"
+  },
+  "DECK": {
+   "close": 83.5,
+   "industry": "Shoe Manufacturing",
+   "market_cap": 11145578915.0,
+   "name": "Deckers Outdoor Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "DELL": {
+   "close": 320.59,
+   "industry": "Computer Manufacturing",
+   "market_cap": 203835209523.0,
+   "name": "Dell Technologies Inc. Class C Common Stock",
+   "sector": "Technology"
+  },
+  "DG": {
+   "close": 136.16,
+   "industry": "Department/Specialty Retail Stores",
+   "market_cap": 30039182126.0,
+   "name": "Dollar General Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "DGX": {
+   "close": 262.26,
+   "industry": "Medical Specialities",
+   "market_cap": 28853602085.0,
+   "name": "Quest Diagnostics Incorporated Common Stock",
+   "sector": "Health Care"
+  },
+  "DHI": {
+   "close": 144.79,
+   "industry": "Homebuilding",
+   "market_cap": 40497946449.0,
+   "name": "D.R. Horton Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "DHR": {
+   "close": 230.11,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 161889475840.0,
+   "name": "Danaher Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "DINO": {
+   "close": 99.07,
+   "industry": "Natural Gas Distribution",
+   "market_cap": 16977741217.0,
+   "name": "HF Sinclair Corporation Common Stock",
+   "sector": "Energy"
+  },
+  "DIS": {
+   "close": 118.715,
+   "industry": "Services-Misc. Amusement & Recreation",
+   "market_cap": 204983635571.0,
+   "name": "Walt Disney Company (The) Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "DLR": {
+   "close": 178.82,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 67652222059.0,
+   "name": "Digital Realty Trust Inc. Common Stock",
+   "sector": "Real Estate"
+  },
+  "DLTR": {
+   "close": 138.695,
+   "industry": "Department/Specialty Retail Stores",
+   "market_cap": 26023384320.0,
+   "name": "Dollar Tree Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "DOC": {
+   "close": 19.845,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 13683995758.0,
+   "name": "Healthpeak Properties Inc. Common Stock",
+   "sector": "Real Estate"
+  },
+  "DOCU": {
+   "close": 79.82,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 14918553719.0,
+   "name": "DocuSign Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "DOV": {
+   "close": 206.17,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 27422194829.0,
+   "name": "Dover Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "DOW": {
+   "close": 31.945,
+   "industry": "Major Chemicals",
+   "market_cap": 23124407519.0,
+   "name": "Dow Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "DPZ": {
+   "close": 346.41,
+   "industry": "Food Distributors",
+   "market_cap": 11395522759.0,
+   "name": "Domino's Pizza Inc Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "DRI": {
+   "close": 230.92,
+   "industry": "Restaurants",
+   "market_cap": 26127033286.0,
+   "name": "Darden Restaurants Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "DTE": {
+   "close": 139.91,
+   "industry": "Electric Utilities: Central",
+   "market_cap": 29124096663.0,
+   "name": "DTE Energy Company Common Stock",
+   "sector": "Utilities"
+  },
+  "DUK": {
+   "close": 130.58,
+   "industry": "Power Generation",
+   "market_cap": 101814309422.0,
+   "name": "Duke Energy Corporation (Holding Company) Common Stock",
+   "sector": "Utilities"
+  },
+  "DVA": {
+   "close": 174.14,
+   "industry": "Misc Health and Biotechnology Services",
+   "market_cap": 10953406000.0,
+   "name": "DaVita Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "DVN": {
+   "close": 44.28,
+   "industry": "Oil & Gas Production",
+   "market_cap": 50466549647.0,
+   "name": "Devon Energy Corporation Common Stock",
+   "sector": "Energy"
+  },
+  "DXC": {
+   "close": 14.645,
+   "industry": "EDP Services",
+   "market_cap": 2276867962.0,
+   "name": "DXC Technology Company Common Stock",
+   "sector": "Technology"
+  },
+  "DXCM": {
+   "close": 81.61,
+   "industry": "Medical/Dental Instruments",
+   "market_cap": 30436524744.0,
+   "name": "DexCom Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "DYN": {
+   "close": 16.7,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 3129362282.0,
+   "name": "Dyne Therapeutics Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "EBAY": {
+   "close": 120.89,
+   "industry": "Business Services",
+   "market_cap": 53070710000.0,
+   "name": "eBay Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "ECHO": {
+   "close": 99.47,
+   "industry": "Telecommunications Equipment",
+   "market_cap": 28943597078.0,
+   "name": "EchoStar  Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "ECL": {
+   "close": 308.46,
+   "industry": "Package Goods/Cosmetics",
+   "market_cap": 86513092961.0,
+   "name": "Ecolab Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "ED": {
+   "close": 121.87,
+   "industry": "Power Generation",
+   "market_cap": 45230071331.0,
+   "name": "Consolidated Edison Inc. Common Stock",
+   "sector": "Utilities"
+  },
+  "EFX": {
+   "close": 189.545,
+   "industry": "Finance: Consumer Services",
+   "market_cap": 22180020246.0,
+   "name": "Equifax Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "EG": {
+   "close": 433.08,
+   "industry": "Property-Casualty Insurers",
+   "market_cap": 16042580708.0,
+   "name": "Everest Group Ltd. Common Stock",
+   "sector": "Finance"
+  },
+  "EIX": {
+   "close": 61.99,
+   "industry": "Electric Utilities: Central",
+   "market_cap": 23852959830.0,
+   "name": "Edison International Common Stock",
+   "sector": "Utilities"
+  },
+  "EL": {
+   "close": 108.63,
+   "industry": "Package Goods/Cosmetics",
+   "market_cap": 39359957870.0,
+   "name": "Estee Lauder Companies Inc. (The) Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "ELV": {
+   "close": 446.42,
+   "industry": "Medical Specialities",
+   "market_cap": 96451670860.0,
+   "name": "Elevance Health Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "EME": {
+   "close": 638.62,
+   "industry": "Engineering & Construction",
+   "market_cap": 27960063394.0,
+   "name": "EMCOR Group Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "EMN": {
+   "close": 63.48,
+   "industry": "Major Chemicals",
+   "market_cap": 7260871347.0,
+   "name": "Eastman Chemical Company Common Stock",
+   "sector": "Industrials"
+  },
+  "EMR": {
+   "close": 160.69,
+   "industry": "Consumer Electronics/Appliances",
+   "market_cap": 88154534000.0,
+   "name": "Emerson Electric Company Common Stock",
+   "sector": "Technology"
+  },
+  "ENPH": {
+   "close": 24.95,
+   "industry": "Semiconductors",
+   "market_cap": 3301241211.0,
+   "name": "Enphase Energy Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "EOG": {
+   "close": 155.53,
+   "industry": "Oil & Gas Production",
+   "market_cap": 80639851359.0,
+   "name": "EOG Resources Inc. Common Stock",
+   "sector": "Energy"
+  },
+  "EPAM": {
+   "close": 161.85,
+   "industry": "EDP Services",
+   "market_cap": 8258126770.0,
+   "name": "EPAM Systems Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "EQ": {
+   "close": 1.15,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 94673405.0,
+   "name": "Equillium Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "EQIX": {
+   "close": 1043.06,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 103250754973.0,
+   "name": "Equinix Inc. Common Stock REIT",
+   "sector": "Real Estate"
+  },
+  "EQT": {
+   "close": 51.25,
+   "industry": "Oil & Gas Production",
+   "market_cap": 32059386250.0,
+   "name": "EQT Corporation Common Stock",
+   "sector": "Energy"
+  },
+  "ERIE": {
+   "close": 275.905,
+   "industry": "Specialty Insurers",
+   "market_cap": 12744496157.0,
+   "name": "Erie Indemnity Company Class A Common Stock",
+   "sector": "Finance"
+  },
+  "ES": {
+   "close": 72.815,
+   "industry": "Electric Utilities: Central",
+   "market_cap": 27453261417.0,
+   "name": "Eversource Energy (D/B/A) Common Stock",
+   "sector": "Utilities"
+  },
+  "ESS": {
+   "close": 273.54,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 17598883580.0,
+   "name": "Essex Property Trust Inc. Common Stock",
+   "sector": "Real Estate"
+  },
+  "ETN": {
+   "close": 336.86,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 130870110000.0,
+   "name": "Eaton Corporation PLC Ordinary Shares",
+   "sector": "Technology"
+  },
+  "ETR": {
+   "close": 110.23,
+   "industry": "Electric Utilities: Central",
+   "market_cap": 52670883548.0,
+   "name": "Entergy Corporation Common Stock",
+   "sector": "Utilities"
+  },
+  "ETSY": {
+   "close": 84.985,
+   "industry": "Business Services",
+   "market_cap": 7326207222.0,
+   "name": "Etsy Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "EVRG": {
+   "close": 88.38,
+   "industry": "Power Generation",
+   "market_cap": 20724814546.0,
+   "name": "Evergy Inc. Common Stock",
+   "sector": "Utilities"
+  },
+  "EW": {
+   "close": 107.11,
+   "industry": "Industrial Specialties",
+   "market_cap": 61588250000.0,
+   "name": "Edwards Lifesciences Corporation Common Stock",
+   "sector": "Health Care"
+  },
+  "EXC": {
+   "close": 46.46,
+   "industry": "Power Generation",
+   "market_cap": 48081300032.0,
+   "name": "Exelon Corporation Common Stock",
+   "sector": "Utilities"
+  },
+  "EXE": {
+   "close": 86.34,
+   "industry": "Oil & Gas Production",
+   "market_cap": 19940857426.0,
+   "name": "Expand Energy Corporation Common Stock",
+   "sector": "Energy"
+  },
+  "EXPD": {
+   "close": 195.39,
+   "industry": "Integrated Freight & Logistics",
+   "market_cap": 25226933616.0,
+   "name": "Expeditors International of Washington Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "EXPE": {
+   "close": 252.69,
+   "industry": "Transportation Services",
+   "market_cap": 29962540878.0,
+   "name": "Expedia Group Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "EXR": {
+   "close": 158.295,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 33039305648.0,
+   "name": "Extra Space Storage Inc Common Stock",
+   "sector": "Real Estate"
+  },
+  "F": {
+   "close": 11.5769,
+   "industry": "Auto Manufacturing",
+   "market_cap": 46229079282.0,
+   "name": "Ford Motor Company Common Stock",
+   "sector": "Industrials"
+  },
+  "FANG": {
+   "close": 177.41,
+   "industry": "Oil & Gas Production",
+   "market_cap": 49527166672.0,
+   "name": "Diamondback Energy Inc. Common Stock",
+   "sector": "Energy"
+  },
+  "FAST": {
+   "close": 55.11,
+   "industry": "RETAIL: Building Materials",
+   "market_cap": 63227785004.0,
+   "name": "Fastenal Company Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "FBIN": {
+   "close": 47.74,
+   "industry": "Forest Products",
+   "market_cap": 5656027817.0,
+   "name": "Fortune Brands Innovations Inc. Common Stock",
+   "sector": "Basic Materials"
+  },
+  "FCPT": {
+   "close": 23.185,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 2544702273.0,
+   "name": "Four Corners Property Trust Inc. Common Stock",
+   "sector": "Real Estate"
+  },
+  "FCX": {
+   "close": 55.21,
+   "industry": "Metal Mining",
+   "market_cap": 79222818437.0,
+   "name": "Freeport-McMoRan Inc. Common Stock",
+   "sector": "Basic Materials"
+  },
+  "FDS": {
+   "close": 332.0,
+   "industry": "Computer Software: Programming Data Processing",
+   "market_cap": 11709596840.0,
+   "name": "FactSet Research Systems Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "FDX": {
+   "close": 327.725,
+   "industry": "Air Freight/Delivery Services",
+   "market_cap": 76752982962.0,
+   "name": "FedEx Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "FDXF": {
+   "close": 132.885,
+   "industry": "Air Freight/Delivery Services",
+   "market_cap": 19869133432.0,
+   "name": "FedEx Freight Holding Company Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "FE": {
+   "close": 47.565,
+   "industry": "Electric Utilities: Central",
+   "market_cap": 27535061241.0,
+   "name": "FirstEnergy Corp. Common Stock",
+   "sector": "Utilities"
+  },
+  "FER": {
+   "close": 61.76,
+   "industry": "Military/Government/Technical",
+   "market_cap": 44433710764.0,
+   "name": "Ferrovial N.V. Ordinary Shares",
+   "sector": "Industrials"
+  },
+  "FERG": {
+   "close": 253.255,
+   "industry": "Miscellaneous",
+   "market_cap": 49042476700.0,
+   "name": "Ferguson Enterprises Inc. Common Stock",
+   "sector": "Miscellaneous"
+  },
+  "FFIV": {
+   "close": 304.68,
+   "industry": "Computer Communications Equipment",
+   "market_cap": 17253169812.0,
+   "name": "F5 Inc. Common Stock",
+   "sector": "Telecommunications"
+  },
+  "FHN": {
+   "close": 23.34,
+   "industry": "Major Banks",
+   "market_cap": 10989960859.0,
+   "name": "First Horizon Corporation Common Stock",
+   "sector": "Finance"
+  },
+  "FICO": {
+   "close": 717.73,
+   "industry": "Business Services",
+   "market_cap": 15345734171.0,
+   "name": "Fair Isaac Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "FIS": {
+   "close": 28.32,
+   "industry": "Business Services",
+   "market_cap": 14598117310.0,
+   "name": "Fidelity National Information Services Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "FISV": {
+   "close": 63.32,
+   "industry": "Business Services",
+   "market_cap": 33689261630.0,
+   "name": "Fiserv Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "FITB": {
+   "close": 53.65,
+   "industry": "Major Banks",
+   "market_cap": 48480595292.0,
+   "name": "Fifth Third Bancorp Common Stock",
+   "sector": "Finance"
+  },
+  "FIX": {
+   "close": 1056.93,
+   "industry": "Engineering & Construction",
+   "market_cap": 36977651515.0,
+   "name": "Comfort Systems USA Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "FLEX": {
+   "close": 74.8,
+   "industry": "Electrical Products",
+   "market_cap": 27635668139.0,
+   "name": "Flex Ltd. Ordinary Shares",
+   "sector": "Technology"
+  },
+  "FLR": {
+   "close": 48.4,
+   "industry": "Military/Government/Technical",
+   "market_cap": 6204118184.0,
+   "name": "Fluor Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "FLS": {
+   "close": 80.6,
+   "industry": "Fluid Controls",
+   "market_cap": 10220570693.0,
+   "name": "Flowserve Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "FMC": {
+   "close": 5.24,
+   "industry": "Major Chemicals",
+   "market_cap": 815126011.0,
+   "name": "FMC Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "FOSL": {
+   "close": 8.23,
+   "industry": "Consumer Specialties",
+   "market_cap": 492211371.0,
+   "name": "Fossil Group Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "FOX": {
+   "close": 60.75,
+   "industry": "Broadcasting",
+   "market_cap": 34402810901.0,
+   "name": "Fox Corporation Class B Common Stock",
+   "sector": "Industrials"
+  },
+  "FOXA": {
+   "close": 67.95,
+   "industry": "Broadcasting",
+   "market_cap": 38480181081.0,
+   "name": "Fox Corporation Class A Common Stock",
+   "sector": "Industrials"
+  },
+  "FRT": {
+   "close": 113.99,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 9805597510.0,
+   "name": "Federal Realty Investment Trust Common Stock",
+   "sector": "Real Estate"
+  },
+  "FSLR": {
+   "close": 162.45,
+   "industry": "Semiconductors",
+   "market_cap": 17460312980.0,
+   "name": "First Solar Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "FTI": {
+   "close": 63.81,
+   "industry": "Oil and Gas Field Machinery",
+   "market_cap": 24811455808.0,
+   "name": "TechnipFMC plc Ordinary Share",
+   "sector": "Consumer Discretionary"
+  },
+  "FTNT": {
+   "close": 123.27,
+   "industry": "Computer peripheral equipment",
+   "market_cap": 90567669773.0,
+   "name": "Fortinet Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "FTV": {
+   "close": 67.535,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 20101418336.0,
+   "name": "Fortive Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "GAP": {
+   "close": 19.78,
+   "industry": "Clothing/Shoe/Accessory Stores",
+   "market_cap": 6948123310.0,
+   "name": "Gap Inc. (The) Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "GD": {
+   "close": 359.76,
+   "industry": "Marine Transportation",
+   "market_cap": 97215681550.0,
+   "name": "General Dynamics Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "GDDY": {
+   "close": 112.24,
+   "industry": "EDP Services",
+   "market_cap": 13611872440.0,
+   "name": "GoDaddy Inc. Class A Common Stock",
+   "sector": "Technology"
+  },
+  "GE": {
+   "close": 325.35,
+   "industry": "Consumer Electronics/Appliances",
+   "market_cap": 336201047497.0,
+   "name": "GE Aerospace Common Stock",
+   "sector": "Technology"
+  },
+  "GEHC": {
+   "close": 82.96,
+   "industry": "Medical Electronics",
+   "market_cap": 37509354460.0,
+   "name": "GE HealthCare Technologies Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "GEN": {
+   "close": 30.4,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 18035592832.0,
+   "name": "Gen Digital Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "GEV": {
+   "close": 763.33,
+   "industry": "Consumer Electronics/Appliances",
+   "market_cap": 202035944790.0,
+   "name": "GE Vernova Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "GFS": {
+   "close": 39.42,
+   "industry": "Semiconductors",
+   "market_cap": 21973441330.0,
+   "name": "GlobalFoundries Inc. Ordinary Shares",
+   "sector": "Technology"
+  },
+  "GHC": {
+   "close": 1288.82,
+   "industry": "Other Consumer Services",
+   "market_cap": 5372814773.0,
+   "name": "Graham Holdings Company Common Stock",
+   "sector": "Real Estate"
+  },
+  "GILD": {
+   "close": 167.58,
+   "industry": "Biotechnology: Biological Products (No Diagnostic Substances)",
+   "market_cap": 207855944934.0,
+   "name": "Gilead Sciences Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "GIS": {
+   "close": 35.24,
+   "industry": "Packaged Foods",
+   "market_cap": 18842374955.0,
+   "name": "General Mills Inc. Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "GL": {
+   "close": 159.35,
+   "industry": "Life Insurance",
+   "market_cap": 12021321932.0,
+   "name": "Globe Life Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "GLW": {
+   "close": 106.21,
+   "industry": "Telecommunications Equipment",
+   "market_cap": 91489411468.0,
+   "name": "Corning Incorporated Common Stock",
+   "sector": "Industrials"
+  },
+  "GM": {
+   "close": 83.67,
+   "industry": "Auto Manufacturing",
+   "market_cap": 70579780222.0,
+   "name": "General Motors Company Common Stock",
+   "sector": "Industrials"
+  },
+  "GME": {
+   "close": 25.63,
+   "industry": "Electronics Distribution",
+   "market_cap": 12930360374.0,
+   "name": "GameStop Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "GNRC": {
+   "close": 185.67,
+   "industry": "Metal Fabrications",
+   "market_cap": 10952484288.0,
+   "name": "Generac Holdlings Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "GNW": {
+   "close": 8.315,
+   "industry": "Life Insurance",
+   "market_cap": 3045035219.0,
+   "name": "Genworth Financial Inc Common Stock",
+   "sector": "Finance"
+  },
+  "GOOG": {
+   "close": 281.26,
+   "industry": "Computer Software: Programming Data Processing",
+   "market_cap": 3457810440000.0,
+   "name": "Alphabet Inc. Class C Capital Stock",
+   "sector": "Technology"
+  },
+  "GOOGL": {
+   "close": 283.72,
+   "industry": "Computer Software: Programming Data Processing",
+   "market_cap": 3488053680000.0,
+   "name": "Alphabet Inc. Class A Common Stock",
+   "sector": "Technology"
+  },
+  "GPC": {
+   "close": 122.18,
+   "industry": "Automotive Aftermarket",
+   "market_cap": 16844306847.0,
+   "name": "Genuine Parts Company Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "GPN": {
+   "close": 89.87,
+   "industry": "Business Services",
+   "market_cap": 23782820245.0,
+   "name": "Global Payments Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "GRMN": {
+   "close": 279.79,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 53914217427.0,
+   "name": "Garmin Ltd. Common Stock (Switzerland)",
+   "sector": "Industrials"
+  },
+  "GS": {
+   "close": 891.55,
+   "industry": "Investment Bankers/Brokers/Service",
+   "market_cap": 257153852474.0,
+   "name": "Goldman Sachs Group Inc. (The) Common Stock",
+   "sector": "Finance"
+  },
+  "GT": {
+   "close": 4.075,
+   "industry": "Automotive Aftermarket",
+   "market_cap": 1173406307.0,
+   "name": "The Goodyear Tire & Rubber Company Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "GWW": {
+   "close": 1496.38,
+   "industry": "Office Equipment/Supplies/Services",
+   "market_cap": 70051754784.0,
+   "name": "W.W. Grainger Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "HAL": {
+   "close": 32.525,
+   "industry": "Oilfield Services/Equipment",
+   "market_cap": 26902284274.0,
+   "name": "Halliburton Company Common Stock",
+   "sector": "Energy"
+  },
+  "HAS": {
+   "close": 121.02,
+   "industry": "Recreational Games/Products/Toys",
+   "market_cap": 16926170521.0,
+   "name": "Hasbro Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "HBAN": {
+   "close": 15.63,
+   "industry": "Major Banks",
+   "market_cap": 31500502733.0,
+   "name": "Huntington Bancshares Incorporated Common Stock",
+   "sector": "Finance"
+  },
+  "HCA": {
+   "close": 511.78,
+   "industry": "Hospital/Nursing Management",
+   "market_cap": 106907003650.0,
+   "name": "HCA Healthcare Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "HD": {
+   "close": 347.73,
+   "industry": "RETAIL: Building Materials",
+   "market_cap": 346926613649.0,
+   "name": "Home Depot Inc. (The) Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "HIG": {
+   "close": 137.83,
+   "industry": "Property-Casualty Insurers",
+   "market_cap": 36857588509.0,
+   "name": "The Hartford Insurance Group Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "HII": {
+   "close": 302.33,
+   "industry": "Marine Transportation",
+   "market_cap": 11913634120.0,
+   "name": "Huntington Ingalls Industries Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "HLT": {
+   "close": 373.83,
+   "industry": "Hotels/Resorts",
+   "market_cap": 83178803030.0,
+   "name": "Hilton Worldwide Holdings Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "HOG": {
+   "close": 33.23,
+   "industry": "Motor Vehicles",
+   "market_cap": 3355975791.0,
+   "name": "Harley-Davidson Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "HON": {
+   "close": 217.95,
+   "industry": "Aerospace",
+   "market_cap": 69168288998.0,
+   "name": "Honeywell International Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "HONA": {
+   "close": 163.36,
+   "industry": "Aerospace",
+   "market_cap": 51790320729.0,
+   "name": "Honeywell Aerospace Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "HOOD": {
+   "close": 72.06,
+   "industry": "Investment Bankers/Brokers/Service",
+   "market_cap": 64889401421.0,
+   "name": "Robinhood Markets Inc. Class A Common Stock",
+   "sector": "Finance"
+  },
+  "HP": {
+   "close": 36.63,
+   "industry": "Oil & Gas Production",
+   "market_cap": 3660763555.0,
+   "name": "Helmerich & Payne Inc. Common Stock",
+   "sector": "Energy"
+  },
+  "HPE": {
+   "close": 46.58,
+   "industry": "Retail: Computer Software & Peripheral Equipment",
+   "market_cap": 61833309406.0,
+   "name": "Hewlett Packard Enterprise Company Common Stock",
+   "sector": "Technology"
+  },
+  "HPQ": {
+   "close": 28.54,
+   "industry": "Computer Manufacturing",
+   "market_cap": 25737114255.0,
+   "name": "HP Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "HRB": {
+   "close": 49.58,
+   "industry": "Other Consumer Services",
+   "market_cap": 6026602351.0,
+   "name": "H&R Block Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "HRL": {
+   "close": 22.71,
+   "industry": "Meat/Poultry/Fish",
+   "market_cap": 12498466668.0,
+   "name": "Hormel Foods Corporation Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "HSIC": {
+   "close": 84.96,
+   "industry": "Medical Specialities",
+   "market_cap": 9391354528.0,
+   "name": "Henry Schein Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "HST": {
+   "close": 25.72,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 17622213940.0,
+   "name": "Host Hotels & Resorts Inc. Common Stock",
+   "sector": "Real Estate"
+  },
+  "HSY": {
+   "close": 174.87,
+   "industry": "Specialty Foods",
+   "market_cap": 35145440624.0,
+   "name": "The Hershey Company Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "HUBB": {
+   "close": 424.44,
+   "industry": "Electrical Products",
+   "market_cap": 22425302255.0,
+   "name": "Hubbell Inc Common Stock",
+   "sector": "Technology"
+  },
+  "HUM": {
+   "close": 461.15,
+   "industry": "Medical Specialities",
+   "market_cap": 55385613738.0,
+   "name": "Humana Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "HWM": {
+   "close": 213.03,
+   "industry": "Metal Fabrications",
+   "market_cap": 84713614185.0,
+   "name": "Howmet Aerospace Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "IBKR": {
+   "close": 78.43,
+   "industry": "Investment Bankers/Brokers/Service",
+   "market_cap": 35536930956.0,
+   "name": "Interactive Brokers Group Inc. Class A Common Stock",
+   "sector": "Finance"
+  },
+  "IBM": {
+   "close": 242.49,
+   "industry": "Computer Manufacturing",
+   "market_cap": 229182344004.0,
+   "name": "International Business Machines Corporation Common Stock",
+   "sector": "Technology"
+  },
+  "ICE": {
+   "close": 178.28,
+   "industry": "Investment Bankers/Brokers/Service",
+   "market_cap": 99633277691.0,
+   "name": "Intercontinental Exchange Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "IDXX": {
+   "close": 700.65,
+   "industry": "Biotechnology: In Vitro & In Vivo Diagnostic Substances",
+   "market_cap": 55201596572.0,
+   "name": "IDEXX Laboratories Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "IEX": {
+   "close": 233.56,
+   "industry": "Fluid Controls",
+   "market_cap": 17155636202.0,
+   "name": "IDEX Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "IFF": {
+   "close": 79.995,
+   "industry": "Major Chemicals",
+   "market_cap": 20030051484.0,
+   "name": "International Flavors & Fragrances Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "ILMN": {
+   "close": 198.0,
+   "industry": "Medical Specialities",
+   "market_cap": 29937600000.0,
+   "name": "Illumina Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "INCY": {
+   "close": 120.27,
+   "industry": "Biotechnology: Commercial Physical & Biological Resarch",
+   "market_cap": 24514933813.0,
+   "name": "Incyte Corp. Common Stock",
+   "sector": "Health Care"
+  },
+  "INFY": {
+   "close": 12.325,
+   "industry": "EDP Services",
+   "market_cap": 49994638122.0,
+   "name": "Infosys Limited American Depositary Shares",
+   "sector": "Technology"
+  },
+  "INTC": {
+   "close": 55.442,
+   "industry": "Semiconductors",
+   "market_cap": 294674230000.0,
+   "name": "Intel Corporation Common Stock",
+   "sector": "Technology"
+  },
+  "INTU": {
+   "close": 345.56,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 92346072160.0,
+   "name": "Intuit Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "INVH": {
+   "close": 27.1,
+   "industry": "Real Estate",
+   "market_cap": 15613788468.0,
+   "name": "Invitation Homes Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "IP": {
+   "close": 33.24,
+   "industry": "Paper",
+   "market_cap": 17603988430.0,
+   "name": "International Paper Company Common Stock",
+   "sector": "Basic Materials"
+  },
+  "IPGP": {
+   "close": 62.81,
+   "industry": "Semiconductors",
+   "market_cap": 2669936273.0,
+   "name": "IPG Photonics Corporation Common Stock",
+   "sector": "Technology"
+  },
+  "IQV": {
+   "close": 264.73,
+   "industry": "Biotechnology: Commercial Physical & Biological Resarch",
+   "market_cap": 43627504000.0,
+   "name": "IQVIA Holdings Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "IR": {
+   "close": 83.46,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 32050290672.0,
+   "name": "Ingersoll Rand Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "IRM": {
+   "close": 112.61,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 33539062641.0,
+   "name": "Iron Mountain Incorporated (Delaware)Common Stock REIT",
+   "sector": "Real Estate"
+  },
+  "ISRG": {
+   "close": 437.75,
+   "industry": "Industrial Specialties",
+   "market_cap": 151743287555.0,
+   "name": "Intuitive Surgical Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "IT": {
+   "close": 187.51,
+   "industry": "Other Consumer Services",
+   "market_cap": 11828384126.0,
+   "name": "Gartner Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "ITT": {
+   "close": 207.515,
+   "industry": "Fluid Controls",
+   "market_cap": 18510338000.0,
+   "name": "ITT Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "ITW": {
+   "close": 284.67,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 80903214000.0,
+   "name": "Illinois Tool Works Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "IVZ": {
+   "close": 28.5,
+   "industry": "Investment Managers",
+   "market_cap": 12526574733.0,
+   "name": "Invesco Ltd Common Stock",
+   "sector": "Finance"
+  },
+  "J": {
+   "close": 159.86,
+   "industry": "Military/Government/Technical",
+   "market_cap": 18709792354.0,
+   "name": "Jacobs Solutions Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "JBHT": {
+   "close": 232.2,
+   "industry": "Trucking Freight/Courier Services",
+   "market_cap": 21645387248.0,
+   "name": "J.B. Hunt Transport Services Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "JBL": {
+   "close": 246.89,
+   "industry": "Electrical Products",
+   "market_cap": 25423366898.0,
+   "name": "Jabil Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "JCI": {
+   "close": 136.92,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 82179347853.0,
+   "name": "Johnson Controls International plc Ordinary Share",
+   "sector": "Industrials"
+  },
+  "JD": {
+   "close": 27.54,
+   "industry": "Other Specialty Stores",
+   "market_cap": 37013760000.0,
+   "name": "JD.com Inc. American Depositary Shares",
+   "sector": "Consumer Discretionary"
+  },
+  "JEF": {
+   "close": 43.755,
+   "industry": "Investment Bankers/Brokers/Service",
+   "market_cap": 10049194967.0,
+   "name": "Jefferies Financial Group Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "JKHY": {
+   "close": 178.91,
+   "industry": "EDP Services",
+   "market_cap": 12455483943.0,
+   "name": "Jack Henry & Associates Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "JNJ": {
+   "close": 282.84,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 680883635635.0,
+   "name": "Johnson & Johnson Common Stock",
+   "sector": "Health Care"
+  },
+  "JPM": {
+   "close": 338.37,
+   "industry": "Major Banks",
+   "market_cap": 898578589560.0,
+   "name": "JP Morgan Chase & Co. Common Stock",
+   "sector": "Finance"
+  },
+  "KBH": {
+   "close": 47.4,
+   "industry": "Homebuilding",
+   "market_cap": 2880153686.0,
+   "name": "KB Home Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "KDP": {
+   "close": 35.58,
+   "industry": "Beverages (Production/Distribution)",
+   "market_cap": 48422542293.0,
+   "name": "Keurig Dr Pepper Inc. Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "KEY": {
+   "close": 21.24,
+   "industry": "Major Banks",
+   "market_cap": 22429010294.0,
+   "name": "KeyCorp Common Stock",
+   "sector": "Finance"
+  },
+  "KEYS": {
+   "close": 285.59,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 48620196725.0,
+   "name": "Keysight Technologies Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "KHC": {
+   "close": 25.07,
+   "industry": "Packaged Foods",
+   "market_cap": 29678591676.0,
+   "name": "The Kraft Heinz Company Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "KIM": {
+   "close": 25.735,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 17100659595.0,
+   "name": "Kimco Realty Corporation (HC) Common Stock",
+   "sector": "Real Estate"
+  },
+  "KKR": {
+   "close": 95.515,
+   "industry": "Investment Managers",
+   "market_cap": 85212707590.0,
+   "name": "KKR & Co. Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "KLAC": {
+   "close": 143.96,
+   "industry": "Electronic Components",
+   "market_cap": 187574472143.0,
+   "name": "KLA Corporation Common Stock",
+   "sector": "Technology"
+  },
+  "KMB": {
+   "close": 111.34,
+   "industry": "Containers/Packaging",
+   "market_cap": 68326609461.0,
+   "name": "Kimberly-Clark Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "KMI": {
+   "close": 31.43,
+   "industry": "Natural Gas Distribution",
+   "market_cap": 70017089647.0,
+   "name": "Kinder Morgan Inc. Common Stock",
+   "sector": "Utilities"
+  },
+  "KMX": {
+   "close": 51.63,
+   "industry": "Retail-Auto Dealers and Gas Stations",
+   "market_cap": 7328507125.0,
+   "name": "CarMax Inc",
+   "sector": "Consumer Discretionary"
+  },
+  "KO": {
+   "close": 99.6,
+   "industry": "Beverages (Production/Distribution)",
+   "market_cap": 428469472566.0,
+   "name": "Coca-Cola Company (The) Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "KR": {
+   "close": 70.7,
+   "industry": "Food Chains",
+   "market_cap": 41754621090.0,
+   "name": "Kroger Company (The) Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "KSS": {
+   "close": 23.38,
+   "industry": "Department/Specialty Retail Stores",
+   "market_cap": 2650741284.0,
+   "name": "Kohl's Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "L": {
+   "close": 111.86,
+   "industry": "Property-Casualty Insurers",
+   "market_cap": 22620914228.0,
+   "name": "Loews Corporation Common Stock",
+   "sector": "Finance"
+  },
+  "LAMR": {
+   "close": 161.89,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 16444858403.0,
+   "name": "Lamar Advertising Company Class A Common Stock",
+   "sector": "Real Estate"
+  },
+  "LB": {
+   "close": 72.56,
+   "industry": "Oil & Gas Production",
+   "market_cap": 5588034909.0,
+   "name": "LandBridge Corporation Class A Common Stock",
+   "sector": "Energy"
+  },
+  "LBTYA": {
+   "close": 10.52,
+   "industry": "Cable & Other Pay Television Services",
+   "market_cap": 3496760652.0,
+   "name": "Liberty Global Ltd. Class A Common Shares",
+   "sector": "Telecommunications"
+  },
+  "LBTYK": {
+   "close": 10.33,
+   "industry": "Cable & Other Pay Television Services",
+   "market_cap": 3433606230.0,
+   "name": "Liberty Global Ltd. Class C Common Shares",
+   "sector": "Telecommunications"
+  },
+  "LCID": {
+   "close": 2.8,
+   "industry": "Auto Manufacturing",
+   "market_cap": 1109507924.0,
+   "name": "Lucid Group Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "LDOS": {
+   "close": 130.05,
+   "industry": "EDP Services",
+   "market_cap": 15865410345.0,
+   "name": "Leidos Holdings Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "LEN": {
+   "close": 83.8,
+   "industry": "Homebuilding",
+   "market_cap": 19936040028.0,
+   "name": "Lennar Corporation Class A Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "LH": {
+   "close": 372.49,
+   "industry": "Medical Specialities",
+   "market_cap": 30246188000.0,
+   "name": "Labcorp Holdings Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "LHX": {
+   "close": 261.7,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 48728731826.0,
+   "name": "L3Harris Technologies Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "LIFE": {
+   "close": 33.99,
+   "industry": "Specialty Insurers",
+   "market_cap": 2209866614.0,
+   "name": "Ethos Technologies Inc. Class A Common Stock",
+   "sector": "Finance"
+  },
+  "LII": {
+   "close": 335.45,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 11475218179.0,
+   "name": "Lennox International Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "LILA": {
+   "close": 9.98,
+   "industry": "Cable & Other Pay Television Services",
+   "market_cap": 1859274000.0,
+   "name": "Liberty Latin America Ltd. Class A Common Stock",
+   "sector": "Telecommunications"
+  },
+  "LILAK": {
+   "close": 9.95,
+   "industry": "Cable & Other Pay Television Services",
+   "market_cap": 1853685000.0,
+   "name": "Liberty Latin America Ltd. Class C Common Stock",
+   "sector": "Telecommunications"
+  },
+  "LIN": {
+   "close": 523.46,
+   "industry": "Major Chemicals",
+   "market_cap": 240311994955.0,
+   "name": "Linde plc Ordinary Shares",
+   "sector": "Basic Materials"
+  },
+  "LITE": {
+   "close": 546.0,
+   "industry": "Telecommunications Equipment",
+   "market_cap": 49522200000.0,
+   "name": "Lumentum Holdings Inc. Common Stock",
+   "sector": "Telecommunications"
+  },
+  "LKQ": {
+   "close": 19.27,
+   "industry": "Motor Vehicles",
+   "market_cap": 4863710944.0,
+   "name": "LKQ Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "LLY": {
+   "close": 1433.55,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 1348605039190.0,
+   "name": "Eli Lilly and Company Common Stock",
+   "sector": "Health Care"
+  },
+  "LMT": {
+   "close": 585.4,
+   "industry": "Military/Government/Technical",
+   "market_cap": 135230116256.0,
+   "name": "Lockheed Martin Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "LNC": {
+   "close": 41.35,
+   "industry": "Life Insurance",
+   "market_cap": 7873993779.0,
+   "name": "Lincoln National Corporation Common Stock",
+   "sector": "Finance"
+  },
+  "LNT": {
+   "close": 72.91,
+   "industry": "Power Generation",
+   "market_cap": 18910058047.0,
+   "name": "Alliant Energy Corporation Common Stock",
+   "sector": "Utilities"
+  },
+  "LOGI": {
+   "close": 99.03,
+   "industry": "Computer peripheral equipment",
+   "market_cap": 14044290412.0,
+   "name": "Logitech International S.A. Ordinary Shares",
+   "sector": "Technology"
+  },
+  "LOW": {
+   "close": 224.94,
+   "industry": "RETAIL: Building Materials",
+   "market_cap": 126203491034.0,
+   "name": "Lowe's Companies Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "LRCX": {
+   "close": 210.83,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 263362721930.0,
+   "name": "Lam Research Corporation Common Stock",
+   "sector": "Technology"
+  },
+  "LULU": {
+   "close": 105.46,
+   "industry": "Apparel",
+   "market_cap": 11135949989.0,
+   "name": "lululemon athletica inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "LUMN": {
+   "close": 4.03,
+   "industry": "Telecommunications Equipment",
+   "market_cap": 4155101988.0,
+   "name": "Lumen Technologies Inc. Common Stock",
+   "sector": "Telecommunications"
+  },
+  "LUV": {
+   "close": 46.45,
+   "industry": "Air Freight/Delivery Services",
+   "market_cap": 22742030551.0,
+   "name": "Southwest Airlines Company Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "LVS": {
+   "close": 39.825,
+   "industry": "Hotels/Resorts",
+   "market_cap": 24969838717.0,
+   "name": "Las Vegas Sands Corp. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "LW": {
+   "close": 55.32,
+   "industry": "Packaged Foods",
+   "market_cap": 7622014328.0,
+   "name": "Lamb Weston Holdings Inc. Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "LYB": {
+   "close": 61.675,
+   "industry": "Major Chemicals",
+   "market_cap": 19935980941.0,
+   "name": "LyondellBasell Industries NV Ordinary Shares Class A (Netherlands)",
+   "sector": "Industrials"
+  },
+  "LYV": {
+   "close": 177.75,
+   "industry": "Services-Misc. Amusement & Recreation",
+   "market_cap": 41895060518.0,
+   "name": "Live Nation Entertainment Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "M": {
+   "close": 23.895,
+   "industry": "Department/Specialty Retail Stores",
+   "market_cap": 6240815956.0,
+   "name": "Macy's Inc Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "MA": {
+   "close": 662.0,
+   "industry": "Business Services",
+   "market_cap": 576718587468.0,
+   "name": "Mastercard Incorporated Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "MAA": {
+   "close": 117.85,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 13669799916.0,
+   "name": "Mid-America Apartment Communities Inc. Common Stock",
+   "sector": "Real Estate"
+  },
+  "MAC": {
+   "close": 24.895,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 7059210641.0,
+   "name": "Macerich Company (The) Common Stock",
+   "sector": "Real Estate"
+  },
+  "MAR": {
+   "close": 425.7,
+   "industry": "Hotels/Resorts",
+   "market_cap": 109619621803.0,
+   "name": "Marriott International Class A Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "MAS": {
+   "close": 84.63,
+   "industry": "Industrial Specialties",
+   "market_cap": 16314049187.0,
+   "name": "Masco Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "MAT": {
+   "close": 15.23,
+   "industry": "Recreational Games/Products/Toys",
+   "market_cap": 4348165000.0,
+   "name": "Mattel Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "MBI": {
+   "close": 4.7,
+   "industry": "Property-Casualty Insurers",
+   "market_cap": 239786283.0,
+   "name": "MBIA Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "MCD": {
+   "close": 274.73,
+   "industry": "Restaurants",
+   "market_cap": 193900242719.0,
+   "name": "McDonald's Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "MCHP": {
+   "close": 58.64,
+   "industry": "Semiconductors",
+   "market_cap": 31913273487.0,
+   "name": "Microchip Technology Incorporated Common Stock",
+   "sector": "Technology"
+  },
+  "MCK": {
+   "close": 1105.15,
+   "industry": "Other Pharmaceuticals",
+   "market_cap": 127596932220.0,
+   "name": "McKesson Corporation Common Stock",
+   "sector": "Health Care"
+  },
+  "MCO": {
+   "close": 506.41,
+   "industry": "Finance: Consumer Services",
+   "market_cap": 87305084000.0,
+   "name": "Moody's Corporation Common Stock",
+   "sector": "Finance"
+  },
+  "MDB": {
+   "close": 316.92,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 25529915590.0,
+   "name": "MongoDB Inc. Class A Common Stock",
+   "sector": "Technology"
+  },
+  "MDLZ": {
+   "close": 67.54,
+   "industry": "Packaged Foods",
+   "market_cap": 85494724118.0,
+   "name": "Mondelez International Inc. Class A Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "MDT": {
+   "close": 102.9,
+   "industry": "Biotechnology: Electromedical & Electrotherapeutic Apparatus",
+   "market_cap": 131623288881.0,
+   "name": "Medtronic plc. Ordinary Shares",
+   "sector": "Health Care"
+  },
+  "MELI": {
+   "close": 1462.12,
+   "industry": "Business Services",
+   "market_cap": 74124808140.0,
+   "name": "MercadoLibre Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "MET": {
+   "close": 101.455,
+   "industry": "Life Insurance",
+   "market_cap": 63758597618.0,
+   "name": "MetLife Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "META": {
+   "close": 626.41,
+   "industry": "Computer Software: Programming Data Processing",
+   "market_cap": 1601255083292.0,
+   "name": "Meta Platforms Inc. Class A Common Stock",
+   "sector": "Technology"
+  },
+  "MGM": {
+   "close": 33.25,
+   "industry": "Hotels/Resorts",
+   "market_cap": 8412600688.0,
+   "name": "MGM Resorts International Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "MHK": {
+   "close": 147.05,
+   "industry": "Home Furnishings",
+   "market_cap": 8548526175.0,
+   "name": "Mohawk Industries Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "MI": {
+   "close": 0.3456,
+   "industry": "Finance: Consumer Services",
+   "market_cap": 28692575.0,
+   "name": "NFT Limited Class A Ordinary Share",
+   "sector": "Finance"
+  },
+  "MICC": {
+   "close": 19.74,
+   "industry": "Specialty Foods",
+   "market_cap": 12086007248.0,
+   "name": "The Magnum Ice Cream Company N.V. Ordinary Shares",
+   "sector": "Consumer Staples"
+  },
+  "MKC": {
+   "close": 47.1,
+   "industry": "Packaged Foods",
+   "market_cap": 12672936961.0,
+   "name": "McCormick & Company Incorporated Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "MKTX": {
+   "close": 165.44,
+   "industry": "Investment Bankers/Brokers/Service",
+   "market_cap": 5824261432.0,
+   "name": "MarketAxess Holdings Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "MLM": {
+   "close": 510.37,
+   "industry": "Mining & Quarrying of Nonmetallic Minerals (No Fuels)",
+   "market_cap": 36296741189.0,
+   "name": "Martin Marietta Materials Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "MMI": {
+   "close": 24.64,
+   "industry": "Real Estate",
+   "market_cap": 935129839.0,
+   "name": "Marcus & Millichap Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "MMM": {
+   "close": 181.74,
+   "industry": "Medical/Dental Instruments",
+   "market_cap": 93910432779.0,
+   "name": "3M Company Common Stock",
+   "sector": "Health Care"
+  },
+  "MNST": {
+   "close": 45.8,
+   "industry": "Beverages (Production/Distribution)",
+   "market_cap": 89654046028.0,
+   "name": "Monster Beverage Corporation",
+   "sector": "Consumer Staples"
+  },
+  "MO": {
+   "close": 78.9,
+   "industry": " Medicinal Chemicals and Botanical Products ",
+   "market_cap": 131245172594.0,
+   "name": "Altria Group Inc.",
+   "sector": "Health Care"
+  },
+  "MOH": {
+   "close": 233.25,
+   "industry": "Medical Specialities",
+   "market_cap": 12175650000.0,
+   "name": "Molina Healthcare Inc Common Stock",
+   "sector": "Health Care"
+  },
+  "MOS": {
+   "close": 21.24,
+   "industry": "Agricultural Chemicals",
+   "market_cap": 6752273632.0,
+   "name": "Mosaic Company (The) Common Stock",
+   "sector": "Industrials"
+  },
+  "MPC": {
+   "close": 402.32,
+   "industry": "Integrated oil Companies",
+   "market_cap": 109544606890.0,
+   "name": "Marathon Petroleum Corporation Common Stock",
+   "sector": "Energy"
+  },
+  "MPWR": {
+   "close": 1314.0,
+   "industry": "Semiconductors",
+   "market_cap": 64081152000.0,
+   "name": "Monolithic Power Systems Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "MRK": {
+   "close": 144.52,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 356277306830.0,
+   "name": "Merck & Company Inc. Common Stock (new)",
+   "sector": "Health Care"
+  },
+  "MRNA": {
+   "close": 215.27,
+   "industry": "Biotechnology: Biological Products (No Diagnostic Substances)",
+   "market_cap": 87102757288.0,
+   "name": "Moderna Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "MRSH": {
+   "close": 209.87,
+   "industry": "Specialty Insurers",
+   "market_cap": 99796191807.0,
+   "name": "Marsh Common Stock",
+   "sector": "Finance"
+  },
+  "MRVL": {
+   "close": 145.36,
+   "industry": "Semiconductors",
+   "market_cap": 127466184000.0,
+   "name": "Marvell Technology Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "MS": {
+   "close": 185.59,
+   "industry": "Investment Bankers/Brokers/Service",
+   "market_cap": 290448350000.0,
+   "name": "Morgan Stanley Common Stock",
+   "sector": "Finance"
+  },
+  "MSCI": {
+   "close": 664.41,
+   "industry": "Business Services",
+   "market_cap": 47505315000.0,
+   "name": "MSCI Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "MSFT": {
+   "close": 517.99,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 3846694515990.0,
+   "name": "Microsoft Corporation Common Stock",
+   "sector": "Technology"
+  },
+  "MSI": {
+   "close": 534.04,
+   "industry": "Radio And Television Broadcasting And Communications Equipment",
+   "market_cap": 88294937318.0,
+   "name": "Motorola Solutions Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "MSTR": {
+   "close": 103.03,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 43515195159.0,
+   "name": "Strategy Inc Common Stock Class A",
+   "sector": "Technology"
+  },
+  "MTB": {
+   "close": 219.81,
+   "industry": "Major Banks",
+   "market_cap": 31528322718.0,
+   "name": "M&T Bank Corporation Common Stock",
+   "sector": "Finance"
+  },
+  "MTCH": {
+   "close": 40.92,
+   "industry": "Computer Software: Programming Data Processing",
+   "market_cap": 9310505667.0,
+   "name": "Match Group Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "MTD": {
+   "close": 1728.42,
+   "industry": "Biotechnology: Laboratory Analytical Instruments",
+   "market_cap": 34378973810.0,
+   "name": "Mettler-Toledo International Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "MTG": {
+   "close": 27.805,
+   "industry": "Property-Casualty Insurers",
+   "market_cap": 5531784564.0,
+   "name": "MGIC Investment Corporation Common Stock",
+   "sector": "Finance"
+  },
+  "MTW": {
+   "close": 22.87,
+   "industry": "Construction/Ag Equipment/Trucks",
+   "market_cap": 825766541.0,
+   "name": "Manitowoc Company Inc. (The) Common Stock",
+   "sector": "Industrials"
+  },
+  "MU": {
+   "close": 719.02,
+   "industry": "Semiconductors",
+   "market_cap": 813515917892.0,
+   "name": "Micron Technology Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "MUR": {
+   "close": 35.335,
+   "industry": "Oil & Gas Production",
+   "market_cap": 5066372052.0,
+   "name": "Murphy Oil Corporation Common Stock",
+   "sector": "Energy"
+  },
+  "NAVI": {
+   "close": 6.25,
+   "industry": "Investment Bankers/Brokers/Service",
+   "market_cap": 586148925.0,
+   "name": "Navient Holdings Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "NBIS": {
+   "close": 107.13,
+   "industry": "Computer Software: Programming Data Processing",
+   "market_cap": 31378634648.0,
+   "name": "Nebius Group N.V. Class A Ordinary Shares",
+   "sector": "Technology"
+  },
+  "NBR": {
+   "close": 80.08,
+   "industry": "Oil & Gas Production",
+   "market_cap": 1309131664.0,
+   "name": "Nabors Industries Ltd.",
+   "sector": "Energy"
+  },
+  "NCLH": {
+   "close": 17.92,
+   "industry": "Marine Transportation",
+   "market_cap": 8230215974.0,
+   "name": "Norwegian Cruise Line Holdings Ltd. Ordinary Shares",
+   "sector": "Consumer Discretionary"
+  },
+  "NDAQ": {
+   "close": 108.52,
+   "industry": "Investment Bankers/Brokers/Service",
+   "market_cap": 60224557739.0,
+   "name": "Nasdaq Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "NDSN": {
+   "close": 322.56,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 17966387497.0,
+   "name": "Nordson Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "NE": {
+   "close": 41.183,
+   "industry": "Oil & Gas Production",
+   "market_cap": 6575352527.0,
+   "name": "Noble Corporation plc A Ordinary Shares",
+   "sector": "Energy"
+  },
+  "NEE": {
+   "close": 85.31,
+   "industry": "Electric Utilities: Central",
+   "market_cap": 178921179040.0,
+   "name": "NextEra Energy Inc. Common Stock",
+   "sector": "Utilities"
+  },
+  "NEM": {
+   "close": 110.34,
+   "industry": "Precious Metals",
+   "market_cap": 114664576033.0,
+   "name": "Newmont Corporation",
+   "sector": "Basic Materials"
+  },
+  "NFLX": {
+   "close": 60.75,
+   "industry": "Consumer Electronics/Video Chains",
+   "market_cap": 249459298607.0,
+   "name": "Netflix Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "NI": {
+   "close": 45.475,
+   "industry": "Power Generation",
+   "market_cap": 21812931495.0,
+   "name": "NiSource Inc Common Stock",
+   "sector": "Utilities"
+  },
+  "NKE": {
+   "close": 38.285,
+   "industry": "Shoe Manufacturing",
+   "market_cap": 56865048518.0,
+   "name": "Nike Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "NKTR": {
+   "close": 36.44,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 1246783049.0,
+   "name": "Nektar Therapeutics  Common Stock",
+   "sector": "Health Care"
+  },
+  "NOC": {
+   "close": 545.66,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 77518909068.0,
+   "name": "Northrop Grumman Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "NOV": {
+   "close": 17.405,
+   "industry": "Oil and Gas Field Machinery",
+   "market_cap": 6205099906.0,
+   "name": "NOV Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "NOW": {
+   "close": 99.39,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 103166820000.0,
+   "name": "ServiceNow Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "NRG": {
+   "close": 93.99,
+   "industry": "Electric Utilities: Central",
+   "market_cap": 19739900107.0,
+   "name": "NRG Energy Inc. Common Stock",
+   "sector": "Utilities"
+  },
+  "NSC": {
+   "close": 329.42,
+   "industry": "Railroads",
+   "market_cap": 73993228702.0,
+   "name": "Norfolk Southern Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "NTAP": {
+   "close": 177.85,
+   "industry": "Electronic Components",
+   "market_cap": 34933120039.0,
+   "name": "NetApp Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "NTES": {
+   "close": 121.565,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 77574043084.0,
+   "name": "NetEase Inc. American Depositary Shares",
+   "sector": "Technology"
+  },
+  "NTRS": {
+   "close": 175.45,
+   "industry": "Major Banks",
+   "market_cap": 31777119063.0,
+   "name": "Northern Trust Corporation Common Stock",
+   "sector": "Finance"
+  },
+  "NUE": {
+   "close": 252.715,
+   "industry": "Steel/Iron Ore",
+   "market_cap": 56846767691.0,
+   "name": "Nucor Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "NVDA": {
+   "close": 156.14,
+   "industry": "Semiconductors",
+   "market_cap": 3762974000000.0,
+   "name": "NVIDIA Corporation Common Stock",
+   "sector": "Technology"
+  },
+  "NVR": {
+   "close": 5802.8,
+   "industry": "Homebuilding",
+   "market_cap": 15352978606.0,
+   "name": "NVR Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "NWL": {
+   "close": 5.85,
+   "industry": "Plastic Products",
+   "market_cap": 2492100000.0,
+   "name": "Newell Brands Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "NWS": {
+   "close": 29.57,
+   "industry": "Newspapers/Magazines",
+   "market_cap": 15884268712.0,
+   "name": "News Corporation Class B Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "NWSA": {
+   "close": 26.66,
+   "industry": "Newspapers/Magazines",
+   "market_cap": 14321089072.0,
+   "name": "News Corporation Class A Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "NXPI": {
+   "close": 254.19,
+   "industry": "Semiconductors",
+   "market_cap": 64069349020.0,
+   "name": "NXP Semiconductors N.V. Common Stock",
+   "sector": "Technology"
+  },
+  "NYT": {
+   "close": 73.5,
+   "industry": "Newspapers/Magazines",
+   "market_cap": 11753042931.0,
+   "name": "New York Times Company (The) Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "O": {
+   "close": 58.565,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 55695142116.0,
+   "name": "Realty Income Corporation Common Stock",
+   "sector": "Real Estate"
+  },
+  "ODFL": {
+   "close": 174.29,
+   "industry": "Trucking Freight/Courier Services",
+   "market_cap": 35910691731.0,
+   "name": "Old Dominion Freight Line Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "OGN": {
+   "close": 13.91,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 3653066233.0,
+   "name": "Organon & Co. Common Stock",
+   "sector": "Health Care"
+  },
+  "OI": {
+   "close": 4.765,
+   "industry": "Containers/Packaging",
+   "market_cap": 733537628.0,
+   "name": "O-I Glass Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "OKE": {
+   "close": 88.1,
+   "industry": "Oil & Gas Production",
+   "market_cap": 55542683500.0,
+   "name": "ONEOK Inc. Common Stock",
+   "sector": "Utilities"
+  },
+  "OKTA": {
+   "close": 178.22,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 31156585788.0,
+   "name": "Okta Inc. Class A Common Stock",
+   "sector": "Technology"
+  },
+  "OMC": {
+   "close": 87.99,
+   "industry": "Advertising",
+   "market_cap": 24007848709.0,
+   "name": "Omnicom Group Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "ON": {
+   "close": 67.69,
+   "industry": "Semiconductors",
+   "market_cap": 26350667060.0,
+   "name": "ON Semiconductor Corporation Common Stock",
+   "sector": "Technology"
+  },
+  "ORCL": {
+   "close": 119.05,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 359975770800.0,
+   "name": "Oracle Corporation Common Stock",
+   "sector": "Technology"
+  },
+  "ORLY": {
+   "close": 92.7,
+   "industry": "Auto & Home Supply Stores",
+   "market_cap": 74349917549.0,
+   "name": "O'Reilly Automotive Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "OTIS": {
+   "close": 77.74,
+   "industry": "Consumer Electronics/Appliances",
+   "market_cap": 29596435281.0,
+   "name": "Otis Worldwide Corporation Common Stock",
+   "sector": "Technology"
+  },
+  "OXY": {
+   "close": 57.36,
+   "industry": "Oil & Gas Production",
+   "market_cap": 57353962573.0,
+   "name": "Occidental Petroleum Corporation Common Stock",
+   "sector": "Energy"
+  },
+  "PANW": {
+   "close": 316.09,
+   "industry": "Computer peripheral equipment",
+   "market_cap": 258701683272.0,
+   "name": "Palo Alto Networks Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "PAYC": {
+   "close": 254.96,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 11482069803.0,
+   "name": "Paycom Software Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "PAYX": {
+   "close": 117.77,
+   "industry": "Diversified Commercial Services",
+   "market_cap": 41923820305.0,
+   "name": "Paychex Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "PBI": {
+   "close": 15.385,
+   "industry": "Office Equipment/Supplies/Services",
+   "market_cap": 2085506613.0,
+   "name": "Pitney Bowes Inc. Common Stock",
+   "sector": "Miscellaneous"
+  },
+  "PCAR": {
+   "close": 105.53,
+   "industry": "Auto Manufacturing",
+   "market_cap": 55562107369.0,
+   "name": "PACCAR Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "PCG": {
+   "close": 13.695,
+   "industry": "Power Generation",
+   "market_cap": 36704973248.0,
+   "name": "Pacific Gas & Electric Co. Common Stock",
+   "sector": "Utilities"
+  },
+  "PDD": {
+   "close": 78.11,
+   "industry": "Business Services",
+   "market_cap": 111181497647.0,
+   "name": "PDD Holdings Inc. American Depositary Shares",
+   "sector": "Consumer Discretionary"
+  },
+  "PEG": {
+   "close": 76.05,
+   "industry": "Power Generation",
+   "market_cap": 37912097463.0,
+   "name": "Public Service Enterprise Group Incorporated Common Stock",
+   "sector": "Utilities"
+  },
+  "PENN": {
+   "close": 17.78,
+   "industry": "Hotels/Resorts",
+   "market_cap": 2387032457.0,
+   "name": "PENN Entertainment Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "PEP": {
+   "close": 146.43,
+   "industry": "Beverages (Production/Distribution)",
+   "market_cap": 199546178102.0,
+   "name": "PepsiCo Inc. Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "PFE": {
+   "close": 28.88,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 164611775809.0,
+   "name": "Pfizer Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "PFG": {
+   "close": 112.27,
+   "industry": "Accident &Health Insurance",
+   "market_cap": 23843505950.0,
+   "name": "Principal Financial Group Inc Common Stock",
+   "sector": "Finance"
+  },
+  "PG": {
+   "close": 173.14,
+   "industry": "Package Goods/Cosmetics",
+   "market_cap": 401300973379.0,
+   "name": "Procter & Gamble Company (The) Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "PGR": {
+   "close": 237.32,
+   "industry": "Property-Casualty Insurers",
+   "market_cap": 137494231371.0,
+   "name": "Progressive Corporation (The) Common Stock",
+   "sector": "Finance"
+  },
+  "PH": {
+   "close": 934.99,
+   "industry": "Metal Fabrications",
+   "market_cap": 117899242357.0,
+   "name": "Parker-Hannifin Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "PHM": {
+   "close": 127.035,
+   "industry": "Homebuilding",
+   "market_cap": 23385460794.0,
+   "name": "PulteGroup Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "PKG": {
+   "close": 250.59,
+   "industry": "Containers/Packaging",
+   "market_cap": 22326231100.0,
+   "name": "Packaging Corporation of America Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "PLD": {
+   "close": 127.65,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 121332984450.0,
+   "name": "Prologis Inc. Common Stock",
+   "sector": "Real Estate"
+  },
+  "PLTR": {
+   "close": 160.39,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 386459299855.0,
+   "name": "Palantir Technologies Inc. Class A Common Stock",
+   "sector": "Technology"
+  },
+  "PM": {
+   "close": 196.075,
+   "industry": " Medicinal Chemicals and Botanical Products ",
+   "market_cap": 305613402456.0,
+   "name": "Philip Morris International Inc Common Stock",
+   "sector": "Health Care"
+  },
+  "PNC": {
+   "close": 229.645,
+   "industry": "Major Banks",
+   "market_cap": 91118085877.0,
+   "name": "PNC Financial Services Group Inc. (The) Common Stock",
+   "sector": "Finance"
+  },
+  "PNR": {
+   "close": 68.425,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 10924371616.0,
+   "name": "Pentair plc. Ordinary Share",
+   "sector": "Industrials"
+  },
+  "PNW": {
+   "close": 105.325,
+   "industry": "Electric Utilities: Central",
+   "market_cap": 12765517127.0,
+   "name": "Pinnacle West Capital Corporation Common Stock",
+   "sector": "Utilities"
+  },
+  "PODD": {
+   "close": 145.29,
+   "industry": "Medical/Dental Instruments",
+   "market_cap": 10078918837.0,
+   "name": "Insulet Corporation Common Stock",
+   "sector": "Health Care"
+  },
+  "POM": {
+   "close": 1.62,
+   "industry": "Other Specialty Stores",
+   "market_cap": 58265142.0,
+   "name": "POMDOCTOR LIMITED Class A Ordinary Shares",
+   "sector": "Consumer Discretionary"
+  },
+  "POOL": {
+   "close": 212.38,
+   "industry": "Industrial Specialties",
+   "market_cap": 7586659598.0,
+   "name": "Pool Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "PPG": {
+   "close": 121.96,
+   "industry": "Paints/Coatings",
+   "market_cap": 26940964000.0,
+   "name": "PPG Industries Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "PPL": {
+   "close": 35.805,
+   "industry": "Electric Utilities: Central",
+   "market_cap": 26952135874.0,
+   "name": "PPL Corporation Common Stock",
+   "sector": "Utilities"
+  },
+  "PRGO": {
+   "close": 16.185,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 2246508298.0,
+   "name": "Perrigo Company plc Ordinary Shares",
+   "sector": "Health Care"
+  },
+  "PRU": {
+   "close": 122.91,
+   "industry": "Life Insurance",
+   "market_cap": 42158130000.0,
+   "name": "Prudential Financial Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "PSA": {
+   "close": 333.76,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 62360869538.0,
+   "name": "Public Storage Common Stock",
+   "sector": "Real Estate"
+  },
+  "PSX": {
+   "close": 260.65,
+   "industry": "Integrated oil Companies",
+   "market_cap": 101672361155.0,
+   "name": "Phillips 66 Common Stock",
+   "sector": "Energy"
+  },
+  "PTC": {
+   "close": 196.38,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 21308459535.0,
+   "name": "PTC Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "PTON": {
+   "close": 5.33,
+   "industry": "Recreational Games/Products/Toys",
+   "market_cap": 2376382776.0,
+   "name": "Peloton Interactive Inc. Class A Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "PVH": {
+   "close": 93.265,
+   "industry": "Garments and Clothing",
+   "market_cap": 4303044995.0,
+   "name": "PVH Corp. Common Stock",
+   "sector": "Industrials"
+  },
+  "PWR": {
+   "close": 585.86,
+   "industry": "Engineering & Construction",
+   "market_cap": 88275712170.0,
+   "name": "Quanta Services Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "PYPL": {
+   "close": 58.83,
+   "industry": "Diversified Commercial Services",
+   "market_cap": 48867627671.0,
+   "name": "PayPal Holdings Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "Q": {
+   "close": 114.95,
+   "industry": "Semiconductors",
+   "market_cap": 24029533657.0,
+   "name": "Qnity Electronics Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "QCOM": {
+   "close": 168.52,
+   "industry": "Radio And Television Broadcasting And Communications Equipment",
+   "market_cap": 180316400000.0,
+   "name": "QUALCOMM Incorporated Common Stock",
+   "sector": "Technology"
+  },
+  "QGEN": {
+   "close": 49.8,
+   "industry": "Biotechnology: Biological Products (No Diagnostic Substances)",
+   "market_cap": 10262522699.0,
+   "name": "Qiagen N.V. Common Shares",
+   "sector": "Health Care"
+  },
+  "R": {
+   "close": 283.88,
+   "industry": "Rental/Leasing Companies",
+   "market_cap": 10849528814.0,
+   "name": "Ryder System Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "RCL": {
+   "close": 317.78,
+   "industry": "Marine Transportation",
+   "market_cap": 84996910547.0,
+   "name": "Royal Caribbean Cruises Ltd. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "RDDT": {
+   "close": 92.88,
+   "industry": "EDP Services",
+   "market_cap": 17934545735.0,
+   "name": "Reddit Inc. Class A Common Stock",
+   "sector": "Technology"
+  },
+  "REG": {
+   "close": 76.58,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 14023718473.0,
+   "name": "Regency Centers Corporation Common Stock",
+   "sector": "Real Estate"
+  },
+  "REGN": {
+   "close": 952.4,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 98523740912.0,
+   "name": "Regeneron Pharmaceuticals Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "RF": {
+   "close": 28.62,
+   "industry": "Major Banks",
+   "market_cap": 24294010871.0,
+   "name": "Regions Financial Corporation Common Stock",
+   "sector": "Finance"
+  },
+  "RHI": {
+   "close": 42.4,
+   "industry": "Professional Services",
+   "market_cap": 4339691940.0,
+   "name": "Robert Half Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "RIG": {
+   "close": 5.23,
+   "industry": "Oil & Gas Production",
+   "market_cap": 5841501971.0,
+   "name": "Transocean Ltd (Switzerland) Common Stock",
+   "sector": "Energy"
+  },
+  "RJF": {
+   "close": 167.17,
+   "industry": "Investment Bankers/Brokers/Service",
+   "market_cap": 32157107228.0,
+   "name": "Raymond James Financial Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "RKLB": {
+   "close": 57.37,
+   "industry": "Military/Government/Technical",
+   "market_cap": 36259039894.0,
+   "name": "Rocket Lab Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "RL": {
+   "close": 389.58,
+   "industry": "Garments and Clothing",
+   "market_cap": 23024843792.0,
+   "name": "Ralph Lauren Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "RMD": {
+   "close": 238.23,
+   "industry": "Medical/Dental Instruments",
+   "market_cap": 33508734024.0,
+   "name": "ResMed Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "ROK": {
+   "close": 384.915,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 42247759618.0,
+   "name": "Rockwell Automation Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "ROL": {
+   "close": 39.105,
+   "industry": "Diversified Commercial Services",
+   "market_cap": 18693960674.0,
+   "name": "Rollins Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "ROP": {
+   "close": 483.72,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 47905901436.0,
+   "name": "Roper Technologies Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "ROST": {
+   "close": 222.99,
+   "industry": "Clothing/Shoe/Accessory Stores",
+   "market_cap": 71234848999.0,
+   "name": "Ross Stores Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "RRC": {
+   "close": 50.48,
+   "industry": "Oil & Gas Production",
+   "market_cap": 11796712038.0,
+   "name": "Range Resources Corporation Common Stock",
+   "sector": "Energy"
+  },
+  "RSG": {
+   "close": 255.615,
+   "industry": "Environmental Services",
+   "market_cap": 77870464902.0,
+   "name": "Republic Services Inc. Common Stock",
+   "sector": "Utilities"
+  },
+  "RTX": {
+   "close": 194.91,
+   "industry": "Aerospace",
+   "market_cap": 263019457211.0,
+   "name": "RTX Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "RVTY": {
+   "close": 148.87,
+   "industry": "Biotechnology: Laboratory Analytical Instruments",
+   "market_cap": 16619661755.0,
+   "name": "Revvity Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "RYAAY": {
+   "close": 57.61,
+   "industry": "Air Freight/Delivery Services",
+   "market_cap": 30316328584.0,
+   "name": "Ryanair Holdings plc American Depositary Shares",
+   "sector": "Consumer Discretionary"
+  },
+  "S": {
+   "close": 21.96,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 7643158609.0,
+   "name": "SentinelOne Inc. Class A Common Stock",
+   "sector": "Technology"
+  },
+  "SATS": {
+   "close": 94.35,
+   "industry": "Finance: Consumer Services",
+   "market_cap": 12013690134.0,
+   "name": "Strive Inc. 15% Series A Perpetual SATS Preferred Stock",
+   "sector": "Finance"
+  },
+  "SBAC": {
+   "close": 186.61,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 19487307027.0,
+   "name": "SBA Communications Corporation Class A Common Stock",
+   "sector": "Real Estate"
+  },
+  "SBUX": {
+   "close": 108.72,
+   "industry": "Restaurants",
+   "market_cap": 123951672000.0,
+   "name": "Starbucks Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "SCHW": {
+   "close": 92.97,
+   "industry": "Investment Bankers/Brokers/Service",
+   "market_cap": 160466936334.0,
+   "name": "Charles Schwab Corporation (The) Common Stock",
+   "sector": "Finance"
+  },
+  "SE": {
+   "close": 71.61,
+   "industry": "Other Consumer Services",
+   "market_cap": 43860016620.0,
+   "name": "Sea Limited American Depositary Shares each representing one Class A Ordinary Share",
+   "sector": "Consumer Discretionary"
+  },
+  "SEDG": {
+   "close": 23.28,
+   "industry": "Semiconductors",
+   "market_cap": 1441367255.0,
+   "name": "SolarEdge Technologies Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "SGP": {
+   "close": 32.24,
+   "industry": "Medical/Dental Instruments",
+   "market_cap": 1078797148.0,
+   "name": "SpyGlass Pharma Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "SHOP": {
+   "close": 147.81,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 190160818742.0,
+   "name": "Shopify Inc. Class A Subordinate Voting Shares",
+   "sector": "Technology"
+  },
+  "SHW": {
+   "close": 350.45,
+   "industry": "RETAIL: Building Materials",
+   "market_cap": 84664539832.0,
+   "name": "Sherwin-Williams Company (The) Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "SIG": {
+   "close": 109.1,
+   "industry": "Consumer Specialties",
+   "market_cap": 4180411211.0,
+   "name": "Signet Jewelers Limited Common Shares",
+   "sector": "Consumer Discretionary"
+  },
+  "SIRI": {
+   "close": 31.98,
+   "industry": "Broadcasting",
+   "market_cap": 10760845146.0,
+   "name": "SiriusXM Holdings Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "SJM": {
+   "close": 135.53,
+   "industry": "Packaged Foods",
+   "market_cap": 14477745992.0,
+   "name": "The J.M. Smucker Company Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "SLB": {
+   "close": 50.105,
+   "industry": "Oilfield Services/Equipment",
+   "market_cap": 73956463759.0,
+   "name": "SLB Limited Common Shares",
+   "sector": "Energy"
+  },
+  "SLG": {
+   "close": 48.6,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 3447690075.0,
+   "name": "SL Green Realty Corp Common Stock",
+   "sector": "Real Estate"
+  },
+  "SLM": {
+   "close": 16.31,
+   "industry": "Finance: Consumer Services",
+   "market_cap": 2981813332.0,
+   "name": "SLM Corporation Common Stock",
+   "sector": "Finance"
+  },
+  "SMCI": {
+   "close": 25.025,
+   "industry": "Computer Manufacturing",
+   "market_cap": 16497164859.0,
+   "name": "Super Micro Computer Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "SNA": {
+   "close": 365.04,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 18829213294.0,
+   "name": "Snap-On Incorporated Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "SNDK": {
+   "close": 809.11,
+   "industry": "Electronic Components",
+   "market_cap": 115127748115.0,
+   "name": "Sandisk Corporation Common Stock",
+   "sector": "Technology"
+  },
+  "SNPS": {
+   "close": 441.33,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 84575000979.0,
+   "name": "Synopsys Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "SO": {
+   "close": 94.65,
+   "industry": "Electric Utilities: Central",
+   "market_cap": 110197306395.0,
+   "name": "Southern Company (The) Common Stock",
+   "sector": "Utilities"
+  },
+  "SOLS": {
+   "close": 64.92,
+   "industry": "Major Chemicals",
+   "market_cap": 10206140197.0,
+   "name": "Solstice Advanced Materials Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "SOLV": {
+   "close": 88.65,
+   "industry": "Medical/Dental Instruments",
+   "market_cap": 15047392048.0,
+   "name": "Solventum Corporation Common Stock",
+   "sector": "Health Care"
+  },
+  "SPG": {
+   "close": 232.85,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 75087188631.0,
+   "name": "Simon Property Group Inc. Common Stock",
+   "sector": "Real Estate"
+  },
+  "SPGI": {
+   "close": 471.575,
+   "industry": "Finance: Consumer Services",
+   "market_cap": 136709592500.0,
+   "name": "S&P Global Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "SRE": {
+   "close": 78.55,
+   "industry": "Natural Gas Distribution",
+   "market_cap": 51381093873.0,
+   "name": "DBA Sempra Common Stock",
+   "sector": "Utilities"
+  },
+  "SSP": {
+   "close": 3.41,
+   "industry": "Broadcasting",
+   "market_cap": 317193000.0,
+   "name": "E.W. Scripps Company (The) Class A Common Stock",
+   "sector": "Industrials"
+  },
+  "STE": {
+   "close": 262.05,
+   "industry": "Industrial Specialties",
+   "market_cap": 25446894591.0,
+   "name": "STERIS plc (Ireland) Ordinary Shares",
+   "sector": "Health Care"
+  },
+  "STI": {
+   "close": 3.76,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 35388718.0,
+   "name": "Solidion Technology Inc. Common Stock",
+   "sector": "Miscellaneous"
+  },
+  "STLD": {
+   "close": 225.65,
+   "industry": "Steel/Iron Ore",
+   "market_cap": 32091375942.0,
+   "name": "Steel Dynamics Inc.",
+   "sector": "Industrials"
+  },
+  "STT": {
+   "close": 170.07,
+   "industry": "Major Banks",
+   "market_cap": 46272312773.0,
+   "name": "State Street Corporation Common Stock",
+   "sector": "Finance"
+  },
+  "STX": {
+   "close": 499.0,
+   "industry": "Electronic Components",
+   "market_cap": 114550993391.0,
+   "name": "Seagate Technology Holdings PLC Ordinary Shares (Ireland)",
+   "sector": "Technology"
+  },
+  "STZ": {
+   "close": 146.69,
+   "industry": "Beverages (Production/Distribution)",
+   "market_cap": 24819726058.0,
+   "name": "Constellation Brands Inc. Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "SW": {
+   "close": 41.91,
+   "industry": "Containers/Packaging",
+   "market_cap": 21982925564.0,
+   "name": "Smurfit WestRock plc Ordinary Shares",
+   "sector": "Consumer Discretionary"
+  },
+  "SWK": {
+   "close": 112.91,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 16789290878.0,
+   "name": "Stanley Black & Decker Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "SWKS": {
+   "close": 86.5,
+   "industry": "Semiconductors",
+   "market_cap": 20314924630.0,
+   "name": "Skyworks Solutions Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "SYF": {
+   "close": 71.8,
+   "industry": "Finance: Consumer Services",
+   "market_cap": 22358868517.0,
+   "name": "Synchrony Financial Common Stock",
+   "sector": "Finance"
+  },
+  "SYK": {
+   "close": 310.67,
+   "industry": "Medical/Dental Instruments",
+   "market_cap": 118269274213.0,
+   "name": "Stryker Corporation Common Stock",
+   "sector": "Health Care"
+  },
+  "SYY": {
+   "close": 78.245,
+   "industry": "Food Distributors",
+   "market_cap": 38517725303.0,
+   "name": "Sysco Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "T": {
+   "close": 22.37,
+   "industry": "Telecommunications Equipment",
+   "market_cap": 150694910696.0,
+   "name": "AT&T Inc.",
+   "sector": "Telecommunications"
+  },
+  "TAP": {
+   "close": 41.23,
+   "industry": "Beverages (Production/Distribution)",
+   "market_cap": 7642128928.0,
+   "name": "Molson Coors Beverage Company Class B Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "TCOM": {
+   "close": 44.27,
+   "industry": "Business Services",
+   "market_cap": 27877050178.0,
+   "name": "Trip.com Group Limited American Depositary Shares",
+   "sector": "Consumer Discretionary"
+  },
+  "TDC": {
+   "close": 35.14,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 3211796000.0,
+   "name": "Teradata Corporation Common Stock",
+   "sector": "Technology"
+  },
+  "TDG": {
+   "close": 1203.83,
+   "industry": "Military/Government/Technical",
+   "market_cap": 65716882272.0,
+   "name": "Transdigm Group Incorporated Common Stock",
+   "sector": "Industrials"
+  },
+  "TDY": {
+   "close": 628.5,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 28933888085.0,
+   "name": "Teledyne Technologies Incorporated Common Stock",
+   "sector": "Industrials"
+  },
+  "TE": {
+   "close": 1.48,
+   "industry": "Semiconductors",
+   "market_cap": 444890282.0,
+   "name": "T1 Energy Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "TEAM": {
+   "close": 149.94,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 37762834922.0,
+   "name": "Atlassian Corporation Class A Common Stock",
+   "sector": "Technology"
+  },
+  "TECH": {
+   "close": 72.79,
+   "industry": "Biotechnology: Biological Products (No Diagnostic Substances)",
+   "market_cap": 11434634018.0,
+   "name": "Bio-Techne Corp Common Stock",
+   "sector": "Health Care"
+  },
+  "TEL": {
+   "close": 213.44,
+   "industry": "Electronic Components",
+   "market_cap": 61192201504.0,
+   "name": "TE Connectivity plc Ordinary Shares",
+   "sector": "Technology"
+  },
+  "TER": {
+   "close": 231.9,
+   "industry": "Electrical Products",
+   "market_cap": 36205329757.0,
+   "name": "Teradyne Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "TEVA": {
+   "close": 42.58,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 49683484463.0,
+   "name": "Teva Pharmaceutical Industries Limited Ordinary Shares",
+   "sector": "Health Care"
+  },
+  "TEX": {
+   "close": 54.55,
+   "industry": "Construction/Ag Equipment/Trucks",
+   "market_cap": 6131420000.0,
+   "name": "Terex Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "TFC": {
+   "close": 49.59,
+   "industry": "Major Banks",
+   "market_cap": 59433040351.0,
+   "name": "Truist Financial Corporation Common Stock",
+   "sector": "Finance"
+  },
+  "TFX": {
+   "close": 157.15,
+   "industry": "Medical/Dental Instruments",
+   "market_cap": 6232767166.0,
+   "name": "Teleflex Incorporated Common Stock",
+   "sector": "Health Care"
+  },
+  "TGT": {
+   "close": 160.34,
+   "industry": "Department/Specialty Retail Stores",
+   "market_cap": 72841938650.0,
+   "name": "Target Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "THC": {
+   "close": 291.905,
+   "industry": "Hospital/Nursing Management",
+   "market_cap": 23232135140.0,
+   "name": "Tenet Healthcare Corporation Common Stock",
+   "sector": "Health Care"
+  },
+  "TJX": {
+   "close": 131.09,
+   "industry": "Clothing/Shoe/Accessory Stores",
+   "market_cap": 144195599656.0,
+   "name": "TJX Companies Inc. (The) Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "TKO": {
+   "close": 190.28,
+   "industry": "Services-Misc. Amusement & Recreation",
+   "market_cap": 35886588417.0,
+   "name": "TKO Group Holdings Inc. Class A Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "TMO": {
+   "close": 691.77,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 256311762006.0,
+   "name": "Thermo Fisher Scientific Inc Common Stock",
+   "sector": "Industrials"
+  },
+  "TMUS": {
+   "close": 170.01,
+   "industry": "Telecommunications Equipment",
+   "market_cap": 180086929796.0,
+   "name": "T-Mobile US Inc. Common Stock",
+   "sector": "Telecommunications"
+  },
+  "TNL": {
+   "close": 79.19,
+   "industry": "Hotels/Resorts",
+   "market_cap": 4771568505.0,
+   "name": "Travel   Leisure Co. Common  Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "TPL": {
+   "close": 292.21,
+   "industry": "Oil & Gas Production",
+   "market_cap": 20155092119.0,
+   "name": "Texas Pacific Land Corporation Common Stock",
+   "sector": "Energy"
+  },
+  "TPR": {
+   "close": 132.97,
+   "industry": "Apparel",
+   "market_cap": 26130798473.0,
+   "name": "Tapestry Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "TRGP": {
+   "close": 292.11,
+   "industry": "Natural Gas Distribution",
+   "market_cap": 62673372153.0,
+   "name": "Targa Resources Inc. Common Stock",
+   "sector": "Utilities"
+  },
+  "TRI": {
+   "close": 108.29,
+   "industry": "Publishing",
+   "market_cap": 46939260491.0,
+   "name": "Thomson Reuters Corporation Common Shares",
+   "sector": "Consumer Discretionary"
+  },
+  "TRIP": {
+   "close": 6.98,
+   "industry": "Computer Software: Programming Data Processing",
+   "market_cap": 822428642.0,
+   "name": "TripAdvisor Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "TRMB": {
+   "close": 54.73,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 12546469445.0,
+   "name": "Trimble Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "TROW": {
+   "close": 107.96,
+   "industry": "Investment Managers",
+   "market_cap": 23030667295.0,
+   "name": "T. Rowe Price Group Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "TRV": {
+   "close": 403.12,
+   "industry": "Property-Casualty Insurers",
+   "market_cap": 82617971403.0,
+   "name": "The Travelers Companies Inc. Common Stock",
+   "sector": "Finance"
+  },
+  "TSCO": {
+   "close": 37.95,
+   "industry": "RETAIL: Building Materials",
+   "market_cap": 19679871536.0,
+   "name": "Tractor Supply Company Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "TSLA": {
+   "close": 379.74,
+   "industry": "Auto Manufacturing",
+   "market_cap": 1501020302414.0,
+   "name": "Tesla Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "TSN": {
+   "close": 63.96,
+   "industry": "Meat/Poultry/Fish",
+   "market_cap": 22501224708.0,
+   "name": "Tyson Foods Inc. Common Stock",
+   "sector": "Consumer Staples"
+  },
+  "TT": {
+   "close": 408.21,
+   "industry": "Auto Parts:O.E.M.",
+   "market_cap": 89355265517.0,
+   "name": "Trane Technologies plc",
+   "sector": "Industrials"
+  },
+  "TTD": {
+   "close": 14.83,
+   "industry": "Computer Software: Programming Data Processing",
+   "market_cap": 7012926222.0,
+   "name": "The Trade Desk Inc. Class A Common Stock",
+   "sector": "Technology"
+  },
+  "TTWO": {
+   "close": 213.47,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 39964463283.0,
+   "name": "Take-Two Interactive Software Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "TXN": {
+   "close": 294.21,
+   "industry": "Semiconductors",
+   "market_cap": 268840364670.0,
+   "name": "Texas Instruments Incorporated Common Stock",
+   "sector": "Technology"
+  },
+  "TXT": {
+   "close": 82.76,
+   "industry": "Aerospace",
+   "market_cap": 14019542262.0,
+   "name": "Textron Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "TYL": {
+   "close": 426.03,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 16938750010.0,
+   "name": "Tyler Technologies Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "UA": {
+   "close": 4.67,
+   "industry": "Apparel",
+   "market_cap": 2007892213.0,
+   "name": "Under Armour Inc. Class C Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "UAA": {
+   "close": 4.86,
+   "industry": "Apparel",
+   "market_cap": 2089583759.0,
+   "name": "Under Armour Inc. Class A Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "UAL": {
+   "close": 110.76,
+   "industry": "Air Freight/Delivery Services",
+   "market_cap": 35985300975.0,
+   "name": "United Airlines Holdings Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "UBER": {
+   "close": 69.99,
+   "industry": "Business Services",
+   "market_cap": 142912445919.0,
+   "name": "Uber Technologies Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "UDR": {
+   "close": 36.38,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 11528413453.0,
+   "name": "UDR Inc. Common Stock",
+   "sector": "Real Estate"
+  },
+  "UHS": {
+   "close": 197.805,
+   "industry": "Hospital/Nursing Management",
+   "market_cap": 11403877003.0,
+   "name": "Universal Health Services Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "UIS": {
+   "close": 2.605,
+   "industry": "EDP Services",
+   "market_cap": 189992372.0,
+   "name": "Unisys Corporation New Common Stock",
+   "sector": "Technology"
+  },
+  "ULTA": {
+   "close": 652.26,
+   "industry": "Other Specialty Stores",
+   "market_cap": 27888988034.0,
+   "name": "Ulta Beauty Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "UNH": {
+   "close": 412.06,
+   "industry": "Medical Specialities",
+   "market_cap": 369215077089.0,
+   "name": "UnitedHealth Group Incorporated Common Stock (DE)",
+   "sector": "Health Care"
+  },
+  "UNM": {
+   "close": 78.68,
+   "industry": "Accident &Health Insurance",
+   "market_cap": 12193986120.0,
+   "name": "Unum Group Common Stock",
+   "sector": "Finance"
+  },
+  "UNP": {
+   "close": 303.78,
+   "industry": "Railroads",
+   "market_cap": 180521391372.0,
+   "name": "Union Pacific Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "UPS": {
+   "close": 111.87,
+   "industry": "Trucking Freight/Courier Services",
+   "market_cap": 95253878646.0,
+   "name": "United Parcel Service Inc. Common Stock",
+   "sector": "Industrials"
+  },
+  "URBN": {
+   "close": 83.56,
+   "industry": "Clothing/Shoe/Accessory Stores",
+   "market_cap": 7157764724.0,
+   "name": "Urban Outfitters Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "URI": {
+   "close": 1094.88,
+   "industry": "Diversified Commercial Services",
+   "market_cap": 67791233869.0,
+   "name": "United Rentals Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "USB": {
+   "close": 60.45,
+   "industry": "Major Banks",
+   "market_cap": 94193723471.0,
+   "name": "U.S. Bancorp Common Stock",
+   "sector": "Finance"
+  },
+  "V": {
+   "close": 426.52,
+   "industry": "Business Services",
+   "market_cap": 769029687622.0,
+   "name": "Visa Inc.",
+   "sector": "Consumer Discretionary"
+  },
+  "VEEV": {
+   "close": 299.437,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 48481500317.0,
+   "name": "Veeva Systems Inc. Class A Common Stock",
+   "sector": "Technology"
+  },
+  "VEON": {
+   "close": 78.94,
+   "industry": "Telecommunications Equipment",
+   "market_cap": 5435902733.0,
+   "name": "VEON Ltd. ADS",
+   "sector": "Telecommunications"
+  },
+  "VFC": {
+   "close": 20.155,
+   "industry": "Garments and Clothing",
+   "market_cap": 7933795295.0,
+   "name": "V.F. Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "VIAV": {
+   "close": 28.73,
+   "industry": "Semiconductors",
+   "market_cap": 7065342565.0,
+   "name": "Viavi Solutions Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "VICI": {
+   "close": 24.87,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 27383998474.0,
+   "name": "VICI Properties Inc. Common Stock",
+   "sector": "Real Estate"
+  },
+  "VLO": {
+   "close": 369.825,
+   "industry": "Integrated oil Companies",
+   "market_cap": 103138423230.0,
+   "name": "Valero Energy Corporation Common Stock",
+   "sector": "Energy"
+  },
+  "VLTO": {
+   "close": 120.305,
+   "industry": "Electrical Products",
+   "market_cap": 29251177136.0,
+   "name": "Veralto Corp Common Stock",
+   "sector": "Industrials"
+  },
+  "VMC": {
+   "close": 277.26,
+   "industry": "Mining & Quarrying of Nonmetallic Minerals (No Fuels)",
+   "market_cap": 35584774444.0,
+   "name": "Vulcan Materials Company (Holding Company) Common Stock",
+   "sector": "Industrials"
+  },
+  "VMRK": {
+   "close": 64.75,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 50168205789.0,
+   "name": "Vivmark Residential Common Shares of Beneficial Interest",
+   "sector": "Real Estate"
+  },
+  "VNO": {
+   "close": 34.725,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 6493809359.0,
+   "name": "Vornado Realty Trust Common Stock",
+   "sector": "Real Estate"
+  },
+  "VNT": {
+   "close": 43.535,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 5781448000.0,
+   "name": "Vontier Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "VOD": {
+   "close": 15.31,
+   "industry": "Telecommunications Equipment",
+   "market_cap": 35431873521.0,
+   "name": "Vodafone Group Plc American Depositary Shares",
+   "sector": "Telecommunications"
+  },
+  "VRSK": {
+   "close": 212.76,
+   "industry": "EDP Services",
+   "market_cap": 27294218081.0,
+   "name": "Verisk Analytics Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "VRSN": {
+   "close": 308.43,
+   "industry": "EDP Services",
+   "market_cap": 27666171000.0,
+   "name": "VeriSign Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "VRT": {
+   "close": 188.73,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 72672453255.0,
+   "name": "Vertiv Holdings LLC Class A Common Stock",
+   "sector": "Technology"
+  },
+  "VRTX": {
+   "close": 537.79,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 136350025700.0,
+   "name": "Vertex Pharmaceuticals Incorporated Common Stock",
+   "sector": "Health Care"
+  },
+  "VST": {
+   "close": 129.98,
+   "industry": "Electric Utilities: Central",
+   "market_cap": 44114520896.0,
+   "name": "Vistra Corp. Common Stock",
+   "sector": "Utilities"
+  },
+  "VTR": {
+   "close": 88.9,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 47012098000.0,
+   "name": "Ventas Inc. Common Stock",
+   "sector": "Real Estate"
+  },
+  "VTRS": {
+   "close": 20.74,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 23777471079.0,
+   "name": "Viatris Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "VZ": {
+   "close": 46.36,
+   "industry": "Telecommunications Equipment",
+   "market_cap": 192143578857.0,
+   "name": "Verizon Communications Inc. Common Stock",
+   "sector": "Telecommunications"
+  },
+  "WAB": {
+   "close": 291.77,
+   "industry": "Railroads",
+   "market_cap": 48959701580.0,
+   "name": "Westinghouse Air Brake Technologies Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "WAT": {
+   "close": 453.515,
+   "industry": "Biotechnology: Laboratory Analytical Instruments",
+   "market_cap": 44574009304.0,
+   "name": "Waters Corporation Common Stock",
+   "sector": "Industrials"
+  },
+  "WB": {
+   "close": 6.0,
+   "industry": "Computer Software: Programming Data Processing",
+   "market_cap": 1474035432.0,
+   "name": "Weibo Corporation American Depositary Share",
+   "sector": "Technology"
+  },
+  "WDAY": {
+   "close": 194.06,
+   "industry": "EDP Services",
+   "market_cap": 46768460000.0,
+   "name": "Workday Inc. Class A Common Stock",
+   "sector": "Technology"
+  },
+  "WDC": {
+   "close": 280.93,
+   "industry": "Electronic Components",
+   "market_cap": 105158635960.0,
+   "name": "Western Digital Corporation Common Stock",
+   "sector": "Technology"
+  },
+  "WEC": {
+   "close": 117.575,
+   "industry": "Power Generation",
+   "market_cap": 38681273082.0,
+   "name": "WEC Energy Group Inc. Common Stock",
+   "sector": "Utilities"
+  },
+  "WELL": {
+   "close": 244.67,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 179492325180.0,
+   "name": "Welltower Inc. Common Stock",
+   "sector": "Real Estate"
+  },
+  "WFC": {
+   "close": 84.84,
+   "industry": "Major Banks",
+   "market_cap": 254676980894.0,
+   "name": "Wells Fargo & Company Common Stock",
+   "sector": "Finance"
+  },
+  "WHR": {
+   "close": 28.29,
+   "industry": "Consumer Electronics/Appliances",
+   "market_cap": 1859691554.0,
+   "name": "Whirlpool Corporation Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "WM": {
+   "close": 244.39,
+   "industry": "Environmental Services",
+   "market_cap": 97177997121.0,
+   "name": "Waste Management Inc. Common Stock",
+   "sector": "Utilities"
+  },
+  "WMB": {
+   "close": 67.63,
+   "industry": "Natural Gas Distribution",
+   "market_cap": 171763497216.0,
+   "name": "Williams Companies Inc. (The) Common Stock",
+   "sector": "Utilities"
+  },
+  "WMT": {
+   "close": 128.41,
+   "industry": "Department/Specialty Retail Stores",
+   "market_cap": 1018772354807.0,
+   "name": "Walmart Inc. Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "WRB": {
+   "close": 78.54,
+   "industry": "Property-Casualty Insurers",
+   "market_cap": 29178849047.0,
+   "name": "W.R. Berkley Corporation Common Stock",
+   "sector": "Finance"
+  },
+  "WSM": {
+   "close": 252.08,
+   "industry": "Home Furnishings",
+   "market_cap": 29689773930.0,
+   "name": "Williams-Sonoma Inc. Common Stock (DE)",
+   "sector": "Consumer Discretionary"
+  },
+  "WST": {
+   "close": 417.95,
+   "industry": "Medical/Dental Instruments",
+   "market_cap": 29114829996.0,
+   "name": "West Pharmaceutical Services Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "WTW": {
+   "close": 338.13,
+   "industry": "Specialty Insurers",
+   "market_cap": 31181074526.0,
+   "name": "Willis Towers Watson Public Limited Company Ordinary Shares",
+   "sector": "Finance"
+  },
+  "WU": {
+   "close": 6.46,
+   "industry": "Business Services",
+   "market_cap": 2015879848.0,
+   "name": "Western Union Company (The) Common Stock",
+   "sector": "Consumer Discretionary"
+  },
+  "WY": {
+   "close": 20.71,
+   "industry": "Real Estate Investment Trusts",
+   "market_cap": 14918324240.0,
+   "name": "Weyerhaeuser Company Common Stock",
+   "sector": "Real Estate"
+  },
+  "WYNN": {
+   "close": 82.22,
+   "industry": "Hotels/Resorts",
+   "market_cap": 8431793456.0,
+   "name": "Wynn Resorts Limited Common stock",
+   "sector": "Consumer Discretionary"
+  },
+  "XEL": {
+   "close": 81.21,
+   "industry": "Power Generation",
+   "market_cap": 52126623922.0,
+   "name": "Xcel Energy Inc. Common Stock",
+   "sector": "Utilities"
+  },
+  "XOM": {
+   "close": 166.98,
+   "industry": "Integrated oil Companies",
+   "market_cap": 681148563699.0,
+   "name": "ExxonMobil Holdings Corporation Common Stock",
+   "sector": "Energy"
+  },
+  "XRAY": {
+   "close": 8.945,
+   "industry": "Medical/Dental Instruments",
+   "market_cap": 1772484650.0,
+   "name": "DENTSPLY SIRONA Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "XRX": {
+   "close": 0.9217,
+   "industry": "Computer peripheral equipment",
+   "market_cap": 126347387.0,
+   "name": "Xerox Holdings Corporation Common Stock",
+   "sector": "Technology"
+  },
+  "XYL": {
+   "close": 95.95,
+   "industry": "Fluid Controls",
+   "market_cap": 22004654102.0,
+   "name": "Xylem Inc. Common Stock New",
+   "sector": "Industrials"
+  },
+  "XYZ": {
+   "close": 83.065,
+   "industry": "Computer Software: Prepackaged Software",
+   "market_cap": 50214619930.0,
+   "name": "Block Inc. Class A Common Stock",
+   "sector": "Technology"
+  },
+  "YUM": {
+   "close": 162.23,
+   "industry": "Restaurants",
+   "market_cap": 43519601925.0,
+   "name": "Yum! Brands Inc.",
+   "sector": "Consumer Discretionary"
+  },
+  "ZBH": {
+   "close": 101.435,
+   "industry": "Industrial Specialties",
+   "market_cap": 19196968129.0,
+   "name": "Zimmer Biomet Holdings Inc. Common Stock",
+   "sector": "Health Care"
+  },
+  "ZBRA": {
+   "close": 320.13,
+   "industry": "Industrial Machinery/Components",
+   "market_cap": 15074106649.0,
+   "name": "Zebra Technologies Corporation Class A Common Stock",
+   "sector": "Industrials"
+  },
+  "ZION": {
+   "close": 65.72,
+   "industry": "Major Banks",
+   "market_cap": 9525848951.0,
+   "name": "Zions Bancorporation N.A. Common Stock",
+   "sector": "Finance"
+  },
+  "ZM": {
+   "close": 96.18,
+   "industry": "Computer Software: Programming Data Processing",
+   "market_cap": 28063757324.0,
+   "name": "Zoom Communications Inc. Class A Common Stock",
+   "sector": "Technology"
+  },
+  "ZS": {
+   "close": 190.84,
+   "industry": "EDP Services",
+   "market_cap": 31117358566.0,
+   "name": "Zscaler Inc. Common Stock",
+   "sector": "Technology"
+  },
+  "ZTS": {
+   "close": 84.425,
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "market_cap": 34303240710.0,
+   "name": "Zoetis Inc. Class A Common Stock",
+   "sector": "Health Care"
+  }
+ },
+ "source": "api.nasdaq.com/api/screener/stocks",
+ "trade_date": "2026-11-17"
+}
