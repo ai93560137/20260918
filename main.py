@@ -7905,6 +7905,7 @@ def _lf_targets_section():
         return f"<div class='section' id='lf-targets'>{title}{note}<p class='muted'>未有數據。</p></div>"
     rows = [r for r in (sm.get("rows") or []) if r.get("status") != "skip"]   # 離價太近（< 0.1 ATR）嘅唔計
     tom = [r for r in rows if r.get("src") == "hsi_tom"]       # IDEAS #2050 HSI 月頭第 1 日日市
+    brk = [r for r in rows if r.get("src") == "hsi_brk"]       # IDEAS #2051 HSI 穿位追（使用者 11-18 豁免第 4 步）
     rows = [r for r in rows if r.get("mkt") in ("ES", "NQ")]   # 使用者 11-18：HSI 係 AI 自己加，剔走
     src = lambda r: r.get("src") or "ai"
     fwd = [r for r in rows if r.get("phase") == "forward"]
@@ -7959,12 +7960,25 @@ def _lf_targets_section():
                    f"<td>{'持倉中' if r.get('status') != 'closed' else format((r.get('net_pts') or 0) * 10, '+,.0f')}</td></tr>" for r in reversed(tom[-12:]))
     tom_html = ("<h3>🐉 HSI 月頭第 1 日日市做好（IDEAS #2050，12-01 起）</h3>"
                 "<p class='muted'>每月第 1 個交易日 09:15 開市買 1 張 MHI、16:30 收市平，冇止蝕，扣 4.12 點。回測未過關（t 1.18），只係觀察級；每月 1 筆。"
-                "HSI 入市位方法 #2048（擺動位反手、順勢回撤）同 #2049（穿位追）用 22 年數據回測都唔過，冇放上嚟。</p>"
+                "HSI 入市位方法 #2048（擺動位反手、順勢回撤）同 #2049（穿位追 1.5R）回測都唔過，冇放上嚟。</p>"
                 f"<p>已平 {len(tc)} 筆、勝率 {fmt(sum(x > 0 for x in tpts) / len(tpts) if tpts else None, '{:.0%}')}、合計 HK${sum(tpts) * 10:+,.0f}</p>"
                 "<div style='overflow-x:auto'><table><tr><th>日期</th><th>開市買</th><th>收市平</th><th>淨賺（港元）</th></tr>"
                 + (trow or "<tr><td colspan='4' class='muted'>12-01 起先有</td></tr>") + "</table></div>")
+    bst = stat(brk)
+    st_b = {"closed": "已平", "open": "持倉中", "pending": "掛緊"}
+    brow = "".join(f"<tr><td>{esc(r.get('date') or '')}</td><td>{'買（升穿）' if r.get('side', 0) > 0 else '沽（跌穿）'}</td><td>{r.get('level', 0):,.0f}</td>"
+                   f"<td>{esc(st_b.get(r.get('status'), ''))}</td><td>{esc(r.get('why_exit') or '')}</td>"
+                   f"<td>{fmt(r.get('net_r'), '{:+.2f}')}R</td><td>{'—' if r.get('net_pts') is None else format(r['net_pts'] * 10, '+,.0f')}</td></tr>"
+                   for r in reversed(brk[-12:]))
+    brk_html = ("<h3>🐉 HSI 穿位追（IDEAS #2051，11-19 起）</h3>"
+                "<p class='muted'>日線最近擺動高位升穿就買、擺動低位跌穿就沽，1 張 MHI；止蝕＝位另一邊 1.5 個 ATR、止賺＝0.5 個 ATR、最長 5 日，扣 4.12 點。"
+                "22 年回測 555 筆、勝率 68%、+0.05R、t 1.85，近 12 個月蝕；未過規則 8 第 4 步，使用者 11-18 豁免先做紙上前向。"
+                "每次止蝕約 HK$5,000–6,000、止賺約 HK$2,000。</p>"
+                f"<p>已平 {bst['closed']} 筆、勝率 {fmt(bst['win'], '{:.0%}')}、每筆平均 {fmt(bst['avg'], '{:+.2f}')}R、合計 HK${sum((r.get('net_pts') or 0) for r in brk if r.get('status') == 'closed') * 10:+,.0f}</p>"
+                "<div style='overflow-x:auto'><table><tr><th>日期</th><th>方向</th><th>突破位</th><th>狀態</th><th>出場</th><th>淨 R</th><th>淨賺（港元）</th></tr>"
+                + (brow or "<tr><td colspan='7' class='muted'>11-19 起先有</td></tr>") + "</table></div>")
     foot = f"<p class='muted' style='font-size:13px'>更新 {esc(sm.get('updated_hkt') or '')}（香港時間）。紙上模擬，唔係真金白銀交易。</p>"
-    return f"<div class='section' id='lf-targets'>{title}{note}{tbl}{judge}{recent}{tom_html}{foot}</div>"
+    return f"<div class='section' id='lf-targets'>{title}{note}{tbl}{judge}{recent}{brk_html}{tom_html}{foot}</div>"
 
 
 def build_longfei_page(data):
