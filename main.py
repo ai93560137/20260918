@@ -6858,6 +6858,10 @@ def _longfei_one(doc):
             "decisions": [d for d in (doc.get("decisions") or []) if isinstance(d, dict)]}
 
 
+LONGFEI_REAL_EXTRA = ["MHI"]          # 唔喺 LONGFEI_PRODUCTS 嘅真倉產品（VM 用合約代號 MHI 存）
+LONGFEI_PAGE_REAL = ("MHI", "HSI")    # 使用者 11-18：龍飛陣頁真倉只顯示恒指；美股（10-19 QQQ／SPY）唔再顯示
+
+
 def longfei_data():
     products, real = {}, {}
     for p in LONGFEI_PRODUCTS:
@@ -6867,6 +6871,10 @@ def longfei_data():
         if isinstance(doc, dict):
             products[p] = _longfei_one(doc)
         rdoc = gcs_read_json(f"{_longfei_base(p, 'REAL')}/latest.json", None)   # [R209] 真倉
+        if isinstance(rdoc, dict):
+            real[p] = _longfei_one(rdoc)
+    for p in LONGFEI_REAL_EXTRA:                             # 使用者 11-18：MHI 真倉存 longfei/real/MHI/，之前頁面冇讀
+        rdoc = gcs_read_json(f"{_longfei_base(p, 'REAL')}/latest.json", None)
         if isinstance(rdoc, dict):
             real[p] = _longfei_one(rdoc)
     if not products and not real:
@@ -7105,7 +7113,8 @@ def _lf_group(prods, total, real):
     hk = lambda v: "—" if v is None else f"HK${v:+,.0f}"
     pre = "lf-real-" if real else "lf-"
     orow = ""
-    for p in LONGFEI_PRODUCTS:
+    order = list(LONGFEI_REAL_EXTRA) + LONGFEI_PRODUCTS if real else LONGFEI_PRODUCTS
+    for p in order:
         d = prods.get(p)
         if not d:
             if not real:
@@ -7134,7 +7143,7 @@ def _lf_group(prods, total, real):
            + _lf_metric_cards(total, "HK$", lambda v: hk(v))
            + "<p class='muted' style='font-size:13px'>美股 ETF 按 1 美元 = 7.8 港元換算；未扣佣金"
            + ("" if real else "同滑價") + "；樣本少時只供參考。</p></div>")
-    secs = "".join(_lf_product_section(p, prods[p], real) for p in LONGFEI_PRODUCTS if p in prods)
+    secs = "".join(_lf_product_section(p, prods[p], real) for p in order if p in prods)
     kind = "real" if real else "sim"            # [R260] 真倉／模擬倉用唔同顏色框，一眼分得開
     banner = (f"<div class='lf-banner' id='lf-{kind}-top'>{'💰 真倉（真金白銀）' if real else '🧪 模擬倉（前向測試）'}</div>")
     return f"<div class='lf-grp lf-{kind}'>" + banner + overview + _lf_period_html(prods, real) + tot + secs + "</div>"
@@ -7960,12 +7969,13 @@ def build_longfei_page(data):
              "23 隻美股模擬倉已經停止顯示（使用者 11-18）。</p></div>")
     if data.get("status") != "ok":
         return html_page("龍飛陣", head + core + intro + f"<div class='section'>{esc(data.get('message') or '暫時讀取失敗，請稍後再試。')}</div>")
-    real = data.get("real") or {}
-    body = (_lf_group(real, data["total_real_hkd"], True) if real else
+    real = {p: v for p, v in (data.get("real") or {}).items() if p in LONGFEI_PAGE_REAL}   # 使用者 11-18：美股（QQQ／SPY 10-19）真倉歷史都唔顯示，只留 MHI；GCS 數據保留
+    total_real = longfei_metrics([t for v in real.values() for t in v["trades"]], "pnl_hkd_gross")
+    body = (_lf_group(real, total_real, True) if real else
             "<div class='section'><h2>💰 真倉</h2><p class='muted'>未開始真倉。</p></div>")
     body += _lf_targets_section()                       # [IDEAS #2046] 使用者 11-18：模擬倉改為目標價前向；23 隻美股模擬唔再顯示
     foot = ("<p class='muted' style='font-size:13px'>模擬倉成績唔係真金白銀交易；過往成績亦唔代表將來回報。"
-            "舊 AI 模擬倉（10-26 前）同即日回測（R295）11-18 起唔再顯示，數據仍然留喺 GCS。</p>")
+            "舊 AI 模擬倉（10-26 前）、即日回測（R295）同 10-19 美股真倉紀錄 11-18 起唔再顯示，數據仍然留喺 GCS。</p>")
     jump = ("<div class='section' style='padding:12px 18px'>跳去："
             + ("<a href='#lf-real-top'>💰 真倉</a>　｜　" if real else "")
             + "<a href='#lf-targets'>🧪 模擬倉（目標價前向）</a></div>")
