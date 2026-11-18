@@ -5,8 +5,9 @@ import hsi_levels_2048 as base
 GRID = [(1.5, 0.5), (1.5, 0.75), (2.0, 0.5), (2.0, 0.75)]
 
 
-def run(bars, SL, TP):
-    trades, i, n, D = [], 60, len(bars), base.DAYS
+def run(bars, SL, TP, with_open=False, start=60):
+    """with_open：最後未完嘅單都回傳（status pending／open），前向用。"""
+    trades, i, n, D = [], start, len(bars), base.DAYS
     while i < n - 1:
         sig = base.level_A(bars, i)
         if not sig:
@@ -26,6 +27,9 @@ def run(bars, SL, TP):
                 fill = max(o, lv) if side == 1 else min(o, lv)
                 break
         if fill is None:
+            if with_open and i + D >= n - 1:
+                trades.append({"date": bars[i][0], "side": side, "lv": round(lv), "stop": round(stop), "status": "pending"})
+                break
             i = j if j else i + 1
             continue
         risk = abs(fill - stop)
@@ -44,10 +48,13 @@ def run(bars, SL, TP):
         if ex is None:
             k = min(j + D, n) - 1
             if j + D > n:
+                if with_open:
+                    trades.append({"date": bars[j][0], "side": side, "lv": round(lv), "fill": fill, "stop": round(stop), "tp": round(tp), "status": "open"})
                 break
             ex, why = bars[k][4], "滿 5 日"
         pts = (ex - fill) * side - base.COST
-        trades.append({"date": bars[j][0], "side": side, "pts": pts, "r": pts / risk, "why": why})
+        trades.append({"date": bars[j][0], "side": side, "lv": round(lv), "fill": fill, "exit": ex, "exit_d": bars[k][0],
+                       "pts": pts, "r": pts / risk, "why": why, "status": "closed"})
         i = k + 1
     return trades
 

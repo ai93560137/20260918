@@ -131,7 +131,23 @@ def summarize(rows):
 
 AI_MKTS = ("ES", "NQ")   # 使用者 11-18：HSI 價位係 AI 自己加（使用者冇寫 HSI），剔走；只留 ES、NQ
 USER_CALLS = "research/longfei_analyst/user_calls.json"
-TOM_START = "2026-12"   # IDEAS #2050：HSI 月頭第 1 日日市做好，12 月起前向
+TOM_START = "2026-12"
+BRK_START = "2026-11-19"  # IDEAS #2051 SL 1.5／TP 0.5 ATR 紙上前向（使用者 11-18 豁免規則 8 第 4 步）
+
+
+def hsi_brk_rows(d1):
+    """#2051：HSI 穿位追，止蝕位另一邊 1.5 ATR、止賺 0.5 ATR，用 HSI 期貨日線（futu）；只計 11-19 起成交／掛單。"""
+    import hsi_breakout_2051 as brk
+    bars = [tuple(r[:5]) for r in d1]
+    rows = []
+    for t in brk.run(bars, 1.5, 0.5, with_open=True):
+        if t["date"] < BRK_START and t["status"] != "pending":   # 掛緊嘅單（信號日可以早過 11-19）照列，成交日一定 ≥ 11-19
+            continue
+        rows.append({"date": t["date"], "mkt": "HSI", "prod": "MHI", "src": "hsi_brk", "phase": "forward", "kind": "breakout",
+                     "side": t["side"], "level": t["lv"], "status": t["status"], "fill": t.get("fill"), "exit": t.get("exit"),
+                     "why_exit": t.get("why"), "net_pts": round(t["pts"], 1) if "pts" in t else None,
+                     "net_r": round(t["r"], 3) if "r" in t else None})
+    return rows   # IDEAS #2050：HSI 月頭第 1 日日市做好，12 月起前向
 
 
 def hsi_tom_rows(h1):
@@ -217,6 +233,7 @@ def main():
     try:
         hsi = json.loads(b.blob("ops/longfei/analyst/data/HSI.json").download_as_text())
         rows += hsi_tom_rows(hsi["h1"])
+        rows += hsi_brk_rows(hsi["d1"])
     except Exception as e:  # noqa: BLE001
         print("HSI 月頭讀唔到：", e)
     pick = lambda src, ph: [r for r in rows if r["src"] == src and r["phase"] == ph]
