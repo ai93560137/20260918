@@ -132,7 +132,75 @@ def summarize(rows):
 AI_MKTS = ("ES", "NQ")   # 使用者 11-18：HSI 價位係 AI 自己加（使用者冇寫 HSI），剔走；只留 ES、NQ
 USER_CALLS = "research/longfei_analyst/user_calls.json"
 TOM_START = "2026-12"
+RVOL_START = "2026-11-19"  # IDEAS #2053（#11095）恒指開市成交量訊號 MHI 紙上前向
 BRK_START = "2026-11-19"  # IDEAS #2051 SL 1.5／TP 0.5 ATR 紙上前向（使用者 11-18 豁免規則 8 第 4 步）
+
+
+def hsi_rvol_rows(b):
+    """#2053：開市 K（09:16–09:20 五支 1 分鐘）成交量 ≥ 之前 14 個交易日平均 2 倍 → 跟開市 K 方向，入場＝開市 K 收市，止蝕另一端，16:30 平。"""
+    from datetime import date, timedelta
+    pre = "archive/futu_k_1m/HK.HSI_FRONT/"
+    since = (date.fromisoformat(RVOL_START) - timedelta(days=40)).isoformat()
+    cache_blob = b.blob("longfei/forward/rvol_days.json")      # 每日開市 K 同日市 K 快取，唔使每次重新下載晒
+    try:
+        cache = json.loads(cache_blob.download_as_text())
+    except Exception:  # noqa: BLE001
+        cache = {}
+    today = datetime.now(HKT).date().isoformat()
+    blobs = [x for x in b.list_blobs(prefix=pre) if x.name.endswith(".json") and x.name[len(pre):-5] >= since]
+    days = []
+    for bl in sorted(blobs, key=lambda x: x.name):
+        d = bl.name[len(pre):-5]
+        if d in cache and d < today:
+            orb, rest = cache[d]["orb"], cache[d]["rest"]
+        else:
+            try:
+                k = [r for r in json.loads(bl.download_as_text()) if r.get("time_key", "")[:10] == d]
+            except Exception as e:  # noqa: BLE001  檔案啱啱俾上載程式覆寫緊
+                print("rvol 讀唔到", d, e)
+                continue
+            orb = [r for r in k if "09:16" <= r["time_key"][11:16] <= "09:20"]
+            rest = [r for r in k if "09:21" <= r["time_key"][11:16] <= "16:30"]
+            if rest and rest[-1]["time_key"][11:16] == "16:30":
+                cache[d] = {"orb": orb, "rest": rest}
+        if len(orb) >= 4:
+            days.append((d, orb, rest))
+    try:
+        cache_blob.upload_from_string(json.dumps(cache), content_type="application/json")
+    except Exception as e:  # noqa: BLE001
+        print("rvol 快取寫唔到：", e)
+    rows = []
+    for i, (d, orb, rest) in enumerate(days):
+        if i < 14 or d < RVOL_START:
+            continue
+        prev = [sum(r["volume"] for r in o) for _, o, _ in days[i - 14:i]]
+        avg = sum(prev) / 14
+        v = sum(r["volume"] for r in orb)
+        rv = v / avg if avg else 0
+        if rv < 2:
+            continue
+        o, c = orb[0]["open"], orb[-1]["close"]
+        side = (c > o) - (c < o)
+        if side == 0:
+            continue
+        stop = min(r["low"] for r in orb) if side > 0 else max(r["high"] for r in orb)
+        row = {"date": d, "mkt": "HSI", "prod": "MHI", "src": "hsi_rvol", "phase": "forward", "kind": "rvol", "side": side,
+               "level": c, "fill": c, "stop": stop, "rvol": round(rv, 2)}
+        ex = why = None
+        for r in rest:
+            if (side > 0 and r["low"] <= stop) or (side < 0 and r["high"] >= stop):
+                ex, why = stop, "止蝕"
+                break
+        done = rest and rest[-1]["time_key"][11:16] == "16:30"
+        if ex is None and done:
+            ex, why = rest[-1]["close"], "日市收市"
+        if ex is None:
+            row["status"] = "open"
+        else:
+            pts = (ex - c) * side - COST["HSI"]
+            row.update({"status": "closed", "exit": ex, "why_exit": why, "net_pts": round(pts, 1), "net_r": round(pts / abs(c - stop), 3) if c != stop else None})
+        rows.append(row)
+    return rows
 
 
 def hsi_brk_rows(d1):
@@ -234,6 +302,7 @@ def main():
         hsi = json.loads(b.blob("ops/longfei/analyst/data/HSI.json").download_as_text())
         rows += hsi_tom_rows(hsi["h1"])
         rows += hsi_brk_rows(hsi["d1"])
+        rows += hsi_rvol_rows(b)
     except Exception as e:  # noqa: BLE001
         print("HSI 月頭讀唔到：", e)
     pick = lambda src, ph: [r for r in rows if r["src"] == src and r["phase"] == ph]

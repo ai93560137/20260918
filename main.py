@@ -7906,6 +7906,7 @@ def _lf_targets_section():
         return f"<div class='section' id='lf-targets'>{title}{note}<p class='muted'>未有數據。</p></div>"
     rows = [r for r in (sm.get("rows") or []) if r.get("status") != "skip"]   # 離價太近（< 0.1 ATR）嘅唔計
     tom = [r for r in rows if r.get("src") == "hsi_tom"]       # IDEAS #2050 HSI 月頭第 1 日日市
+    rvol = [r for r in rows if r.get("src") == "hsi_rvol"]     # IDEAS #2053（#11095）恒指開市成交量訊號
     brk = [r for r in rows if r.get("src") == "hsi_brk"]       # IDEAS #2051 HSI 穿位追（使用者 11-18 豁免第 4 步）
     rows = [r for r in rows if r.get("mkt") in ("ES", "NQ")]   # 使用者 11-18：HSI 係 AI 自己加，剔走
     src = lambda r: r.get("src") or "ai"
@@ -7977,8 +7978,20 @@ def _lf_targets_section():
                 f"<p>已平 {bst['closed']} 筆、勝率 {fmt(bst['win'], '{:.0%}')}、每筆平均 {fmt(bst['avg'], '{:+.2f}')}R、合計 HK${sum((r.get('net_pts') or 0) for r in brk if r.get('status') == 'closed') * 10:+,.0f}</p>"
                 "<div style='overflow-x:auto'><table><tr><th>日期</th><th>方向</th><th>突破位</th><th>狀態</th><th>出場</th><th>淨 R</th><th>淨賺（港元）</th></tr>"
                 + (brow or "<tr><td colspan='7' class='muted'>11-19 起先有</td></tr>") + "</table></div>")
+    vc = [r for r in rvol if r.get("status") == "closed"]
+    vp = [r.get("net_pts") or 0 for r in vc]
+    vrow = "".join(f"<tr><td>{esc(r.get('date') or '')}</td><td>{r.get('rvol', 0):.1f} 倍</td><td>{'買' if r.get('side', 0) > 0 else '沽'}</td>"
+                   f"<td>{r.get('fill', 0):,.0f}</td><td>{r.get('stop', 0):,.0f}</td>"
+                   f"<td>{'持倉中' if r.get('status') != 'closed' else esc(r.get('why_exit') or '') + ' ' + format(r.get('exit') or 0, ',.0f')}</td>"
+                   f"<td>{'—' if r.get('net_pts') is None else format(r['net_pts'] * 10, '+,.0f')}</td></tr>" for r in reversed(rvol[-12:]))
+    rvol_html = ("<h3>🐉 HSI 開市成交量訊號（IDEAS #2053／#11095，11-19 起）</h3>"
+                 "<p class='muted'>日市開市 5 分鐘（09:15–09:20）成交量 ≥ 之前 14 日平均 2 倍先做：跟開市 5 分鐘方向，開市 K 收市價入、另一端止蝕、16:30 收市平，1 張 MHI，扣 4.12 點。"
+                 "研究回測 8 年 39 筆、+0.14R、t 1.21，唔合格（觀察級）；每年大約 5–10 次。判準：滿 10 筆每筆淨 &gt; 0 先報總指揮。</p>"
+                 f"<p>已平 {len(vc)} 筆、勝率 {fmt(sum(x > 0 for x in vp) / len(vp) if vp else None, '{:.0%}')}、每筆平均 {fmt(sum(vp) / len(vp) if vp else None, '{:+.1f}')} 點、合計 HK${sum(vp) * 10:+,.0f}</p>"
+                 "<div style='overflow-x:auto'><table><tr><th>日期</th><th>成交量倍數</th><th>方向</th><th>入場</th><th>止蝕</th><th>出場</th><th>淨賺（港元）</th></tr>"
+                 + (vrow or "<tr><td colspan='7' class='muted'>11-19 起，未有訊號</td></tr>") + "</table></div>")
     foot = f"<p class='muted' style='font-size:13px'>更新 {esc(sm.get('updated_hkt') or '')}（香港時間）。紙上模擬，唔係真金白銀交易。</p>"
-    return f"<div class='section' id='lf-targets'>{title}{note}{tbl}{judge}{recent}{brk_html}{tom_html}{foot}</div>"
+    return f"<div class='section' id='lf-targets'>{title}{note}{tbl}{judge}{recent}{brk_html}{rvol_html}{tom_html}{foot}</div>"
 
 
 def build_longfei_page(data):

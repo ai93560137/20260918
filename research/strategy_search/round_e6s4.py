@@ -75,7 +75,7 @@ def forward(start=FWD_START):
     tr = [x for x in run(d) if x[0] >= t0]
     st = A.stats([x[2] for x in tr])
     ok = {"①≥30張": st["n"] >= 30, "②平均≥+0.10R且PF≥1.3": st["n"] > 0 and st["avg"] >= 0.10 and st["pf"] >= 1.3, "③連敗≤6": st["n"] == 0 or st["streak"] <= 6}
-    out = ["# IDEAS #1011 整數關口 E6S4 影子前向（券商 M1）", "", f"- 更新 {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC；由 {start} UTC 起", "",
+    out = ["# IDEAS #1011 整數關口 E6S4 影子前向（券商 M1）", "", f"- 更新 {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC；由 {start} UTC 起","- ⚠ **偏差口徑，唔作判決**（同根先成交後止賺）；判決只睇嚴格口徑 `STRICT_FORWARD.md`（IDEAS #1741，11-19 起）", "",
            f"- 成績：{A.fmt(st)}", "", "## 判（預先登記 IDEAS #1011 前向）", "", *[f"- {k}：{'✅' if v else '❌'}" for k, v in ok.items()],
            "- " + ("形式達標，但**唔可以當真、唔提上真倉**：呢個前向用舊成交口徑（成交嗰根 K 用同根高低判止賺），嚴格版為負（PARITY_1109.md D 節；OBS_RERUN.md 11-17）。只留底照記" if all(ok.values()) else ("未夠張數" if not ok["①≥30張"] else "唔達標")), "",
            "## 最近 20 張", "", "| 時間 UTC | 方向 | R |", "|---|---|---|"]
