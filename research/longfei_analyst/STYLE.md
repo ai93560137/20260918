@@ -146,6 +146,7 @@
      - `level` 一定係單一價：寫區間就填**最先會掂到嗰邊**（例如反彈區 7,455–7,543、現價喺下面 → 7,455），區間放 `zone`。
      - 龍飛陣程式只用 market／kind／level：level 高過發佈時現價＝做淡限價、低過＝做好限價；離現價少過 0.1 個日線 ATR 唔計；其他欄只記錄覆核，唔改入場判斷。方向唔清楚嘅位唔好放。
      - 06:47 ES 篇篇尾放 ```calls 區塊（ES／NQ），08:20 網頁 daily JSON calls 照抄再加 HSI。
+     - **使用者文章嘅可計分價位**（加入 `user_calls.json`）：每條加 `"pub_hkt":"YYYY-MM-DD HH:MM"`（文章發出時間，香港時間；Facebook 截圖有時間就用，冇就用使用者貼俾分析專欄嘅時間，保守）；kind 用 target／support／resistance、level 單一價；龍飛陣分兩條線計（使用者 vs AI 專欄只計 ES、NQ）；要合併入預設分支 claude/gcp-trading-v12-rewrite-bz75t2 先會被 Actions 讀到。
    - 其他市場（SPX、VIX、RSP、VXN、VVIX、HSI）同計分段縮短放喺三篇之後；`calls` 照舊 3–6 個、照舊計分。第 48 條 NVDA 四條必答寫入 NVDA 篇。
 
 ## 二、點寫
