@@ -50,7 +50,8 @@ v0.34 價格按 `_Digits` 送（EURUSD 5 位），舊版 v0.33 以下送 2 位�
 - 有 magic 冇圖負責（例如新增簿）→ 心跳報 `unclaimed`，服務記 WARNING、巡檢會見到 → **唯一人手步驟：喺 MT5 開多一張同商品圖、拖 TianfuExecutor（唔使填任何嘢）**。
 - 冇 dry-run：落唔落單由服務 env 控制（影子簿唔出指令）。EA 硬鎖：一定要 SL、按商品單張上限、每 magic 最多兩張（942 加倉）。
 - **緊急掣**：MT5 撳 F3（全域變數）→ 加 `TIANFU_HALT`＝1 → 即刻唔開新倉（平倉照做、心跳報 dry_run=true），刪咗或者改 0 就恢復。
-- 輸入只剩 `InpToken`（舊圖保存值照用）同 `InpTestUrl`（demo／排錯用，平時留空）。
+- 權杖內建（11-18 核對 8 個服務都係公開預設值），唔使輸入；輸入只剩 `InpTestUrl`（demo／排錯用，平時留空）。
+- 自查同出事即退：`xau/mt5/V044_SELFCHECK.md`。
 - WebRequest 白名單要有該商品嘅候選服務網址（XAUUSD 兩個都要加）。
 
 ## 3a3. v0.43 起：一般唔使郁任何欄位（使用者 11-18「EA 可以自動決定網址同埋最尾一行」）

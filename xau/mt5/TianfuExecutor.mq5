@@ -9,7 +9,7 @@
 //| v0.43（11-18）：網址按 magic／商品自動（全部現行服務）；magic 按商品自動補齊；戶口總階梯 magic 內建完整清單（InpBotMagics 只係額外加）|
 //| v0.44（11-18）：零設定（使用者「所有嘢都係 EA 裏面 set 好晒」）：開機向本商品候選服務 discover 攞呢個戶口嘅 magic，|
 //|       每張圖用終端全域變數鎖搶一本（TIANFU_LOCK_<magic>），一本一張圖、唔會兩張搶；冇圖負責嘅 magic 報 unclaimed。      |
-//|       刪 InpUrl／InpMagic／InpBotMagics／InpDryRun 等輸入；淨係留 InpToken。落唔落單由服務控制；緊急掣：F3 設 TIANFU_HALT=1。|
+//|       刪晒輸入（權杖內建、網址／magic 自動）；淨係留 demo 用 InpTestUrl。落唔落單由服務控制；緊急掣：F3 設 TIANFU_HALT=1。|
 //|       服務用 XAU_ACCOUNT 分辨 demo／真戶口，只向該登入號發指令。          |
 //|                                                                  |
 //| （舊）影子階段 InpDryRun 資料源用法：v0.44 起取消——影子簿由服務控制（唔出指令），EA 唔再有 dry-run。|
@@ -25,14 +25,14 @@
 //|  · 唔做定時出場、唔做帳戶回撤熔斷（呢啲由 Cloud Run 決定）             |
 //|  · 日誌唔印權杖同網址                                              |
 //| 用法：MT5 → 工具 → 選項 → EA 交易 → 允許 WebRequest 加服務網址；    |
-//|       先掛 demo 戶口；InpToken 填 Cloud Run 嘅 WEBHOOK_SECRET_TOKEN  |
+//|       （v0.44 起權杖內建，唔使填）                                  |
 //+------------------------------------------------------------------+
 #property copyright "zhuge / 天覆陣"
 #property version   "0.44"
 #property strict
 #include <Trade\Trade.mqh>
 
-input string InpToken      = "123456";  // WEBHOOK_SECRET_TOKEN（舊圖保存值照用；公開 repo 預設 123456）
+#define EA_TOKEN       "123456"          // v0.44：WEBHOOK_SECRET_TOKEN 內建（11-18 核對 8 個服務用緊嘅都係呢個公開預設值；使用者「權杖用返而家嘅、唔需要再輸入」）
 input string InpTestUrl    = "";        // 只係 demo／排錯：填咗就只向呢個網址 discover（新名，舊圖嘅舊輸入唔會蓋到）
 
 // v0.44：以前嘅輸入全部變常數（MT5 重新編譯後舊圖保存嘅 InpUrl／InpMagic／InpBotMagics／InpDryRun 自然失效）
@@ -137,7 +137,7 @@ void Discover()
    for(int k = 0; k < nc; k++)
    {
       string body = StringFormat("{\"action\":\"discover\",\"token\":\"%s\",\"account\":\"%I64d\",\"server\":\"%s\",\"symbol\":\"%s\",\"ea\":\"TianfuExecutor/0.44\"}",
-                                 JsonEsc(InpToken), (long)AccountInfoInteger(ACCOUNT_LOGIN), JsonEsc(AccountInfoString(ACCOUNT_SERVER)), _Symbol);
+                                 JsonEsc(EA_TOKEN), (long)AccountInfoInteger(ACCOUNT_LOGIN), JsonEsc(AccountInfoString(ACCOUNT_SERVER)), _Symbol);
       string reply;
       if(!Post(c[k], body, reply)) continue;
       int a = StringFind(reply, "\"magics\":\"");
@@ -367,7 +367,7 @@ string BuildHeartbeat()
       "\"balance\":%.2f,\"equity\":%.2f,\"credit\":%.2f,\"margin_level\":%.2f,\"floating\":%.2f,\"daily_pnl\":%.2f,\"realized_total\":%.2f,"
       "\"buy_lots\":%.2f,\"sell_lots\":%.2f,\"net_lots\":%.2f,\"magic\":%I64d,\"dry_run\":%s,\"server_time\":%I64d,\"trade_allowed\":%s,\"bots_daily_pnl\":%.2f,\"bots_floating\":%.2f,\"bots_realized_total\":%.2f,"
       "\"positions\":[%s],\"m1_ohlc\":%s,\"m15_ohlc\":%s%s}",
-      JsonEsc(InpToken), Unclaimed(), (long)AccountInfoInteger(ACCOUNT_LOGIN), JsonEsc(AccountInfoString(ACCOUNT_SERVER)), _Symbol, cur,
+      JsonEsc(EA_TOKEN), Unclaimed(), (long)AccountInfoInteger(ACCOUNT_LOGIN), JsonEsc(AccountInfoString(ACCOUNT_SERVER)), _Symbol, cur,
       AccountInfoDouble(ACCOUNT_BALANCE), AccountInfoDouble(ACCOUNT_EQUITY),
       AccountInfoDouble(ACCOUNT_CREDIT), AccountInfoDouble(ACCOUNT_MARGIN_LEVEL), floating, OwnRealizedToday(), OwnRealizedTotal(),
       buy, sell, buy - sell, g_magic, Halted() ? "true" : "false", (long)TimeCurrent(), TradeAllowedJson(), BotsRealizedToday(), BotsFloating(), BotsRealizedTotal(), pos_json, m1, m15, hist);
@@ -410,7 +410,7 @@ string Field(string &parts[], int n, string key)   // key=value 欄位
 void Ack(string id, bool ok, ulong ticket, string msg)
 {
    string body = StringFormat("{\"action\":\"cmd_ack\",\"token\":\"%s\",\"id\":\"%s\",\"ok\":%s,\"ticket\":%I64u,\"message\":\"%s\",\"account\":%I64d}",
-                              JsonEsc(InpToken), id, ok ? "true" : "false", ticket, JsonEsc(msg), (long)AccountInfoInteger(ACCOUNT_LOGIN));   // v0.38：回報帶登入號（服務核對 XAU_ACCOUNT）
+                              JsonEsc(EA_TOKEN), id, ok ? "true" : "false", ticket, JsonEsc(msg), (long)AccountInfoInteger(ACCOUNT_LOGIN));   // v0.38：回報帶登入號（服務核對 XAU_ACCOUNT）
    string reply;
    Post(g_url, body, reply);
 }
@@ -511,14 +511,11 @@ void Execute(string line)
 //---------------------------------------------------------------- 事件
 int OnInit()
 {
-   if(InpToken == "") { Print("❌ InpToken 未填"); return INIT_PARAMETERS_INCORRECT; }
-   MathSrand((uint)(GetTickCount() ^ (uint)ChartID()));
-   g_me = 1.0 + MathRand() * 32768.0 + MathRand();             // 呢個實例嘅鎖 id（非 0）
+   g_me = 1.0 + (double)(ChartID() % 1000000000);              // 鎖 id＝圖表 id（同一終端每張圖唔同；重新編譯同一張圖 id 唔變，搶得返自己）
    g_start = TimeLocal();
    SetMagic(0);
    EventSetTimer(INTERVAL_SEC);
-   PrintFormat("🌌 天覆陣執行器 v0.44 啟動 symbol=%s（零設定：自動搵簿、一圖一簿）", _Symbol);
-   OnTimer();
+   PrintFormat("🌌 天覆陣執行器 v0.44 啟動 symbol=%s（零設定：自動搵簿、一圖一簿；第一次搵簿喺 %d 秒後）", _Symbol, INTERVAL_SEC);
    return INIT_SUCCEEDED;
 }
 
