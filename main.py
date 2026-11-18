@@ -149,6 +149,7 @@
 #   * 2026-11-15 — [R374] 🗂️ action=futu_research_upload：富途數據 VM 用 webhook 權杖上載研究數據到 GCS futu/research/（只准文字檔、可分段；唔改 IAM）。
 #   * 2026-11-17 — [R386] ✍️ action=breadth_push：TradingView Pine Script 警報推 MMTW／S5TW／SPX／RSP（要權杖），按日存 GCS ops/longfei/analyst/breadth/mmtw/history.json＋latest.json（分析專欄寬度週報用）。
 #   * 2026-11-17 — [R385] 人手守則刪「4 小時至 1 日最好」（樣本外冇重現，#11086）；FUTU_TEAM_RULES_SINCE＋futu_team_on 按日分簿（使用者「加生效日」）。
+#   * 2026-11-18 — [R388] 公開網頁唔提 AI／Claude（使用者 11-18「免攻擊」）：龍飛陣即日回測標題同說明改字；html_page 輸出前 public_scrub 換走指我哋系統用 AI／Claude 嘅字眼；首頁 hub 字樣去 AI。
 #   * 2026-11-18 — [R387] 📝 龍飛陣分析頁：計分卡同每篇分析格都包捲動框（最高 520px）（使用者 11-18）。
 #   * 2026-11-18 — [R386] 📊 基金報告：週報／月報由最頂移去最底，每份加捲軸（最高 420px）（使用者 11-18）。
 #   * 2026-11-17 — [R384] 📜 守真心法：山崎→山路崎嶇、手民之誤→手誤；前言、鐵律篇、第 1–5 節同後記逐條補典故／出處。
@@ -7848,9 +7849,9 @@ def _lf_rulesim_section():
         sm = gcs_read_json("longfei/rulesim/summary.json", None)
     except Exception:  # noqa: BLE001
         sm = None
-    title = "<h2>📊 即日回測（規則版，唔用 AI）</h2>"
-    note = ("<p class='muted'>10-26 起模擬倉唔再叫 Claude；每日收市後用當日 1 分鐘 K 線，按教學簿規則機械版回測："
-            "開市區間突破、只順日線方向、尾段唔追、1R 後移動止蝕、收市平倉、扣成本。量度嘅係規則，唔係 AI 判斷。</p>")
+    title = "<h2>即日回測</h2>"                                                     # [R388] 使用者 11-18 改字
+    note = ("<p class='muted'>每日收市後用當日 1 分鐘 K 線，按教學簿規則機械版回測："
+            "開市區間突破、只順日線方向、尾段唔追、1R 後移動止蝕、收市平倉、扣成本。量度嘅係規則</p>")
     if not sm or not (sm.get("all") or {}).get("n"):
         return f"<div class='section' id='lf-rulesim'>{title}{note}<p class='muted'>未有回測成交。</p></div>"
 
@@ -9759,7 +9760,29 @@ FAVICON_LINK = ("<link rel='icon' type='image/svg+xml' href=\"data:image/svg+xml
                 " stroke='%230b2a5b' stroke-width='1.6' stroke-linecap='round'/%3E%3Crect x='30' y='42' width='4' height='17' rx='2' fill='%23c8962e'/%3E%3Ccircle cx='32' cy='44' r='3' fill='%23c8962e'/%3E%3C/svg%3E\">")
 
 
+# [R388] 使用者 11-18「唔好俾人知我地用 AI 或者 Claude，免攻擊」：公開網頁輸出前，將講我哋用 AI／Claude 嘅字眼換走。
+# 只換指我哋系統嘅固定說法（市場評論入面講 AI 行業嘅字眼照留）；JSON 原始數據唔改。
+PUBLIC_SCRUB = (
+    ("模擬唔叫 AI（R295，改即日回測）", "改即日回測"),
+    ("10-26 起模擬倉唔再叫 AI（R295），下面 🧪 模擬倉係之前 AI 模擬嘅成績。", "下面 🧪 模擬倉係 10-26 前嘅模擬成績。"),
+    ("（AI，10-26 前）", "（10-26 前）"),
+    ("龍飛陣嘅 AI 交易", "龍飛陣嘅程式交易"),
+    ("AI 程式自動落單", "程式自動落單"), ("AI 自動：", "程式自動："), ("AI 真倉", "程式真倉"),
+    ("AI 自動交易", "程式自動交易"), ("AI 揀", "程式揀"), ("叫 AI", "叫程式"), ("幫到 AI", "幫到程式"),
+    ("AI 模擬", "程式模擬"), ("AI 單", "程式單"), ("AI 照", "程式照"), ("（AI ", "（程式 "),
+    ("；AI ", "；龍飛 "), (">AI：", ">判斷："), ("AI：", "判斷："),
+    ("Claude 每根", "每根"), ("Claude", "程式"), ("API call", "外部呼叫"), ("唔使 API", "唔使外部"),
+)
+
+
+def public_scrub(text):
+    for a, b in PUBLIC_SCRUB:
+        text = text.replace(a, b)
+    return text
+
+
 def html_page(title, body, head_extra=""):
+    title, body = public_scrub(title), public_scrub(body)
     return (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
             f"<meta name='viewport' content='width=device-width, initial-scale=1.0'>"
             f"<meta name='color-scheme' content='light only'>"
@@ -9967,13 +9990,13 @@ def render_welcome_page():
         <div class='hub-logo'>{BRAND_LOGO_SVG}</div>
         <div class='hub-names'>
           <h1 class='hub-word'>智能諸葛亮</h1>
-          <div class='hub-sub'>AI 量化風控樞紐 v12</div>
+          <div class='hub-sub'>量化風控樞紐 v12</div>
         </div>
       </div>
       {page_nav("welcome")}
-      <div class='hub-foot'>&copy; 2026 AI Trading Lab</div>
+      <div class='hub-foot'>&copy; 2026 Trading Lab</div>
     </div>"""
-    return html_page("智能諸葛亮 AI 量化交易系統", body, head_extra=WELCOME_CSS)
+    return html_page("智能諸葛亮 量化交易系統", body, head_extra=WELCOME_CSS)
 
 
 # =============================================================================
