@@ -7904,6 +7904,7 @@ def _lf_targets_section():
     if not sm:
         return f"<div class='section' id='lf-targets'>{title}{note}<p class='muted'>未有數據。</p></div>"
     rows = [r for r in (sm.get("rows") or []) if r.get("status") != "skip"]   # 離價太近（< 0.1 ATR）嘅唔計
+    tom = [r for r in rows if r.get("src") == "hsi_tom"]       # IDEAS #2050 HSI 月頭第 1 日日市
     rows = [r for r in rows if r.get("mkt") in ("ES", "NQ")]   # 使用者 11-18：HSI 係 AI 自己加，剔走
     src = lambda r: r.get("src") or "ai"
     fwd = [r for r in rows if r.get("phase") == "forward"]
@@ -7951,8 +7952,19 @@ def _lf_targets_section():
                   f"<td>{esc(r.get('why_exit') or '')}</td><td>{fmt(r.get('net_r'), '{:+.2f}')}R</td></tr>" for r in reversed(show))
     recent = ("<h3>最近目標價</h3><div style='overflow-x:auto'><table><tr><th>日期</th><th>邊個寫</th><th>產品</th><th>方向</th><th>目標價</th>"
               "<th>狀態</th><th>出場</th><th>淨 R</th></tr>" + (rec or "<tr><td colspan='8' class='muted'>11-19 起先有</td></tr>") + "</table></div>")
+    tc = [r for r in tom if r.get("status") == "closed"]
+    tpts = [r.get("net_pts") or 0 for r in tc]
+    trow = "".join(f"<tr><td>{esc(r.get('date') or '')}</td><td>{r.get('fill', 0):,.0f}</td>"
+                   f"<td>{'—' if r.get('status') != 'closed' else format(r.get('exit') or 0, ',.0f')}</td>"
+                   f"<td>{'持倉中' if r.get('status') != 'closed' else format((r.get('net_pts') or 0) * 10, '+,.0f')}</td></tr>" for r in reversed(tom[-12:]))
+    tom_html = ("<h3>🐉 HSI 月頭第 1 日日市做好（IDEAS #2050，12-01 起）</h3>"
+                "<p class='muted'>每月第 1 個交易日 09:15 開市買 1 張 MHI、16:30 收市平，冇止蝕，扣 4.12 點。回測未過關（t 1.18），只係觀察級；每月 1 筆。"
+                "HSI 入市位方法 #2048（擺動位反手、順勢回撤）同 #2049（穿位追）用 22 年數據回測都唔過，冇放上嚟。</p>"
+                f"<p>已平 {len(tc)} 筆、勝率 {fmt(sum(x > 0 for x in tpts) / len(tpts) if tpts else None, '{:.0%}')}、合計 HK${sum(tpts) * 10:+,.0f}</p>"
+                "<div style='overflow-x:auto'><table><tr><th>日期</th><th>開市買</th><th>收市平</th><th>淨賺（港元）</th></tr>"
+                + (trow or "<tr><td colspan='4' class='muted'>12-01 起先有</td></tr>") + "</table></div>")
     foot = f"<p class='muted' style='font-size:13px'>更新 {esc(sm.get('updated_hkt') or '')}（香港時間）。紙上模擬，唔係真金白銀交易。</p>"
-    return f"<div class='section' id='lf-targets'>{title}{note}{tbl}{judge}{recent}{foot}</div>"
+    return f"<div class='section' id='lf-targets'>{title}{note}{tbl}{judge}{recent}{tom_html}{foot}</div>"
 
 
 def build_longfei_page(data):

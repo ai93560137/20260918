@@ -131,6 +131,35 @@ def summarize(rows):
 
 AI_MKTS = ("ES", "NQ")   # 使用者 11-18：HSI 價位係 AI 自己加（使用者冇寫 HSI），剔走；只留 ES、NQ
 USER_CALLS = "research/longfei_analyst/user_calls.json"
+TOM_START = "2026-12"   # IDEAS #2050：HSI 月頭第 1 日日市做好，12 月起前向
+
+
+def hsi_tom_rows(h1):
+    """#2050：每月第 1 個交易日 09:00 嗰支 1 小時 K 開市買、16:00 嗰支收市平（日市 09:15→16:30），1 張 MHI，扣 4.12 點。"""
+    days = {}
+    for t, o, h, l, c in h1:
+        d, hh = t[:10], int(t[11:13])
+        if 9 <= hh <= 16:
+            days.setdefault(d, []).append((hh, o, c))
+    firsts = {}
+    for d in sorted(days):
+        if any(hh == 9 for hh, _, _ in days[d]):
+            firsts.setdefault(d[:7], d)
+    rows = []
+    for mon, d in sorted(firsts.items()):
+        if mon < TOM_START:
+            continue
+        bs = sorted(days[d])
+        done = bs[-1][0] == 16 and any(t[:10] > d for t, *_ in h1)
+        o = bs[0][1]
+        r = {"date": d, "mkt": "HSI", "prod": "MHI", "src": "hsi_tom", "phase": "forward", "side": 1, "level": o, "kind": "tom"}
+        if done:
+            pts = bs[-1][2] - o - COST["HSI"]
+            r.update({"status": "closed", "fill": o, "exit": bs[-1][2], "why_exit": "日市收市", "net_pts": round(pts, 1), "net_r": None})
+        else:
+            r.update({"status": "open", "fill": o})
+        rows.append(r)
+    return rows
 
 
 def _row(r, date, m, c, src):
@@ -172,6 +201,12 @@ def main():
             continue
         pub = datetime.strptime(c.get("pub_hkt") or f"{c['date']} 23:59", "%Y-%m-%d %H:%M").replace(tzinfo=HKT)
         rows.append(_row(simulate(m, c, pub, data[m]["h1"], data[m]["d1"]), c["date"], m, c, "user"))
+    # ③ #2050 HSI 月頭第 1 日日市（12 月起）
+    try:
+        hsi = json.loads(b.blob("ops/longfei/analyst/data/HSI.json").download_as_text())
+        rows += hsi_tom_rows(hsi["h1"])
+    except Exception as e:  # noqa: BLE001
+        print("HSI 月頭讀唔到：", e)
     pick = lambda src, ph: [r for r in rows if r["src"] == src and r["phase"] == ph]
     out = {"updated_hkt": datetime.now(HKT).strftime("%Y-%m-%d %H:%M"), "ideas": 2046, "forward_start": FWD_START,
            "forward": summarize(pick("ai", "forward")), "back": summarize(pick("ai", "back")),
