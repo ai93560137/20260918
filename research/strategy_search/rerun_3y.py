@@ -11,9 +11,12 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-OUT = os.path.join(HERE, "RERUN_3Y.md")
-DB = os.path.join(HERE, "rerun_3y_results.json")
-W0, W1, MID, L12 = "2023-11-01", "2026-11-01", "2025-05-01", "2025-11-01"
+WIN = int(os.environ.get("WIN", "3"))   # 3＝#11108；5／10＝#11111（11-18 預先登記）
+_SUF = "" if WIN == 3 else f"_{WIN}y"
+OUT = os.path.join(HERE, f"RERUN_{WIN}Y.md")
+DB = os.path.join(HERE, f"rerun_3y_results{_SUF}.json")
+W0 = {3: "2023-11-01", 5: "2021-11-01", 10: "2016-11-01"}[WIN]; W1, L12, L3 = "2026-11-01", "2025-11-01", "2023-11-01"
+MID = {3: "2025-05-01", 5: "2024-05-01", 10: "2021-11-01"}[WIN]; NMIN = 20 if WIN == 3 else 30
 
 
 def win(x):
@@ -24,7 +27,8 @@ def win(x):
 def a_11084():
     import asia_sweep as AS
     import snakegold_11084 as S
-    d = AS.load("mt5", "2023-01-01", "2026-10-31"); t, o, h, l, c = (np.asarray(d[k]) for k in ("t", "o", "h", "l", "c"))
+    ds = [AS.load("mt5", "2023-01-01", "2026-10-31")] if WIN == 3 else [AS.load("duka", "2015-01-01", "2022-12-31"), AS.load("mt5", "2023-01-01", "2026-10-31")]
+    t, o, h, l, c = (np.concatenate([np.asarray(d[k]) for d in ds]) for k in ("t", "o", "h", "l", "c"))
     return S.sim(t.astype(np.int64), o, h, l, c, 3, 0.50), "R", "每次反手 0.50 美元（MT5 XAU spread 0.30＋滑價）"
 
 
@@ -105,6 +109,23 @@ def _m23():
     return _M23["d"]
 
 
+def _sets():
+    """3 年：只用 MT5 2023 起；5／10 年：再加 Dukascopy（repo 慣例 ≤2022，分開跑再駁埋，同 obs_rerun_strict）。"""
+    if WIN == 3:
+        return [_m23()]
+    if "duka" not in _M23:
+        import asia_sweep as A
+        _M23["duka"] = A.load("duka", "2015-01-01" if WIN == 10 else "2020-01-01", "2022-12-31")
+    return [_M23["duka"], _m23()]
+
+
+def _run_sets(fn):
+    tr = []
+    for d in _sets():
+        tr += list(fn(d))
+    return tr
+
+
 def b2_entries():
     import importlib
     import warnings
@@ -115,7 +136,7 @@ def b2_entries():
             fn = [x for x in e if callable(x)][0]; key = str(e[0]); name = str(e[1]) if not callable(e[1]) else key
 
             def f(fn=fn):
-                tr = list(fn(_m23())); x = pd.Series([q[2] for q in tr], index=pd.to_datetime([q[0] for q in tr], unit="s"))
+                tr = _run_sets(fn); x = pd.Series([q[2] for q in tr], index=pd.to_datetime([q[0] for q in tr], unit="s"))
                 return x, "R", "每張 0.5 美元（原腳本；MT5 XAU spread 0.30＋滑價）"
             out.append((f"#{key.lstrip('#')}（{m.split('_')[-1]}）", f"{m}：{name}"[:60], "見 IDEAS（嚴格版）", f))
     return out
@@ -245,7 +266,7 @@ def b6_entries():
             continue
 
         def f(fn=fn):
-            tr = list(fn(_m23())); return pd.Series([q[2] for q in tr], index=pd.to_datetime([q[0] for q in tr], unit="s")), "R", "原腳本成本；E6S4 換嚴格成交"
+            tr = _run_sets(fn); return pd.Series([q[2] for q in tr], index=pd.to_datetime([q[0] for q in tr], unit="s")), "R", "原腳本成本；E6S4 換嚴格成交"
         out.append((key, f"{mod}：{key}", "見 IDEAS（早期批次）", f))
     return out
 
@@ -277,8 +298,10 @@ def stats(x):
     t = float(x.mean() / x.std(ddof=1) * np.sqrt(n)) if x.std() > 0 else 0.0
     from scipy.stats import t as T
     p = float(T.sf(t, n - 1))
-    ok = x.mean() > 0 and t >= 2.5 and l12.sum() > 0 and np.sign(a.mean()) == np.sign(b.mean()) and n >= 20
-    return dict(n=n, mean=float(x.mean()), t=t, p=p, l12=float(l12.sum()), n12=len(l12), a=float(a.mean()) if len(a) else None, b=float(b.mean()) if len(b) else None, ok=bool(ok))
+    l3 = x[x.index >= L3]
+    ok = x.mean() > 0 and t >= 2.5 and l12.sum() > 0 and len(a) and len(b) and np.sign(a.mean()) == np.sign(b.mean()) and n >= NMIN and (WIN == 3 or l3.sum() > 0)
+    return dict(n=n, mean=float(x.mean()), t=t, p=p, l12=float(l12.sum()), n12=len(l12), l3=float(l3.sum()), first=str(x.index[0].date()),
+                a=float(a.mean()) if len(a) else None, b=float(b.mean()) if len(b) else None, ok=bool(ok))
 
 
 def holm_bh(ps):
@@ -297,13 +320,13 @@ def holm_bh(ps):
 def report(db):
     rows = [v for v in db.values() if "t" in v["s"]]; ps = [v["s"]["p"] for v in rows]; holm, bh = holm_bh(ps) if ps else ([], [])
     N = len(rows); cand = [v for v in rows if v["s"]["ok"]]
-    out = ["# 近 3 年重跑（IDEAS #11108）", "",
-           f"- 更新 {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC；窗口 {W0} – 2026-10-31；前 18 個月至 2025-04、後 18 個月 2025-05 起；最近 12 個月 2025-11 起；原規則原參數、實際渠道成本",
-           f"- **已重跑 N = {N} 條；預期純靠運氣過 t ≥ 2.5 約 {N * 0.006:.2f} 條**；近 3 年候選 {len(cand)} 條（候選唔當合格，一律要紙上前向）", "",
-           "| IDEAS | 想法 | 原判 | 單位 | 近 3 年筆數 | 每筆淨 | t | 最近 12 個月 | 前／後 18 個月 | 近 3 年判 | Holm | BH | 成本口徑 |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    out = [f"# 近 {WIN} 年重跑（IDEAS {'#11108' if WIN == 3 else '#11111'}）", "",
+           f"- 更新 {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC；窗口 {W0} – 2026-10-31；前半至 {MID}、後半由 {MID} 起；最近 12 個月 2025-11 起；最少 {NMIN} 筆；原規則原參數、實際渠道成本",
+           f"- **已重跑 N = {N} 條；預期純靠運氣過 t ≥ 2.5 約 {N * 0.006:.2f} 條**；近 {WIN} 年候選 {len(cand)} 條（候選唔當合格，一律要紙上前向）", "",
+           f"| IDEAS | 想法 | 原判 | 單位 | 近 {WIN} 年筆數（數據由） | 每筆淨 | t | 最近 12 個月 | 前／後半 | 近 {WIN} 年判 | Holm | BH | 成本口徑 |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for v, h, bb in zip(rows, holm, bh):
         s = v["s"]; f = (lambda z: "—" if z is None else f"{z:+.4f}")
-        out.append(f"| {v['id']} | {v['name']} | {v['orig']} | {v['unit']} | {s['n']} | {s['mean']:+.4f} | {s['t']:+.2f} | {s['l12']:+.3f}（{s['n12']}） | {f(s['a'])}／{f(s['b'])} | {'🟢 近 3 年候選' if s['ok'] else '❌'} | {'✓' if h else '✗'} | {'✓' if bb else '✗'} | {v['cost']} |")
+        out.append(f"| {v['id']} | {v['name']} | {v['orig']} | {v['unit']} | {s['n']}（{s.get('first', '')}） | {s['mean']:+.4f} | {s['t']:+.2f} | {s['l12']:+.3f}（{s['n12']}） | {f(s['a'])}／{f(s['b'])} | {('🟢 近 %d 年候選' % WIN) if s['ok'] else '❌'} | {'✓' if h else '✗'} | {'✓' if bb else '✗'} | {v['cost']} |")
     bad = [v for v in db.values() if "t" not in v["s"]]
     if bad:
         out += ["", "## 未能重跑／樣本唔夠", ""] + [f"- {v['id']} {v['name']}：{v.get('err', '近 3 年筆數唔夠')}" for v in bad]
