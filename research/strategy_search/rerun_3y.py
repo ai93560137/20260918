@@ -250,6 +250,25 @@ def b6_entries():
     return out
 
 
+# ---------- 第七批：黃金日線框架搬去恒指／納指／標普（#1427–#1436；index_1427.sim，原成本：恒指 0.05%、NQ／ES 0.02%≈富途 MHI／MNQ／MES） ----------
+def b7_entries():
+    import warnings
+    warnings.filterwarnings("ignore"); sys.argv = sys.argv[:1]
+    import index_1427 as IX
+    out = []
+    for title, name, cost, counted in IX.MKTS:
+        if not counted:
+            continue
+        d = IX.load(name)
+        for k, cfg in enumerate(IX.CFG):
+            for ver, lo, idea in (("雙向", False, 1427 + k), ("只做多", True, 1432 + k)):
+                def f(d=d, cfg=cfg, cost=cost, lo=lo):
+                    tr, _ = IX.sim(d, cfg, cost, long_only=lo)
+                    return pd.Series([q[2] for q in tr], index=pd.to_datetime([q[0] for q in tr], unit="s")), "R", f"每張 {cost * 100:.2f}%"
+                out.append((f"#{idea}（{name}）", f"{name} {cfg[0]} {ver}"[:60], "見 IDEAS #1427–#1436", f))
+    return out
+
+
 def stats(x):
     x = win(x); n = len(x)
     if n < 2:
@@ -294,7 +313,7 @@ def report(db):
 
 def main():
     batch = sys.argv[1]; db = json.load(open(DB)) if os.path.exists(DB) else {}
-    for iid, name, orig, fn in (b2_entries() if batch == "b2" else b3_entries() if batch == "b3" else b4_entries() if batch == "b4" else b5_entries() if batch == "b5" else b6_entries() if batch == "b6" else BATCHES[batch]):
+    for iid, name, orig, fn in (b2_entries() if batch == "b2" else b3_entries() if batch == "b3" else b4_entries() if batch == "b4" else b5_entries() if batch == "b5" else b6_entries() if batch == "b6" else b7_entries() if batch == "b7" else BATCHES[batch]):
         try:
             x, unit, cost = fn(); s = stats(x)
             db[iid] = dict(id=iid, name=name, orig=orig, unit=unit, cost=cost, s=s, batch=batch)
