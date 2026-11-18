@@ -6,6 +6,7 @@
 //| v0.40（10-28）：註解超 31 字先截 note、保留完整 id（服務端同時改 JSON 唔轉義）|
 //| v0.41（10-30）：open 指令帶 px=決策價｜dev=上限 → 不利偏離 > dev 唔開（#145 P3）|
 //| v0.42（11-18）：open 指令帶 add=1 → 准喺剛好一張同方向自己倉上加第二張（942 #1312）|
+//| v0.43（11-18）：網址按 magic／商品自動（全部現行服務）；magic 按商品自動補齊；戶口總階梯 magic 內建完整清單（InpBotMagics 只係額外加）|
 //|       服務用 XAU_ACCOUNT 分辨 demo／真戶口，只向該登入號發指令。          |
 //|                                                                  |
 //| 影子階段用法（使用者 10-20：「EA 直接俾 K 線畀新服務」）：            |
@@ -28,43 +29,72 @@
 //|       先掛 demo 戶口；InpToken 填 Cloud Run 嘅 WEBHOOK_SECRET_TOKEN  |
 //+------------------------------------------------------------------+
 #property copyright "zhuge / 天覆陣"
-#property version   "0.42"
+#property version   "0.43"
 #property strict
 #include <Trade\Trade.mqh>
 
-input string InpUrl        = "";        // Cloud Run 網址（結尾 /）；留空＝按圖表商品自動（XAUUSD→zhuge-xau、EURUSD→zhuge-eurusd…，v0.36 使用者 10-21）
+input string InpUrl        = "";        // Cloud Run 網址（結尾 /）；留空＝自動（v0.43：按 magic 揀服務，例如 933–942→zhuge-xau-sig、943→zhuge-xag、945→zhuge-sp500、946→zhuge-uk100、947→zhuge-usdjpy、948→zhuge-hk50；冇對照先按商品）
 input string InpToken      = "123456";  // WEBHOOK_SECRET_TOKEN（使用者 10-21 確認預設 123456；公開 repo，人人睇到，轉真倉前建議換私人權杖）
-input long   InpMagic      = 0;         // 只管呢個 magic 嘅單；0＝按圖表商品自動（XAUUSD 921、EURUSD 922、GBPUSD 923、AUDUSD 924、USDJPY 925；V23 用 920）
+input long   InpMagic      = 0;         // 只管呢個 magic 嘅單；0＝按圖表商品自動（v0.43：XAGUSD 943、SP500 945、UK100 946、USDJPY 947、HK50 948、EURUSD 922；XAUUSD 有幾本簿，要手填 926／933／937／939／940／942／944）
 input int    InpIntervalSec = 60;       // 心跳間隔（秒）
 input int    InpTimeoutMs  = 15000;     // WebRequest 逾時
 input int    InpSlippagePts = 50;       // 市價單允許滑點（點）
 input double InpMaxLots    = 0.10;      // 單張上限（第二道鎖；Cloud Run 亦有 XAU_MAX_LOTS）
 input bool   InpDryRun     = true;      // true = 只印指令唔落單（第一次掛先用）
 input string InpLedgerStart = "2026.10.20"; // 自己 magic 累計已實現由呢日起計（realized_total）
-input string InpBotMagics  = "921,922,923,924,925,931,932,933,934,935"; // 戶口總階梯（v0.35；v0.37 加訊號書 931–935）：天覆陣全部產品嘅 magic，心跳送合計日蝕／浮動／累計（唔計手動單同其他 EA）
+input string InpBotMagics  = "";       // 戶口總階梯額外 magic（v0.43：內建完整天覆陣清單 BOT_MAGICS 永遠計；呢度只係再加，留空即可；舊值照兼容）
 
 CTrade   trade;
 long     g_magic = 0;                    // v0.36：實際用嘅 magic（InpMagic 或按 _Symbol 自動）
 string   g_url   = "";                   // v0.36：實際用嘅網址（InpUrl 或按 _Symbol 自動）
 
 //---------------------------------------------------------------- v0.36 EA 參數跟圖表預設（使用者 10-21）
+// v0.43：天覆陣全部 magic（戶口總階梯合計用；加新簿要喺度加，同 xau/mt5/README.md 一致）
+#define BOT_MAGICS "921,922,923,924,925,926,927,931,932,933,934,935,936,937,938,939,940,941,942,943,944,945,946,947,948"
+#define URL_TAIL   "-1056099871997.europe-west1.run.app/"
+
+string SymU()                                                 // 商品名大寫（後綴如 .r／.cash／#前綴照留，用「包含」比對）
+{
+   string s = _Symbol; StringToUpper(s); return s;
+}
+bool SymHas(string key) { return StringFind(SymU(), key) >= 0; }
+
 long AutoMagic()
 {
-   string s = _Symbol; StringToUpper(s);
-   if(StringFind(s, "XAUUSD") == 0) return 921;
-   if(StringFind(s, "EURUSD") == 0) return 922;
-   if(StringFind(s, "GBPUSD") == 0) return 923;
-   if(StringFind(s, "AUDUSD") == 0) return 924;
-   if(StringFind(s, "USDJPY") == 0) return 925;
+   if(SymHas("XAUUSD") || SymHas("GOLD")) return 921;          // 黃金有幾本簿：真倉圖一定要手填 InpMagic
+   if(SymHas("XAGUSD") || SymHas("SILVER")) return 943;
+   if(SymHas("EURUSD")) return 922;
+   if(SymHas("GBPUSD")) return 923;
+   if(SymHas("AUDUSD")) return 924;
+   if(SymHas("USDJPY")) return 947;                           // v0.43：USDJPY 而家係 947 新 NISA 定盤（舊 925 影子已冇用）
+   if(SymHas("SP500") || SymHas("US500") || SymHas("SPX")) return 945;
+   if(SymHas("UK100") || SymHas("FTSE")) return 946;
+   if(SymHas("HK50") || SymHas("HSI")) return 948;
    return 929;                                                // 其他商品：同服務 config.PRODUCT 預設一致
+}
+string SvcForMagic(long m)
+{
+   if(m == 921 || m == 926 || m == 927 || m == 944) return "zhuge-xau";      // …63 主服務（921 舊 AI、926 tdflip、944 h4macd）
+   if(m >= 931 && m <= 942) return "zhuge-xau-sig";                          // …69 訊號書＋趨勢簿（933、937–942）
+   if(m == 922) return "zhuge-eurusd";
+   if(m == 943) return "zhuge-xag";
+   if(m == 945) return "zhuge-sp500";
+   if(m == 946) return "zhuge-uk100";
+   if(m == 947) return "zhuge-usdjpy";
+   if(m == 948) return "zhuge-hk50";
+   return "";
 }
 string AutoUrl()
 {
-   string s = _Symbol; StringToUpper(s);
-   string svc = (StringFind(s, "XAUUSD") == 0) ? "zhuge-xau" : "zhuge-" + StringSubstr(s, 0, 6);
-   if(g_magic >= 931 && g_magic <= 935) svc += "-sig";       // v0.37 訊號書（InpMagic=931 就自動指去 zhuge-xau-sig）
-   StringToLower(svc);
-   return "https://" + svc + "-1056099871997.europe-west1.run.app/";
+   string svc = SvcForMagic(g_magic);
+   if(svc == "")                                              // 冇對照：按商品（舊做法）
+   {
+      string s = SymU();
+      svc = SymHas("XAUUSD") ? "zhuge-xau" : SymHas("XAGUSD") ? "zhuge-xag" : SymHas("SP500") ? "zhuge-sp500" : SymHas("UK100") ? "zhuge-uk100"
+          : SymHas("HK50") ? "zhuge-hk50" : SymHas("USDJPY") ? "zhuge-usdjpy" : "zhuge-" + StringSubstr(s, 0, 6);
+      StringToLower(svc);
+   }
+   return "https://" + svc + URL_TAIL;
 }
 datetime g_last_m1 = 0;
 bool     g_need_hist = true;            // 首個心跳回填 M1／M15 歷史；之後服務回 need_history:true 再送
@@ -137,7 +167,7 @@ double OwnRealizedToday() { return OwnRealizedSince((datetime)(TimeCurrent() - T
 bool IsBotMagic(long magic)
 {
    string parts[];
-   int n = StringSplit(InpBotMagics, ',', parts);
+   int n = StringSplit(BOT_MAGICS + "," + InpBotMagics, ',', parts);   // v0.43：內建清單＋手填額外
    for(int i = 0; i < n; i++) { string t = parts[i]; StringTrimLeft(t); StringTrimRight(t); if(t != "" && StringToInteger(t) == magic) return true; }
    return false;
 }
