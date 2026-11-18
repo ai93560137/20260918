@@ -32,9 +32,23 @@ class Calendar(unittest.TestCase):
         self.assertTrue(all(e.year == 2025 for e, _, _ in s))     # 2024 冇表 → 冇跨年入場日嘅段
 
     def test_no_table_no_trade(self):
-        self.assertFalse(HH.ready(2027)); self.assertEqual(HH.segments(2027), [])
-        self.assertIsNone(HH.enter_key(hkt(2027, 2, 4, 15, 55)))                  # 2027 未填官方表 → 唔做
-        self.assertIsNone(HH.next_segment(hkt(2026, 12, 1, 10, 0)))
+        self.assertFalse(HH.ready(2028)); self.assertEqual(HH.segments(2028), [])
+        self.assertIsNone(HH.enter_key(hkt(2028, 1, 24, 15, 55)))                 # 2028 未填官方表 → 唔做
+        self.assertIsNone(HH.next_segment(hkt(2027, 10, 8, 10, 0)))
+
+    def test_segments_2027(self):
+        self.assertEqual(HH.segments(2027), [
+            (D(2027, 2, 4), D(2027, 2, 12), 4),       # 春節：2-5（年三十半日市）、2-10～12；香港 2-8、2-9 休市夾喺中間
+            (D(2027, 4, 30), D(2027, 5, 5), 3),       # 勞動節：5-3～5-5（5-1 星期六）
+            (D(2027, 9, 14), D(2027, 9, 15), 1),      # 中秋：內地 9-15 休、香港 9-16 休
+            (D(2027, 9, 30), D(2027, 10, 7), 4),      # 國慶：10-1 兩地都休；10-4～10-7（10-8 香港重陽）
+        ])
+        self.assertEqual(HH.next_segment(hkt(2026, 12, 1, 10, 0)), (D(2027, 2, 4), D(2027, 2, 12), 4))
+        self.assertEqual(HH.enter_key(hkt(2027, 2, 4, 15, 52)), D(2027, 2, 12).toordinal())
+        self.assertIsNone(HH.exit_due(D(2027, 2, 12).toordinal(), hkt(2027, 2, 9, 15, 55)))      # 香港休市日唔平
+        self.assertEqual(HH.exit_due(D(2027, 2, 12).toordinal(), hkt(2027, 2, 12, 15, 50)), "最後休市日收市前平")
+        for d in HH.HK_CLOSED[2027] | HH.SSE_CLOSED[2027] | HH.HK_HALF[2027]:
+            self.assertLess(d.weekday(), 5, d)
 
     def test_entry_days_are_open_on_both_sides(self):
         for y in (2025, 2026):
