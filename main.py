@@ -7909,6 +7909,22 @@ def _lf_tsm_section():
         rows += (f"<tr><td>{esc(v.get('name') or m)}</td><td style='color:{'#15803d' if up else '#dc2626'};font-weight:700'>{'⬆ 長線向上' if up else '⬇ 長線向下'}</td>"
                  f"<td>{pc(r.get('12m'))}</td><td>{pc(r.get('6m'))}</td><td>{pc(r.get('3m'))}</td><td>{pc(r.get('1m'))}</td>"
                  f"<td>{pp(a.get('crash_when_up'))}／{pp(a.get('crash_when_down'))}</td><td>{esc(v.get('date') or '')}</td></tr>")
+    frow = ""
+    for m, v in doc["current"].items():
+        nw, fd = v.get("now") or {}, (v.get("flip") or {}).get("down")
+        up = v.get("signal") == "up"
+        nxt = (nw.get("flip_price_next") or [{}])[0].get("price")
+        cur_txt = (f"{'⬆' if up else '⬇'} 由 {esc(nw.get('since') or '—')} 起，第 {nw.get('weeks', '—')} 個星期（期間 {pc(nw.get('move_since'))}）"
+                   + (f"；下星期收市低過 {nxt:,.0f} 就會轉 ⬇" if up and nxt else (f"；下星期收市高過 {nxt:,.0f} 就會轉 ⬆" if nxt else "")))
+        hist_txt = ("—" if not fd else
+                    f"{fd['n']} 次；最低位通常喺第 {fd['trough_med']} 個星期（一半喺第 {fd['trough_q1']}–{fd['trough_q3']} 星期）；"
+                    f"26 星期內平均最大跌幅 {pc(fd.get('worst_avg'))}；第 4／13／26 星期平均 {pc(fd['avg'][3])}／{pc(fd['avg'][12])}／{pc(fd['avg'][25])}")
+        frow += f"<tr><td>{esc(v.get('name') or m)}</td><td>{cur_txt}</td><td>{hist_txt}</td></tr>"
+    flip_html = ("<h3>⏱ 由出信號開始，預計邊個星期跌</h3><div style='overflow-x:auto'><table><tr><th>市場</th><th>而家個信號</th>"
+                 "<th>歷史上轉 ⬇ 之後（2000 年起）</th></tr>" + frow + "</table></div>"
+                 "<p class='muted' style='font-size:13px'>12 個月信號轉 ⬇ 嗰陣，通常已經跌咗一段；之後最低位多數喺頭幾個星期出現，但範圍好闊，"
+                 "而且 ES、NQ 轉 ⬇ 之後平均仲係升（好多次係假轉向，幾個星期後又轉返 ⬆）。所以只可以講「頭 2–3 個月風險最高」，"
+                 "估唔到準確邊個星期跌。轉向價＝一年前嗰日收市價。</p>")
     hist = doc.get("history") or []
     hrow = "".join(f"<tr><td>{esc(h.get('date') or '')}</td>" + "".join(
         f"<td>{'⬆' if (h.get(m) or {}).get('signal') == 'up' else '⬇'} {pc((h.get(m) or {}).get('ret12'))}</td>" for m in ("ES", "NQ", "HSI")) + "</tr>"
@@ -7919,6 +7935,7 @@ def _lf_tsm_section():
             "但平均報酬仍然係正，所以「向下」係「風險高、唔好重倉做好」，唔係「一定跌」。HSI 分別細啲（17% 對 12%）。只係預測，唔落單。</p>"
             "<div style='overflow-x:auto'><table><tr><th>市場</th><th>長線方向</th><th>12 個月</th><th>6 個月</th><th>3 個月</th><th>1 個月</th>"
             "<th>之後 13 星期跌超 10% 機會（向上時／向下時）</th><th>數據日</th></tr>" + rows + "</table></div>"
+            + flip_html +
             "<h3>每週紀錄</h3><div class='lf-scroll'><table><tr><th>日期</th><th>ES</th><th>NQ</th><th>HSI</th></tr>"
             + (hrow or "<tr><td colspan='4' class='muted'>未有</td></tr>") + "</table></div>"
             f"<p class='muted' style='font-size:13px'>更新 {esc(doc.get('updated_hkt') or '')}（香港時間）。</p></div>")

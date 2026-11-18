@@ -53,6 +53,57 @@ def accuracy(px, start="2000-01-01"):
     return out
 
 
+def week_ends(px):
+    """每星期最後一個交易日嘅 index。"""
+    out = []
+    for i in range(len(px)):
+        if i + 1 == len(px) or datetime.fromisoformat(px[i + 1][0]).isocalendar()[:2] != datetime.fromisoformat(px[i][0]).isocalendar()[:2]:
+            out.append(i)
+    return out
+
+
+def flip_study(px, start="2000-01-01", horizon=26):
+    """由信號轉向嗰個星期起計：之後 1–26 星期平均累計報酬、低過起點比例、最低位喺第幾個星期（只計 26 星期內）。"""
+    we = [i for i in week_ends(px) if i >= LB["12m"]]
+    sig = {i: px[i][1] > px[i - LB["12m"]][1] for i in we}
+    res = {}
+    for kind, want in (("down", False), ("up", True)):
+        paths, troughs, peaks = [], [], []
+        for a, b in zip(we, we[1:]):
+            if px[b][0] < start or not (sig[b] == want and sig[a] != want):
+                continue
+            k = we.index(b)
+            fut = we[k + 1:k + 1 + horizon]
+            if len(fut) < horizon:
+                continue
+            path = [px[j][1] / px[b][1] - 1 for j in fut]
+            paths.append(path)
+            troughs.append(1 + min(range(horizon), key=lambda w: path[w]))
+            peaks.append(1 + max(range(horizon), key=lambda w: path[w]))
+        if not paths:
+            continue
+        n = len(paths)
+        st = sorted(troughs)
+        res[kind] = {"n": n, "avg": [round(sum(p[w] for p in paths) / n, 4) for w in range(horizon)],
+                     "below": [round(sum(p[w] < 0 for p in paths) / n, 3) for w in range(horizon)],
+                     "trough_med": st[n // 2], "trough_q1": st[n // 4], "trough_q3": st[(3 * n) // 4],
+                     "worst_avg": round(sum(min(p) for p in paths) / n, 4)}
+    return res
+
+
+def current_flip(px):
+    """而家個信號由邊個星期開始、已經幾多個星期；之後 4 個星期嘅轉向價（一年前嗰日收市）。"""
+    we = [i for i in week_ends(px) if i >= LB["12m"]]
+    sig = [px[i][1] > px[i - LB["12m"]][1] for i in we]
+    k = len(we) - 1
+    while k > 0 and sig[k - 1] == sig[-1]:
+        k -= 1
+    last = len(px) - 1
+    thr = [{"week": w, "price": round(px[last + 5 * w - LB["12m"]][1], 2)} for w in range(1, 5) if last + 5 * w - LB["12m"] < len(px)]
+    return {"since": px[we[k]][0], "weeks": len(we) - 1 - k, "since_close": round(px[we[k]][1], 2),
+            "move_since": round(px[last][1] / px[we[k]][1] - 1, 4), "flip_price_next": thr}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-upload", action="store_true")
@@ -66,10 +117,15 @@ def main():
         sma200 = sum(v for _, v in px[-200:]) / 200
         cur[m] = {"name": name, "date": last_d, "close": round(last, 2), "ret": {k: round(v, 4) for k, v in r.items()},
                   "signal": "up" if r["12m"] > 0 else "down", "agree": sum(1 for v in r.values() if v > 0),
-                  "above_200d": last > sma200, "acc": accuracy(px)}
+                  "above_200d": last > sma200, "acc": accuracy(px), "flip": flip_study(px), "now": current_flip(px)}
         print(f"{m} {last_d} 收 {last:,.2f}｜12m {r['12m']:+.1%} → {'⬆ 長線向上' if r['12m'] > 0 else '⬇ 長線向下'}｜"
               f"1m {r['1m']:+.1%} 3m {r['3m']:+.1%} 6m {r['6m']:+.1%}｜命中 4w {cur[m]['acc']['4w']['hit']:.0%}（基準 {cur[m]['acc']['4w']['base_up']:.0%}）"
               f" 13w {cur[m]['acc']['13w']['hit']:.0%}（基準 {cur[m]['acc']['13w']['base_up']:.0%}）")
+        fd, nw = cur[m]["flip"].get("down"), cur[m]["now"]
+        print(f"   而家信號由 {nw['since']} 開始（第 {nw['weeks']} 個星期，期間 {nw['move_since']:+.1%}）；下 4 星期轉向價 {[t['price'] for t in nw['flip_price_next']]}")
+        if fd:
+            print(f"   歷史向下信號 {fd['n']} 次：最低位中位數第 {fd['trough_med']} 星期（一半喺 {fd['trough_q1']}–{fd['trough_q3']}），26 星期內平均最差 {fd['worst_avg']:+.1%}；"
+                  f"平均累計 w1 {fd['avg'][0]:+.1%} w4 {fd['avg'][3]:+.1%} w8 {fd['avg'][7]:+.1%} w13 {fd['avg'][12]:+.1%} w26 {fd['avg'][25]:+.1%}；低過起點 w4 {fd['below'][3]:.0%} w13 {fd['below'][12]:.0%}")
     if a.no_upload:
         return
     from google.cloud import storage
