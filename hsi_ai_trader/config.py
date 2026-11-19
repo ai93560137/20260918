@@ -106,6 +106,7 @@ class Config:
     # 港期未驗證（模擬盤唔支援），所以預設只開美股，期貨要驗證後設 SERVER_STOP=1
     server_stop: bool = _IS_REAL and _bool("SERVER_STOP", "1" if SPEC.kind == "stock" else "0")
     server_stop_buffer_pct: float = float(_env("SERVER_STOP_BUFFER_PCT", "0.3"))
+    server_stop_min_move: float = float(_env("SERVER_STOP_MIN_MOVE", "20"))   # [R393] 後備止蝕要郁夠咁多點先改單
     # [R294] 使用者 10-26「信心 0.65」：真倉開倉要 AI 信心 ≥ 呢個數；模擬照舊（0＝唔限）
     real_min_confidence: float = float(_env("REAL_MIN_CONFIDENCE", "0")) if _IS_REAL else 0.0
     # [R295] 使用者 10-26「模擬唔再用 api call，改為即日回測」：模擬倉唔叫 Claude（決策同篩選都停），真倉照舊

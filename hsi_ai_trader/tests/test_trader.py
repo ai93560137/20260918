@@ -1581,3 +1581,39 @@ def test_ai_errors_counted_in_heartbeat(env):
     ai.decide = real
     tr.tick()
     assert tr.state["ai_errors"] == 0 and tr.state["ai_error_msg"] is None
+
+
+def test_roll_waits_for_session_and_keeps_server_stop(senv):
+    """[R393] 11-20 事故：轉月喺收市時唔落單、唔撤後備止蝕；開市先平舊合約。"""
+    cfg, t, b, ai, tr = senv
+    _open_long(t, ai, tr)
+    oid = tr.state["pos"]["server_stop_id"]
+    n = len(b.orders)
+    t["now"] = datetime(2026, 10, 29, 6, 34, 5, tzinfo=HKT)    # 最後交易日朝早未開市 → 已轉 MHI2611
+    for _ in range(5):
+        tr.tick()
+        advance(t, seconds=6)
+    assert len(b.orders) == n and b.stops[oid]["status"] == "LIVE" and b.pos["HK.MHI2610"] == 1
+    deferred = [l for l in (cfg.log_dir / "events.jsonl").read_text("utf-8").splitlines() if "CLOSE_DEFERRED" in l]
+    assert len(deferred) <= 1
+    t["now"] = datetime(2026, 10, 29, 9, 20, 5, tzinfo=HKT)     # 開市
+    tr.tick()
+    assert b.pos["HK.MHI2610"] == 0 and tr.state["pos"] is None and b.stops[oid]["status"] == "CANCELLED"
+
+
+def test_server_stop_modify_needs_min_move(senv):
+    """[R393] 移動止蝕細步郁：後備止蝕要差夠 SERVER_STOP_MIN_MOVE 先改單。"""
+    cfg, t, b, ai, tr = senv
+    _open_long(t, ai, tr)
+    meta = tr.state["pos"]
+    s = b.stops[meta["server_stop_id"]]
+    first = s["trigger"]
+    calls = []
+    orig = b.modify_stop
+    b.modify_stop = lambda *a: (calls.append(a), orig(*a))
+    meta["stop"] = meta["stop"] + 5
+    tr._move_server_stop()
+    assert calls == [] and s["trigger"] == first
+    meta["stop"] = meta["stop"] + 30
+    tr._move_server_stop()
+    assert len(calls) == 1 and s["trigger"] != first
