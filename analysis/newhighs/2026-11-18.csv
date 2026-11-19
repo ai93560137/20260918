@@ -1,0 +1,7 @@
+date,market,market_zh,window_months,sector,ticker,name,close,prior_high,pct_above_ma200,longest_months,streak_window,streak_longest,yahoo_ticker
+2026-11-18,hk,港股,3,地產,1113.HK,長實集團,50.25,50,9.0,3,1,1,1113.HK
+2026-11-18,us,美股,12,非必需消費,DRI,Darden Restaurants,239.22,234.12,16.9,12,1,1,DRI
+2026-11-18,us,美股,9,非必需消費,DRI,Darden Restaurants,239.22,234.12,16.9,12,1,1,DRI
+2026-11-18,us,美股,6,非必需消費,DRI,Darden Restaurants,239.22,234.12,16.9,12,1,1,DRI
+2026-11-18,us,美股,3,工業,LUV,Southwest Airlines Co.,47.07,47.01,8.8,3,1,1,LUV
+2026-11-18,us,美股,3,非必需消費,DRI,Darden Restaurants,239.22,234.12,16.9,12,1,1,DRI
