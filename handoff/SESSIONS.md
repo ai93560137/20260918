@@ -8,7 +8,7 @@
 
 | 陣／工作 | 新 session（現用） | 舊 session（保留） | 分支 | 交接文件 | Routine 已搬 |
 |---|---|---|---|---|---|
-| 🛡️ 總指揮 | `session_01Mt8CWjUZpGvDAD6UBLEAti`（新三，11-03 接手：舊工作階段 bash E2BIG；四陣通報定時任務改 `trig_01Rtbm2GTDZGNbec64TsxKoR`） | `session_01ELtWSJc46vAFMT4oh3fCTV`（10-18）、`session_012CwdLPmAQvC91GZs5Jg9XA`（10-14）、`session_01N1jfpEJciBkfAgwtd4QxgU` | `claude/beautiful-hypatia-8qrgjj` | `handoff/總指揮.md` | ✅ |
+| 🛡️ 總指揮 | `session_01Mt8CWm3aTjab1yNzXv5oRb`（新四，11-20 接手：新三 bash E2BIG；四陣通報定時任務 `trig_01Rtbm2GTDZGNbec64TsxKoR` 由新三改綁） | `session_01Mt8CWjUZpGvDAD6UBLEAti`（新三，11-03）、`session_01ELtWSJc46vAFMT4oh3fCTV`（10-18）、`session_012CwdLPmAQvC91GZs5Jg9XA`（10-14）、`session_01N1jfpEJciBkfAgwtd4QxgU` | `claude/beautiful-hypatia-8qrgjj` | `handoff/總指揮.md` | ✅ |
 | ☁️ 雲垂陣 | `session_013KSbtb9YJejCuaunQBdJDC`（10-18 再換，上下文 66 萬） | `session_01RkzmKXKixbBkCNqEjhubCK`（10-14）、`session_01QLJsy4RoeHjPNdNha73ibt` | `claude/dazzling-curie-f3xzb8` | `handoff/雲垂陣.md` | ✅ |
 | 🌬️ 風揚陣 | `session_01BvMYgEWCVAJRi7v2WgT1qb`（10-15 再換，上下文過長） | `session_01X2Qv7MgCQxbyyEyGVzivWC`（10-14）、`session_01AmKfqsQjNQAkz1xgjRo2Mj` | `claude/epic-ramanujan-kp1l1v` | `handoff/風揚陣.md` | ✅ |
 | 🐍 蛇蟠陣 | `session_01Mt8CWmm5K7vyH4ceEfGy3o`（新三，11-11 換，總指揮開；為咗允許清單生效，唔使使用者逐次批權限） | `session_01Mt8CWk4VkMymGsyU5kjFsv`（新二）、`session_01B4y7p7QzrJwCXEmDDZCx9M`、`session_011i86tjK8gxGxbMdTukZp4B` | `claude/gifted-carson-v2tvhw` | `handoff/蛇蟠陣.md`（該分支「000」節，8dbf42ee2） | ✅（午間 `trig_01C1qyd5bt2StiwnL9hPn9im`、收市 `trig_01BEghrkfsqm3QZB69oXQLLg`） |
