@@ -380,6 +380,53 @@ def b9_entries():
     return out
 
 
+# ---------- 第十批：研究助手早期有明確交易規則嘅研究（#11011–#11049；原腳本函數、原成本；回歸／斜率類同要外部 API 嘅唔重跑） ----------
+def b10_entries():
+    import warnings
+    warnings.filterwarnings("ignore"); sys.argv = sys.argv[:1]
+    import importlib
+    out = []
+    T = lambda x: (x[0] if isinstance(x, tuple) else x).dropna().sort_index()  # noqa: E731
+
+    def f11044():
+        Q = importlib.import_module("fx3f_11044"); V, D = Q.FV.panel()
+        X = Q.run([Q.weights(V / V.shift(60) - 1, cheap=True), Q.weights(V.shift(1) / V.shift(12) - 1), Q.weights(D)], V, D); return T(X), "比例", "換手 0.03%（月度）"
+
+    def f11044c():
+        Q = importlib.import_module("fx3f_11044"); V, D = Q.FV.panel(); return T(Q.run([Q.weights(D)], V, D)), "比例", "換手 0.03%（月度）"
+
+    def f11043():
+        Q = importlib.import_module("fxvalue_11043"); V, D = Q.panel(); return T(Q.strat(V, D)), "比例", "換手 0.03%（月度）"
+
+    def f11038():
+        Q = importlib.import_module("cugold_11038"); return T(Q.strat(Q.monthly())), "比例", "0.02%（月度）"
+
+    def f11049():
+        Q = importlib.import_module("carryvix_11049"); V, D = Q.FV.panel(); vix = Q.fred("VIXCLS")
+        on = (vix < vix.shift(1).rolling(12).mean()).astype(float).where(vix.shift(1).rolling(12).count() == 12); return T(Q.run(V, D, on)), "比例", "換手 0.03%（月度）"
+
+    def f11011():
+        Q = importlib.import_module("xsmom_11011"); res = {}
+        for P in (pd.DataFrame({k: Q.monthly(k) for k in Q.EQ}), pd.DataFrame({k: Q.monthly(k) for k in Q.CM}), pd.DataFrame({k: Q.fx_monthly(*v) for k, v in Q.FX.items()})):
+            P = P[(P.index >= "1999-01-01") & (P.index <= "2026-10-31")]; r, _ = Q.xs(P); res[len(res)] = r[r.index >= "2001-01-01"]
+        return pd.DataFrame(res).dropna(how="all").mean(axis=1, skipna=True).sort_index(), "比例", "原腳本（月度）"
+
+    def f11035():
+        Q = importlib.import_module("vixcarry_11035"); return T(Q.strat(Q.data())), "比例", "原腳本（日度）"
+
+    def f11033():
+        Q = importlib.import_module("oilpair_11033"); return T(Q.trades(Q.data(), 2.0)), "比例", "來回 0.20%"
+
+    def f11021():
+        Q = importlib.import_module("idxls_11021"); W = Q.weekly(); x = Q.run(np.log(W), W.pct_change(), ("NQ", "ES"), "A"); return T(x), "比例", "原腳本（每週）"
+
+    for iid, nm, fn in (("#11044", "外匯三因子（價值＋動量＋套息）", f11044), ("#11044c", "外匯套息腿（買 3 沽 3）", f11044c), ("#11043", "外匯價值（5 年反向）", f11043),
+                        ("#11038", "銅金比 → 美債", f11038), ("#11049", "外匯套息＋VIX 開關", f11049), ("#11011", "跨資產橫截面動量", f11011),
+                        ("#11035", "VIX 期貨升水沽 VIXY", f11035), ("#11033", "布蘭特／WTI 價差回歸", f11033), ("#11021", "NQ／ES 一長一短（做法 A）", f11021)):
+        out.append((iid, nm, "見 IDEAS（研究助手早期）", fn))
+    return out
+
+
 def stats(x):
     x = win(x); n = len(x)
     if n < 2:
@@ -426,7 +473,7 @@ def report(db):
 
 def main():
     batch = sys.argv[1]; db = json.load(open(DB)) if os.path.exists(DB) else {}
-    for iid, name, orig, fn in (b2_entries() if batch == "b2" else b3_entries() if batch == "b3" else b4_entries() if batch == "b4" else b5_entries() if batch == "b5" else b6_entries() if batch == "b6" else b7_entries() if batch == "b7" else b8_entries() if batch == "b8" else b9_entries() if batch == "b9" else BATCHES[batch]):
+    for iid, name, orig, fn in (b2_entries() if batch == "b2" else b3_entries() if batch == "b3" else b4_entries() if batch == "b4" else b5_entries() if batch == "b5" else b6_entries() if batch == "b6" else b7_entries() if batch == "b7" else b8_entries() if batch == "b8" else b9_entries() if batch == "b9" else b10_entries() if batch == "b10" else BATCHES[batch]):
         try:
             x, unit, cost = fn(); s = stats(x)
             db[iid] = dict(id=iid, name=name, orig=orig, unit=unit, cost=cost, s=s, batch=batch)
