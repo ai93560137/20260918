@@ -69,6 +69,17 @@ class T(unittest.TestCase):
             q.main(datetime(2026, 11, 20, 18, 0, tzinfo=HKT))   # 時段外
             send.assert_not_called()
 
+    def test_force_no_quotes_replies(self):
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(q, "STATE_PATH", os.path.join(d, "s.json")), \
+                mock.patch.dict(os.environ, {"QUOTE_TG_BOT_TOKEN": "x", "QUOTE_TG_CHAT_ID": "42"}), \
+                mock.patch.object(q, "tg", return_value={"result": [
+                    {"update_id": 1, "message": {"chat": {"id": 42}, "text": "/報價"}}]}), \
+                mock.patch.object(q, "get_quotes", return_value={}), \
+                mock.patch.object(q, "send") as send:
+            q.main(datetime(2026, 11, 20, 6, 0, tzinfo=HKT))
+            self.assertIn("暫時攞唔到", send.call_args[0][2])
+
     def test_no_token_noop(self):
         with mock.patch.dict(os.environ, {"QUOTE_TG_BOT_TOKEN": "", "QUOTE_TG_CHAT_ID": ""}):
             self.assertEqual(q.main(), 0)
