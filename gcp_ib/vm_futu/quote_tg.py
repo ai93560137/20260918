@@ -350,6 +350,11 @@ def main(now: datetime | None = None) -> int:
                 st["last_sent"] = {k: v[0] for k, v in qs.items()}
             except Exception as e:  # noqa: BLE001
                 print(f"發送失敗：{type(e).__name__}", file=sys.stderr)
+        elif force and not qs:  # /報價 但一隻都攞唔到：講返聲，唔好靜雞雞
+            try:
+                send(token, chat, "暫時攞唔到報價，等陣再試。")
+            except Exception as e:  # noqa: BLE001
+                print(f"發送失敗：{type(e).__name__}", file=sys.stderr)
     save_state(st)
     return 0
 
