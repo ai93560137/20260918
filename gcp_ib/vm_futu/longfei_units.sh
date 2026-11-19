@@ -2,6 +2,9 @@
 # [R209][R215] 龍飛陣程式對齊 settings.env：模擬 LONGFEI_EXTRA_PRODUCTS、真倉 LONGFEI_REAL_PRODUCTS（使用者 10-17：一落指令就用真倉；模擬倉照跑前向測試）。
 #   有列：開 zhuge-longfei-real@<產品>（已經開緊就重開，用新程式）。
 #   冇列：手上冇倉就停；仲有倉就唔停（停咗冇人守止蝕），放 STOP 檔叫佢平倉停機，下次更新再停。
+# [R394] 11-20 06:54 事故：使用者人手停咗真倉，更新部機時呢度 enable --now 又開返。而家人手停咗嘅唔會自動開：
+#   ① unit 被 mask；② ~/zhuge/ai_trader_real_<產品>/HOLD 存在；③ unit 係 disabled 而且之前跑過（有 heartbeat）。
+#   要重開：刪 HOLD、unmask、然後 sudo systemctl enable --now zhuge-longfei-real@<產品>（人手開，唔靠更新）。
 # 由 update.sh（root）同 setup.sh 叫。冇 ANTHROPIC_API_KEY 就唔開。
 set -uo pipefail
 U="$1"; H="$2"; REPO="$H/20260918"
@@ -45,11 +48,17 @@ for P in $REAL; do
   echo "$KNOWN" | grep -q " $P " || { echo "唔識嘅產品 $P，跳過"; continue; }
   D="$H/zhuge/ai_trader_real_$P"
   [ -d "$D" ] || { mkdir -p "$D" && chown "$U" "$D" && chmod 700 "$D"; }
-  if systemctl is-active -q "zhuge-longfei-real@$P.service"; then
-    systemctl restart "zhuge-longfei-real@$P.service"
-  else
-    systemctl enable --now "zhuge-longfei-real@$P.service"; echo "已開真倉 $P"
+  UN="zhuge-longfei-real@$P.service"
+  if systemctl is-active -q "$UN"; then
+    systemctl restart "$UN"                          # 開緊先重開（用新程式）
+    continue
   fi
+  # [R394] 冇開緊：人手停咗嘅唔好自動開返
+  EN=$(systemctl is-enabled "$UN" 2>/dev/null || true)
+  if [ -f "$D/HOLD" ]; then echo "真倉 $P 有 HOLD 檔，唔自動開"; continue; fi
+  case "$EN" in masked*) echo "真倉 $P 已 mask，唔自動開"; continue ;; esac
+  if [ "$EN" != "enabled" ] && [ -f "$D/heartbeat" ]; then echo "真倉 $P 係人手停（$EN），唔自動開"; continue; fi
+  systemctl enable --now "$UN"; echo "已開真倉 $P"
 done
 for u in $(systemctl list-units --all --plain --no-legend 'zhuge-longfei-real@*.service' | awk '{print $1}'); do
   P=${u#zhuge-longfei-real@}; P=${P%.service}
