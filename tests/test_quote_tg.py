@@ -46,8 +46,8 @@ class T(unittest.TestCase):
 
     def test_sentence(self):
         s = q.sentence(["HSI", "ES", "NQ"], {"HSI": (23412.0, 23377.0), "ES": (7401.25, 7413.5)})
-        self.assertEqual(s, "恒指期貨 23,412，升 35。標普期貨 7,401，跌 12。納指期貨暫時冇報價。美期延遲約十分鐘。")
-        self.assertNotIn("延遲", q.sentence(["HSI"], {"HSI": (100.0, 100.0)}))
+        self.assertEqual(s, "恒指期貨 23,412，升 35。標普期貨 7,401，跌 12。納指期貨暫時冇報價。")
+        self.assertNotIn("延遲", s)
 
     def test_moved_enough(self):
         self.assertTrue(q.moved_enough({"HSI": (100, 0)}, {}, 20))
