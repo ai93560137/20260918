@@ -1,0 +1,7 @@
+[Unit]
+Description=Zhuge 📟 即時報價 Telegram：每分鐘（發唔發、幾時發由 Telegram 指令／settings.env 嘅 QUOTE_TG_* 決定）
+[Timer]
+OnCalendar=*-*-* *:*:05
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

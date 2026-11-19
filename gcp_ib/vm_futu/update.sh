@@ -27,6 +27,7 @@ for f in "$REPO"/gcp_ib/vm_futu/*.service "$REPO"/gcp_ib/vm_futu/*.timer; do
 done
 systemctl daemon-reload
 systemctl is-enabled -q zhuge-research.timer || systemctl enable --now zhuge-research.timer   # [R380] 天覆陣研究數據每週六更新
+systemctl is-enabled -q zhuge-quote-tg.timer || systemctl enable --now zhuge-quote-tg.timer   # 📟 即時報價 Telegram（冇 QUOTE_TG_BOT_TOKEN 就唔做嘢）
 systemctl restart zhuge-auto-risk.service zhuge-futu-push.service zhuge-iv-push.service
 # [R220] 先停走唔再列嘅程式、再重開其餘（10-18 OOM 事故：唔好一次過重開晒先停）
 bash "$REPO/gcp_ib/vm_futu/longfei_units.sh" "$U" "$H" >> "$LOG" 2>&1   # [R209] 真倉程式跟 LONGFEI_REAL_PRODUCTS 開／停
