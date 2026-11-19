@@ -11,4 +11,4 @@ WorkingDirectory=@HOME@/20260918
 EnvironmentFile=@HOME@/zhuge/env
 EnvironmentFile=-@HOME@/20260918/gcp_ib/vm_futu/settings.env
 ExecStart=@HOME@/zhuge-venv/bin/python -u gcp_ib/vm_futu/quote_tg.py
-TimeoutStartSec=50
+TimeoutStartSec=58
