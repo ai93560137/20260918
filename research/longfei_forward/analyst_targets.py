@@ -246,9 +246,11 @@ def hsi_tom_rows(h1):
     return rows
 
 
-def _row(r, date, m, c, src):
+def _row(r, date, m, c, src, pub_date=None):
+    # 登記：「前向＝11-19 起發佈」→ 有發佈時間就用發佈日（香港時間）判前向／回溯
+    ph = pub_date or date
     r.update({"date": date, "mkt": m, "prod": PROD[m], "kind": c["kind"], "why_call": (c.get("why") or c.get("note") or "")[:60],
-              "src": src, "phase": "forward" if date >= FWD_START else "back"})
+              "src": src, "phase": "forward" if ph >= FWD_START else "back"})
     return r
 
 
@@ -288,15 +290,15 @@ def main():
             closes = {r[0]: r[4] for r in data[m]["d1"]}
             cb, cl = c.get("cond_by") or c["date"], float(c["cond_level"])
             if cb not in closes:
-                rows.append(_row({"status": "pending", "why": "等條件日收市", "level": float(c["level"])}, c["date"], m, c, "user"))
+                rows.append(_row({"status": "pending", "why": "等條件日收市", "level": float(c["level"])}, c["date"], m, c, "user", (c.get("pub_hkt") or "")[:10] or None))
                 continue
             ok = closes[cb] < cl if c["cond_type"] == "close_below" else closes[cb] > cl
             if not ok:
-                rows.append(_row({"status": "cond_fail", "why": f"{cb} 收 {closes[cb]:g} 條件唔成立", "level": float(c["level"])}, c["date"], m, c, "user"))
+                rows.append(_row({"status": "cond_fail", "why": f"{cb} 收 {closes[cb]:g} 條件唔成立", "level": float(c["level"])}, c["date"], m, c, "user", (c.get("pub_hkt") or "")[:10] or None))
                 continue
             act = datetime.strptime(f"{cb} 17:00", "%Y-%m-%d %H:%M").replace(tzinfo=TZ[m]).astimezone(HKT)
             pub = max(pub, act)
-        rows.append(_row(simulate(m, c, pub, data[m]["h1"], data[m]["d1"]), c["date"], m, c, "user"))
+        rows.append(_row(simulate(m, c, pub, data[m]["h1"], data[m]["d1"]), c["date"], m, c, "user", (c.get("pub_hkt") or "")[:10] or None))
     # ③ #2050 HSI 月頭第 1 日日市（12 月起）
     try:
         hsi = json.loads(b.blob("ops/longfei/analyst/data/HSI.json").download_as_text())
