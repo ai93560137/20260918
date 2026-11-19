@@ -150,6 +150,7 @@
 #   * 2026-11-19 — [R389] 📝 分析頁計分卡搬去最底（使用者「計分卡喺最底」）；✍️ ?view=posts 每日九篇 PDF（ES／NQ／恒指 × 盤前／盤中／盤後，scripts/analyst_post_pdf.py 上載 ops/longfei/analyst/posts/）。
 #   * 2026-11-17 — [R386] ✍️ action=breadth_push：TradingView Pine Script 警報推 MMTW／S5TW／SPX／RSP（要權杖），按日存 GCS ops/longfei/analyst/breadth/mmtw/history.json＋latest.json（分析專欄寬度週報用）。
 #   * 2026-11-17 — [R385] 人手守則刪「4 小時至 1 日最好」（樣本外冇重現，#11086）；FUTU_TEAM_RULES_SINCE＋futu_team_on 按日分簿（使用者「加生效日」）。
+#   * 2026-11-19 — [R390] 分析欄三頁（龍飛陣分析、龍飛分析原文、每日九篇）唔用「使用者」字眼，改「龍飛」（使用者 11-19 經分析欄轉）。
 #   * 2026-11-18 — [R388] 公開網頁唔提 AI／Claude（使用者 11-18「免攻擊」）：龍飛陣即日回測標題同說明改字；html_page 輸出前 public_scrub 換走指我哋系統用 AI／Claude 嘅字眼；首頁 hub 字樣去 AI。
 #   * 2026-11-18 — [R387] 📝 龍飛陣分析頁：計分卡同每篇分析格都包捲動框（最高 520px）（使用者 11-18）。
 #   * 2026-11-18 — [R386] 📊 基金報告：週報／月報由最頂移去最底，每份加捲軸（最高 420px）（使用者 11-18）。
@@ -7692,7 +7693,7 @@ def build_analyst_page(h, open_day=None, err=None):
     nav = page_nav("analyst")
     head = (f"<div class='nav'><div class='brand'><h1 class='page-title'>📝 龍飛陣分析</h1></div>{nav}</div>"
             "<p style='margin:4px 0 8px'><a href='?view=posts'>✍️ 每日九篇（ES／NQ／恒指 × 盤前／盤中／盤後 PDF）→</a>"
-            "　<a href='?view=user_notes'>📄 使用者分析原文（PDF）→</a></p>")
+            "　<a href='?view=user_notes'>📄 龍飛分析原文（PDF）→</a></p>")
     if err:
         return html_page("龍飛陣分析", head + f"<div class='section'>{esc(err)}</div>")
     docs, sc = h.get("docs") or [], h.get("scorecard") or {}
@@ -7757,7 +7758,7 @@ def handle_user_notes_get(req):
         items, err = [], "讀取失敗，請稍後再試。"
     if req.args.get("format") == "json":
         return jsonify({"status": "error" if err else "ok", "notes": items})
-    head = (f"<div class='nav'><div class='brand'><h1 class='page-title'>📄 使用者分析原文（PDF）</h1></div>"
+    head = (f"<div class='nav'><div class='brand'><h1 class='page-title'>📄 龍飛分析原文（PDF）</h1></div>"
             f"{page_nav('analyst')}</div>")
     rows = "".join(f"<tr><td>{esc(it.get('posted_hkt'))}</td>"
                    f"<td><a href='?view=user_note&f={esc(it.get('file'))}' target='_blank'>{esc(it.get('title'))}</a></td>"
@@ -7768,7 +7769,7 @@ def handle_user_notes_get(req):
             + (f"<p>{esc(err)}</p>" if err else "")
             + (f"<table><tr><th>貼出時間（HKT）</th><th>文章</th><th>圖</th></tr>{rows}</table>" if rows
                else "<p class='muted'>暫時未有。</p>") + "</div>")
-    return html_page("使用者分析原文", head + body)
+    return html_page("龍飛分析原文", head + body)
 
 
 
@@ -9951,7 +9952,18 @@ def public_scrub(text):
     return text
 
 
+# [R390] 使用者 11-19（經分析欄轉）「網頁唔好用『使用者』字眼」，稱呼改「龍飛」：分析欄三頁整頁輸出前換字（數據每日重寫都會帶返）
+NO_USER_WORD_PAGES = {"龍飛陣分析", "龍飛分析原文", "每日九篇"}
+
+
 def html_page(title, body, head_extra=""):
+    if title in NO_USER_WORD_PAGES:
+        out = html_page_raw(title, body, head_extra)
+        return out.replace("使用者", "龍飛")
+    return html_page_raw(title, body, head_extra)
+
+
+def html_page_raw(title, body, head_extra=""):
     title, body = public_scrub(title), public_scrub(body)
     return (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
             f"<meta name='viewport' content='width=device-width, initial-scale=1.0'>"
