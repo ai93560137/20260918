@@ -1,0 +1,39 @@
+name: 龍飛陣 每週 TSM 長線方向
+
+# 使用者 11-19：「每星期用 TSM 動力預測長線升定跌」。ES、NQ、HSI 過去 12 個月報酬 > 0 ＝長線向上，否則向下。
+# 寫 GCS longfei/tsm_weekly.json（?view=longfei 讀）；只係預測，唔落單（真倉 TSM 規則照 hsi_ai_trader/tsm_monthly.py 月尾決定）。
+on:
+  schedule:
+    - cron: '30 0 * * 6'     # 08:30 HKT 星期六（美股星期五收市後）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: longfei-tsm-weekly
+  cancel-in-progress: false
+
+jobs:
+  tsm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Authenticate to GCP (Workload Identity Federation)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+      - name: Install
+        run: pip install -q yfinance pandas google-cloud-storage
+
+      - name: Weekly TSM
+        run: python3 research/longfei_forward/tsm_weekly.py

@@ -54,6 +54,10 @@ PRODUCTS = {
     "UK100": {"contract": 1.0, "pip": 1.0, "digits": 2, "min_sl_pips": 20.0, "max_sl_pips": 3000.0, "spread_pips": 1.5, "quote": "GBP",
               "prefix": "idx/uk100/", "magic": 956, "kind": "index",
               "desc": "FTSE 100 cash index CFD {symbol} on MetaTrader 5 (1 lot = 1 index unit, price in index points, GBP)"},
+    # [IDEAS #1638／#1738，使用者 11-17「用 CFD，4 手」] 恒指現金 CFD：只行趨勢簿 hkhol，XAU_EXECUTE=0；港元報價 → 服務要設 XAU_QUOTE_PER_USD＝XAU_HKD_PER_USD（7.8）
+    "HK50": {"contract": 1.0, "pip": 1.0, "digits": 0, "min_sl_pips": 50.0, "max_sl_pips": 5000.0, "spread_pips": 10.0, "quote": "HKD",
+             "prefix": "idx/hk50/", "magic": 958, "kind": "index",
+             "desc": "Hang Seng Index cash CFD {symbol} on MetaTrader 5 (1 lot = 1 index unit, price in index points, HKD)"},
     "EURUSD": {"contract": 100000.0, "pip": 0.0001, "digits": 5, "min_sl_pips": 5.0, "max_sl_pips": 40.0, "spread_pips": 1.0, "quote": "USD",
                "prefix": "fx/eurusd/", "magic": 922, "kind": "fx",
                "desc": "EUR/USD spot forex CFD {symbol} on MetaTrader 5 (1 lot = 100,000 EUR, price in US$ per EUR, 1 pip = 0.0001)"},
@@ -409,6 +413,7 @@ TREND_COMPOUND_MAX_LOTS = _f("XAU_TREND_COMPOUND_MAX_LOTS", 0.05)
 # [11-12 使用者「贏的時候加注、輸的時候不加注、每次注碼一樣」] ratchet（預設）＝手數跟戶口結餘「最高水位」，只升唔跌；sym＝跟而家權益，跌會減。
 TREND_COMPOUND_MODE = _s("XAU_TREND_COMPOUND_MODE", "ratchet").strip().lower()
 TREND_FIXED_MAGICS = tuple(int(x) for x in _s("XAU_TREND_FIXED_MAGICS", "").replace(" ", "").split(",") if x.isdigit())   # [11-13 使用者「63 0.01」] 呢啲 magic 嘅簿唔跟複利，永遠用固定手數（例 944）
+TREND_ADDON = {int(k): float(v) for k, _, v in (x.partition(":") for x in _s("XAU_TREND_ADDON", "").replace(" ", "").split(",")) if k.isdigit() and v.replace(".", "", 1).isdigit() and float(v) > 0}   # [IDEAS #1312／#11112，使用者 11-18「改942」] 「magic:倍數」，例 942:1＝D1 規則主倉收市賺 ≥ 1×訊號日 ATR14 就加一張（只加一次）；預設冇（唔加）
 TREND_LONG_ONLY = _b("XAU_TREND_LONG_ONLY", False)                              # [IDEAS #1442] D1 收市規則只做多（白銀）；預設雙向（黃金唔變）
 TREND_MIN_SL_ABS = _f("XAU_TREND_MIN_SL_ABS", 3.0 if PRODUCT["kind"] == "gold" else 0.0)   # D1 收市規則最低止蝕（價格單位）：黃金 3 美元；其他產品只用 0.3×ATR
 TREND_DROP_SUNDAY = _b("XAU_TREND_DROP_SUNDAY", PRODUCT["kind"] != "gold")       # [IDEAS #1442] 日線唔收星期日 K 線（黃金預設照舊收 21:00 UTC 後）
@@ -422,6 +427,11 @@ TREND_NISAFIX_ENTER_MIN = _i("XAU_TREND_NISAFIX_ENTER_MIN", 9 * 60)
 TREND_NISAFIX_WINDOW = _i("XAU_TREND_NISAFIX_WINDOW", 10)
 TREND_NISAFIX_EXIT_MIN = _i("XAU_TREND_NISAFIX_EXIT_MIN", 9 * 60 + 53)
 TREND_NISAFIX_SL_PCT = _f("XAU_TREND_NISAFIX_SL_PCT", 0.4)
+# [IDEAS #1638／#1738，使用者 11-17「用 CFD，4 手，自動落單，蝕 10% 就停」] 規則 hkhol：內地休市前最後一個香港交易日收市前入、最後休市日收市前平
+TREND_HKHOL_LEAD_MIN = _i("XAU_TREND_HKHOL_LEAD_MIN", 10)       # 收市前幾多分鐘入／出（15:50；半日市 11:50）
+TREND_HKHOL_SL_PCT = _f("XAU_TREND_HKHOL_SL_PCT", 8.0)          # 保險止蝕（伺服器端）；歷史最差一段 −7.7%
+TREND_HKHOL_STOP_PCT = _f("XAU_TREND_HKHOL_STOP_PCT", 10.0)     # 累計淨蝕 ≥ 名義值呢個百分比 → 唔再開（返影子）
+TREND_HKHOL_MAX_SEG = _i("XAU_TREND_HKHOL_MAX_SEG", 8)          # 做滿呢個段數而累計 ≤ 0 → 唔再開
 TREND_RULES = tuple(x.strip() for x in _s("XAU_TREND_RULES", "qbrk,lvbrk").split(",") if x.strip())
 TREND_ADOPT = tuple(x.strip() for x in _s("XAU_TREND_ADOPT", "").split(",") if x.strip())   # 例 qbrk：本季已觸發而未止蝕嘅單，開咗之後用現價補入一次
 TREND_DAY_STOP_HKD = _f("XAU_TREND_DAY_STOP_HKD", 2000.0)

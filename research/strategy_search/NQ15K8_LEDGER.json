@@ -1,0 +1,32 @@
+[
+ {
+  "entry_utc": "2026-11-18 04:00",
+  "entry": 27266.0,
+  "exit_utc": "2026-11-18 05:00",
+  "exit": 27160.75,
+  "gross_pts": -105.25,
+  "nights": 0,
+  "session": "asia",
+  "swap_nights": 0
+ },
+ {
+  "entry_utc": "2026-11-18 07:15",
+  "entry": 27269.75,
+  "exit_utc": "2026-11-18 11:15",
+  "exit": 27326.0,
+  "gross_pts": 56.25,
+  "nights": 0,
+  "session": "europe",
+  "swap_nights": 0
+ },
+ {
+  "entry_utc": "2026-11-18 17:15",
+  "entry": 27289.25,
+  "exit_utc": "2026-11-18 20:15",
+  "exit": 27105.5,
+  "gross_pts": -183.75,
+  "nights": 0,
+  "session": "us",
+  "swap_nights": 0
+ }
+]

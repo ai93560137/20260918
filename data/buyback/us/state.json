@@ -1748,22 +1748,22 @@
    "with_time": 29
   },
   "2026-10": {
-   "fetched": "2026-11-17",
+   "fetched": "2026-11-19",
    "filings": 380,
    "new": 102,
    "with_time": 102
   },
   "2026-11": {
-   "fetched": "2026-11-17",
-   "filings": 426,
-   "new": 114,
-   "with_time": 114
+   "fetched": "2026-11-19",
+   "filings": 470,
+   "new": 117,
+   "with_time": 117
   }
  },
  "summary": {
   "months_done": 251,
   "months_total": 251,
-  "new_events": 16740
+  "new_events": 16743
  },
  "version": 4
 }
