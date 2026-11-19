@@ -290,6 +290,28 @@ def b7_entries():
     return out
 
 
+# ---------- 第八批：黃金日線框架搬去其他產品（#1437–#1442；multi2_1437，原成本按品種寫死；類別內品種合併計） ----------
+def b8_entries():
+    import warnings
+    warnings.filterwarnings("ignore"); sys.argv = sys.argv[:1]
+    import multi2_1437 as M2
+    MU, IX = M2.MU, M2.IX
+    out = []
+    for cat, syms in M2.CATS:
+        for (rid0, nm, _), rid in zip(MU.RULES, M2.IDS):
+            def f(syms=syms, rid0=rid0):
+                tr = [q for s, cost in syms for q in MU.run(M2.load(s), cost)[rid0]]
+                return pd.Series([q[2] for q in tr], index=pd.to_datetime([q[0] for q in tr], unit="s")).sort_index(), "R", "每張按品種（外匯 0.015–0.02%、貴金屬 0.12–0.15%、利率 0.02%、能源 0.05–0.10%）"
+            out.append((f"{rid}（{cat[:1]}）", f"{cat.split('（')[0][2:]} {nm}"[:60], "見 IDEAS #1437–#1441", f))
+    for title, name in (("白銀 stooq", "stooq:xagusd"), ("白銀期貨 SI", "SI_F")):
+        for k, cfg in enumerate(IX.CFG):
+            def f(name=name, cfg=cfg):
+                tr, _ = IX.sim(M2.load(name), cfg, 0.0012, long_only=True)
+                return pd.Series([q[2] for q in tr], index=pd.to_datetime([q[0] for q in tr], unit="s")).sort_index(), "R", "每張 0.12%"
+            out.append((f"#1442（{name.split(':')[-1]} {k}）", f"{title} {cfg[0]} 只做多"[:60], "見 IDEAS #1442", f))
+    return out
+
+
 def stats(x):
     x = win(x); n = len(x)
     if n < 2:
@@ -336,7 +358,7 @@ def report(db):
 
 def main():
     batch = sys.argv[1]; db = json.load(open(DB)) if os.path.exists(DB) else {}
-    for iid, name, orig, fn in (b2_entries() if batch == "b2" else b3_entries() if batch == "b3" else b4_entries() if batch == "b4" else b5_entries() if batch == "b5" else b6_entries() if batch == "b6" else b7_entries() if batch == "b7" else BATCHES[batch]):
+    for iid, name, orig, fn in (b2_entries() if batch == "b2" else b3_entries() if batch == "b3" else b4_entries() if batch == "b4" else b5_entries() if batch == "b5" else b6_entries() if batch == "b6" else b7_entries() if batch == "b7" else b8_entries() if batch == "b8" else BATCHES[batch]):
         try:
             x, unit, cost = fn(); s = stats(x)
             db[iid] = dict(id=iid, name=name, orig=orig, unit=unit, cost=cost, s=s, batch=batch)
