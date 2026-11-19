@@ -28,5 +28,45 @@
   "nights": 0,
   "session": "us",
   "swap_nights": 0
+ },
+ {
+  "entry_utc": "2026-11-18 21:15",
+  "entry": 27242.0,
+  "exit_utc": "2026-11-19 01:30",
+  "exit": 27386.75,
+  "gross_pts": 144.75,
+  "nights": 1,
+  "session": "asia",
+  "swap_nights": 1
+ },
+ {
+  "entry_utc": "2026-11-19 03:45",
+  "entry": 27509.25,
+  "exit_utc": "2026-11-19 09:15",
+  "exit": 27642.25,
+  "gross_pts": 133.0,
+  "nights": 0,
+  "session": "asia",
+  "swap_nights": 0
+ },
+ {
+  "entry_utc": "2026-11-19 10:00",
+  "entry": 27737.75,
+  "exit_utc": "2026-11-19 12:15",
+  "exit": 27705.25,
+  "gross_pts": -32.5,
+  "nights": 0,
+  "session": "europe",
+  "swap_nights": 0
+ },
+ {
+  "entry_utc": "2026-11-19 14:30",
+  "entry": 27808.0,
+  "exit_utc": "2026-11-19 14:45",
+  "exit": 27633.0,
+  "gross_pts": -175.0,
+  "nights": 0,
+  "session": "us",
+  "swap_nights": 0
  }
 ]

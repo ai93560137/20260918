@@ -10,7 +10,7 @@
 
 報價來源：
   恒指期貨：富途 OpenD 即時（HK.HSImain，本機 127.0.0.1:11111）
-  標普／納指期貨：Yahoo ES=F、NQ=F（約 10 分鐘延遲；訊息寫明「延遲」）
+  標普／納指期貨：Yahoo ES=F、NQ=F（約 10 分鐘延遲；使用者 11-20 要求訊息唔再寫）
 
 設定（唔係秘密嘅預設值喺 settings.env；權杖只放 ~/zhuge/env）：
   QUOTE_TG_BOT_TOKEN   新 bot 嘅 token（必填；唔好用 TG_BOT_TOKEN）
@@ -299,8 +299,9 @@ def fmt_num(x: float) -> str:
 
 
 def sentence(symbols: list[str], qs: dict[str, tuple[float, float]]) -> str:
-    """'恒指期貨 23,412，升 35。標普期貨 7,401，跌 12。…美期延遲約十分鐘。'"""
-    parts, delayed = [], False
+    """'恒指期貨 23,412，升 35。標普期貨 7,401，跌 12。…'
+    使用者 11-20：唔要「美期延遲約十分鐘」嗰句（佢知 ES／NQ 係 Yahoo 延遲，見 QUOTE_TG.md）。"""
+    parts = []
     for s in symbols:
         name = NAMES.get(s, s)
         if s not in qs:
@@ -310,9 +311,6 @@ def sentence(symbols: list[str], qs: dict[str, tuple[float, float]]) -> str:
         d = round(last - prev)
         chg = "平" if d == 0 else f"升 {d:,}" if d > 0 else f"跌 {-d:,}"
         parts.append(f"{name} {fmt_num(last)}，{chg}。")
-        delayed |= s in YAHOO
-    if delayed:
-        parts.append("美期延遲約十分鐘。")
     return "".join(parts)
 
 
@@ -348,6 +346,11 @@ def main(now: datetime | None = None) -> int:
                 send(token, chat, text)
                 st["intro_sent"] = True
                 st["last_sent"] = {k: v[0] for k, v in qs.items()}
+            except Exception as e:  # noqa: BLE001
+                print(f"發送失敗：{type(e).__name__}", file=sys.stderr)
+        elif force and not qs:  # /報價 但一隻都攞唔到：講返聲，唔好靜雞雞
+            try:
+                send(token, chat, "暫時攞唔到報價，等陣再試。")
             except Exception as e:  # noqa: BLE001
                 print(f"發送失敗：{type(e).__name__}", file=sys.stderr)
     save_state(st)

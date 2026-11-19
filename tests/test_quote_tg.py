@@ -46,8 +46,8 @@ class T(unittest.TestCase):
 
     def test_sentence(self):
         s = q.sentence(["HSI", "ES", "NQ"], {"HSI": (23412.0, 23377.0), "ES": (7401.25, 7413.5)})
-        self.assertEqual(s, "恒指期貨 23,412，升 35。標普期貨 7,401，跌 12。納指期貨暫時冇報價。美期延遲約十分鐘。")
-        self.assertNotIn("延遲", q.sentence(["HSI"], {"HSI": (100.0, 100.0)}))
+        self.assertEqual(s, "恒指期貨 23,412，升 35。標普期貨 7,401，跌 12。納指期貨暫時冇報價。")
+        self.assertNotIn("延遲", s)
 
     def test_moved_enough(self):
         self.assertTrue(q.moved_enough({"HSI": (100, 0)}, {}, 20))
@@ -68,6 +68,17 @@ class T(unittest.TestCase):
             send.reset_mock()
             q.main(datetime(2026, 11, 20, 18, 0, tzinfo=HKT))   # 時段外
             send.assert_not_called()
+
+    def test_force_no_quotes_replies(self):
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(q, "STATE_PATH", os.path.join(d, "s.json")), \
+                mock.patch.dict(os.environ, {"QUOTE_TG_BOT_TOKEN": "x", "QUOTE_TG_CHAT_ID": "42"}), \
+                mock.patch.object(q, "tg", return_value={"result": [
+                    {"update_id": 1, "message": {"chat": {"id": 42}, "text": "/報價"}}]}), \
+                mock.patch.object(q, "get_quotes", return_value={}), \
+                mock.patch.object(q, "send") as send:
+            q.main(datetime(2026, 11, 20, 6, 0, tzinfo=HKT))
+            self.assertIn("暫時攞唔到", send.call_args[0][2])
 
     def test_no_token_noop(self):
         with mock.patch.dict(os.environ, {"QUOTE_TG_BOT_TOKEN": "", "QUOTE_TG_CHAT_ID": ""}):
