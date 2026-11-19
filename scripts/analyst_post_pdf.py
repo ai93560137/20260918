@@ -8,6 +8,7 @@
 
 --date：文章講緊嗰個交易日（美股用美東日期，恒指用香港日期）。
 輸出：GCS ops/longfei/analyst/posts/<date>_<market>_<kind>.pdf，index.json（新到舊；同一檔名覆蓋）。
+calls 另外寫 GCS ops/longfei/analyst/posts/calls/<date>_<market>_<kind>.json（{date, market, kind, generated_hkt, title, calls}），🐉 #2046 讀。
 md 入面 ```calls 區塊同開頭「數據：／消息：／圖：」等工作備註唔印入 PDF（calls 留畀網頁計分同龍飛陣）。
 """
 from __future__ import annotations
@@ -43,6 +44,14 @@ def clean_md(text: str) -> str:
         out.append(line)
     # 使用者 11-19（經分析欄轉達）：網頁唔好用「使用者」字眼，一律改稱「龍飛」
     return "\n".join(out).strip().replace("使用者", "龍飛")
+
+
+def extract_calls(text: str, market: str) -> list:
+    """篇尾 ```calls 區塊（STYLE 49 calls 格式）；只留本篇市場。"""
+    m = re.search(r"```calls\s*(.*?)```", text, flags=re.S)
+    if not m:
+        return []
+    return [c for c in json.loads(m.group(1)) if c.get("market") == market]
 
 
 def md_to_html(text: str) -> str:
@@ -91,7 +100,9 @@ def main():
     a = ap.parse_args()
     if not re.match(r"^\d{4}-\d{2}-\d{2}$", a.date):
         sys.exit("--date 要 YYYY-MM-DD")
-    body = clean_md(Path(a.md).read_text(encoding="utf-8"))
+    raw = Path(a.md).read_text(encoding="utf-8")
+    calls = extract_calls(raw, a.market)
+    body = clean_md(raw)
     m = re.search(r"^## (.+)$", body, flags=re.M)
     title = a.title or (m.group(1).strip() if m else f"{a.market} {KINDS[a.kind]}（{a.date}）")
     now = datetime.now(HKT).strftime("%Y-%m-%d %H:%M")
@@ -101,12 +112,17 @@ def main():
     to_pdf(build(title, f"分析專欄　{a.market}・{KINDS[a.kind]}　寫於 {now} HKT　只是分析，不是落單指令", body, a.images),
            out / name)
     size = (out / name).stat().st_size
-    print(f"{name}  {size // 1024} KB  {len(a.images)} 張圖  {title}")
+    print(f"{name}  {size // 1024} KB  {len(a.images)} 張圖  {len(calls)} 條 calls  {title}")
     if a.dry_run:
         return
     from google.cloud import storage
     bucket = storage.Client().bucket(BUCKET)
     bucket.blob(PREFIX + name).upload_from_filename(str(out / name), content_type="application/pdf")
+    # 11-19 起 08:20 每日分析欄停咗：🐉 #2046 紙上前向改讀呢度（同 daily JSON 一樣有 date／generated_hkt／calls）
+    cname = f"{PREFIX}calls/{name[:-4]}.json"
+    bucket.blob(cname).upload_from_string(json.dumps(
+        {"date": a.date, "market": a.market, "kind": a.kind, "generated_hkt": now, "title": title, "calls": calls},
+        ensure_ascii=False), content_type="application/json")
     b = bucket.blob(PREFIX + "index.json")
     index = json.loads(b.download_as_bytes()) if b.exists() else []
     index = [it for it in index if it.get("file") != name]
