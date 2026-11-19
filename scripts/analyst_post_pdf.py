@@ -41,7 +41,8 @@ def clean_md(text: str) -> str:
         if line.startswith("# 模仿使用者寫法"):
             continue
         out.append(line)
-    return "\n".join(out).strip()
+    # 使用者 11-19（經分析欄轉達）：網頁唔好用「使用者」字眼，一律改稱「龍飛」
+    return "\n".join(out).strip().replace("使用者", "龍飛")
 
 
 def md_to_html(text: str) -> str:
