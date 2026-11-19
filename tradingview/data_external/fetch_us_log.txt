@@ -14,6 +14,6 @@ SAVED axvi_daily.csv: 4777 rows -> 2026-11-19 00:00:00
 NKVI download page: HTTP 404, vi-csv links: []
 NKVI url nikkei_stock_average_vi_daily_en.csv: HTTP 403, 2354 bytes
 NKVI url nikkei_stock_average_vi_daily_jp.csv: HTTP 403, 2354 bytes
-NKVI url dataload?list=vi&csv=1: HTTP 200, 3388 bytes
-ES=F: 7400.5 @ 2026-11-19 01:00:00-05:00
-NQ=F: 27566.0 @ 2026-11-19 01:00:00-05:00
+NKVI url dataload?list=vi&csv=1: HTTP 200, 3595 bytes
+ES=F: 7418.0 @ 2026-11-19 02:00:00-05:00
+NQ=F: 27669.75 @ 2026-11-19 02:00:00-05:00
