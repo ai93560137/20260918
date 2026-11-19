@@ -130,7 +130,10 @@ class Trader:
         meta = st.get("pos")
         if meta and meta["code"] != contract:          # 自己嘅倉喺舊合約 → 轉倉只平自己嗰份
             if positions.get(meta["code"], (0, None))[0] != 0:
-                self._close(meta["code"], meta["side"] * meta["qty"], f"轉倉：平舊合約 {meta['code']}")
+                # [R393] 11-20 事故：收市時轉月會每 6 秒落平倉單（落唔到就重試），仲先撤咗後備止蝕。
+                # 而家只喺交易時段先轉倉；收市時唔郁（_close 亦會擋），等開市先平。
+                if self._in_session(now):
+                    self._close(meta["code"], meta["side"] * meta["qty"], f"轉倉：平舊合約 {meta['code']}")
             else:
                 snap_old = self.broker.snapshot(meta["code"])
                 self._record_exit(meta["code"], meta["side"] * meta["qty"], snap_old["last"],
@@ -669,9 +672,22 @@ class Trader:
                              "reason": "購買力唔夠" if side > 0 else "借唔到貨／沽空額度唔夠"})
         return max(cap, 0)
 
+    def _in_session(self, now=None):
+        """[R393] 而家係咪交易時段（假期當休市）。"""
+        now = now or self.clock()
+        session, _ = session_status(now, self.cfg.market, self.cfg.kind)
+        return bool(session) and self._is_trading_day(now)
+
     def _close(self, code, qty, reason, ref_price=None):
         if qty == 0:
             return None
+        if not self._in_session():
+            # [R393] 收市落唔到單：唔撤後備止蝕、唔落單，同一個原因只記一次，等開市再做
+            if self.state.get("close_deferred") != reason:
+                self.state["close_deferred"] = reason
+                self._log("events", {"type": "CLOSE_DEFERRED", "code": code, "reason": reason, "note": "收市，等開市先平"})
+            return None
+        self.state["close_deferred"] = None
         meta = self.state.get("pos") or {}
         if meta.get("code") == code and meta.get("server_stop_id"):
             try:
@@ -775,6 +791,9 @@ class Trader:
         if not (meta and meta.get("server_stop_id") and meta.get("stop")):
             return
         trigger = self._server_trigger(meta["side"], meta["stop"])
+        old = meta.get("server_stop")
+        if old is not None and abs(trigger - old) < self.cfg.server_stop_min_move:
+            return       # [R393] 移動止蝕每點都郁會令富途每幾秒改一次單；未夠門檻就留住舊後備止蝕（只會更鬆少少，程式止蝕照用新位）
         try:
             self.broker.modify_stop(meta["server_stop_id"], meta["qty"], trigger)
             meta["server_stop"] = trigger
