@@ -147,6 +147,7 @@
 #   * 2026-10-13 — [R172] 每日成交紀錄：action=futu_pnl 收到成交後，另計當日逐筆成交、按合約彙總、FIFO 平倉（點數、幣值），
 #     存 futu/deals/<香港日期>.json（今日＋前一日，夜盤跨日）。總指揮 16:45／03:15 讀嚟入收市摘要同通報雲垂。本機 auto_risk 加 03:05／16:35 匯出時段。
 #   * 2026-11-15 — [R374] 🗂️ action=futu_research_upload：富途數據 VM 用 webhook 權杖上載研究數據到 GCS futu/research/（只准文字檔、可分段；唔改 IAM）。
+#   * 2026-11-19 — [R389] 📝 分析頁計分卡搬去最底（使用者「計分卡喺最底」）；✍️ ?view=posts 每日九篇 PDF（ES／NQ／恒指 × 盤前／盤中／盤後，scripts/analyst_post_pdf.py 上載 ops/longfei/analyst/posts/）。
 #   * 2026-11-17 — [R386] ✍️ action=breadth_push：TradingView Pine Script 警報推 MMTW／S5TW／SPX／RSP（要權杖），按日存 GCS ops/longfei/analyst/breadth/mmtw/history.json＋latest.json（分析專欄寬度週報用）。
 #   * 2026-11-17 — [R385] 人手守則刪「4 小時至 1 日最好」（樣本外冇重現，#11086）；FUTU_TEAM_RULES_SINCE＋futu_team_on 按日分簿（使用者「加生效日」）。
 #   * 2026-11-18 — [R388] 公開網頁唔提 AI／Claude（使用者 11-18「免攻擊」）：龍飛陣即日回測標題同說明改字；html_page 輸出前 public_scrub 換走指我哋系統用 AI／Claude 嘅字眼；首頁 hub 字樣去 AI。
@@ -7690,7 +7691,8 @@ def _analyst_scroll(html):
 def build_analyst_page(h, open_day=None, err=None):
     nav = page_nav("analyst")
     head = (f"<div class='nav'><div class='brand'><h1 class='page-title'>📝 龍飛陣分析</h1></div>{nav}</div>"
-            "<p style='margin:4px 0 8px'><a href='?view=user_notes'>📄 使用者分析原文（PDF）→</a></p>")
+            "<p style='margin:4px 0 8px'><a href='?view=posts'>✍️ 每日九篇（ES／NQ／恒指 × 盤前／盤中／盤後 PDF）→</a>"
+            "　<a href='?view=user_notes'>📄 使用者分析原文（PDF）→</a></p>")
     if err:
         return html_page("龍飛陣分析", head + f"<div class='section'>{esc(err)}</div>")
     docs, sc = h.get("docs") or [], h.get("scorecard") or {}
@@ -7726,7 +7728,7 @@ def build_analyst_page(h, open_day=None, err=None):
         else:
             body += (f"<div class='section' id='d-{esc(day)}'><details><summary><b>📝 {esc(day)}・{esc(d.get('title'))}</b></summary>"
                      + _analyst_scroll(f"{inner}<p><a href='?view=analyst&day={esc(day)}#d-{esc(day)}'>🖼 睇當日圖</a></p>") + "</details></div>")
-    return html_page("龍飛陣分析", head + top + body, "<meta http-equiv='refresh' content='900'>")
+    return html_page("龍飛陣分析", head + body + top, "<meta http-equiv='refresh' content='900'>")   # [R389] 使用者 11-19「計分卡喺最底」
 
 
 # 使用者 11-02「我每一次嘅文章同埋圖片將佢變成一個PDF放在網上，等我每一次睇返原文都會睇到」：
@@ -7768,6 +7770,58 @@ def handle_user_notes_get(req):
                else "<p class='muted'>暫時未有。</p>") + "</div>")
     return html_page("使用者分析原文", head + body)
 
+
+
+# [R389] 使用者 11-19「每日恆指 ES NQ 寫盤前 盤中 盤後俾我核對，即係每日你要寫九篇，每篇用 PDF 寫完之後 upload 喺網頁度，想睇就入去」：
+# 分析專欄用 scripts/analyst_post_pdf.py 印 PDF 放 ops/longfei/analyst/posts/（index.json）。?view=posts 按日列 3×3 表；&f= 開 PDF。
+AI_POSTS_PREFIX = ANALYST_PREFIX + "posts/"
+_AI_POST_RE = re.compile(r"^\d{4}-\d{2}-\d{2}_(ES|NQ|HSI)_(premarket|intraday|close)\.pdf$")
+AI_POST_MARKETS = (("HSI", "恒指"), ("ES", "ES"), ("NQ", "NQ"))
+AI_POST_KINDS = (("premarket", "盤前"), ("intraday", "盤中"), ("close", "盤後"))
+
+
+def handle_ai_posts_get(req):
+    """?view=posts：按日列 ES／NQ／恒指 × 盤前／盤中／盤後；&f=<日_市場_種類.pdf>：直接開 PDF。"""
+    from flask import Response
+    f = req.args.get("f") or ""
+    if f:
+        if not _AI_POST_RE.match(f):
+            return Response("檔名唔啱", status=400, mimetype="text/plain")
+        blob = _bucket().get_blob(AI_POSTS_PREFIX + f)
+        if blob is None or (blob.size or 0) > USER_NOTE_MAX_PDF:
+            return Response("搵唔到", status=404, mimetype="text/plain")
+        return Response(blob.download_as_bytes(), mimetype="application/pdf",
+                        headers={"Content-Disposition": f"inline; filename={f}"})
+    try:
+        items, err = gcs_read_json(AI_POSTS_PREFIX + "index.json", None) or [], None
+    except Exception as exc:
+        log_event(f"⚠️ [每日九篇清單失敗] {exc}", severity="WARNING", component="analyst")
+        items, err = [], "讀取失敗，請稍後再試。"
+    items = [it for it in items if isinstance(it, dict) and _AI_POST_RE.match(str(it.get("file") or ""))]
+    if req.args.get("format") == "json":
+        return jsonify({"status": "error" if err else "ok", "posts": items})
+    by_day = {}
+    for it in items:
+        by_day.setdefault(str(it.get("date")), {})[(it.get("market"), it.get("kind"))] = it
+    head = (f"<div class='nav'><div class='brand'><h1 class='page-title'>✍️ 每日九篇（PDF）</h1></div>"
+            f"{page_nav('analyst')}</div>")
+    tables = ""
+    for day in sorted(by_day, reverse=True):
+        rows = ""
+        for mk, mlab in AI_POST_MARKETS:
+            cells = ""
+            for kd, klab in AI_POST_KINDS:
+                it = by_day[day].get((mk, kd))
+                cells += (f"<td><a href='?view=post&f={esc(it.get('file'))}' target='_blank'>📄 {klab}</a>"
+                          f"<div class='muted' style='font-size:12px'>{esc(it.get('posted_hkt'))}</div></td>"
+                          if it else "<td class='muted'>—</td>")
+            rows += f"<tr><td><b>{mlab}</b></td>{cells}</tr>"
+        tables += (f"<h3>{esc(day)}</h3><table><tr><th></th><th>盤前</th><th>盤中</th><th>盤後</th></tr>{rows}</table>")
+    body = (f"<div class='section'><p class='muted'>分析專欄每日寫 ES、NQ、恒指 × 盤前、盤中、盤後，每篇印成 PDF（新到舊；"
+            f"美股用美東交易日，恒指用香港日期）。只是分析，不是落單指令。<a href='?view=analyst'>龍飛陣分析 →</a></p>"
+            + (f"<p>{esc(err)}</p>" if err else "")
+            + (tables or "<p class='muted'>暫時未有。</p>") + "</div>")
+    return html_page("每日九篇", head + body)
 
 def handle_analyst_get(req):
     day = req.args.get("day") or None
@@ -10199,6 +10253,8 @@ def handle_get(req):
         return handle_analyst_get(req)
     if view in ("user_notes", "user_note"):                      # 使用者 11-02：分析原文 PDF（清單／&f= 開檔）
         return handle_user_notes_get(req)
+    if view in ("posts", "post"):                          # [R389] 使用者 11-19：每日九篇 PDF
+        return handle_ai_posts_get(req)
     if view == "charts":                                         # [R258] 📐 分析圖（各陣分析圖／報告）
         return handle_charts_get(req)
     if view == "huyi":                                           # [R357] 🐯 虎翼（&format=json）
