@@ -8,15 +8,16 @@ SAVED vxn_daily.csv: 6496 rows -> 2026-11-19 00:00:00
 SAVED ndx_daily.csv: 10365 rows -> 2026-11-19 00:00:00
 KEEP n225_daily.csv 2026-11-19（Yahoo 暫缺，保留舊檔嗰一列）
 SAVED n225_daily.csv: 15210 rows -> 2026-11-19 00:00:00
-SAVED vix9d_daily.csv: 3994 rows -> 2026-11-19 00:00:00
+SAVED vix9d_daily.csv: 3995 rows -> 2026-11-19 00:00:00
 SAVED vix3m_daily.csv: 5120 rows -> 2026-11-19 00:00:00
 SAVED vvix_daily.csv: 4994 rows -> 2026-11-19 00:00:00
 SAVED move_daily.csv: 5940 rows -> 2026-11-19 00:00:00
-SAVED skew_daily.csv: 9215 rows -> 2026-11-18 00:00:00
+SAVED skew_daily.csv: 9216 rows -> 2026-11-19 00:00:00
+KEEP axvi_daily.csv 2026-11-19（Yahoo 暫缺，保留舊檔嗰一列）
 SAVED axvi_daily.csv: 4777 rows -> 2026-11-19 00:00:00
 NKVI download page: HTTP 404, vi-csv links: []
 NKVI url nikkei_stock_average_vi_daily_en.csv: HTTP 403, 2354 bytes
 NKVI url nikkei_stock_average_vi_daily_jp.csv: HTTP 403, 2354 bytes
 NKVI url dataload?list=vi&csv=1: HTTP 200, 3595 bytes
-ES=F: 7174.5 @ 2026-11-19 16:00:00-05:00
-NQ=F: 26460.0 @ 2026-11-19 16:00:00-05:00
+ES=F: 7198.75 @ 2026-11-19 18:00:00-05:00
+NQ=F: 26585.25 @ 2026-11-19 18:00:00-05:00
