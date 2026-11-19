@@ -36,7 +36,7 @@ def clean_md(text: str) -> str:
     text = re.sub(r"```calls.*?```", "", text, flags=re.S)
     out = []
     for line in text.splitlines():
-        if re.match(r"^(數據|消息|圖|寬度|支撐帶數字)：", line):
+        if re.match(r"^(數據|消息|圖|寬度|支撐帶數字|框架)：", line):
             continue
         if line.startswith("# 模仿使用者寫法"):
             continue
@@ -113,7 +113,10 @@ def main():
                   "posted_hkt": now, "images": len(a.images)})
     index.sort(key=lambda it: (it["date"], it["posted_hkt"]), reverse=True)
     b.upload_from_string(json.dumps(index, ensure_ascii=False), content_type="application/json")
-    print(f"index.json：{len(index)} 篇")
+    # 上載後覆核：PDF 同 index 都要讀得返，唔係就當失敗（排程會重試）
+    if not bucket.blob(PREFIX + name).exists() or name not in {it.get("file") for it in json.loads(b.download_as_bytes())}:
+        sys.exit(f"❌ 上載覆核失敗：{name}")
+    print(f"✅ 已上載 {PREFIX}{name}；index.json：{len(index)} 篇")
 
 
 if __name__ == "__main__":
