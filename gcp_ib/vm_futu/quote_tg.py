@@ -27,6 +27,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta
@@ -50,17 +51,10 @@ ENV_KEYS = {"windows": "QUOTE_TG_WINDOWS", "days": "QUOTE_TG_DAYS", "every": "QU
             "min_move": "QUOTE_TG_MIN_MOVE", "symbols": "QUOTE_TG_SYMBOLS"}
 
 HELP = (
-    "報價 bot 指令（只係資訊，唔係落單指令）：\n"
-    "/開 或 /on：開始發\n"
-    "/關 或 /off：停發\n"
-    "/時間 09:15-12:00,21:30-00:30：改時段（香港時間，跨午夜得）\n"
-    "/日子 1-5：邊幾日發（1=一 … 7=日；1-7=每日）\n"
-    "/間隔 5：每 5 分鐘發一次\n"
-    "/變動 20：任何一隻變動超過 20 點先發（0=每次都發）\n"
-    "/報價：即刻發一次（唔理時段）\n"
-    "/狀態：睇而家設定\n"
-    "/重設：返去預設設定\n"
-    "指令最多等一分鐘先生效。"
+    "報價 bot（只係資訊，唔係落單指令）：撳下面嘅掣就得。\n"
+    "報價：即刻發一次。狀態：睇設定。開／關：開始／停發。\n"
+    "時段、日子、間隔、變動：撳入去揀。\n"
+    "自訂時段可以打：/時間 07:00-06:00（香港時間，跨午夜得）"
 )
 
 
@@ -160,35 +154,78 @@ def in_window(now: datetime, windows: list[tuple[int, int]], days: set[int]) -> 
 
 
 # ── Telegram ─────────────────────────────────────────
-def tg(token: str, method: str, **params):
+def tg(token: str, method: str, timeout: int = 15, **params):
     data = urllib.parse.urlencode(params).encode()
     req = urllib.request.Request(f"https://api.telegram.org/bot{token}/{method}", data=data)
-    with urllib.request.urlopen(req, timeout=15) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.load(r)
 
 
-def send(token: str, chat: str, text: str) -> None:
-    tg(token, "sendMessage", chat_id=chat, text=text, disable_web_page_preview="true")
+def send(token: str, chat: str, text: str, kb: list | None = None) -> None:
+    params = {"chat_id": chat, "text": text, "disable_web_page_preview": "true"}
+    if kb:
+        params["reply_markup"] = json.dumps(
+            {"keyboard": [[{"text": t} for t in row] for row in kb],
+             "resize_keyboard": True, "is_persistent": True}, ensure_ascii=False)
+    tg(token, "sendMessage", **params)
+
+
+# [R-QTG] 使用者 11-20：「bot 用選單，唔駛我打字」→ Telegram 底部按鈕（reply keyboard）。
+# 撳掣即係發嗰個字，所以每個掣嘅字都要喺下面對到指令；自訂時段仍然可以打 /時間 HH:MM-HH:MM。
+MAIN_KB = [["報價", "狀態"], ["開", "關"], ["時段", "日子"], ["間隔", "變動"]]
+BACK = "返回"
+SUBMENUS = {
+    "時段": ("揀時段（香港時間）：", [
+        ("07:00至翌日06:00", "07:00-06:00"),
+        ("日市 09:15-16:30", "09:15-12:00,13:00-16:30"),
+        ("夜市 17:15-03:00", "17:15-03:00"),
+        ("美股 21:30-04:00", "21:30-04:00"),
+        ("全日", "00:00-24:00"),
+    ]),
+    "日子": ("揀日子：", [("星期一至五", "1-5"), ("星期一至六", "1-6"), ("每日", "1-7")]),
+    "間隔": ("揀幾耐發一次：", [("每1分鐘", "1"), ("每5分鐘", "5"), ("每15分鐘", "15"), ("每30分鐘", "30")]),
+    "變動": ("揀幾大變動先發：", [("每次都發", "0"), ("變動10點", "10"), ("變動20點", "20"), ("變動50點", "50")]),
+}
+SUB_CMD = {"時段": "時間", "日子": "日子", "間隔": "間隔", "變動": "變動"}
+BUTTONS = {label: f"/{SUB_CMD[k]} {val}" for k, (_, opts) in SUBMENUS.items() for label, val in opts}
+PLAIN = {"開": "/開", "關": "/關", "報價": "/報價", "狀態": "/狀態"}
+
+
+def sub_kb(key: str) -> list:
+    opts = [label for label, _ in SUBMENUS[key][1]]
+    return [opts[i:i + 2] for i in range(0, len(opts), 2)] + [[BACK]]
+
+
+def handle_input(text: str, st: dict) -> tuple[str, list] | None:
+    """撳掣／打字 → (回覆, 之後顯示嘅選單)；None = 唔使回覆。"""
+    text = (text or "").strip()
+    if text in SUBMENUS:
+        return SUBMENUS[text][0], sub_kb(text)
+    if text == BACK:
+        return "返回主選單。", MAIN_KB
+    cmd = BUTTONS.get(text) or PLAIN.get(text) or text
+    if cmd.split(" ")[0].split("@")[0].lower() in ("/start", "/menu", "/選單"):
+        return "報價 bot 選單。只係報價資訊，唔係落單指令。撳下面嘅掣就得。", MAIN_KB
+    reply = handle_command(cmd, st)
+    return (reply, MAIN_KB) if reply else None
 
 
 def handle_command(text: str, st: dict) -> str | None:
     """處理一句指令，改 st；返回要回覆嘅字（None = 唔關事）。"""
     text = text.strip()
-    if not text.startswith("/") and text not in ("開", "關", "報價", "狀態"):
+    if not text.startswith("/"):
         return None
     cmd, _, arg = text.lstrip("/").partition(" ")
     cmd = cmd.split("@")[0].lower()
     arg = arg.strip()
     cfg = st.setdefault("cfg", {})
     try:
-        if cmd in ("開", "on", "start"):
+        if cmd in ("開", "on"):
             cfg["enabled"] = True
-            if st.get("intro_sent"):
-                return "已開。" + describe(settings(st))
-            return "已開。只係報價資訊，唔係落單指令。" + describe(settings(st))
+            return "已開。" + describe(settings(st))
         if cmd in ("關", "off", "stop"):
             cfg["enabled"] = False
-            return "已關，唔會再發，打 /開 重新開始。"
+            return "已關，唔會再發，撳「開」重新開始。"
         if cmd in ("時間", "time"):
             parse_windows(arg)
             cfg["windows"] = arg.replace("，", ",").replace(" ", "")
@@ -217,8 +254,6 @@ def handle_command(text: str, st: dict) -> str | None:
         if cmd in ("重設", "reset"):
             st["cfg"] = {}
             return "已返去預設。" + describe(settings(st))
-        if cmd in ("help", "幫助", "start_help"):
-            return HELP
     except (ValueError, TypeError):
         return "格式唔啱。" + HELP
     return HELP
@@ -231,11 +266,11 @@ def describe(cfg: dict) -> str:
             f"每 {cfg['every']} 分鐘，{mv}，報 {cfg['symbols']}。")
 
 
-def poll_commands(token: str, chat: str, st: dict) -> None:
+def poll_commands(token: str, chat: str, st: dict, wait: int = 0) -> None:
+    """讀新訊息（wait>0 = 長輪詢，有訊息即刻返）。"""
     try:
-        r = tg(token, "getUpdates", offset=int(st.get("offset", 0)), timeout=0,
-               allowed_updates='["message"]')
-    except Exception as e:  # noqa: BLE001 網絡錯就下一分鐘再試
+        r = _get_updates(token, int(st.get("offset", 0)), wait)
+    except Exception as e:  # noqa: BLE001 網絡錯就下一輪再試
         print(f"getUpdates 失敗：{type(e).__name__}", file=sys.stderr)
         return
     for u in r.get("result", []):
@@ -243,12 +278,20 @@ def poll_commands(token: str, chat: str, st: dict) -> None:
         m = u.get("message") or {}
         if str((m.get("chat") or {}).get("id")) != str(chat):
             continue  # 唔係你嘅對話：唔理
-        reply = handle_command(m.get("text") or "", st)
-        if reply:
+        out = handle_input(m.get("text") or "", st)
+        if out:
             try:
-                send(token, chat, reply)
+                send(token, chat, out[0], out[1])
             except Exception as e:  # noqa: BLE001
                 print(f"回覆失敗：{type(e).__name__}", file=sys.stderr)
+
+
+def _get_updates(token: str, offset: int, wait: int) -> dict:
+    data = urllib.parse.urlencode({"offset": offset, "timeout": wait,
+                                   "allowed_updates": '["message"]'}).encode()
+    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/getUpdates", data=data)
+    with urllib.request.urlopen(req, timeout=wait + 10) as r:
+        return json.load(r)
 
 
 # ── 報價 ─────────────────────────────────────────────
@@ -321,39 +364,60 @@ def moved_enough(qs: dict, last_sent: dict, min_move: float) -> bool:
 
 
 # ── 主程式 ───────────────────────────────────────────
-def main(now: datetime | None = None) -> int:
+def maybe_quote(token: str, chat: str, st: dict, now: datetime, check_due: bool) -> None:
+    cfg = settings(st)
+    force = st.pop("force", False)
+    due = (check_due and cfg.get("enabled", True)
+           and in_window(now, parse_windows(cfg["windows"]), parse_days(cfg["days"]))
+           and (now.hour * 60 + now.minute) % cfg["every"] == 0)
+    if not (force or due):
+        return
+    symbols = [s.strip().upper() for s in cfg["symbols"].split(",") if s.strip()]
+    qs = get_quotes(symbols)
+    text = None
+    if qs and (force or moved_enough(qs, st.get("last_sent", {}), cfg["min_move"])):
+        text = sentence(symbols, qs)
+        if not st.get("intro_sent"):
+            text = "報價 bot 開始。只係報價資訊，唔係落單指令。\n" + text
+    elif force and not qs:  # 撳「報價」但一隻都攞唔到：講返聲，唔好靜雞雞
+        text = "暫時攞唔到報價，等陣再試。"
+    if not text:
+        return
+    try:
+        send(token, chat, text)
+        if qs:
+            st["intro_sent"] = True
+            st["last_sent"] = {k: v[0] for k, v in qs.items()}
+    except Exception as e:  # noqa: BLE001
+        print(f"發送失敗：{type(e).__name__}", file=sys.stderr)
+
+
+def main(now: datetime | None = None, linger: float | None = None) -> int:
+    """每分鐘由 timer 叫一次：先處理訊息、到鐘就發報價，然後長輪詢聽按鈕（linger 秒），
+    令撳掣即刻有反應，唔使等下一分鐘。"""
     token = os.environ.get("QUOTE_TG_BOT_TOKEN", "").strip()
     chat = os.environ.get("QUOTE_TG_CHAT_ID", "").strip()
     if not token or not chat:
         print("未設定 QUOTE_TG_BOT_TOKEN／QUOTE_TG_CHAT_ID（~/zhuge/env），唔做嘢。")
         return 0
+    if linger is None:
+        linger = float(os.environ.get("QUOTE_TG_LINGER", "48"))
+    t0 = time.monotonic()
     now = now or datetime.now(HKT)
     st = load_state()
+    if not st.get("menu_sent"):  # 第一次有選單：主動發出嚟，唔使使用者打 /start
+        try:
+            send(token, chat, "報價 bot 而家有選單：撳下面嘅掣就得，唔使打字。只係報價資訊，唔係落單指令。", MAIN_KB)
+            st["menu_sent"] = True
+        except Exception as e:  # noqa: BLE001
+            print(f"選單發送失敗：{type(e).__name__}", file=sys.stderr)
     poll_commands(token, chat, st)
-    cfg = settings(st)
-    force = st.pop("force", False)
-    due = (cfg.get("enabled", True)
-           and in_window(now, parse_windows(cfg["windows"]), parse_days(cfg["days"]))
-           and (now.hour * 60 + now.minute) % cfg["every"] == 0)
-    if force or due:
-        symbols = [s.strip().upper() for s in cfg["symbols"].split(",") if s.strip()]
-        qs = get_quotes(symbols)
-        if qs and (force or moved_enough(qs, st.get("last_sent", {}), cfg["min_move"])):
-            text = sentence(symbols, qs)
-            if not st.get("intro_sent"):
-                text = "報價 bot 開始。只係報價資訊，唔係落單指令。打 /help 睇指令。\n" + text
-            try:
-                send(token, chat, text)
-                st["intro_sent"] = True
-                st["last_sent"] = {k: v[0] for k, v in qs.items()}
-            except Exception as e:  # noqa: BLE001
-                print(f"發送失敗：{type(e).__name__}", file=sys.stderr)
-        elif force and not qs:  # /報價 但一隻都攞唔到：講返聲，唔好靜雞雞
-            try:
-                send(token, chat, "暫時攞唔到報價，等陣再試。")
-            except Exception as e:  # noqa: BLE001
-                print(f"發送失敗：{type(e).__name__}", file=sys.stderr)
+    maybe_quote(token, chat, st, now, check_due=True)
     save_state(st)
+    while (left := linger - (time.monotonic() - t0)) > 3:
+        poll_commands(token, chat, st, wait=int(min(25, left - 2)))
+        maybe_quote(token, chat, st, now, check_due=False)  # 只處理「報價」掣
+        save_state(st)
     return 0
 
 
