@@ -7962,6 +7962,56 @@ def _lf_rulesim_section():
 _LF_TGT_HKD_PER_PT = {"ES": 5 * 7.8, "NQ": 2 * 7.8, "HSI": 10}   # MES US$5、MNQ US$2、MHI HK$10 一點；美元按 7.8 折
 
 
+def _lf_tsm_section():
+    """使用者 11-19：「每星期用 TSM 動力預測長線升定跌」。讀 GCS longfei/tsm_weekly.json（Actions longfei_tsm_weekly.yml 星期六 08:30）。"""
+    try:
+        doc = gcs_read_json("longfei/tsm_weekly.json", None)
+    except Exception:  # noqa: BLE001
+        doc = None
+    title = "<h2>🧭 長線方向（TSM 12 個月動能，每星期六更新）</h2>"
+    if not doc or not doc.get("current"):
+        return f"<div class='section' id='lf-tsm'>{title}<p class='muted'>未有數據。</p></div>"
+    pc = lambda v: "—" if v is None else f"{v:+.1%}"  # noqa: E731
+    pp = lambda v: "—" if v is None else f"{v:.0%}"  # noqa: E731
+    rows = ""
+    for m, v in doc["current"].items():
+        r, a = v.get("ret", {}), (v.get("acc") or {}).get("13w", {})
+        up = v.get("signal") == "up"
+        rows += (f"<tr><td>{esc(v.get('name') or m)}</td><td style='color:{'#15803d' if up else '#dc2626'};font-weight:700'>{'⬆ 長線向上' if up else '⬇ 長線向下'}</td>"
+                 f"<td>{pc(r.get('12m'))}</td><td>{pc(r.get('6m'))}</td><td>{pc(r.get('3m'))}</td><td>{pc(r.get('1m'))}</td>"
+                 f"<td>{pp(a.get('crash_when_up'))}／{pp(a.get('crash_when_down'))}</td><td>{esc(v.get('date') or '')}</td></tr>")
+    frow = ""
+    for m, v in doc["current"].items():
+        nw, fd = v.get("now") or {}, (v.get("flip") or {}).get("down")
+        up = v.get("signal") == "up"
+        nxt = (nw.get("flip_price_next") or [{}])[0].get("price")
+        cur_txt = (f"{'⬆' if up else '⬇'} 由 {esc(nw.get('since') or '—')} 起，第 {nw.get('weeks', '—')} 個星期（期間 {pc(nw.get('move_since'))}）"
+                   + (f"；下星期收市低過 {nxt:,.0f} 就會轉 ⬇" if up and nxt else (f"；下星期收市高過 {nxt:,.0f} 就會轉 ⬆" if nxt else "")))
+        hist_txt = ("—" if not fd else
+                    f"{fd['n']} 次；最低位通常喺第 {fd['trough_med']} 個星期（一半喺第 {fd['trough_q1']}–{fd['trough_q3']} 星期）；"
+                    f"26 星期內平均最大跌幅 {pc(fd.get('worst_avg'))}；第 4／13／26 星期平均 {pc(fd['avg'][3])}／{pc(fd['avg'][12])}／{pc(fd['avg'][25])}")
+        frow += f"<tr><td>{esc(v.get('name') or m)}</td><td>{cur_txt}</td><td>{hist_txt}</td></tr>"
+    flip_html = ("<h3>⏱ 由出信號開始，預計邊個星期跌</h3><div style='overflow-x:auto'><table><tr><th>市場</th><th>而家個信號</th>"
+                 "<th>歷史上轉 ⬇ 之後（2000 年起）</th></tr>" + frow + "</table></div>"
+                 "<p class='muted' style='font-size:13px'>12 個月信號轉 ⬇ 嗰陣，通常已經跌咗一段；之後最低位多數喺頭幾個星期出現，但範圍好闊，"
+                 "而且 ES、NQ 轉 ⬇ 之後平均仲係升（好多次係假轉向，幾個星期後又轉返 ⬆）。所以只可以講「頭 2–3 個月風險最高」，"
+                 "估唔到準確邊個星期跌。轉向價＝一年前嗰日收市價。</p>")
+    hist = doc.get("history") or []
+    hrow = "".join(f"<tr><td>{esc(h.get('date') or '')}</td>" + "".join(
+        f"<td>{'⬆' if (h.get(m) or {}).get('signal') == 'up' else '⬇'} {pc((h.get(m) or {}).get('ret12'))}</td>" for m in ("ES", "NQ", "HSI")) + "</tr>"
+        for h in reversed(hist[-26:]))
+    return (f"<div class='section' id='lf-tsm'>{title}"
+            "<p class='muted'>規則：過去 12 個月升＝長線向上，跌＝長線向下（同 TSM 真倉規則一樣用 12 個月，真倉只喺月尾決定）。"
+            "2000 年起每星期抽樣：12 個月向下時，之後 13 個星期跌超過 10% 嘅機會係向上時嘅 3–4 倍（ES 15% 對 4%、NQ 21% 對 5%），"
+            "但平均報酬仍然係正，所以「向下」係「風險高、唔好重倉做好」，唔係「一定跌」。HSI 分別細啲（17% 對 12%）。只係預測，唔落單。</p>"
+            "<div style='overflow-x:auto'><table><tr><th>市場</th><th>長線方向</th><th>12 個月</th><th>6 個月</th><th>3 個月</th><th>1 個月</th>"
+            "<th>之後 13 星期跌超 10% 機會（向上時／向下時）</th><th>數據日</th></tr>" + rows + "</table></div>"
+            + flip_html +
+            "<h3>每週紀錄</h3><div class='lf-scroll'><table><tr><th>日期</th><th>ES</th><th>NQ</th><th>HSI</th></tr>"
+            + (hrow or "<tr><td colspan='4' class='muted'>未有</td></tr>") + "</table></div>"
+            f"<p class='muted' style='font-size:13px'>更新 {esc(doc.get('updated_hkt') or '')}（香港時間）。</p></div>")
+
+
 def _lf_targets_section():
     """[IDEAS #2046] 使用者 11-18：「將 23 隻美股嘅模擬倉從網頁剔除，變為目標價轉向測試模擬，重新再計過」。
     讀 GCS longfei/forward/analyst_targets.json（Actions longfei_rulesim.yml 每日幾次跑 research/longfei_forward/analyst_targets.py）。"""
@@ -8090,12 +8140,13 @@ def build_longfei_page(data):
     total_real = longfei_metrics([t for v in real.values() for t in v["trades"]], "pnl_hkd_gross")
     body = (_lf_group(real, total_real, True) if real else
             "<div class='section'><h2>💰 真倉</h2><p class='muted'>未開始真倉。</p></div>")
+    body = _lf_tsm_section() + body                     # 使用者 11-19：每星期 TSM 長線方向
     body += _lf_targets_section()                       # [IDEAS #2046] 使用者 11-18：模擬倉改為目標價前向；23 隻美股模擬唔再顯示
     foot = ("<p class='muted' style='font-size:13px'>模擬倉成績唔係真金白銀交易；過往成績亦唔代表將來回報。"
             "舊 AI 模擬倉（10-26 前）、即日回測（R295）同 10-19 美股真倉紀錄 11-18 起唔再顯示，數據仍然留喺 GCS。</p>")
     jump = ("<div class='section' style='padding:12px 18px'>跳去："
             + ("<a href='#lf-real-top'>💰 真倉</a>　｜　" if real else "")
-            + "<a href='#lf-targets'>🧪 模擬倉（目標價前向）</a></div>")
+            + "<a href='#lf-tsm'>🧭 長線方向</a>　｜　<a href='#lf-targets'>🧪 模擬倉（目標價前向）</a></div>")
     return html_page("龍飛陣", head + core + intro + jump + body + foot,
                      "<meta http-equiv='refresh' content='300'><style>" + LONGFEI_CSS + "</style>")
 
