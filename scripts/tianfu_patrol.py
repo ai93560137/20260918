@@ -80,7 +80,9 @@ for _tag, _url in (("trend 926", "https://zhuge-xau-1056099871997.europe-west1.r
                    ("trend 945 SP500 月尾再平衡", "https://zhuge-sp500-1056099871997.europe-west1.run.app/?format=json"),
                    ("trend 946 UK100 月尾再平衡", "https://zhuge-uk100-1056099871997.europe-west1.run.app/?format=json"),
                    # 11-15 使用者「新 NISA 上真倉」「自動落單，0.01 手」：USDJPY 東京定盤（#1697）；服務未部署時會印「讀唔到」，屬正常
-                   ("trend 947 USDJPY 新 NISA 定盤", "https://zhuge-usdjpy-1056099871997.europe-west1.run.app/?format=json")):
+                   ("trend 947 USDJPY 新 NISA 定盤", "https://zhuge-usdjpy-1056099871997.europe-west1.run.app/?format=json"),
+                   # 11-18 使用者「開 948」：HK50 內地休市做多（#1638 hkhol，4 手，…69）；2027 第一段 02-04→02-12
+                   ("trend 948 HK50 內地休市", "https://zhuge-hk50-1056099871997.europe-west1.run.app/?format=json")):
     try:
         _js = json.loads(urllib.request.urlopen(_url, timeout=30).read())
         _TL_SRC.append((_tag, _js.get("trend_live")))
@@ -109,13 +111,18 @@ for _tag, _tl in _TL_SRC:
                   f"浮動 {(f'{_fr:+.2f}R' if _fr is not None else '—')}")
             if (_p.get("lots") != 0.01 and "merebal" not in (_tl.get("rules") or [])) or not _p.get("stop"):   # merebal：SP500 0.2 手、UK100 0.1 手
                 print(f"  ⚠ [{_tag}] 手數唔係 0.01 或者冇 SL → 即報總指揮")
-        if len(_ps) > 1:
-            print(f"  ⚠ [{_tag}] 多過 1 張 → 即報總指揮")
+        _cap = 2 if _tl.get("addon") else 1                                  # [#1312] 有加倉嘅簿（942）最多兩張
+        if len(_ps) > _cap:
+            print(f"  ⚠ [{_tag}] 多過 {_cap} 張 → 即報總指揮")
+        if _tl.get("addon"):
+            _sp0 = _tl.get("pos") or {}
+            print(f"  [{_tag}] 加倉 {_tl.get('addon'):g}×ATR：狀態 {_sp0.get('addon') or '未加'}；主倉 ticket {_sp0.get('ticket')}；訊號日 ATR {_sp0.get('atr')}")
         _p0 = _tl.get("pos") or {}
         if _ps and not _p0:
             print(f"  ⚠ [{_tag}] EA 有倉但服務 state 冇 pos（state 可能被清／到期唔會自動平）→ 即報總指揮")
-        if _p0 and _ps and abs((_ps[0].get("stop") or 0) - (_p0.get("sl") or 0)) > 0.01:
-            print(f"  ⚠ [{_tag}] EA SL {_ps[0].get('stop')} 同服務記錄 {_p0.get('sl')} 唔一致")
+        _pm = next((x for x in _ps if _p0.get("ticket") is not None and str(x.get("ticket")) == str(_p0.get("ticket"))), _ps[0] if _ps else None)   # [#1312] 對主倉 SL
+        if _p0 and _pm and abs((_pm.get("stop") or 0) - (_p0.get("sl") or 0)) > 0.01:
+            print(f"  ⚠ [{_tag}] EA SL {_pm.get('stop')} 同服務記錄 {_p0.get('sl')} 唔一致")
         if set(_tl.get("rules") or []) & {"mobrk", "spike", "wide", "kelt", "ichi", "turtle", "td", "tdrsi", "tdsurge", "tdx50", "tdflip", "h4macd", "merebal"}:
             _rs = [x["r"] for x in reversed(_tl.get("book") or []) if x.get("r") is not None]
             _w = sum(r for r in _rs if r > 0); _l = -sum(r for r in _rs if r < 0)

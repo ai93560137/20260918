@@ -168,13 +168,15 @@ def draw(name, doc, sp, path):
     ax.text(xr, C[-1], f" {C[-1]:,.2f}", color="#ffffff", fontsize=10, va="center", ha="left",
             bbox=dict(facecolor=UP if C[-1] >= bars[-1][1] else DN, edgecolor="none", pad=2))
     # [11-12] 兩點連線（楔形、上升支撐等；點＝[日期, 價]）同示意路線（由最新收市起，[向後幾根, 價]）
-    for d1_, p1, d2_, p2, label, colr in sp.get("tlines", []):
+    for tl in sp.get("tlines", []):
+        d1_, p1, d2_, p2, label, colr = tl[:6]
+        ls = tl[6] if len(tl) > 6 else "-"  # 第 7 欄可選線型，例如 "--"
         i1, i2 = idx.get(d1_), idx.get(d2_)
         if i1 is None or i2 is None or i1 == i2:
             continue
         slope = (p2 - p1) / (i2 - i1)
         xa, xb = max(start, i1), n + int(right * 0.5)
-        ax.plot([xa, xb], [p1 + slope * (xa - i1), p1 + slope * (xb - i1)], color=colr or "#2962ff", linewidth=1.6)
+        ax.plot([xa, xb], [p1 + slope * (xa - i1), p1 + slope * (xb - i1)], color=colr or "#2962ff", linewidth=1.6, linestyle=ls)
         if label:
             xt = max(start + 2, i1 + 2)
             ax.text(xt, p1 + slope * (xt - i1), label, color="#ffd54f", fontsize=11, va="bottom", ha="left", clip_on=True)

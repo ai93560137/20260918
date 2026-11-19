@@ -106,6 +106,7 @@ class Config:
     # 港期未驗證（模擬盤唔支援），所以預設只開美股，期貨要驗證後設 SERVER_STOP=1
     server_stop: bool = _IS_REAL and _bool("SERVER_STOP", "1" if SPEC.kind == "stock" else "0")
     server_stop_buffer_pct: float = float(_env("SERVER_STOP_BUFFER_PCT", "0.3"))
+    server_stop_min_move: float = float(_env("SERVER_STOP_MIN_MOVE", "20"))   # [R393] 後備止蝕要郁夠咁多點先改單
     # [R294] 使用者 10-26「信心 0.65」：真倉開倉要 AI 信心 ≥ 呢個數；模擬照舊（0＝唔限）
     real_min_confidence: float = float(_env("REAL_MIN_CONFIDENCE", "0")) if _IS_REAL else 0.0
     # [R295] 使用者 10-26「模擬唔再用 api call，改為即日回測」：模擬倉唔叫 Claude（決策同篩選都停），真倉照舊
@@ -113,7 +114,8 @@ class Config:
     # [R297] 使用者 10-27「批 #133」：浮賺 ≥ 呢個 R 數之後，程式自動將止蝕最少移到開倉價（保本）；0＝唔開
     breakeven_at_r: float = float(_env("BREAKEVEN_AT_R", "0"))
     # [R298] 10-27 MHI 開倉單連續「下單失敗」仍然每 5 分鐘重試：同一日失敗 N 次就唔再開新倉（有倉照管）；0＝唔限
-    order_fail_max: int = int(_env("ORDER_FAIL_MAX", "0"))
+    order_fail_max: int = int(_env("ORDER_FAIL_MAX", "3" if _IS_REAL else "0"))   # [R395] 真倉同日開倉失敗 3 次唔再開
+    close_slip_widen: float = float(_env("CLOSE_SLIP_WIDEN", "3"))                 # [R395] 平倉失敗 3 次後滑價 × 呢個數
     # [R299] 使用者 10-27「開倉前先查購買力。ok」：真倉期貨冇倉時，問 AI 之前先問富途最多可開幾張，兩邊都 0 就 HOLD 唔叫 AI
     real_bp_check: bool = _IS_REAL and SPEC.kind != "stock" and _bool("REAL_BP_CHECK", "0")
     # [R299] 使用者 10-27「揸耐啲、止蝕闊啲。ok」（IDEAS #135）：波段出場由程式管，有倉唔再叫 AI；

@@ -166,6 +166,15 @@ class Watchdog:
         if hb.get("calendar_warn"):                            # [R348] 數據日曆有問題：照常交易，每日提一次
             self.once(f"cal_{now.astimezone(HKT):%Y-%m-%d}", f"⚠ {tag}美國數據日曆：{hb['calendar_warn']}"
                       "（數據前 4 小時唔入市暫時唔生效，照常交易）", now)
+        if (hb.get("close_fail") or 0) >= 5:                   # [R395] 平倉連續失敗 5 次：叫人手處理
+            self.alert("close_fail", f"🚨 {tag}平倉連續失敗 {hb['close_fail']} 次（{hb.get('close_fail_code')}），"
+                       "程式會繼續慢慢再試、並會掛返後備止蝕；請即睇富途 App，有需要人手平倉", now)
+        else:
+            self.clear("close_fail")
+        if (hb.get("order_fail_today") or 0) >= 1:             # [R395] 開倉單失敗：每日第一次就通知
+            err = (hb.get("order_errors") or [{}])[-1].get("error") or ""
+            self.once(f"open_fail_{now.astimezone(HKT):%Y-%m-%d}", f"⚠ {tag}今日開倉單失敗 {hb['order_fail_today']} 次"
+                      f"（同日 3 次就停開新倉）：{str(err)[:120]}", now)
         if hb.get("halted"):                                   # 日蝕停機會停到 17:00，只喺變化時發一次
             self.once("halted", f"⚠ {tag}AI 程式已停機（halted），新交易日先會再開", now)
         else:

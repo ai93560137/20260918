@@ -12,6 +12,29 @@ fi
 ROOT="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
 ENV_FILE="${CLAUDE_ENV_FILE:-/dev/null}"
 log() { echo "[session-start] $*"; }
+# [11-20] 每次 compact／resume 都會再跑呢個 hook，用 >> 追加令 ENV_FILE 累積到 2295 行（130KB），
+# 超過 Linux 單一參數上限 128KB，之後每個 Bash 指令都 E2BIG 開唔到。
+# 做法：每個變數只留最後一行（按「export 名=」計，唔係按整行），所以就算值有變都唔會累積；
+# 寫完再檢查大小，超過 16KB 就報警（正常只得幾行、幾百 bytes）。
+compact_env() {  # 每個 export 變數只留最後一次；非 export 行完全相同嘅只留一次
+  [ -f "$ENV_FILE" ] || return 0
+  awk '
+    { k = ($0 ~ /^export [A-Za-z_][A-Za-z0-9_]*=/) ? substr($0, 1, index($0, "=")) : "LINE:" $0
+      last[k] = NR; line[NR] = $0; key[NR] = k }
+    END { for (i = 1; i <= NR; i++) if (last[key[i]] == i) print line[i] }
+  ' "$ENV_FILE" > "$ENV_FILE.compact" 2>/dev/null && cat "$ENV_FILE.compact" > "$ENV_FILE"
+  rm -f "$ENV_FILE.compact"
+}
+compact_env
+add_env() {  # 同名變數先刪舊行再加，永遠只有一行
+  if [ -f "$ENV_FILE" ] && [[ "$1" =~ ^export\ ([A-Za-z_][A-Za-z0-9_]*)= ]]; then
+    local name="${BASH_REMATCH[1]}"
+    grep -v -- "^export ${name}=" "$ENV_FILE" > "$ENV_FILE.tmp" 2>/dev/null; cat "$ENV_FILE.tmp" > "$ENV_FILE"; rm -f "$ENV_FILE.tmp"
+  elif [ -f "$ENV_FILE" ] && grep -qxF -- "$1" "$ENV_FILE"; then
+    return 0
+  fi
+  echo "$1" >> "$ENV_FILE"
+}
 
 # ---- 1. Python 套件 ---------------------------------------------------------
 # 系統內建的 cryptography 缺 cffi backend，會讓 google-auth 匯入時 panic；裝到 --user 蓋掉它。
@@ -53,13 +76,11 @@ if [ -n "${GCP_SA_KEY:-}" ]; then
   fi
   chmod 600 "$CRED_FILE"
   PROJECT_ID="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("project_id",""))' "$CRED_FILE" 2>/dev/null || true)"
-  {
-    echo "export GOOGLE_APPLICATION_CREDENTIALS=\"$CRED_FILE\""
-    echo "export CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE=\"$CRED_FILE\""
-    [ -n "$PROJECT_ID" ] && [ -z "${GCP_PROJECT:-}" ] && echo "export GCP_PROJECT=\"$PROJECT_ID\""
-    [ -n "$PROJECT_ID" ] && echo "export CLOUDSDK_CORE_PROJECT=\"${GCP_PROJECT:-$PROJECT_ID}\""
-    echo "export GCP_REGION=\"${GCP_REGION:-asia-east1}\""
-  } >> "$ENV_FILE"
+  add_env "export GOOGLE_APPLICATION_CREDENTIALS=\"$CRED_FILE\""
+  add_env "export CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE=\"$CRED_FILE\""
+  [ -n "$PROJECT_ID" ] && [ -z "${GCP_PROJECT:-}" ] && add_env "export GCP_PROJECT=\"$PROJECT_ID\""
+  [ -n "$PROJECT_ID" ] && add_env "export CLOUDSDK_CORE_PROJECT=\"${GCP_PROJECT:-$PROJECT_ID}\""
+  add_env "export GCP_REGION=\"${GCP_REGION:-asia-east1}\""
   log "✅ GCP 服務帳戶金鑰已就位（專案：${PROJECT_ID:-未知}）"
 else
   log "ℹ️ 未設定 GCP_SA_KEY：gcp_agent.py 只能做本機檢查。請在雲端環境設定加入 GCP_SA_KEY（見 AGENTIC.md）。"
@@ -71,7 +92,7 @@ if ! command -v gcloud >/dev/null 2>&1; then
     log "安裝 gcloud CLI…"
     if curl -sS -m 120 https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-linux-x86_64.tar.gz -o /tmp/gcloud.tgz \
        && mkdir -p "$HOME/.local" && tar -xzf /tmp/gcloud.tgz -C "$HOME/.local" 2>/dev/null; then
-      echo "export PATH=\"$HOME/.local/google-cloud-sdk/bin:\$PATH\"" >> "$ENV_FILE"
+      add_env "export PATH=\"$HOME/.local/google-cloud-sdk/bin:\$PATH\""
       log "✅ gcloud 已安裝到 ~/.local/google-cloud-sdk"
     else
       log "⚠️ gcloud 下載/解壓失敗，略過（gcp_agent.py 不需要它）"
@@ -79,6 +100,13 @@ if ! command -v gcloud >/dev/null 2>&1; then
     rm -f /tmp/gcloud.tgz
   else
     log "ℹ️ 網路政策不允許 dl.google.com，略過 gcloud 安裝（gcp_agent.py 不需要它）"
+  fi
+fi
+
+if [ -f "$ENV_FILE" ]; then
+  sz=$(wc -c < "$ENV_FILE" 2>/dev/null || echo 0)
+  if [ "${sz:-0}" -gt 16384 ]; then
+    log "⚠️ ENV_FILE 有 ${sz} bytes（正常幾百）：再大會 E2BIG，請檢查邊個寫入咗"
   fi
 fi
 

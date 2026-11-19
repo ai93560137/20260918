@@ -1581,3 +1581,80 @@ def test_ai_errors_counted_in_heartbeat(env):
     ai.decide = real
     tr.tick()
     assert tr.state["ai_errors"] == 0 and tr.state["ai_error_msg"] is None
+
+
+def test_roll_waits_for_session_and_keeps_server_stop(senv):
+    """[R393] 11-20 事故：轉月喺收市時唔落單、唔撤後備止蝕；開市先平舊合約。"""
+    cfg, t, b, ai, tr = senv
+    _open_long(t, ai, tr)
+    oid = tr.state["pos"]["server_stop_id"]
+    n = len(b.orders)
+    t["now"] = datetime(2026, 10, 29, 6, 34, 5, tzinfo=HKT)    # 最後交易日朝早未開市 → 已轉 MHI2611
+    for _ in range(5):
+        tr.tick()
+        advance(t, seconds=6)
+    assert len(b.orders) == n and b.stops[oid]["status"] == "LIVE" and b.pos["HK.MHI2610"] == 1
+    deferred = [l for l in (cfg.log_dir / "events.jsonl").read_text("utf-8").splitlines() if "CLOSE_DEFERRED" in l]
+    assert len(deferred) <= 1
+    t["now"] = datetime(2026, 10, 29, 9, 20, 5, tzinfo=HKT)     # 開市
+    tr.tick()
+    assert b.pos["HK.MHI2610"] == 0 and tr.state["pos"] is None and b.stops[oid]["status"] == "CANCELLED"
+
+
+def test_server_stop_modify_needs_min_move(senv):
+    """[R393] 移動止蝕細步郁：後備止蝕要差夠 SERVER_STOP_MIN_MOVE 先改單。"""
+    cfg, t, b, ai, tr = senv
+    _open_long(t, ai, tr)
+    meta = tr.state["pos"]
+    s = b.stops[meta["server_stop_id"]]
+    first = s["trigger"]
+    calls = []
+    orig = b.modify_stop
+    b.modify_stop = lambda *a: (calls.append(a), orig(*a))
+    meta["stop"] = meta["stop"] + 5
+    tr._move_server_stop()
+    assert calls == [] and s["trigger"] == first
+    meta["stop"] = meta["stop"] + 30
+    tr._move_server_stop()
+    assert len(calls) == 1 and s["trigger"] != first
+
+
+def test_close_fail_backoff_widen_and_restore_server_stop(senv):
+    """[R395] 平倉失敗：等耐啲再試（30 秒起倍增）、3 次後放寬滑價、即刻掛返後備止蝕；第 5 次 heartbeat 標記俾 guard 發 Telegram。"""
+    cfg, t, b, ai, tr = senv
+    _open_long(t, ai, tr)
+    old_oid = tr.state["pos"]["server_stop_id"]
+    slips = []
+    b.fill = False
+    orig = b.market_order
+    b.market_order = lambda code, side, qty, slip, timeout=15: (slips.append(slip), orig(code, side, qty, slip))[1]
+    assert tr._close("HK.MHI2610", 1, "AI：平") is None
+    meta = tr.state["pos"]
+    assert b.stops[old_oid]["status"] == "CANCELLED" and meta["server_stop_id"] and meta["server_stop_id"] != old_oid
+    assert tr.state["close_fail"]["n"] == 1
+    assert tr._close("HK.MHI2610", 1, "AI：平") is None and len(slips) == 1      # 未夠 30 秒唔再落單
+    for n in range(2, 6):
+        advance(t, seconds=301)
+        tr._close("HK.MHI2610", 1, "AI：平")
+        assert tr.state["close_fail"]["n"] == n
+    assert slips[:3] == [cfg.slippage_points] * 3 and slips[3] == cfg.slippage_points * cfg.close_slip_widen
+    tr._write_heartbeat()
+    hb = json.loads(cfg.heartbeat_file.read_text("utf-8"))
+    assert hb["close_fail"] == 5 and hb["close_fail_code"] == "HK.MHI2610"
+    b.fill = True
+    advance(t, seconds=301)
+    tr._close("HK.MHI2610", 1, "AI：平")
+    assert tr.state["pos"] is None and tr.state["close_fail"] is None
+
+
+def test_open_fail_max_blocks_new_opens(env):
+    """[R395] 同日開倉單失敗 ORDER_FAIL_MAX 次就唔再開。"""
+    cfg, t, b, ai, tr = env
+    tr.cfg = replace(cfg, order_fail_max=3)
+    b.fill = False
+    tr.tick()
+    for _ in range(4):
+        ai.next = {"action": "OPEN_LONG", "stop_price": 24950, "confidence": 0.7, "reason": "x"}
+        advance(t, minutes=5)
+        tr.tick()
+    assert tr.state["order_fail_today"] == 3 and tr.state["open_block"]

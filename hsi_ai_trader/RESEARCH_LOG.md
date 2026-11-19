@@ -163,3 +163,39 @@
 - 重點：學術證據係個股層面（橫截面），指數層面有冇預測力未知；冇扣成本、冇期貨數據。
 - 同我哋數據衝突：未測，暫時冇衝突。
 - 下一步：IDEAS #2044 已預先登記（z 值 ±1、翌日日市、#2032 條件）。要先搵 2018 起每日南向淨買入數據（HKEX 每日統計）；搵到先跑，搵唔到就唔測。真倉唔改。
+
+## 2026-11-17 每日網上研究：南向資金數據搵到 → IDEAS #2044 跑完（唔合格）
+
+- 數據來源：東方財富數據中心 RPT_MUTUAL_DEAL_HISTORY（港股通滬 002＋深 004 每日淨買入，百萬港元，2018-06 起 1,947 日），原始數據存 GCS longfei/southbound/daily.json。https://data.eastmoney.com/hsgt/index.html
+- 做法（11-16 已登記，`research/longfei_search/southbound_2044.py`）：D 日南向淨買入對前 60 日 z ≥ +1 → 下一個期貨交易日日市做好，z ≤ −1 → 做淡；4 點成本。
+- 結果：樣本外（2023 起）270 筆，每筆 −3.7 點、t −0.22、PF 0.96，前後兩半都負 → 唔合格。樣本內（2018-11→2022）303 筆 +23.2 點（t 1.35），即係舊時有少少，2023 之後冇咗。做好（大手南向買入翌日）樣本外 −14.3 點，做淡 +6.3 點。
+- 同我哋數據衝突：同 Ding 等 2025（個股短期回報可預測）唔衝突——佢係個股橫截面，指數層面翌日日市冇預測力；同市場報道「大手南向買入嘅日子恒指照跌」一致。
+- 下一步：南向資金方向唔再試；真倉唔改。MHI 回測合格策略仍然 0 個。
+
+## 2026-11-18 每日網上研究：週末效應／星期五開倉揸過週末 → IDEAS #2047（唔成立）
+
+- 起因：金絲雀災難軸深紅、VIX 25，波幅大時揸倉過週末有跳空風險；MHI 波段最多揸 3 日，星期五開嘅倉一定過週末。
+- 來源：
+  - Singal & Tayal 2020（Journal of Futures Markets 40(3)）：期貨週末效應（星期五減星期一回報），部分因為淡倉週末風險不對稱，同投資者情緒有關。https://econpapers.repec.org/RePEc:wly:jfutmk:v:40:y:2020:i:3:p:479-500
+  - Chia 等 2015：恒指有星期五效應（回報可預測）。https://cendekia.unisza.edu.my/neuaxis-e/Record/unimas-17988/Details
+  - Tang & Lui（HKBU）：恒指同期貨星期一波幅最高。https://scholars.hkbu.edu.hk/en/publications/intraday-and-intraweek-volatility-patterns-of-hang-seng-index-and-2/
+  - 冇搵到直接量度恒指期貨揸倉過週末跳空風險嘅研究；以上冇扣成本。
+- 自己測（`research/longfei_rulesim/friday_check.py`，跑之前登記）：
+  - 隨機入場 20 種子每筆：星期五 +16.7、其他日 +0.1 點；星期五差過其他日嘅種子得 4/20（即係星期五反而好啲）。星期五做淡 +27.7、做好 +0.1。
+  - 使用者人手入場：星期五 −37.0（35 筆）、其他日 +24.5（160 筆）。
+  - 唔成立：兩組方向相反。
+- 同我哋數據衝突：同 Singal & Tayal「淡倉週末風險高」相反（隨機入場星期五做淡最好）；樣本得 50 個星期五，雜訊大。
+- 下一步：唔改真倉。使用者自己星期五開倉明顯差（35 筆）可以喺下次自動化方案提醒；龍飛規則唔郁。
+
+## 2026-11-19 每日網上研究：開市追突破 vs 等返測 → IDEAS #2054（唔成立）
+
+- 起因：11-19 覆盤自我批評，#7（11-17 09:40 低開追沽）同 10-27 13:00 兩次「跌穿低位即追沽」都被掃。
+- 來源：
+  - New York Fed Staff Report 917：美股開市第一個鐘報酬平均偏負只喺衰退期（2000–03、2007–09），其他時間平。https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr917.pdf
+  - Journal of Investment Management「NASDAQ-100 Index Futures: Intraday Momentum or Reversal?」：隔夜報酬多數之後反轉，簡單動量／反轉睇法唔成立。https://www.joim.com/nasdaq-100-index-futures-intraday-momentum-reversal
+  - 交易員文章（返測入場止蝕近、但錯過直接跑嘅單；冇樣本、冇扣成本）：https://hackernoon.com/false-breakouts-arent-failures-theyre-the-feature 、https://www.luxalgo.com/library/concept/retest/
+- 自己測（跑之前登記，恒指期貨 1 分鐘 2018-11→2026-11，日市 09:20–10:15 穿昨日高／低位，止蝕 120 點、16:30 平、成本 4.12 點）：
+  - 669 個訊號；九成（92%）60 分鐘內會返測。
+  - 即刻入每筆 −1.1 點；等返測 −11.7 點；差 −10.6 點（t −1.08），前後半同號但唔顯著。
+- 同我哋數據衝突：同交易員講法（等返測較好）相反；同 JOIM「開市後多數反轉」一致——穿位之後返測嘅單其實係反轉開始，喺返測位入反而輸。
+- 下一步：唔建議教學簿加「等返測」。追穿昨日高低位本身都冇優勢（A ≈ 0），#7 呢類單嘅問題唔係入場時機，而係呢類訊號本身冇邊際；繼續由 AI 綜合判斷，真倉唔改。

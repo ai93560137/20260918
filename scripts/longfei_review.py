@@ -21,7 +21,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 HKT = timezone(timedelta(hours=8))
-PRODUCTS = ["HSI", "SPY", "QQQ", "DIA", "TLT", "HYG", "GLD", "USO", "IWM", "EWJ", "FXI", "EWT", "INDA", "EZU", "EWU", "EWZ", "EWC",
+PRODUCTS = ["MHI", "HSI", "SPY",   # [11-18] 加 MHI：MHI 真倉喺 longfei/real/MHI（之前漏咗，覆盤報告只讀到已停嘅 SPY／QQQ）
+             "QQQ", "DIA", "TLT", "HYG", "GLD", "USO", "IWM", "EWJ", "FXI", "EWT", "INDA", "EZU", "EWU", "EWZ", "EWC",
             "AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA"]
 MIN_N = 10            # 分組最少筆數先下結論
 ROOT = Path(__file__).resolve().parent.parent
@@ -41,13 +42,32 @@ def _gcs_cat(obj):
         return None
 
 
+STALE_DAYS = 7         # [11-18] 真倉 latest.json 超過 7 日冇更新＝已停嘅產品（例如 10-20 停咗嘅 SPY／QQQ 真倉），唔入報告
+
+
+def is_stale(doc, now=None, days=STALE_DAYS):
+    """latest.json 嘅 received_utc（"YYYY-MM-DD HH:MM:SS" 或 ISO）超過 days 日 → True；冇時間就當唔舊。"""
+    ts = (doc or {}).get("received_utc")
+    if not ts:
+        return False
+    try:
+        t = datetime.fromisoformat(str(ts).replace("Z", "+00:00").replace(" ", "T"))
+    except ValueError:
+        return False
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=timezone.utc)
+    return (now or datetime.now(timezone.utc)) - t > timedelta(days=days)
+
+
 def fetch(days, base="longfei"):
-    """base：模擬倉 longfei、真倉 longfei/real（R209）。"""
+    """base：模擬倉 longfei、真倉 longfei/real（R209）。真倉跳過超過 STALE_DAYS 日冇更新嘅產品。"""
     out = {}
     today = datetime.now(HKT).date()
     for p in PRODUCTS:
         doc = _gcs_cat(f"{base}/{p}/latest.json")
         if not isinstance(doc, dict):
+            continue
+        if base.endswith("/real") and is_stale(doc):
             continue
         decs = []
         for k in range(days):
@@ -182,8 +202,9 @@ def table(groups, title):
         s = stats(rows)
         if not s["n"]:
             continue
-        verdict = "樣本不足" if s["n"] < MIN_N else ("✅ 有優勢" if s["avg"] > 0 and (s["pf"] or 9) > 1.2 else
-                                                 ("❌ 蝕錢" if s["avg"] < 0 else "⚪ 打和"))
+        tv = t_stat([x.get("pnl_hkd_gross") or 0 for x in rows])       # [11-18] 冇統計顯著唔好寫「有優勢」（t 0.66 曾經寫 ✅）
+        verdict = "樣本不足" if s["n"] < MIN_N else ("✅ 有優勢" if s["avg"] > 0 and (s["pf"] or 9) > 1.2 and (tv or 0) >= 2 else
+                                                 ("🟡 賺緊但未顯著" if s["avg"] > 0 else ("❌ 蝕錢" if s["avg"] < 0 else "⚪ 打和")))
         lines.append(f"| {name} | {s['n']} | {fmt(s['win'], 'pct')} | {fmt(s['sum'])} | {fmt(s['avg'])} | "
                      f"{fmt(s['avg_r'], 'r')} | {fmt(s['pf'], 'x')} | {verdict} |")
     return "\n".join(lines)

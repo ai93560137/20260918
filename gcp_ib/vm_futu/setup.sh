@@ -24,7 +24,7 @@ echo "等 OpenD 登入（最多 180 秒）…"
 for i in $(seq 1 36); do journalctl -u zhuge-opend --since "-5min" -q | grep -qE '登入成功|⚠' && break; sleep 5; done
 journalctl -u zhuge-opend -n 5 --no-pager -q
 journalctl -u zhuge-opend --since "-5min" -q | grep -q '登入成功' && echo "OpenD 登入 OK" || echo "⚠ OpenD 未登入：tmux attach -t opend 睇畫面（Ctrl+B 再 d 離開，唔好 Ctrl+C）"
-sudo systemctl enable --now zhuge-auto-risk.service zhuge-futu-push.service zhuge-iv-push.service zhuge-update.timer
+sudo systemctl enable --now zhuge-auto-risk.service zhuge-futu-push.service zhuge-iv-push.service zhuge-update.timer zhuge-quote-tg.timer
 # [R199] 🐉 龍飛陣：有 ANTHROPIC_API_KEY 先開（TRD_ENV 由 repo settings.env 定，預設 SIMULATE）
 mkdir -p "$H/zhuge/ai_trader" && chmod 700 "$H/zhuge/ai_trader"
 if grep -q '^ANTHROPIC_API_KEY=sk-ant-' "$H/zhuge/env"; then

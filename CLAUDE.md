@@ -74,7 +74,7 @@ run 模式的寫入流程：`env set/unset` 用目前的程式碼映像建立新
 - GitHub Actions 的排程 workflow 只在預設分支生效；部署用的 `gcp_deploy.yml` 是手動觸發。
 - 部署教學在 `DEPLOY.md`；讓 Claude 代管 GCP 的設定在 `AGENTIC.md`；策略與回測在 `BACKTEST.md`、`research/`。
 - 全基金的每日流程盤點、各陣工作階段與排程總表、SOP 缺口與優先順序在 `FUND_SOP.md`（2026-10-13 SOP 顧問報告）。
-- **總指揮**：工作階段 `session_01Mt8CWjUZpGvDAD6UBLEAti`（2026-11-03 起新三；舊 `session_01ELtWSJc46vAFMT4oh3fCTV`、`session_012CwdLPmAQvC91GZs5Jg9XA`、`session_01N1jfpEJciBkfAgwtd4QxgU` 保留；分支 `claude/beautiful-hypatia-8qrgjj`，2026-10-11 使用者委任）負責富途實倉監控、
+- **總指揮**：工作階段 `session_01Mt8CWm3aTjab1yNzXv5oRb`（2026-11-20 起新四；舊 `session_01Mt8CWjUZpGvDAD6UBLEAti`（新三，bash E2BIG）、`session_01ELtWSJc46vAFMT4oh3fCTV`、`session_012CwdLPmAQvC91GZs5Jg9XA`、`session_01N1jfpEJciBkfAgwtd4QxgU` 保留；分支 `claude/beautiful-hypatia-8qrgjj`，2026-10-11 使用者委任）負責富途實倉監控、
   按陣配對（`main.py` 的 `FUTU_TEAM_RULES`，策略總表「💼 富途實倉」）、風險警報與通知各陣。喺富途戶口開新實倉前，先登記 `POSITIONS.md`
   並用 `send_message` 通知總指揮加配對規則；配對唔到嘅會入「未配對」並發 Telegram。
 - **各陣工作階段 id 以 `handoff/SESSIONS.md` 為準**（2026-10-14 起各陣換新工作階段，舊嘅保留；send_message 前先讀）；各陣交接文件在各自分支 `handoff/<陣>.md`。
@@ -85,6 +85,7 @@ run 模式的寫入流程：`env set/unset` 用目前的程式碼映像建立新
 - **交易想法登記在 `IDEAS.md`**：先登記（假說、預先登記成功標準、資料區間）後回測；棄用必寫原因。開新實倉前先把該想法改成「實倉」。
   每週 workflow `screener_scorecard.yml` 產生 `research/screener_scorecard/SCORECARD.md`（篩選器前瞻命中率對照隨機成分股）與
   `research/divergence/DIVERGENCE.md`（實倉／紙上對回測期望的偏離燈號，期望登記在 `expectations.json`）；判決變了就回 `IDEAS.md` 改狀態。
+  **上真倉前一律過 `IDEAS.md` 規則 8「統一上真倉關卡」**（先登記→研究助手獨立重跑→真實成本→t ≥ 2.5 等門檻→紙上前向→使用者喺總指揮工作階段親口批）。
   `research/harness_learning/` 是論文 arXiv:2609.35738 的修訂迴圈實作，評分卡的 `*_report.txt` 就是給 proposer 讀的執行報告。
 
 ## 檢查指令
