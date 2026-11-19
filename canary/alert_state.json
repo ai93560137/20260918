@@ -1,5 +1,5 @@
 {
-  "base_date": "2026-11-16",
+  "base_date": "2026-11-18",
   "close_done": [
     "2026-10-22",
     "2026-10-23",
@@ -23,12 +23,12 @@
     "2026-11-18"
   ],
   "intraday_disaster": 2,
-  "intraday_short": 2,
+  "intraday_short": 1,
   "last_intraday": {
-    "time_utc": "2026-11-17T15:35Z",
-    "vix": 22.98,
-    "vix3m": 22.95,
-    "vix9d": 23.75
+    "time_utc": "2026-11-19T15:35Z",
+    "vix": 23.9,
+    "vix3m": 23.78,
+    "vix9d": 23.76
   },
-  "us_date": "2026-11-17"
+  "us_date": "2026-11-19"
 }
