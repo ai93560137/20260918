@@ -7,6 +7,7 @@
 //| v0.41（10-30）：open 指令帶 px=決策價｜dev=上限 → 不利偏離 > dev 唔開（#145 P3）|
 //| v0.42（11-18）：open 指令帶 add=1 → 准喺剛好一張同方向自己倉上加第二張（942 #1312）|
 //| v0.43（11-18）：網址按 magic／商品自動（全部現行服務）；magic 按商品自動補齊；戶口總階梯 magic 內建完整清單（InpBotMagics 只係額外加）|
+//| v0.45（11-20）：戶口總階梯內建 magic 清單加 949（#1113 lvbrk，…63）；其他同 v0.44。                 |
 //| v0.44（11-18）：零設定（使用者「所有嘢都係 EA 裏面 set 好晒」）：開機向本商品候選服務 discover 攞呢個戶口嘅 magic，|
 //|       每張圖用終端全域變數鎖搶一本（TIANFU_LOCK_<magic>），一本一張圖、唔會兩張搶；先搶 live（真倉）後搶 feed；冇圖負責嘅 live 即刻 Telegram。|
 //|       刪晒輸入（權杖內建、網址／magic 自動）；淨係留 demo 用 InpTestUrl。落唔落單由服務控制；緊急掣：F3 設 TIANFU_HALT=1。|
@@ -49,7 +50,7 @@ string   g_url   = "";                   // v0.36：實際用嘅網址（InpUrl 
 
 //---------------------------------------------------------------- v0.36 EA 參數跟圖表預設（使用者 10-21）
 // v0.43：天覆陣全部 magic（戶口總階梯合計用；加新簿要喺度加，同 xau/mt5/README.md 一致）
-#define BOT_MAGICS "921,922,923,924,925,926,927,931,932,933,934,935,936,937,938,939,940,941,942,943,944,945,946,947,948"
+#define BOT_MAGICS "921,922,923,924,925,926,927,931,932,933,934,935,936,937,938,939,940,941,942,943,944,945,946,947,948,949"
 #define URL_TAIL   "-1056099871997.europe-west1.run.app/"
 
 string SymU()                                                 // 商品名大寫（後綴如 .r／.cash／#前綴照留，用「包含」比對）
@@ -188,7 +189,7 @@ void Discover()
    string ul = UnclaimedOf(true), uf = UnclaimedOf(false);    // 用上一輪清單計；服務只認自己清單入面嘅 magic，live 即刻 Telegram
    for(int k = 0; k < nc; k++)
    {
-      string body = StringFormat("{\"action\":\"discover\",\"token\":\"%s\",\"account\":\"%I64d\",\"server\":\"%s\",\"symbol\":\"%s\",\"ea\":\"TianfuExecutor/0.44\",\"unclaimed_live\":\"%s\",\"unclaimed_feed\":\"%s\"}",
+      string body = StringFormat("{\"action\":\"discover\",\"token\":\"%s\",\"account\":\"%I64d\",\"server\":\"%s\",\"symbol\":\"%s\",\"ea\":\"TianfuExecutor/0.45\",\"unclaimed_live\":\"%s\",\"unclaimed_feed\":\"%s\"}",
                                  JsonEsc(EA_TOKEN), (long)AccountInfoInteger(ACCOUNT_LOGIN), JsonEsc(AccountInfoString(ACCOUNT_SERVER)), _Symbol, ul, uf);
       string reply;
       long lv[], fd[], al[];
@@ -221,7 +222,7 @@ void SetMagic(long m)
 {
    g_magic = m; g_url = UrlFor(m); g_need_hist = true; g_seen_ids = "";
    if(m > 0) { LoadSeen(); GlobalVariableSet(PrefName(), (double)m); }
-   PrintFormat("🔧 v0.44 負責 magic=%I64d（%s）url=%s", g_magic, m > 0 ? (IsLive(m) ? "真倉簿" : "資料源簿") : "閒置", g_url);
+   PrintFormat("🔧 v0.45 負責 magic=%I64d（%s）url=%s", g_magic, m > 0 ? (IsLive(m) ? "真倉簿" : "資料源簿") : "閒置", g_url);
 }
 
 long PickFree(bool live, bool need_pos)                        // 搵一本冇新鮮鎖、搶到嘅簿
@@ -444,7 +445,7 @@ string BuildHeartbeat()
    string cur = AccountInfoString(ACCOUNT_CURRENCY);
    string hist = g_need_hist ? BuildHist() : "";
    return StringFormat(
-      "{\"action\":\"heartbeat\",\"token\":\"%s\",\"ea\":\"TianfuExecutor/0.44\",\"account\":\"%I64d\",\"server\":\"%s\",\"symbol\":\"%s\",\"currency\":\"%s\","
+      "{\"action\":\"heartbeat\",\"token\":\"%s\",\"ea\":\"TianfuExecutor/0.45\",\"account\":\"%I64d\",\"server\":\"%s\",\"symbol\":\"%s\",\"currency\":\"%s\","
       "\"balance\":%.2f,\"equity\":%.2f,\"credit\":%.2f,\"margin_level\":%.2f,\"floating\":%.2f,\"daily_pnl\":%.2f,\"realized_total\":%.2f,"
       "\"buy_lots\":%.2f,\"sell_lots\":%.2f,\"net_lots\":%.2f,\"magic\":%I64d,\"dry_run\":%s,\"server_time\":%I64d,\"trade_allowed\":%s,\"bots_daily_pnl\":%.2f,\"bots_floating\":%.2f,\"bots_realized_total\":%.2f,"
       "\"positions\":[%s],\"m1_ohlc\":%s,\"m15_ohlc\":%s%s}",
@@ -596,7 +597,7 @@ int OnInit()
    g_start = TimeLocal();
    SetMagic(0);
    EventSetTimer(INTERVAL_SEC);
-   PrintFormat("🌌 天覆陣執行器 v0.44 啟動 symbol=%s（零設定：自動搵簿、一圖一簿；第一次搵簿喺 %d 秒後）", _Symbol, INTERVAL_SEC);
+   PrintFormat("🌌 天覆陣執行器 v0.45 啟動 symbol=%s（零設定：自動搵簿、一圖一簿；第一次搵簿喺 %d 秒後）", _Symbol, INTERVAL_SEC);
    return INIT_SUCCEEDED;
 }
 
