@@ -1,11 +1,11 @@
 SAVED vhsi_daily.csv: 5773 rows -> 2026-11-19 00:00:00
 SAVED hsi_daily.csv: 9844 rows -> 2026-11-19 00:00:00
-SAVED vix_daily.csv: 9291 rows -> 2026-11-18 00:00:00
+SAVED vix_daily.csv: 9292 rows -> 2026-11-19 00:00:00
 SAVED spx_daily.csv: 24839 rows -> 2026-11-18 00:00:00
 SAVED vxn_daily.csv: 6495 rows -> 2026-11-18 00:00:00
 SAVED ndx_daily.csv: 10364 rows -> 2026-11-18 00:00:00
 SAVED n225_daily.csv: 15210 rows -> 2026-11-19 00:00:00
-SAVED vix9d_daily.csv: 3993 rows -> 2026-11-18 00:00:00
+SAVED vix9d_daily.csv: 3994 rows -> 2026-11-18 00:00:00
 SAVED vix3m_daily.csv: 5119 rows -> 2026-11-18 00:00:00
 SAVED vvix_daily.csv: 4993 rows -> 2026-11-18 00:00:00
 SAVED move_daily.csv: 5939 rows -> 2026-11-18 00:00:00
@@ -15,5 +15,5 @@ NKVI download page: HTTP 404, vi-csv links: []
 NKVI url nikkei_stock_average_vi_daily_en.csv: HTTP 403, 2354 bytes
 NKVI url nikkei_stock_average_vi_daily_jp.csv: HTTP 403, 2354 bytes
 NKVI url dataload?list=vi&csv=1: HTTP 200, 3595 bytes
-ES=F: 7418.0 @ 2026-11-19 02:00:00-05:00
-NQ=F: 27669.75 @ 2026-11-19 02:00:00-05:00
+ES=F: 7422.75 @ 2026-11-19 03:00:00-05:00
+NQ=F: 27710.0 @ 2026-11-19 03:00:00-05:00
