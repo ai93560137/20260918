@@ -186,3 +186,16 @@
   - 唔成立：兩組方向相反。
 - 同我哋數據衝突：同 Singal & Tayal「淡倉週末風險高」相反（隨機入場星期五做淡最好）；樣本得 50 個星期五，雜訊大。
 - 下一步：唔改真倉。使用者自己星期五開倉明顯差（35 筆）可以喺下次自動化方案提醒；龍飛規則唔郁。
+
+## 2026-11-19 每日網上研究：開市追突破 vs 等返測 → IDEAS #2054（唔成立）
+
+- 起因：11-19 覆盤自我批評，#7（11-17 09:40 低開追沽）同 10-27 13:00 兩次「跌穿低位即追沽」都被掃。
+- 來源：
+  - New York Fed Staff Report 917：美股開市第一個鐘報酬平均偏負只喺衰退期（2000–03、2007–09），其他時間平。https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr917.pdf
+  - Journal of Investment Management「NASDAQ-100 Index Futures: Intraday Momentum or Reversal?」：隔夜報酬多數之後反轉，簡單動量／反轉睇法唔成立。https://www.joim.com/nasdaq-100-index-futures-intraday-momentum-reversal
+  - 交易員文章（返測入場止蝕近、但錯過直接跑嘅單；冇樣本、冇扣成本）：https://hackernoon.com/false-breakouts-arent-failures-theyre-the-feature 、https://www.luxalgo.com/library/concept/retest/
+- 自己測（跑之前登記，恒指期貨 1 分鐘 2018-11→2026-11，日市 09:20–10:15 穿昨日高／低位，止蝕 120 點、16:30 平、成本 4.12 點）：
+  - 669 個訊號；九成（92%）60 分鐘內會返測。
+  - 即刻入每筆 −1.1 點；等返測 −11.7 點；差 −10.6 點（t −1.08），前後半同號但唔顯著。
+- 同我哋數據衝突：同交易員講法（等返測較好）相反；同 JOIM「開市後多數反轉」一致——穿位之後返測嘅單其實係反轉開始，喺返測位入反而輸。
+- 下一步：唔建議教學簿加「等返測」。追穿昨日高低位本身都冇優勢（A ≈ 0），#7 呢類單嘅問題唔係入場時機，而係呢類訊號本身冇邊際；繼續由 AI 綜合判斷，真倉唔改。

@@ -246,9 +246,11 @@ def hsi_tom_rows(h1):
     return rows
 
 
-def _row(r, date, m, c, src):
+def _row(r, date, m, c, src, pub_date=None):
+    # 登記：「前向＝11-19 起發佈」→ 有發佈時間就用發佈日（香港時間）判前向／回溯
+    ph = pub_date or date
     r.update({"date": date, "mkt": m, "prod": PROD[m], "kind": c["kind"], "why_call": (c.get("why") or c.get("note") or "")[:60],
-              "src": src, "phase": "forward" if date >= FWD_START else "back"})
+              "src": src, "phase": "forward" if ph >= FWD_START else "back"})
     return r
 
 
@@ -274,6 +276,33 @@ def main():
             if m not in AI_MKTS or c.get("kind") not in KINDS or c.get("level") is None:
                 continue
             rows.append(_row(simulate(m, c, pub, data[m]["h1"], data[m]["d1"]), doc.get("date", ""), m, c, "ai"))
+    # ①b 11-19 起：每日九篇（ES／NQ 盤前、盤中、盤後）ops/longfei/analyst/posts/calls/<日>_<市場>_<篇>.json，用 generated_hkt 掛單。
+    #     去重（IDEAS #2046 11-19 登記）：同市場、同方向、價位差 < 0.05×ATR，而且距離上一個同樣價位發佈 < 7 日 → 當重複唔再掛
+    seen = []
+    for bl in sorted(b.list_blobs(prefix="ops/longfei/analyst/posts/calls/"), key=lambda x: x.name):
+        if not bl.name.endswith(".json"):
+            continue
+        try:
+            doc = json.loads(bl.download_as_text())
+        except Exception as e:  # noqa: BLE001
+            print("posts 讀唔到", bl.name, e)
+            continue
+        gen = doc.get("generated_hkt")
+        if not gen:
+            continue
+        pub = datetime.strptime(gen[:16], "%Y-%m-%d %H:%M").replace(tzinfo=HKT)
+        for c in doc.get("calls", []):
+            m = c.get("market") or doc.get("market")
+            if m not in AI_MKTS or c.get("kind") not in KINDS or c.get("level") is None:
+                continue
+            r = simulate(m, c, pub, data[m]["h1"], data[m]["d1"])
+            lv, sd, atr = float(c["level"]), r.get("side"), r.get("atr")
+            dup = atr and any(x[0] == m and x[2] == sd and abs(x[1] - lv) < 0.05 * atr and (pub - x[3]).days < 7 for x in seen)
+            if dup:
+                continue
+            if sd:
+                seen.append((m, lv, sd, pub))
+            rows.append(_row(r, doc.get("date", ""), m, c, "ai"))
     # ② 使用者自己寫嘅價位（user_calls.json；冇發佈時間就當嗰日 23:59 香港時間先掛單，保守、唔偷睇）
     try:
         ucalls = json.load(open(USER_CALLS, encoding="utf-8")).get("calls", [])
@@ -288,15 +317,15 @@ def main():
             closes = {r[0]: r[4] for r in data[m]["d1"]}
             cb, cl = c.get("cond_by") or c["date"], float(c["cond_level"])
             if cb not in closes:
-                rows.append(_row({"status": "pending", "why": "等條件日收市", "level": float(c["level"])}, c["date"], m, c, "user"))
+                rows.append(_row({"status": "pending", "why": "等條件日收市", "level": float(c["level"])}, c["date"], m, c, "user", (c.get("pub_hkt") or "")[:10] or None))
                 continue
             ok = closes[cb] < cl if c["cond_type"] == "close_below" else closes[cb] > cl
             if not ok:
-                rows.append(_row({"status": "cond_fail", "why": f"{cb} 收 {closes[cb]:g} 條件唔成立", "level": float(c["level"])}, c["date"], m, c, "user"))
+                rows.append(_row({"status": "cond_fail", "why": f"{cb} 收 {closes[cb]:g} 條件唔成立", "level": float(c["level"])}, c["date"], m, c, "user", (c.get("pub_hkt") or "")[:10] or None))
                 continue
             act = datetime.strptime(f"{cb} 17:00", "%Y-%m-%d %H:%M").replace(tzinfo=TZ[m]).astimezone(HKT)
             pub = max(pub, act)
-        rows.append(_row(simulate(m, c, pub, data[m]["h1"], data[m]["d1"]), c["date"], m, c, "user"))
+        rows.append(_row(simulate(m, c, pub, data[m]["h1"], data[m]["d1"]), c["date"], m, c, "user", (c.get("pub_hkt") or "")[:10] or None))
     # ③ #2050 HSI 月頭第 1 日日市（12 月起）
     try:
         hsi = json.loads(b.blob("ops/longfei/analyst/data/HSI.json").download_as_text())

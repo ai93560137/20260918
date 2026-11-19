@@ -1,0 +1,14 @@
+[Unit]
+Description=Zhuge 📟 即時報價 Telegram（quote_tg.py：恒指期貨富途即時＋標普／納指 Yahoo 延遲，俾 Siri 讀；只係資訊，唔落單）
+After=zhuge-opend.service network-online.target
+[Service]
+# 唔好殺 FutuOpenD：記憶體唔夠時先殺呢個
+OOMScoreAdjust=900
+MemoryMax=200M
+Type=oneshot
+User=@USER@
+WorkingDirectory=@HOME@/20260918
+EnvironmentFile=@HOME@/zhuge/env
+EnvironmentFile=-@HOME@/20260918/gcp_ib/vm_futu/settings.env
+ExecStart=@HOME@/zhuge-venv/bin/python -u gcp_ib/vm_futu/quote_tg.py
+TimeoutStartSec=58
