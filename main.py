@@ -150,6 +150,7 @@
 #   * 2026-11-19 — [R389] 📝 分析頁計分卡搬去最底（使用者「計分卡喺最底」）；✍️ ?view=posts 每日九篇 PDF（ES／NQ／恒指 × 盤前／盤中／盤後，scripts/analyst_post_pdf.py 上載 ops/longfei/analyst/posts/）。
 #   * 2026-11-17 — [R386] ✍️ action=breadth_push：TradingView Pine Script 警報推 MMTW／S5TW／SPX／RSP（要權杖），按日存 GCS ops/longfei/analyst/breadth/mmtw/history.json＋latest.json（分析專欄寬度週報用）。
 #   * 2026-11-17 — [R385] 人手守則刪「4 小時至 1 日最好」（樣本外冇重現，#11086）；FUTU_TEAM_RULES_SINCE＋futu_team_on 按日分簿（使用者「加生效日」）。
+#   * 2026-11-19 — [R392] 龍飛陣分析頁：每日九篇（最近 7 日，撳入去開 PDF）放最頂，之前嘅每日分析摺埋擺之後，計分卡最底（使用者 11-19）。
 #   * 2026-11-19 — [R391] 龍飛陣分析頁唔再列每日合併分析文章（使用者 11-19「有每日9篇，呢個唔要」），改連去每日九篇；計分卡保留。
 #   * 2026-11-19 — [R390] 分析欄三頁（龍飛陣分析、龍飛分析原文、每日九篇）唔用「使用者」字眼，改「龍飛」（使用者 11-19 經分析欄轉）。
 #   * 2026-11-18 — [R388] 公開網頁唔提 AI／Claude（使用者 11-18「免攻擊」）：龍飛陣即日回測標題同說明改字；html_page 輸出前 public_scrub 換走指我哋系統用 AI／Claude 嘅字眼；首頁 hub 字樣去 AI。
@@ -7698,12 +7699,11 @@ def build_analyst_page(h, open_day=None, err=None):
     if err:
         return html_page("龍飛陣分析", head + f"<div class='section'>{esc(err)}</div>")
     docs, sc = h.get("docs") or [], h.get("scorecard") or {}
-    if not docs:
-        return html_page("龍飛陣分析", head + "<div class='section'><p class='muted'>暫時未有分析。</p></div>")
     by_day = {}
     for c in sc.get("calls") or []:
         by_day.setdefault(c.get("date"), []).append(c)
-    open_day = open_day if open_day in {d.get("date") for d in docs} else docs[0].get("date")
+    open_day_req = open_day if open_day in {d.get("date") for d in docs} else None   # 有 &day= 先展開嗰篇連圖
+    open_day = open_day_req or (docs[0].get("date") if docs else None)
     trows = ""
     for d in docs:
         hit, n, pend = _analyst_day_tally(by_day.get(d.get("date")) or d.get("calls") or [])   # 計分卡未計到嘅新篇：全部當未到期
@@ -7718,9 +7718,23 @@ def build_analyst_page(h, open_day=None, err=None):
            + _analyst_summary_table(sc)
            + "<h3>📈 逐篇命中</h3><table><tr><th>日期</th><th>標題</th><th style='text-align:right'>命中／已到期</th>"
            f"<th style='text-align:right'>命中率</th><th style='text-align:right'>未到期</th></tr>{trows}</table>") + "</div>")
-    # [R391] 使用者 11-19「有每日9篇，呢個唔要」：每日合併分析停出（08:20 排程已暫停），網頁唔再列文章，改連去每日九篇；GCS 舊檔保留
-    body = ("<div class='section'><h2>✍️ 每日分析</h2><p>每日分析改為「每日九篇」（ES／NQ／恒指 × 盤前／盤中／盤後）："
-            "<a href='?view=posts'>✍️ 去每日九篇 →</a></p></div>")
+    # [R391] 每日合併分析 11-19 起停出。[R392] 使用者 11-19「將每日九篇放喺最頂，等讀者可以根據需要撳入去 PDF 睇，之前嘅分析擺喺之後」
+    posts, perr = _ai_posts_load()
+    ptab = _ai_posts_tables(posts, max_days=7)
+    body = ("<div class='section'><h2>✍️ 每日九篇（ES／NQ／恒指 × 盤前／盤中／盤後）</h2>"
+            "<p class='muted' style='font-size:13px'>撳入去開 PDF；最近 7 日，舊嘅去 <a href='?view=posts'>全部每日九篇 →</a>。只是分析，不是落單指令。</p>"
+            + (f"<p>{esc(perr)}</p>" if perr else "") + _analyst_scroll(ptab or "<p class='muted'>暫時未有。</p>") + "</div>")
+    old = ""
+    for d in docs:
+        day = d.get("date")
+        calls = _analyst_calls_table(by_day.get(day) or [], with_date=False) or _analyst_calls_table(d.get("calls") or [], with_date=False)
+        inner = (f"<p class='muted' style='font-size:13px'>寫於 {esc(d.get('generated_hkt') or '—')} HKT</p>"
+                 + _analyst_md(d.get("markdown")) + (f"<h3>🎯 本篇判斷</h3>{calls}" if calls else ""))
+        imgs = _analyst_imgs(d) if day == open_day and day == (open_day_req or "") else f"<p><a href='?view=analyst&day={esc(day)}#d-{esc(day)}'>🖼 睇當日圖</a></p>"
+        old += (f"<div id='d-{esc(day)}'><details{' open' if day == open_day_req else ''}><summary><b>📝 {esc(day)}・{esc(d.get('title'))}</b></summary>"
+                + _analyst_scroll(f"{inner}{imgs}") + "</details></div>")
+    body += ("<div class='section'><h2>📚 之前嘅每日分析（已停出）</h2>"
+             "<p class='muted' style='font-size:13px'>撳標題展開；11-19 起改為上面每日九篇。</p>" + old + "</div>")
     return html_page("龍飛陣分析", head + body + top, "<meta http-equiv='refresh' content='900'>")   # [R389] 使用者 11-19「計分卡喺最底」
 
 
@@ -7773,6 +7787,35 @@ AI_POST_MARKETS = (("HSI", "恒指"), ("ES", "ES"), ("NQ", "NQ"))
 AI_POST_KINDS = (("premarket", "盤前"), ("intraday", "盤中"), ("close", "盤後"))
 
 
+def _ai_posts_load():
+    try:
+        items, err = gcs_read_json(AI_POSTS_PREFIX + "index.json", None) or [], None
+    except Exception as exc:
+        log_event(f"⚠️ [每日九篇清單失敗] {exc}", severity="WARNING", component="analyst")
+        items, err = [], "讀取失敗，請稍後再試。"
+    return [it for it in items if isinstance(it, dict) and _AI_POST_RE.match(str(it.get("file") or ""))], err
+
+
+def _ai_posts_tables(items, max_days=None):
+    """每日九篇：按日（新到舊）一個 3×3 表，每格撳入去開 PDF。"""
+    by_day = {}
+    for it in items:
+        by_day.setdefault(str(it.get("date")), {})[(it.get("market"), it.get("kind"))] = it
+    tables = ""
+    for day in sorted(by_day, reverse=True)[:max_days]:
+        rows = ""
+        for mk, mlab in AI_POST_MARKETS:
+            cells = ""
+            for kd, klab in AI_POST_KINDS:
+                it = by_day[day].get((mk, kd))
+                cells += (f"<td><a href='?view=post&f={esc(it.get('file'))}' target='_blank'>📄 {klab}</a>"
+                          f"<div class='muted' style='font-size:12px'>{esc(it.get('posted_hkt'))}</div></td>"
+                          if it else "<td class='muted'>—</td>")
+            rows += f"<tr><td><b>{mlab}</b></td>{cells}</tr>"
+        tables += (f"<h3>{esc(day)}</h3><table><tr><th></th><th>盤前</th><th>盤中</th><th>盤後</th></tr>{rows}</table>")
+    return tables
+
+
 def handle_ai_posts_get(req):
     """?view=posts：按日列 ES／NQ／恒指 × 盤前／盤中／盤後；&f=<日_市場_種類.pdf>：直接開 PDF。"""
     from flask import Response
@@ -7785,31 +7828,12 @@ def handle_ai_posts_get(req):
             return Response("搵唔到", status=404, mimetype="text/plain")
         return Response(blob.download_as_bytes(), mimetype="application/pdf",
                         headers={"Content-Disposition": f"inline; filename={f}"})
-    try:
-        items, err = gcs_read_json(AI_POSTS_PREFIX + "index.json", None) or [], None
-    except Exception as exc:
-        log_event(f"⚠️ [每日九篇清單失敗] {exc}", severity="WARNING", component="analyst")
-        items, err = [], "讀取失敗，請稍後再試。"
-    items = [it for it in items if isinstance(it, dict) and _AI_POST_RE.match(str(it.get("file") or ""))]
+    items, err = _ai_posts_load()
     if req.args.get("format") == "json":
         return jsonify({"status": "error" if err else "ok", "posts": items})
-    by_day = {}
-    for it in items:
-        by_day.setdefault(str(it.get("date")), {})[(it.get("market"), it.get("kind"))] = it
     head = (f"<div class='nav'><div class='brand'><h1 class='page-title'>✍️ 每日九篇（PDF）</h1></div>"
             f"{page_nav('analyst')}</div>")
-    tables = ""
-    for day in sorted(by_day, reverse=True):
-        rows = ""
-        for mk, mlab in AI_POST_MARKETS:
-            cells = ""
-            for kd, klab in AI_POST_KINDS:
-                it = by_day[day].get((mk, kd))
-                cells += (f"<td><a href='?view=post&f={esc(it.get('file'))}' target='_blank'>📄 {klab}</a>"
-                          f"<div class='muted' style='font-size:12px'>{esc(it.get('posted_hkt'))}</div></td>"
-                          if it else "<td class='muted'>—</td>")
-            rows += f"<tr><td><b>{mlab}</b></td>{cells}</tr>"
-        tables += (f"<h3>{esc(day)}</h3><table><tr><th></th><th>盤前</th><th>盤中</th><th>盤後</th></tr>{rows}</table>")
+    tables = _ai_posts_tables(items)
     body = (f"<div class='section'><p class='muted'>分析專欄每日寫 ES、NQ、恒指 × 盤前、盤中、盤後，每篇印成 PDF（新到舊；"
             f"美股用美東交易日，恒指用香港日期）。只是分析，不是落單指令。<a href='?view=analyst'>龍飛陣分析 →</a></p>"
             + (f"<p>{esc(err)}</p>" if err else "")
