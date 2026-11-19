@@ -1,0 +1,3 @@
+date,market,ticker,close,pivot,pct_to_pivot,buy_limit,stop_at_pivot,n_contractions,depths_pct,market_filter
+2026-11-19,au,RWC.AX,4.64,4.68,0.9,4.914,4.329,2,13/4,不成立
+2026-11-19,au,CGS.AX,3.65,3.84,5.2,4.032,3.552,2,19/9,不成立
