@@ -150,6 +150,7 @@
 #   * 2026-11-19 — [R389] 📝 分析頁計分卡搬去最底（使用者「計分卡喺最底」）；✍️ ?view=posts 每日九篇 PDF（ES／NQ／恒指 × 盤前／盤中／盤後，scripts/analyst_post_pdf.py 上載 ops/longfei/analyst/posts/）。
 #   * 2026-11-17 — [R386] ✍️ action=breadth_push：TradingView Pine Script 警報推 MMTW／S5TW／SPX／RSP（要權杖），按日存 GCS ops/longfei/analyst/breadth/mmtw/history.json＋latest.json（分析專欄寬度週報用）。
 #   * 2026-11-17 — [R385] 人手守則刪「4 小時至 1 日最好」（樣本外冇重現，#11086）；FUTU_TEAM_RULES_SINCE＋futu_team_on 按日分簿（使用者「加生效日」）。
+#   * 2026-11-19 — [R391] 龍飛陣分析頁唔再列每日合併分析文章（使用者 11-19「有每日9篇，呢個唔要」），改連去每日九篇；計分卡保留。
 #   * 2026-11-19 — [R390] 分析欄三頁（龍飛陣分析、龍飛分析原文、每日九篇）唔用「使用者」字眼，改「龍飛」（使用者 11-19 經分析欄轉）。
 #   * 2026-11-18 — [R388] 公開網頁唔提 AI／Claude（使用者 11-18「免攻擊」）：龍飛陣即日回測標題同說明改字；html_page 輸出前 public_scrub 換走指我哋系統用 AI／Claude 嘅字眼；首頁 hub 字樣去 AI。
 #   * 2026-11-18 — [R387] 📝 龍飛陣分析頁：計分卡同每篇分析格都包捲動框（最高 520px）（使用者 11-18）。
@@ -7717,18 +7718,9 @@ def build_analyst_page(h, open_day=None, err=None):
            + _analyst_summary_table(sc)
            + "<h3>📈 逐篇命中</h3><table><tr><th>日期</th><th>標題</th><th style='text-align:right'>命中／已到期</th>"
            f"<th style='text-align:right'>命中率</th><th style='text-align:right'>未到期</th></tr>{trows}</table>") + "</div>")
-    body = ""
-    for d in docs:
-        day = d.get("date")
-        calls = _analyst_calls_table(by_day.get(day) or [], with_date=False) or _analyst_calls_table(d.get("calls") or [], with_date=False)
-        inner = (f"<p class='muted' style='font-size:13px'>寫於 {esc(d.get('generated_hkt') or '—')} HKT</p>"
-                 + _analyst_md(d.get("markdown")) + (f"<h3>🎯 本篇判斷</h3>{calls}" if calls else ""))
-        if day == open_day:
-            body += (f"<div class='section' id='d-{esc(day)}'><h2>📝 {esc(day)}・{esc(d.get('title'))}</h2>"
-                     + _analyst_scroll(f"{inner}{_analyst_imgs(d)}") + "</div>")
-        else:
-            body += (f"<div class='section' id='d-{esc(day)}'><details><summary><b>📝 {esc(day)}・{esc(d.get('title'))}</b></summary>"
-                     + _analyst_scroll(f"{inner}<p><a href='?view=analyst&day={esc(day)}#d-{esc(day)}'>🖼 睇當日圖</a></p>") + "</details></div>")
+    # [R391] 使用者 11-19「有每日9篇，呢個唔要」：每日合併分析停出（08:20 排程已暫停），網頁唔再列文章，改連去每日九篇；GCS 舊檔保留
+    body = ("<div class='section'><h2>✍️ 每日分析</h2><p>每日分析改為「每日九篇」（ES／NQ／恒指 × 盤前／盤中／盤後）："
+            "<a href='?view=posts'>✍️ 去每日九篇 →</a></p></div>")
     return html_page("龍飛陣分析", head + body + top, "<meta http-equiv='refresh' content='900'>")   # [R389] 使用者 11-19「計分卡喺最底」
 
 
