@@ -413,6 +413,24 @@ TREND_COMPOUND_MAX_LOTS = _f("XAU_TREND_COMPOUND_MAX_LOTS", 0.05)
 # [11-12 使用者「贏的時候加注、輸的時候不加注、每次注碼一樣」] ratchet（預設）＝手數跟戶口結餘「最高水位」，只升唔跌；sym＝跟而家權益，跌會減。
 TREND_COMPOUND_MODE = _s("XAU_TREND_COMPOUND_MODE", "ratchet").strip().lower()
 TREND_FIXED_MAGICS = tuple(int(x) for x in _s("XAU_TREND_FIXED_MAGICS", "").replace(" ", "").split(",") if x.isdigit())   # [11-13 使用者「63 0.01」] 呢啲 magic 嘅簿唔跟複利，永遠用固定手數（例 944）
+
+
+def _lots_by_magic(raw):
+    """「949:0.05,944:0.01」→ {949: 0.05, 944: 0.01}；格式唔啱、≤0 或者 > 0.10 嘅項目略過（EA 黃金單張上限 0.10）。"""
+    out = {}
+    for item in str(raw or "").replace(" ", "").split(","):
+        mg, _, v = item.partition(":")
+        try:
+            lot = round(float(v), 2)
+        except ValueError:
+            continue
+        if mg.isdigit() and 0 < lot <= 0.10:
+            out[int(mg)] = lot
+    return out
+
+
+# [11-20 使用者喺總指揮揀「(a) 改用 0.05 手」，只限 949] 逐個 magic 固定手數：有設就用呢個（唔跟複利、唔受 TREND_LOTS／TREND_MAX_LOTS 影響），其他簿照舊。
+TREND_LOTS_BY_MAGIC = _lots_by_magic(_s("XAU_TREND_LOTS_BY_MAGIC", ""))
 TREND_ADDON = {int(k): float(v) for k, _, v in (x.partition(":") for x in _s("XAU_TREND_ADDON", "").replace(" ", "").split(",")) if k.isdigit() and v.replace(".", "", 1).isdigit() and float(v) > 0}   # [IDEAS #1312／#11112，使用者 11-18「改942」] 「magic:倍數」，例 942:1＝D1 規則主倉收市賺 ≥ 1×訊號日 ATR14 就加一張（只加一次）；預設冇（唔加）
 TREND_LONG_ONLY = _b("XAU_TREND_LONG_ONLY", False)                              # [IDEAS #1442] D1 收市規則只做多（白銀）；預設雙向（黃金唔變）
 TREND_MIN_SL_ABS = _f("XAU_TREND_MIN_SL_ABS", 3.0 if PRODUCT["kind"] == "gold" else 0.0)   # D1 收市規則最低止蝕（價格單位）：黃金 3 美元；其他產品只用 0.3×ATR

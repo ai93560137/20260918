@@ -425,6 +425,9 @@ def lots(account=None, peak=None):
     """固定手數；[11-12] 複利開咗（XAU_TREND_COMPOUND=1＋XAU_TREND_COMPOUND_UNIT_HKD > 0）就按「本」分級：
     floor(本 ÷ 每 0.01 手所需權益) × 0.01，夾喺 [固定手數, XAU_TREND_COMPOUND_MAX_LOTS]。只喺新開倉時用。
     ratchet（預設；使用者「贏加注、輸唔加、每次注碼一樣」）：本＝結餘最高水位（peak），只升唔跌；sym：本＝而家權益，跌會減。攞唔到數就用固定手數。"""
+    per = getattr(config, "TREND_LOTS_BY_MAGIC", {}) or {}
+    if cur().magic in per:                               # [11-20 949 0.05 手] 逐個 magic 固定手數，唔跟複利
+        return per[cur().magic]
     base = max(0.01, min(float(config.TREND_LOTS), float(config.TREND_MAX_LOTS)))
     unit = float(getattr(config, "TREND_COMPOUND_UNIT_HKD", 0.0) or 0.0)
     if not getattr(config, "TREND_COMPOUND", False) or unit <= 0 or cur().magic in getattr(config, "TREND_FIXED_MAGICS", ()):

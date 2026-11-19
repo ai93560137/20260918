@@ -13,7 +13,7 @@ import trend_d1_seed   # noqa: E402
 import trend_live as T  # noqa: E402
 
 KEYS = ("TREND_MAGIC", "TREND_RULES", "TREND_BOOKS", "TREND_FIXED_MAGICS", "TREND_COMPOUND", "TREND_COMPOUND_UNIT_HKD",
-        "TREND_COMPOUND_MAX_LOTS", "TREND_COMPOUND_MODE", "TREND_LOTS", "TREND_MAX_LOTS")
+        "TREND_COMPOUND_MAX_LOTS", "TREND_COMPOUND_MODE", "TREND_LOTS", "TREND_MAX_LOTS", "TREND_LOTS_BY_MAGIC")
 
 
 class Book949(unittest.TestCase):
@@ -24,6 +24,7 @@ class Book949(unittest.TestCase):
         config.TREND_FIXED_MAGICS = (944, 949)
         config.TREND_COMPOUND, config.TREND_COMPOUND_MODE, config.TREND_COMPOUND_UNIT_HKD, config.TREND_COMPOUND_MAX_LOTS = True, "sym", 20600.0, 0.05
         config.TREND_LOTS, config.TREND_MAX_LOTS = 0.01, 0.01
+        config.TREND_LOTS_BY_MAGIC = {}
 
     def tearDown(self):
         for k, v in self.saved.items():
@@ -42,6 +43,27 @@ class Book949(unittest.TestCase):
             self.assertEqual(T.lots(rich), 0.01)
         with T.use(T.book_for(926)):
             self.assertEqual(T.lots(rich), 0.05)                                 # 926 照跟複利（對照）
+
+    def test_lots_by_magic_only_949(self):
+        """[11-20 使用者揀 0.05 手，只限 949] XAU_TREND_LOTS_BY_MAGIC=949:0.05：949 用 0.05；944 照 0.01；926 照跟複利。"""
+        config.TREND_LOTS_BY_MAGIC = config._lots_by_magic("949:0.05")
+        rich, poor = {"equity": 1_000_000.0}, {"equity": 100.0}
+        with T.use(T.book_for(949)):
+            self.assertEqual(T.lots(rich), 0.05)
+            self.assertEqual(T.lots(poor), 0.05)                                 # 唔跟權益
+            self.assertEqual(T.lots(), 0.05)
+        with T.use(T.book_for(944)):
+            self.assertEqual(T.lots(rich), 0.01)
+        with T.use(T.book_for(926)):
+            self.assertEqual(T.lots(rich), 0.05)                                 # 複利封頂 0.05（巧合同數）
+            self.assertEqual(T.lots({"equity": 30000.0}), 0.01)                  # 複利照計：權益細就 0.01
+
+    def test_lots_by_magic_parse(self):
+        p = config._lots_by_magic
+        self.assertEqual(p("949:0.05"), {949: 0.05})
+        self.assertEqual(p(" 949:0.05 , 950:0.02 "), {949: 0.05, 950: 0.02})
+        self.assertEqual(p(""), {})
+        self.assertEqual(p("949:0.5,950:0,abc:0.01,951:x,952"), {})              # > 0.10、0、壞格式全部略過
 
     def test_cold_start_days_enough(self):
         """新簿冇自己日線：用種子＋最近 10 日 M1 補。lvbrk 要 ≥ 264 日；種子要去到上線前 10 日內，唔係就有窿。"""
