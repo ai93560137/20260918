@@ -7811,7 +7811,9 @@ def _ai_posts_tables(items, max_days=None):
                 cells += (f"<td><a href='?view=post&f={esc(it.get('file'))}' target='_blank'>📄 {klab}</a>"
                           f"<div class='muted' style='font-size:12px'>{esc(it.get('posted_hkt'))}</div></td>"
                           if it else "<td class='muted'>—</td>")
-            rows += f"<tr><td><b>{mlab}</b></td>{cells}</tr>"
+            # [R393] 使用者 11-19：「恒指 ES NQ 字體要一致」——市場名同一隻字型（中英都由同一個 CJK 字型出）
+            rows += (f"<tr><td style=\"font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC','Noto Sans CJK TC',sans-serif;"
+                     f"font-weight:700;font-size:15px\">{mlab}</td>{cells}</tr>")
         tables += (f"<h3>{esc(day)}</h3><table><tr><th></th><th>盤前</th><th>盤中</th><th>盤後</th></tr>{rows}</table>")
     return tables
 
