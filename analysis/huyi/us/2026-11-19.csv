@@ -1,0 +1,5 @@
+gap_pct,live,live_note,sector,oi,session,ah_px,date,market,ticker,name,drop_pct,close,rv63pre,expiry,dte,atm_iv,rho,leg,strike,moneyness,bid,ask,mid,fill,iv_leg,yield_ann_pct,rho_req,rho_ok,earnings,earnings_in_window,qualifies,paper,note
+2.14,N,唔做實倉：業績日未知、OI 57 < 100,Consumer Cyclical,57,,,2026-11-19,us,WSM,"Williams-Sonoma, Inc.",-15.16,220.7,0.3310,2026-12-18,29,0.3998,1.208,put95,200,0.906,2.3,3.3,2.8,2.3,0.4270,14.5,0.95,Y,,?,Y,Y,
+2.14,N,,Consumer Cyclical,174,,,2026-11-19,us,WSM,"Williams-Sonoma, Inc.",-15.16,220.7,0.3310,2026-12-18,29,0.3998,1.208,call105,240,1.088,2.95,3.8,3.375,2.95,0.3885,16.8,1.2,Y,,?,Y,Y,
+,N,,Technology,,ah,279.2,2026-11-19,us,INTU,Intuit Inc.,-9.94,310,0.4272,2026-12-18,29,0.5882,1.377,put95,260,0.931,,,,,,,0.95,,,?,N,N,🌙盤後跌：行使價按盤後價揀；期權收市價未反映跌幅，唔列價；下一交易日收市再按正式規則判
+,N,,Technology,,ah,279.2,2026-11-19,us,INTU,Intuit Inc.,-9.94,310,0.4272,2026-12-18,29,0.5882,1.377,call105,300,1.074,,,,,,,1.2,,,?,N,N,🌙盤後跌：行使價按盤後價揀；期權收市價未反映跌幅，唔列價；下一交易日收市再按正式規則判
