@@ -1617,3 +1617,44 @@ def test_server_stop_modify_needs_min_move(senv):
     meta["stop"] = meta["stop"] + 30
     tr._move_server_stop()
     assert len(calls) == 1 and s["trigger"] != first
+
+
+def test_close_fail_backoff_widen_and_restore_server_stop(senv):
+    """[R395] 平倉失敗：等耐啲再試（30 秒起倍增）、3 次後放寬滑價、即刻掛返後備止蝕；第 5 次 heartbeat 標記俾 guard 發 Telegram。"""
+    cfg, t, b, ai, tr = senv
+    _open_long(t, ai, tr)
+    old_oid = tr.state["pos"]["server_stop_id"]
+    slips = []
+    b.fill = False
+    orig = b.market_order
+    b.market_order = lambda code, side, qty, slip, timeout=15: (slips.append(slip), orig(code, side, qty, slip))[1]
+    assert tr._close("HK.MHI2610", 1, "AI：平") is None
+    meta = tr.state["pos"]
+    assert b.stops[old_oid]["status"] == "CANCELLED" and meta["server_stop_id"] and meta["server_stop_id"] != old_oid
+    assert tr.state["close_fail"]["n"] == 1
+    assert tr._close("HK.MHI2610", 1, "AI：平") is None and len(slips) == 1      # 未夠 30 秒唔再落單
+    for n in range(2, 6):
+        advance(t, seconds=301)
+        tr._close("HK.MHI2610", 1, "AI：平")
+        assert tr.state["close_fail"]["n"] == n
+    assert slips[:3] == [cfg.slippage_points] * 3 and slips[3] == cfg.slippage_points * cfg.close_slip_widen
+    tr._write_heartbeat()
+    hb = json.loads(cfg.heartbeat_file.read_text("utf-8"))
+    assert hb["close_fail"] == 5 and hb["close_fail_code"] == "HK.MHI2610"
+    b.fill = True
+    advance(t, seconds=301)
+    tr._close("HK.MHI2610", 1, "AI：平")
+    assert tr.state["pos"] is None and tr.state["close_fail"] is None
+
+
+def test_open_fail_max_blocks_new_opens(env):
+    """[R395] 同日開倉單失敗 ORDER_FAIL_MAX 次就唔再開。"""
+    cfg, t, b, ai, tr = env
+    tr.cfg = replace(cfg, order_fail_max=3)
+    b.fill = False
+    tr.tick()
+    for _ in range(4):
+        ai.next = {"action": "OPEN_LONG", "stop_price": 24950, "confidence": 0.7, "reason": "x"}
+        advance(t, minutes=5)
+        tr.tick()
+    assert tr.state["order_fail_today"] == 3 and tr.state["open_block"]

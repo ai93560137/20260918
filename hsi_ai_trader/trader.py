@@ -4,7 +4,7 @@ import fcntl
 import json
 import logging
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from data_calendar import DataCalendar
 
@@ -95,7 +95,11 @@ class Trader:
                "halted": bool(self.state.get("halted")),
                "calendar_warn": self.state.get("data_calendar_warn"),   # [R348] guard 每日發一次 Telegram
                "ai_errors": self.state.get("ai_errors", 0),             # [R372] Claude API 連續出錯次數
-               "ai_error_msg": self.state.get("ai_error_msg")}
+               "ai_error_msg": self.state.get("ai_error_msg"),
+               "close_fail": (self.state.get("close_fail") or {}).get("n", 0),          # [R395] 平倉連續失敗次數（guard ≥5 發 Telegram）
+               "close_fail_code": (self.state.get("close_fail") or {}).get("code"),
+               "order_fail_today": self.state.get("order_fail_today", 0),             # [R395] guard 第一次就發 Telegram
+               "order_errors": (self.state.get("order_errors") or [])[-1:]}
         try:
             tmp = self.cfg.heartbeat_file.with_suffix(".tmp")
             tmp.write_text(json.dumps(rec, ensure_ascii=False), encoding="utf-8")
@@ -688,6 +692,13 @@ class Trader:
                 self._log("events", {"type": "CLOSE_DEFERRED", "code": code, "reason": reason, "note": "收市，等開市先平"})
             return None
         self.state["close_deferred"] = None
+        cf = self.state.get("close_fail") or {}
+        if cf.get("code") == code and cf.get("next_ts"):
+            try:
+                if self.clock() < datetime.fromisoformat(cf["next_ts"]):
+                    return None          # [R395] 平倉失敗後等耐啲再試（30 秒、1、2、4 分鐘…最多 5 分鐘）
+            except ValueError:
+                pass
         meta = self.state.get("pos") or {}
         if meta.get("code") == code and meta.get("server_stop_id"):
             try:
@@ -704,10 +715,22 @@ class Trader:
                 meta = {**meta, "qty": abs(qty)}
                 self.state["pos"] = meta
         side = -1 if qty > 0 else 1
-        px, filled = self.broker.market_order(code, side, abs(qty), self.cfg.slippage_points)
+        n_fail = cf.get("n", 0) if cf.get("code") == code else 0
+        slip = self.cfg.slippage_points * (self.cfg.close_slip_widen if n_fail >= 3 else 1)   # [R395] 試咗 3 次之後放寬滑價
+        px, filled = self.broker.market_order(code, side, abs(qty), slip)
         if not filled:
-            self._log("events", {"type": "CLOSE_FAILED", "code": code, "reason": reason})
+            n_fail += 1
+            wait = min(30 * 2 ** (n_fail - 1), 300)
+            self.state["close_fail"] = {"code": code, "n": n_fail, "reason": reason,
+                                        "next_ts": (self.clock() + timedelta(seconds=wait)).isoformat(timespec="seconds")}
+            self._log("events", {"type": "CLOSE_FAILED", "code": code, "reason": reason, "n": n_fail,
+                                 "slippage": slip, "retry_in_sec": wait,
+                                 "error": getattr(self.broker, "last_order_error", None)})
+            cur = self.state.get("pos") or {}
+            if cur.get("code") == code and not cur.get("server_stop_id"):   # [R395] 平唔到倉：即刻掛返後備止蝕
+                self._ensure_server_stop(code, qty)
             return None
+        self.state["close_fail"] = None
         if filled < abs(qty):                    # 部分平倉：記低已平嗰份，其餘繼續管理（下一輪再平）
             part = filled if qty > 0 else -filled
             self._record_exit(code, part, px, reason + f"（部分 {filled}／{abs(qty)}）", meta)
