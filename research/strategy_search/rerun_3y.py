@@ -312,6 +312,74 @@ def b8_entries():
     return out
 
 
+# ---------- 第九批：基金層面可獨立交易嘅腿（#1473–#1481；原腳本函數同原成本；#1464–#1472 係組合／注碼層面，唔係獨立規則，唔重跑） ----------
+def b9_entries():
+    import warnings
+    warnings.filterwarnings("ignore"); sys.argv = sys.argv[:1]
+    import datetime as _dt
+    out = []
+    S = lambda x: x.sort_index()  # noqa: E731
+
+    def f1473():
+        import fund_1473 as Q
+        parts = [Q.DC.get(f"mt5x/USDJPY_m1_{y}.npz") for y in ("2022", "2023", "2024", "2025", "2026p")]
+        t = np.concatenate([p["t"] for p in parts if p is not None]); c = np.concatenate([p["c"] for p in parts if p is not None])
+        d = _dt.datetime.fromtimestamp(int(t[0]), _dt.timezone.utc).date(); d1 = _dt.datetime.fromtimestamp(int(t[-1]), _dt.timezone.utc).date(); r = {}
+        while d <= d1:
+            if d.weekday() < 5 and d in Q.gotobi(d.year, d.month):
+                t0 = int(_dt.datetime(d.year, d.month, d.day, tzinfo=_dt.timezone.utc).timestamp()) - 3600
+                a, b = Q.F3.close_px(t, c, t0), Q.F3.close_px(t, c, t0 + 115 * 60)
+                if a is not None and b is not None:
+                    r[pd.Timestamp(d)] = b / a - 1 - Q.COST
+            d += _dt.timedelta(days=1)
+        return S(pd.Series(r)), "比例", "來回 0.015%（MT5 USDJPY）"
+    out.append(("#1473", "日圓五十日 東京 08:00→09:55 買美元", "❌（基金層面第五批）", f1473))
+
+    def f1474():
+        import fund_1474 as Q
+        return S(Q.dip(Q.px("^GSPC"), 0.078)), "比例", "來回 0.04%＋隔夜息 7.8%／年"
+    out.append(("#1474", "標普短期回調買入（SMA200 上、RSI2 < 10）", "見 IDEAS #1474", f1474))
+
+    def f1475():
+        import fund_1474 as Q
+        return S(pd.concat([Q.dip(Q.px("^GDAXI"), 0.056), Q.dip(Q.px("^FTSE"), 0.075)])), "比例", "來回 0.04%＋隔夜息"
+    out.append(("#1475", "歐洲股指短期回調買入（GER40＋UK100 合併）", "見 IDEAS #1475", f1475))
+
+    def f1476():
+        import fund_1474 as Q
+        return S(Q.opex(Q.px("^GSPC"), 0.078)[0]), "比例", "來回 0.04%＋7 晚隔夜息"
+    out.append(("#1476", "期權結算週做多標普", "見 IDEAS #1476", f1476))
+
+    def f1477():
+        import fund_1477 as Q
+        x, _ = Q.run("NAS100", Q.COST); return S(x[x != 0]), "比例", "每次開平 0.015%（只計有交易日）"
+    out.append(("#1477", "納指日內噪音區突破順勢（NAS100 M1）", "見 IDEAS #1477", f1477))
+
+    def f1478():
+        import fund_1477 as Q
+        x = pd.DataFrame({s: Q.run(s, Q.COST)[0] for s in ("GER40", "UK100")}).mean(axis=1); return S(x[x != 0]), "比例", "每次開平 0.015%（兩市等權，只計有交易日）"
+    out.append(("#1478", "歐洲股指日內噪音區突破順勢（GER40＋UK100）", "見 IDEAS #1478", f1478))
+
+    def f1479():
+        import fund_1479 as Q
+        px, _ = Q.duka_h1("USATECHIDXUSD"); xd, _ = Q.run(Q.grid_duka(px), Q.COST); xm, _ = Q.run(Q.grid_m1("NAS100"), Q.COST)
+        x = pd.concat([xd[xd.index < Q.CUT], xm[xm.index >= Q.CUT]]); return S(x[x != 0]), "比例", "每次開平 0.015%（Duka ≤2022-07＋MT5 之後）"
+    out.append(("#1479", "納指日內順勢每小時版", "見 IDEAS #1479", f1479))
+
+    def f1480():
+        import fund_1479 as Q
+        px, _ = Q.duka_h1("USA500IDXUSD"); x, _ = Q.run(Q.grid_duka(px), Q.COST); return S(x[x != 0]), "比例", "每次開平 0.015%（Dukascopy）"
+    out.append(("#1480", "標普日內順勢每小時版（Dukascopy）", "見 IDEAS #1480", f1480))
+
+    def f1481():
+        import fund_1481 as Q
+        idx = pd.period_range("2010-07", "2026-10", freq="M"); zn = Q.B6.ohlc("ZN=F").c; zn = zn[zn > 0]
+        x = pd.concat([Q.leg(tk, zn, True, idx)[1] for tk in ("^N225", "^AXJO")]); x.index = x.index.to_timestamp(how="end").normalize()
+        return S(x), "比例", "來回 0.04%（每月一次，按月尾日計）"
+    out.append(("#1481", "月尾股債再平衡（日經＋ASX200）", "見 IDEAS #1481", f1481))
+    return out
+
+
 def stats(x):
     x = win(x); n = len(x)
     if n < 2:
@@ -358,7 +426,7 @@ def report(db):
 
 def main():
     batch = sys.argv[1]; db = json.load(open(DB)) if os.path.exists(DB) else {}
-    for iid, name, orig, fn in (b2_entries() if batch == "b2" else b3_entries() if batch == "b3" else b4_entries() if batch == "b4" else b5_entries() if batch == "b5" else b6_entries() if batch == "b6" else b7_entries() if batch == "b7" else b8_entries() if batch == "b8" else BATCHES[batch]):
+    for iid, name, orig, fn in (b2_entries() if batch == "b2" else b3_entries() if batch == "b3" else b4_entries() if batch == "b4" else b5_entries() if batch == "b5" else b6_entries() if batch == "b6" else b7_entries() if batch == "b7" else b8_entries() if batch == "b8" else b9_entries() if batch == "b9" else BATCHES[batch]):
         try:
             x, unit, cost = fn(); s = stats(x)
             db[iid] = dict(id=iid, name=name, orig=orig, unit=unit, cost=cost, s=s, batch=batch)
