@@ -88,6 +88,31 @@ class Heartbeat(unittest.TestCase):
         r = hb(927, positions=[], m1_ohlc={**BAR, "time": BAR["time"] + 180}, symbol="XAUUSD")
         self.assertEqual(r["cmd_text"], "")                                                         # 唔會再補入
 
+    def _open_then_gone(self, close_px, realized_after=-100.0):
+        r = hb(927, m1_ohlc=BAR, symbol="XAUUSD", realized_total=-100.0)
+        cid = r["cmd_text"].split("id=")[1][:8]
+        client.post("/", data=json.dumps({"token": "tok", "action": "cmd_ack", "id": cid, "ok": True, "ticket": 9, "account": "12345"}))
+        NOW[0] += 60
+        pos = [{"ticket": 9, "side": "SELL", "entry": 4071.0, "lots": 0.01, "sl": 4328.18, "open_time": 0}]
+        hb(927, positions=pos, m1_ohlc={**BAR, "time": BAR["time"] + 60}, symbol="XAUUSD", realized_total=-100.0)
+        NOW[0] += 60
+        hb(927, positions=[], m1_ohlc={"time": BAR["time"] + 120, "open": close_px, "high": close_px + 1, "low": close_px - 1, "close": close_px}, symbol="XAUUSD", realized_total=realized_after)
+        return TL.load_state()
+
+    def test_manual_close_book_estimated(self):
+        """[11-16] 人手平倉：倉冇咗、EA 累計已實現冇變、唔係我哋發嘅平倉 → 成交簿用心跳價估、標 manual。"""
+        st = self._open_then_gone(3950.0); b = st["book"][-1]
+        self.assertTrue(b.get("manual") and b.get("est")); self.assertEqual(b["exit_est"], 3950.0)
+        self.assertEqual(b["r"], round((4071.0 - 3950.0) / (4328.18 - 4071.0), 2)); self.assertGreater(b["pnl_hkd"], 0); self.assertIsNone(st["pos"])
+
+    def test_server_stop_without_realized_not_manual(self):
+        st = self._open_then_gone(4330.0); b = st["book"][-1]
+        self.assertTrue(b.get("sl_est") and b.get("est")); self.assertNotIn("manual", b); self.assertEqual((b["exit_est"], b["r"]), (4328.18, -1.0))
+
+    def test_close_with_realized_untouched(self):
+        st = self._open_then_gone(3950.0, realized_after=-100.0 + 500.0); b = st["book"][-1]
+        self.assertEqual(b["pnl_hkd"], 500.0); self.assertNotIn("est", b)
+
     def test_market_closed_reject_then_retry(self):
         r = hb(927, m1_ohlc=BAR, symbol="XAUUSD")
         cid = r["cmd_text"].split("id=")[1][:8]

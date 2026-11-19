@@ -172,12 +172,18 @@ def duka(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", choices=("paxg", "gcf", "duka", "duka_h1"), required=True)
+    ap.add_argument("--src", choices=("paxg", "gcf", "duka", "duka_h1", "cot", "ustauc"), required=True)
     ap.add_argument("--start", default="2026-07-24")
     ap.add_argument("--end", default=dt.date.today().isoformat())
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--sym", default="XAUUSD", help="duka_h1 品種（XAUUSD 寫 duka_h1/；其他寫 duka_h1_<品種小寫>/）")
     a = ap.parse_args()
+    if a.src == "cot":      # [IDEAS #1558] CFTC 傳統格式每週持倉（公開數據）→ GCS xau/research/cot/；邏輯喺 scripts/fetch_cot_all.py
+        import os, subprocess, sys
+        return subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts", "fetch_cot_all.py")] + (["--dry-run"] if a.dry_run else []), check=True).returncode
+    if a.src == "ustauc":   # [IDEAS #1610] 美國財政部國債拍賣記錄（公開數據）→ GCS xau/research/ust_auctions.csv；邏輯喺 scripts/fetch_ust_auctions.py
+        import os, subprocess, sys
+        return subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts", "fetch_ust_auctions.py")] + (["--dry-run"] if a.dry_run else []), check=True).returncode
     if a.src == "duka":
         return duka(a)
     if a.src == "duka_h1":

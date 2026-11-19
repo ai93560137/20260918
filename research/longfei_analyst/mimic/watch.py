@@ -6,6 +6,8 @@
   inside_key：最新收咗嗰根係 inside bar（高 ≤ 前一根高、低 ≥ 前一根低），而且前一根 K 測試過關鍵位（watch.json 嘅 keys）
               之後收返（守得住／攻唔破）。使用者 11-13 確認只有呢種有用；其他 inside bar 唔提。向上向下都提。
 每根 K 每個條件只提一次（狀態：GCS ops/longfei/analyst/watch_state.json）。只係提示同分析，唔落單。
+[11-16] 覆核：Yahoo 最後一支 1 小時 K 喺收市後幾分鐘可能未定（11/13 14:00 嗰根提示時收 7561，最終 7583），
+        所以每次都用最新數據重新計返之前提過嘅 K；條件唔再成立就出一次 retract（更正），由排程同使用者講。
 
 用法：python3 research/longfei_analyst/mimic/watch.py [--dry-run] [--max-age-min 20]
 設定：research/longfei_analyst/mimic/watch.json  {"ES": {"below": [7565]}, ...}
@@ -92,6 +94,26 @@ def check(bars, levels):
     return out
 
 
+def revalidate(bars, cfg_levels, sent, retracted, name, max_back=12):
+    """之前提過（sent）嘅 K 用最新數據再計；條件唔再成立 → [(key, 訊息)]（每個 key 只更正一次）。"""
+    out = []
+    idx = {b[0]: i for i, b in enumerate(bars)}
+    for key in sent:
+        parts = key.split(":", 3)
+        if len(parts) != 4 or parts[0] != name or key in retracted or parts[1] not in ("below", "inside_key"):   # 舊版「inside」條件已廢，唔覆核
+            continue
+        kind, lv, bar = parts[1], parts[2], parts[3]
+        i = idx.get(bar)
+        if i is None or i < len(bars) - max_back or i < 1:
+            continue
+        still = [x for x in check(bars[:i + 1], cfg_levels) if x[0] == kind and str(x[1]) == lv]
+        if not still:
+            b = bars[i]
+            out.append((key, f"更正：4 小時 K（{bar} 美東）最終數據係開 {b[1]:,.2f} 高 {b[2]:,.2f} 低 {b[3]:,.2f} 收 {b[4]:,.2f}，"
+                             f"之前嘅「{kind}{'' if lv == 'None' else ' ' + lv}」提示唔再成立（Yahoo 最後一支 1 小時 K 當時未定）"))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -111,12 +133,17 @@ def main():
             key = f"{name}:{kind}:{lv}:{bars[-1][0]}"
             if key not in state.get("sent", []):
                 alerts.append({"kind": kind, "level": lv, "msg": msg, "key": key})
+        retracts = [{"kind": "retract", "key": k, "msg": m}
+                    for k, m in revalidate(bars, levels, state.get("sent", []), state.get("retracted", []), name)]
+        alerts = retracts + alerts
         res["markets"][name] = {"fresh": age <= a.max_age_min, "age_min": round(age, 1), "alerts": alerts,
                                 "last_bar": bars[-1], "prev_bar": bars[-2],
                                 "sma": {k: round(sum(c[-k:]) / k, 2) for k in (50, 100, 200)}}
         if alerts and age <= a.max_age_min and not a.dry_run:
-            state.setdefault("sent", []).extend(x["key"] for x in alerts)
+            state.setdefault("sent", []).extend(x["key"] for x in alerts if x["kind"] != "retract")
             state["sent"] = state["sent"][-200:]
+            state.setdefault("retracted", []).extend(x["key"] for x in alerts if x["kind"] == "retract")
+            state["retracted"] = state["retracted"][-200:]
     if not a.dry_run:
         tmp = "/tmp/longfei_watch_state.json"
         json.dump(state, open(tmp, "w"))

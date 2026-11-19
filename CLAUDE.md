@@ -85,6 +85,7 @@ run 模式的寫入流程：`env set/unset` 用目前的程式碼映像建立新
 - **交易想法登記在 `IDEAS.md`**：先登記（假說、預先登記成功標準、資料區間）後回測；棄用必寫原因。開新實倉前先把該想法改成「實倉」。
   每週 workflow `screener_scorecard.yml` 產生 `research/screener_scorecard/SCORECARD.md`（篩選器前瞻命中率對照隨機成分股）與
   `research/divergence/DIVERGENCE.md`（實倉／紙上對回測期望的偏離燈號，期望登記在 `expectations.json`）；判決變了就回 `IDEAS.md` 改狀態。
+  **上真倉前一律過 `IDEAS.md` 規則 8「統一上真倉關卡」**（先登記→研究助手獨立重跑→真實成本→t ≥ 2.5 等門檻→紙上前向→使用者喺總指揮工作階段親口批）。
   `research/harness_learning/` 是論文 arXiv:2609.35738 的修訂迴圈實作，評分卡的 `*_report.txt` 就是給 proposer 讀的執行報告。
 
 ## 檢查指令

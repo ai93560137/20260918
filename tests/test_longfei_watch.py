@@ -36,6 +36,18 @@ class T(unittest.TestCase):
         flat = [["x", 7640, 7680, 7630, 7650], ["y", 7650, 7675, 7640, 7655], ["z", 7655, 7672, 7645, 7660]]
         self.assertEqual(w.check(flat + [["a", 7660, 7668, 7648, 7655], ["b", 7655, 7662, 7650, 7652]], lv), [])
 
+    def test_revalidate_retracts_revised_bar(self):
+        lv = {"below": [7565]}
+        sent = ["ES:below:7565:b"]
+        # 提示時：b 收 7561（收返 7565 之下）；最終數據 b 收 7583 → 唔再成立 → 更正一次
+        final = [["a", 7585, 7586, 7519, 7574], ["b", 7574, 7590, 7535, 7583], ["c", 7598, 7614, 7559, 7578]]
+        r = w.revalidate(final, lv, sent, [], "ES")
+        self.assertEqual([k for k, _ in r], ["ES:below:7565:b"])
+        self.assertIn("7,583.00", r[0][1])
+        self.assertEqual(w.revalidate(final, lv, sent, ["ES:below:7565:b"], "ES"), [])     # 已更正過唔重複
+        same = [["a", 7585, 7586, 7519, 7574], ["b", 7574, 7590, 7535, 7561], ["c", 7560, 7570, 7550, 7555]]
+        self.assertEqual(w.revalidate(same, lv, sent, [], "ES"), [])                           # 仍然成立唔使更正
+
     def test_near_key(self):
         keys = [7498.5, 7565, 7665]
         self.assertIn("測試 7,498.50，收返上面（守得住）", w.near_key(["a", 7551, 7566, 7493, 7523], keys))      # 11/10：低 7493 插穿 7498.5 收返上面

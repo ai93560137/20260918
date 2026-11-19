@@ -5,13 +5,15 @@
 //| v0.39（10-28）：open 指令可帶 note=…，寫入 MT5 註解（AI決策／跟單CTC）        |
 //| v0.40（10-28）：註解超 31 字先截 note、保留完整 id（服務端同時改 JSON 唔轉義）|
 //| v0.41（10-30）：open 指令帶 px=決策價｜dev=上限 → 不利偏離 > dev 唔開（#145 P3）|
+//| v0.42（11-18）：open 指令帶 add=1 → 准喺剛好一張同方向自己倉上加第二張（942 #1312）|
+//| v0.43（11-18）：網址按 magic／商品自動（全部現行服務）；magic 按商品自動補齊；戶口總階梯 magic 內建完整清單（InpBotMagics 只係額外加）|
+//| v0.45（11-20）：戶口總階梯內建 magic 清單加 949（#1113 lvbrk，…63）；其他同 v0.44。                 |
+//| v0.44（11-18）：零設定（使用者「所有嘢都係 EA 裏面 set 好晒」）：開機向本商品候選服務 discover 攞呢個戶口嘅 magic，|
+//|       每張圖用終端全域變數鎖搶一本（TIANFU_LOCK_<magic>），一本一張圖、唔會兩張搶；先搶 live（真倉）後搶 feed；冇圖負責嘅 live 即刻 Telegram。|
+//|       刪晒輸入（權杖內建、網址／magic 自動）；淨係留 demo 用 InpTestUrl。落唔落單由服務控制；緊急掣：F3 設 TIANFU_HALT=1。|
 //|       服務用 XAU_ACCOUNT 分辨 demo／真戶口，只向該登入號發指令。          |
 //|                                                                  |
-//| 影子階段用法（使用者 10-20：「EA 直接俾 K 線畀新服務」）：            |
-//|   InpDryRun=true 掛喺另一個 XAUUSD 圖表，只做資料源：每 60 秒送心跳   |
-//|   （M1／M15 K 線、淨值、保證金水平、自己 magic 嘅倉同今日盈虧）去     |
-//|   zhuge-xau。dry-run 時 OnTimer 唔會入 Execute()，冇任何落單路徑。    |
-//|   線上 V23 照舊指住 zhuge-risk-manager，唔使改。                     |
+//| （舊）影子階段 InpDryRun 資料源用法：v0.44 起取消——影子簿由服務控制（唔出指令），EA 唔再有 dry-run。|
 //|                                                                  |
 //| 純執行器：唔自己決策。每 60 秒向 zhuge-xau 送心跳，執行回應入面        |
 //| cmd_text 嘅指令（open／close／modify），回報 cmd_ack。               |
@@ -24,50 +26,249 @@
 //|  · 唔做定時出場、唔做帳戶回撤熔斷（呢啲由 Cloud Run 決定）             |
 //|  · 日誌唔印權杖同網址                                              |
 //| 用法：MT5 → 工具 → 選項 → EA 交易 → 允許 WebRequest 加服務網址；    |
-//|       先掛 demo 戶口；InpToken 填 Cloud Run 嘅 WEBHOOK_SECRET_TOKEN  |
+//|       （v0.44 起權杖內建，唔使填）                                  |
 //+------------------------------------------------------------------+
 #property copyright "zhuge / 天覆陣"
-#property version   "0.40"
+#property version   "0.44"
 #property strict
 #include <Trade\Trade.mqh>
 
-input string InpUrl        = "";        // Cloud Run 網址（結尾 /）；留空＝按圖表商品自動（XAUUSD→zhuge-xau、EURUSD→zhuge-eurusd…，v0.36 使用者 10-21）
-input string InpToken      = "123456";  // WEBHOOK_SECRET_TOKEN（使用者 10-21 確認預設 123456；公開 repo，人人睇到，轉真倉前建議換私人權杖）
-input long   InpMagic      = 0;         // 只管呢個 magic 嘅單；0＝按圖表商品自動（XAUUSD 921、EURUSD 922、GBPUSD 923、AUDUSD 924、USDJPY 925；V23 用 920）
-input int    InpIntervalSec = 60;       // 心跳間隔（秒）
-input int    InpTimeoutMs  = 15000;     // WebRequest 逾時
-input int    InpSlippagePts = 50;       // 市價單允許滑點（點）
-input double InpMaxLots    = 0.10;      // 單張上限（第二道鎖；Cloud Run 亦有 XAU_MAX_LOTS）
-input bool   InpDryRun     = true;      // true = 只印指令唔落單（第一次掛先用）
-input string InpLedgerStart = "2026.10.20"; // 自己 magic 累計已實現由呢日起計（realized_total）
-input string InpBotMagics  = "921,922,923,924,925,931,932,933,934,935"; // 戶口總階梯（v0.35；v0.37 加訊號書 931–935）：天覆陣全部產品嘅 magic，心跳送合計日蝕／浮動／累計（唔計手動單同其他 EA）
+#define EA_TOKEN       "123456"          // v0.44：WEBHOOK_SECRET_TOKEN 內建（11-18 核對 8 個服務用緊嘅都係呢個公開預設值；使用者「權杖用返而家嘅、唔需要再輸入」）
+input string InpTestUrl    = "";        // 只係 demo／排錯：填咗就只向呢個網址 discover（新名，舊圖嘅舊輸入唔會蓋到）
+
+// v0.44：以前嘅輸入全部變常數（MT5 重新編譯後舊圖保存嘅 InpUrl／InpMagic／InpBotMagics／InpDryRun 自然失效）
+#define INTERVAL_SEC    60
+#define TIMEOUT_MS      8000
+#define SLIPPAGE_PTS    50
+#define LEDGER_START    "2026.10.20"
+#define LOCK_STALE_SEC  180
+#define HALT_GV         "TIANFU_HALT"
 
 CTrade   trade;
 long     g_magic = 0;                    // v0.36：實際用嘅 magic（InpMagic 或按 _Symbol 自動）
 string   g_url   = "";                   // v0.36：實際用嘅網址（InpUrl 或按 _Symbol 自動）
 
 //---------------------------------------------------------------- v0.36 EA 參數跟圖表預設（使用者 10-21）
-long AutoMagic()
+// v0.43：天覆陣全部 magic（戶口總階梯合計用；加新簿要喺度加，同 xau/mt5/README.md 一致）
+#define BOT_MAGICS "921,922,923,924,925,926,927,931,932,933,934,935,936,937,938,939,940,941,942,943,944,945,946,947,948,949"
+#define URL_TAIL   "-1056099871997.europe-west1.run.app/"
+
+string SymU()                                                 // 商品名大寫（後綴如 .r／.cash／#前綴照留，用「包含」比對）
 {
-   string s = _Symbol; StringToUpper(s);
-   if(StringFind(s, "XAUUSD") == 0) return 921;
-   if(StringFind(s, "EURUSD") == 0) return 922;
-   if(StringFind(s, "GBPUSD") == 0) return 923;
-   if(StringFind(s, "AUDUSD") == 0) return 924;
-   if(StringFind(s, "USDJPY") == 0) return 925;
-   return 929;                                                // 其他商品：同服務 config.PRODUCT 預設一致
+   string s = _Symbol; StringToUpper(s); return s;
 }
-string AutoUrl()
+bool SymHas(string key) { return StringFind(SymU(), key) >= 0; }
+string Svc(string name) { return "https://" + name + URL_TAIL; }
+
+// v0.44：本商品嘅候選服務（discover 用）；服務按自己 env 判戶口，回呢個戶口喺佢度有邊啲 magic
+int Candidates(string &out[])
 {
-   string s = _Symbol; StringToUpper(s);
-   string svc = (StringFind(s, "XAUUSD") == 0) ? "zhuge-xau" : "zhuge-" + StringSubstr(s, 0, 6);
-   if(g_magic >= 931 && g_magic <= 935) svc += "-sig";       // v0.37 訊號書（InpMagic=931 就自動指去 zhuge-xau-sig）
-   StringToLower(svc);
-   return "https://" + svc + "-1056099871997.europe-west1.run.app/";
+   ArrayResize(out, 0);
+   if(InpTestUrl != "") { ArrayResize(out, 1); out[0] = InpTestUrl; }
+   else if(SymHas("XAUUSD") || SymHas("GOLD")) { ArrayResize(out, 2); out[0] = Svc("zhuge-xau"); out[1] = Svc("zhuge-xau-sig"); }
+   else if(SymHas("XAGUSD") || SymHas("SILVER")) { ArrayResize(out, 1); out[0] = Svc("zhuge-xag"); }
+   else if(SymHas("EURUSD")) { ArrayResize(out, 1); out[0] = Svc("zhuge-eurusd"); }
+   else if(SymHas("USDJPY")) { ArrayResize(out, 1); out[0] = Svc("zhuge-usdjpy"); }
+   else if(SymHas("SP500") || SymHas("US500") || SymHas("SPX")) { ArrayResize(out, 1); out[0] = Svc("zhuge-sp500"); }
+   else if(SymHas("UK100") || SymHas("FTSE")) { ArrayResize(out, 1); out[0] = Svc("zhuge-uk100"); }
+   else if(SymHas("HK50") || SymHas("HSI")) { ArrayResize(out, 1); out[0] = Svc("zhuge-hk50"); }
+   for(int i = 0; i < ArraySize(out); i++) if(StringSubstr(out[i], StringLen(out[i]) - 1) != "/") out[i] += "/";
+   return ArraySize(out);
 }
+
+double MaxLots()                                               // v0.44：按商品嘅單張上限（第二道鎖；服務有自己上限）
+{
+   if(SymHas("HK50") || SymHas("HSI")) return 4.0;
+   if(SymHas("USDJPY")) return 1.0;
+   if(SymHas("SP500") || SymHas("US500") || SymHas("SPX") || SymHas("UK100") || SymHas("FTSE")) return 0.5;
+   if(SymHas("XAGUSD") || SymHas("SILVER")) return 0.05;
+   return 0.10;
+}
+
+//---------------------------------------------------------------- v0.44 搵簿＋鎖
+long     g_disc_m[];                     // discover 返嚟嘅 magic（live 喺前、feed 喺後）
+string   g_disc_u[];                     // 對應服務網址
+bool     g_disc_l[];                     // true＝live（真倉／有落單權）；false＝feed（只送數據）
+datetime g_last_disc = 0;
+double   g_me = 0;                       // 呢個 EA 實例嘅鎖 id
+datetime g_last_idle_msg = 0;
+datetime g_start = 0;                    // 啟動時間：頭 3 分鐘唔報 unclaimed（升級時各圖仲搶緊）
+bool     g_need_hist = true;             // 首個心跳回填 M1／M15 歷史；之後服務回 need_history:true 再送
+string   g_seen_ids = "";                // 最近執行過嘅 id，以 | 分隔
+string LockName(long m) { return "TIANFU_LOCK_" + IntegerToString(m); }
+string LockTime(long m) { return "TIANFU_LOCKT_" + IntegerToString(m); }
+string PrefName()       { return "TIANFU_CHART_" + IntegerToString(ChartID()); }
+double Gv(string n)     { return GlobalVariableCheck(n) ? GlobalVariableGet(n) : 0.0; }
+void   Touch(long m)    { if(!GlobalVariableCheck(LockTime(m))) GlobalVariableTemp(LockTime(m)); GlobalVariableSet(LockTime(m), (double)TimeLocal()); }
+bool   Fresh(long m)    { return Gv(LockName(m)) != 0 && (double)TimeLocal() - Gv(LockTime(m)) <= LOCK_STALE_SEC; }
+bool   Mine(long m)     { return m > 0 && Gv(LockName(m)) == g_me; }
+bool   Halted()         { return Gv(HALT_GV) > 0; }
+
+bool Post(string url, string body, string &reply);
+string JsonEsc(string s);
+void LoadSeen();
+
+bool TryClaim(long m)
+{
+   string nm = LockName(m);
+   if(!GlobalVariableCheck(nm)) GlobalVariableTemp(nm);        // 臨時變數：終端關咗自動消失；新建值＝0
+   double cur = GlobalVariableGet(nm);
+   if(cur == g_me) { Touch(m); return true; }
+   if(cur != 0 && Fresh(m)) return false;                      // 有人負責緊
+   if(!GlobalVariableSetOnCondition(nm, g_me, cur)) return false;   // 原子：同一刻兩張圖只有一張成功
+   Touch(m);
+   return true;
+}
+
+void Release()
+{
+   if(g_magic > 0 && Mine(g_magic)) GlobalVariableSetOnCondition(LockName(g_magic), 0, g_me);
+}
+
+string UrlFor(long m)
+{
+   for(int i = 0; i < ArraySize(g_disc_m); i++) if(g_disc_m[i] == m) return g_disc_u[i];
+   return "";
+}
+
+bool IsLive(long m)
+{
+   for(int i = 0; i < ArraySize(g_disc_m); i++) if(g_disc_m[i] == m) return g_disc_l[i];
+   return false;
+}
+
+bool HasOwnPos(long m)                                         // 本圖商品有冇呢個 magic 嘅倉（升級第一分鐘優先搶返有倉嗰本）
+{
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      ulong t = PositionGetTicket(i);
+      if(t == 0) continue;
+      if(PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == m) return true;
+   }
+   return false;
+}
+
+string UnclaimedOf(bool live)                                  // 冇新鮮鎖嘅簿（頭 3 分鐘唔報：升級時各圖仲搶緊）
+{
+   string u = "";
+   if(TimeLocal() - g_start < LOCK_STALE_SEC) return u;
+   for(int i = 0; i < ArraySize(g_disc_m); i++)
+      if(g_disc_l[i] == live && !Fresh(g_disc_m[i])) u += (u == "" ? "" : ",") + IntegerToString(g_disc_m[i]);
+   return u;
+}
+
+int ParseList(string reply, string key, long &out[])           // "key":"1,2,3" → out；冇呢個 key → -1
+{
+   ArrayResize(out, 0);
+   string tag = "\"" + key + "\":\"";
+   int a = StringFind(reply, tag);
+   if(a < 0) return -1;
+   a += StringLen(tag);
+   int e = StringFind(reply, "\"", a);
+   if(e < 0) return -1;
+   string parts[]; int n = StringSplit(StringSubstr(reply, a, e - a), ',', parts);
+   for(int i = 0; i < n; i++)
+   {
+      long m = (long)StringToInteger(parts[i]);
+      if(m > 0) { int z = ArraySize(out); ArrayResize(out, z + 1); out[z] = m; }
+   }
+   return ArraySize(out);
+}
+
+void AddDisc(long &ms[], string &us[], bool &ls[], long m, string u, bool live)
+{
+   for(int i = 0; i < ArraySize(ms); i++) if(ms[i] == m) { if(live) ls[i] = true; return; }   // 兩個服務都報同一個 magic：取一次
+   int z = ArraySize(ms); ArrayResize(ms, z + 1); ArrayResize(us, z + 1); ArrayResize(ls, z + 1);
+   ms[z] = m; us[z] = u; ls[z] = live;
+}
+
+void Discover()
+{
+   string c[]; int nc = Candidates(c);
+   long ms[]; string us[]; bool ls[];
+   string ul = UnclaimedOf(true), uf = UnclaimedOf(false);    // 用上一輪清單計；服務只認自己清單入面嘅 magic，live 即刻 Telegram
+   for(int k = 0; k < nc; k++)
+   {
+      string body = StringFormat("{\"action\":\"discover\",\"token\":\"%s\",\"account\":\"%I64d\",\"server\":\"%s\",\"symbol\":\"%s\",\"ea\":\"TianfuExecutor/0.45\",\"unclaimed_live\":\"%s\",\"unclaimed_feed\":\"%s\"}",
+                                 JsonEsc(EA_TOKEN), (long)AccountInfoInteger(ACCOUNT_LOGIN), JsonEsc(AccountInfoString(ACCOUNT_SERVER)), _Symbol, ul, uf);
+      string reply;
+      long lv[], fd[], al[];
+      bool ok = Post(c[k], body, reply) && StringFind(reply, "\"status\":\"ok\"") >= 0;
+      int nl = ok ? ParseList(reply, "live", lv) : -1;
+      int nf = ok ? ParseList(reply, "feed", fd) : -1;
+      if(ok && nl < 0 && ParseList(reply, "magics", al) >= 0)  // 舊版服務（冇 live／feed）：全部當 live（寧願多搶）
+      {
+         for(int i = 0; i < ArraySize(al); i++) AddDisc(ms, us, ls, al[i], c[k], true);
+         continue;
+      }
+      if(!ok || nl < 0 || nf < 0)                              // 呢個服務今次失敗：沿用佢上次成功嘅清單（唔影響其他服務；總指揮 #1081 🟠3）
+      {
+         for(int i = 0; i < ArraySize(g_disc_m); i++)
+            if(g_disc_u[i] == c[k]) AddDisc(ms, us, ls, g_disc_m[i], g_disc_u[i], g_disc_l[i]);
+         continue;
+      }
+      for(int i = 0; i < nl; i++) AddDisc(ms, us, ls, lv[i], c[k], true);
+      for(int i = 0; i < nf; i++) AddDisc(ms, us, ls, fd[i], c[k], false);
+   }
+   g_last_disc = TimeLocal();
+   int n = ArraySize(ms), z = 0;                               // 排好：live 喺前、feed 喺後（各自保持服務回嘅次序）
+   ArrayResize(g_disc_m, n); ArrayResize(g_disc_u, n); ArrayResize(g_disc_l, n);
+   for(int pass = 0; pass < 2; pass++)
+      for(int i = 0; i < n; i++)
+         if(ls[i] == (pass == 0)) { g_disc_m[z] = ms[i]; g_disc_u[z] = us[i]; g_disc_l[z] = ls[i]; z++; }
+}
+
+void SetMagic(long m)
+{
+   g_magic = m; g_url = UrlFor(m); g_need_hist = true; g_seen_ids = "";
+   if(m > 0) { LoadSeen(); GlobalVariableSet(PrefName(), (double)m); }
+   PrintFormat("🔧 v0.45 負責 magic=%I64d（%s）url=%s", g_magic, m > 0 ? (IsLive(m) ? "真倉簿" : "資料源簿") : "閒置", g_url);
+}
+
+long PickFree(bool live, bool need_pos)                        // 搵一本冇新鮮鎖、搶到嘅簿
+{
+   for(int i = 0; i < ArraySize(g_disc_m); i++)
+   {
+      long m = g_disc_m[i];
+      if(g_disc_l[i] != live || m == g_magic) continue;
+      if(need_pos && !HasOwnPos(m)) continue;
+      if(Fresh(m) && !Mine(m)) continue;
+      if(TryClaim(m)) return m;
+   }
+   return 0;
+}
+
+// 搶簿次序（總指揮 11-18 審 #1081）：
+//   ① 呢張圖上次負責、而鎖仲係自己（重新編譯唔換簿）
+//   ② live 而本商品有自己倉、冇新鮮鎖 → ③ 其他 live → ④ 上次負責嘅 feed → ⑤ feed 有倉 → ⑥ 其他 feed
+//   負責緊 feed 而有 live 冇人負責 → 先搶到 live 先放低 feed（真倉一定有圖管）
+void EnsureClaim()
+{
+   if(g_magic > 0 && Mine(g_magic) && UrlFor(g_magic) != "")
+   {
+      Touch(g_magic);
+      if(IsLive(g_magic)) return;
+      long up = PickFree(true, true);
+      if(up == 0) up = PickFree(true, false);
+      if(up > 0)
+      {
+         PrintFormat("⬆️ 真倉簿 %I64d 冇圖負責：放低資料源簿 %I64d、轉做 %I64d", up, g_magic, up);
+         Release(); SetMagic(up);
+      }
+      return;
+   }
+   if(g_magic > 0) { Release(); SetMagic(0); }
+   long pref = (long)Gv(PrefName());
+   if(pref > 0 && UrlFor(pref) != "" && Mine(pref) && TryClaim(pref)) { SetMagic(pref); return; }
+   long m = PickFree(true, true);
+   if(m == 0) m = PickFree(true, false);
+   if(m == 0 && pref > 0 && UrlFor(pref) != "" && !IsLive(pref) && TryClaim(pref)) m = pref;
+   if(m == 0) m = PickFree(false, true);
+   if(m == 0) m = PickFree(false, false);
+   if(m > 0) SetMagic(m);
+}
+
 datetime g_last_m1 = 0;
-bool     g_need_hist = true;            // 首個心跳回填 M1／M15 歷史；之後服務回 need_history:true 再送
-string   g_seen_ids = "";               // 最近執行過嘅 id，以 | 分隔（亦存 GlobalVariable）
 #define  SEEN_GV   "TIANFU_SEEN_IDS_"
 #define  MAX_SEEN  40
 
@@ -136,7 +337,7 @@ double OwnRealizedToday() { return OwnRealizedSince((datetime)(TimeCurrent() - T
 bool IsBotMagic(long magic)
 {
    string parts[];
-   int n = StringSplit(InpBotMagics, ',', parts);
+   int n = StringSplit(BOT_MAGICS, ',', parts);                 // v0.44：只用內建清單
    for(int i = 0; i < n; i++) { string t = parts[i]; StringTrimLeft(t); StringTrimRight(t); if(t != "" && StringToInteger(t) == magic) return true; }
    return false;
 }
@@ -155,7 +356,7 @@ double BotsRealizedSince(datetime from)
    return sum;
 }
 double BotsRealizedToday() { return BotsRealizedSince((datetime)(TimeCurrent() - TimeCurrent() % 86400)); }
-double BotsRealizedTotal() { return BotsRealizedSince(StringToTime(InpLedgerStart)); }
+double BotsRealizedTotal() { return BotsRealizedSince(StringToTime(LEDGER_START)); }
 double BotsFloating()
 {
    double f = 0.0;
@@ -168,7 +369,7 @@ double BotsFloating()
    }
    return f;
 }
-double OwnRealizedTotal() { return OwnRealizedSince(StringToTime(InpLedgerStart)); }
+double OwnRealizedTotal() { return OwnRealizedSince(StringToTime(LEDGER_START)); }
 
 //---------------------------------------------------------------- 自動交易三個開關（終端掣／EA 屬性／戶口）
 bool TerminalAT() { return (bool)TerminalInfoInteger(TERMINAL_TRADE_ALLOWED); }
@@ -244,27 +445,27 @@ string BuildHeartbeat()
    string cur = AccountInfoString(ACCOUNT_CURRENCY);
    string hist = g_need_hist ? BuildHist() : "";
    return StringFormat(
-      "{\"action\":\"heartbeat\",\"token\":\"%s\",\"ea\":\"TianfuExecutor/0.36\",\"account\":\"%I64d\",\"server\":\"%s\",\"symbol\":\"%s\",\"currency\":\"%s\","
+      "{\"action\":\"heartbeat\",\"token\":\"%s\",\"ea\":\"TianfuExecutor/0.45\",\"account\":\"%I64d\",\"server\":\"%s\",\"symbol\":\"%s\",\"currency\":\"%s\","
       "\"balance\":%.2f,\"equity\":%.2f,\"credit\":%.2f,\"margin_level\":%.2f,\"floating\":%.2f,\"daily_pnl\":%.2f,\"realized_total\":%.2f,"
       "\"buy_lots\":%.2f,\"sell_lots\":%.2f,\"net_lots\":%.2f,\"magic\":%I64d,\"dry_run\":%s,\"server_time\":%I64d,\"trade_allowed\":%s,\"bots_daily_pnl\":%.2f,\"bots_floating\":%.2f,\"bots_realized_total\":%.2f,"
       "\"positions\":[%s],\"m1_ohlc\":%s,\"m15_ohlc\":%s%s}",
-      JsonEsc(InpToken), (long)AccountInfoInteger(ACCOUNT_LOGIN), JsonEsc(AccountInfoString(ACCOUNT_SERVER)), _Symbol, cur,
+      JsonEsc(EA_TOKEN), (long)AccountInfoInteger(ACCOUNT_LOGIN), JsonEsc(AccountInfoString(ACCOUNT_SERVER)), _Symbol, cur,
       AccountInfoDouble(ACCOUNT_BALANCE), AccountInfoDouble(ACCOUNT_EQUITY),
       AccountInfoDouble(ACCOUNT_CREDIT), AccountInfoDouble(ACCOUNT_MARGIN_LEVEL), floating, OwnRealizedToday(), OwnRealizedTotal(),
-      buy, sell, buy - sell, g_magic, InpDryRun ? "true" : "false", (long)TimeCurrent(), TradeAllowedJson(), BotsRealizedToday(), BotsFloating(), BotsRealizedTotal(), pos_json, m1, m15, hist);
+      buy, sell, buy - sell, g_magic, Halted() ? "true" : "false", (long)TimeCurrent(), TradeAllowedJson(), BotsRealizedToday(), BotsFloating(), BotsRealizedTotal(), pos_json, m1, m15, hist);
 }
 
 //---------------------------------------------------------------- HTTP
-bool Post(string body, string &reply)
+bool Post(string url, string body, string &reply)
 {
    char data[], result[];
    string headers = "Content-Type: application/json\r\n", rh;
    int n = StringToCharArray(body, data, 0, WHOLE_ARRAY, CP_UTF8);
    if(n > 0) ArrayResize(data, n - 1);
    ResetLastError();
-   int code = WebRequest("POST", g_url, headers, InpTimeoutMs, data, result, rh);
+   int code = WebRequest("POST", url, headers, TIMEOUT_MS, data, result, rh);
    if(code == 200) { reply = CharArrayToString(result, 0, WHOLE_ARRAY, CP_UTF8); return true; }
-   PrintFormat("⚠️ WebRequest 失敗 code=%d err=%d", code, GetLastError());
+   PrintFormat("⚠️ WebRequest 失敗 code=%d err=%d url=%s", code, GetLastError(), url);
    return false;
 }
 
@@ -291,9 +492,9 @@ string Field(string &parts[], int n, string key)   // key=value 欄位
 void Ack(string id, bool ok, ulong ticket, string msg)
 {
    string body = StringFormat("{\"action\":\"cmd_ack\",\"token\":\"%s\",\"id\":\"%s\",\"ok\":%s,\"ticket\":%I64u,\"message\":\"%s\",\"account\":%I64d}",
-                              JsonEsc(InpToken), id, ok ? "true" : "false", ticket, JsonEsc(msg), (long)AccountInfoInteger(ACCOUNT_LOGIN));   // v0.38：回報帶登入號（服務核對 XAU_ACCOUNT）
+                              JsonEsc(EA_TOKEN), id, ok ? "true" : "false", ticket, JsonEsc(msg), (long)AccountInfoInteger(ACCOUNT_LOGIN));   // v0.38：回報帶登入號（服務核對 XAU_ACCOUNT）
    string reply;
-   Post(body, reply);
+   Post(g_url, body, reply);
 }
 
 //---------------------------------------------------------------- 執行指令
@@ -314,10 +515,11 @@ void Execute(string line)
    long magic = (long)StringToInteger(Field(parts, n, "magic"));
    if(magic != g_magic) { MarkSeen(id); Reject(id, line, "magic mismatch"); return; }
    MarkSeen(id);                                          // 先記，再執行：寧可漏一次，唔好重複落單
-   if(!InpDryRun && TradeBlockedReason() != "")           // 三個自動交易開關任何一個關，先回報原因，唔送單
+   if(TradeBlockedReason() != "")                        // 三個自動交易開關任何一個關，先回報原因，唔送單
    { Reject(id, line, "trade not allowed: " + TradeBlockedReason()); return; }
    trade.SetExpertMagicNumber(g_magic);
-   trade.SetDeviationInPoints(InpSlippagePts);
+   trade.SetDeviationInPoints(SLIPPAGE_PTS);
+   trade.SetTypeFillingBySymbol(_Symbol);                 // [v0.41] 按品種允許嘅成交方式（HK50 只准 IOC；CTrade 預設 FOK 會被拒「Unsupported filling mode」）
 
    if(op == "open")
    {
@@ -326,10 +528,20 @@ void Execute(string line)
       double sl = StringToDouble(Field(parts, n, "sl"));
       string tp_s = Field(parts, n, "tp");
       double tp = tp_s == "" ? 0.0 : StringToDouble(tp_s);
-      if(lots <= 0 || lots > InpMaxLots) { Reject(id, line, StringFormat("lots out of range (%.2f, max %.2f)", lots, InpMaxLots)); return; }
+      if(Halted()) { Reject(id, line, "halted (TIANFU_HALT=1)"); return; }      // v0.44 緊急掣：唔開新倉（平倉照做）
+      if(lots <= 0 || lots > MaxLots()) { Reject(id, line, StringFormat("lots out of range (%.2f, max %.2f)", lots, MaxLots())); return; }
       if(sl <= 0) { Reject(id, line, "no SL"); return; }                       // 冇止損唔開
-      // 只管一張：已有自己嘅倉就唔開
-      for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i); if(t != 0 && IsMine(t)) { Reject(id, line, StringFormat("already in position (ticket %I64u)", t)); return; } }
+      // 只管一張：已有自己嘅倉就唔開。[v0.42] 帶 add=1（#1312 加倉）：准喺「剛好一張、同方向」自己倉之上加第二張；兩張或以上、或者方向唔同一律拒絕
+      bool add = (Field(parts, n, "add") == "1");
+      int own = 0; long own_type = -1; ulong own_t = 0;
+      for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i); if(t != 0 && IsMine(t)) { own++; own_type = PositionGetInteger(POSITION_TYPE); own_t = t; } }
+      if(own > 0 && !add) { Reject(id, line, StringFormat("already in position (ticket %I64u)", own_t)); return; }
+      if(add)
+      {
+         long want = (side == "BUY") ? POSITION_TYPE_BUY : POSITION_TYPE_SELL;
+         if(own != 1) { Reject(id, line, StringFormat("add needs exactly 1 own position (have %d)", own)); return; }
+         if(own_type != want) { Reject(id, line, "add side differs from open position"); return; }
+      }
       double px = StringToDouble(Field(parts, n, "px")), dev = StringToDouble(Field(parts, n, "dev"));   // v0.41：服務決策價同偏離上限（舊服務唔帶＝唔查）
       if(px > 0 && dev > 0)
       {
@@ -337,7 +549,6 @@ void Execute(string line)
          double adverse = (side == "BUY") ? now_px - px : px - now_px;            // 正＝向不利方向走咗
          if(adverse > dev) { Reject(id, line, StringFormat("price moved %.2f > dev %.2f (px %s now %s)", adverse, dev, P(px), P(now_px))); return; }
       }
-      if(InpDryRun) { PrintFormat("🧪 [dry-run] open %s %.2f sl=%s tp=%s id=%s", side, lots, P(sl), P(tp), id); Ack(id, true, 0, "dry-run"); return; }
       string note = Field(parts, n, "note");                                   // v0.39：註解「天覆陣 AI決策 <id>」／「天覆陣 跟單CTC <id>」（使用者 10-28）
       string cmt = "天覆陣 " + (note == "" ? "" : note + " ") + id;
       if(StringLen(cmt) > 31 && note != "")                                      // v0.40：超 31 字先截 note、保留完整 id（10-28 截圖 id 被切成 f41）
@@ -367,14 +578,13 @@ void Execute(string line)
          ulong t = PositionGetTicket(i);
          if(t == 0 || !IsMine(t)) continue;
          any = true;
-         if(InpDryRun) { PrintFormat("🧪 [dry-run] %s ticket=%I64u sl=%s tp=%s id=%s", op, t, P(sl), P(tp), id); continue; }
          bool ok = (op == "close") ? trade.PositionClose(t) : trade.PositionModify(t, sl, tp);
          all_ok = all_ok && ok;
          msg += trade.ResultRetcodeDescription() + ";";
          PrintFormat("%s %s ticket=%I64u → %s %s", ok ? "✅" : "❌", op, t, trade.ResultRetcodeDescription(), id);
       }
       if(!any) { Reject(id, line, "no own position"); return; }
-      Ack(id, all_ok, 0, InpDryRun ? "dry-run" : msg);
+      Ack(id, all_ok, 0, msg);
       return;
    }
    Reject(id, line, "unknown op " + op);
@@ -383,31 +593,34 @@ void Execute(string line)
 //---------------------------------------------------------------- 事件
 int OnInit()
 {
-   if(InpToken == "") { Print("❌ InpToken 未填"); return INIT_PARAMETERS_INCORRECT; }
-   g_magic = (InpMagic > 0) ? InpMagic : AutoMagic();           // 手填值覆蓋；0＝自動
-   g_url   = (InpUrl != "") ? InpUrl : AutoUrl();
-   if(StringSubstr(g_url, StringLen(g_url) - 1) != "/") g_url += "/";
-   PrintFormat("🔧 參數：url=%s magic=%I64d（%s）", g_url, g_magic, (InpMagic > 0 || InpUrl != "") ? "手填" : "按圖表商品自動");
-   LoadSeen();
-   EventSetTimer(InpIntervalSec);
-   PrintFormat("🌌 天覆陣執行器啟動 symbol=%s magic=%I64d dry_run=%s", _Symbol, g_magic, InpDryRun ? "true" : "false");
+   g_me = 1.0 + (double)(ChartID() % 1000000000);              // 鎖 id＝圖表 id（同一終端每張圖唔同；重新編譯同一張圖 id 唔變，搶得返自己）
+   g_start = TimeLocal();
+   SetMagic(0);
+   EventSetTimer(INTERVAL_SEC);
+   PrintFormat("🌌 天覆陣執行器 v0.45 啟動 symbol=%s（零設定：自動搵簿、一圖一簿；第一次搵簿喺 %d 秒後）", _Symbol, INTERVAL_SEC);
    return INIT_SUCCEEDED;
 }
 
-void OnDeinit(const int reason) { EventKillTimer(); }
+void OnDeinit(const int reason) { Release(); EventKillTimer(); }
 
 void OnTimer()
 {
+   if(ArraySize(g_disc_m) == 0 || TimeLocal() - g_last_disc >= INTERVAL_SEC) Discover();   // 每分鐘重新搵（新增簿、服務改 env）
+   EnsureClaim();
+   if(g_magic <= 0)
+   {
+      if(TimeLocal() - g_last_idle_msg >= 600)
+      {
+         g_last_idle_msg = TimeLocal();
+         PrintFormat("💤 閒置：本商品 %d 本簿都有其他圖負責（或者未搵到簿）；冇圖負責：真倉 %s／資料源 %s", ArraySize(g_disc_m), UnclaimedOf(true) == "" ? "冇" : UnclaimedOf(true), UnclaimedOf(false) == "" ? "冇" : UnclaimedOf(false));
+      }
+      return;
+   }
    string reply;
-   if(!Post(BuildHeartbeat(), reply)) return;
+   if(!Post(g_url, BuildHeartbeat(), reply)) return;
    g_need_hist = (StringFind(reply, "\"need_history\":true") >= 0);   // 服務話 M15 唔夠先再回填
    string cmds = ExtractCmdText(reply);
    if(cmds == "") return;
-   if(InpDryRun)                                          // 資料源模式：連 Execute 都唔入，0 落單路徑
-   {
-      Print("🧪 [dry-run] 收到指令但唔執行：", cmds);
-      return;
-   }
    string lines[];
    int n = StringSplit(cmds, '\n', lines);
    for(int i = 0; i < n; i++)

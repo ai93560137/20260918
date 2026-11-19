@@ -146,6 +146,24 @@
 #     完整版（含權益）只發 Telegram、存 ops/reports/<kind>/。讀唔到就唔顯示，唔影響原有已實現盈虧表、唔影響下單。
 #   * 2026-10-13 — [R172] 每日成交紀錄：action=futu_pnl 收到成交後，另計當日逐筆成交、按合約彙總、FIFO 平倉（點數、幣值），
 #     存 futu/deals/<香港日期>.json（今日＋前一日，夜盤跨日）。總指揮 16:45／03:15 讀嚟入收市摘要同通報雲垂。本機 auto_risk 加 03:05／16:35 匯出時段。
+#   * 2026-11-15 — [R374] 🗂️ action=futu_research_upload：富途數據 VM 用 webhook 權杖上載研究數據到 GCS futu/research/（只准文字檔、可分段；唔改 IAM）。
+#   * 2026-11-19 — [R389] 📝 分析頁計分卡搬去最底（使用者「計分卡喺最底」）；✍️ ?view=posts 每日九篇 PDF（ES／NQ／恒指 × 盤前／盤中／盤後，scripts/analyst_post_pdf.py 上載 ops/longfei/analyst/posts/）。
+#   * 2026-11-17 — [R386] ✍️ action=breadth_push：TradingView Pine Script 警報推 MMTW／S5TW／SPX／RSP（要權杖），按日存 GCS ops/longfei/analyst/breadth/mmtw/history.json＋latest.json（分析專欄寬度週報用）。
+#   * 2026-11-17 — [R385] 人手守則刪「4 小時至 1 日最好」（樣本外冇重現，#11086）；FUTU_TEAM_RULES_SINCE＋futu_team_on 按日分簿（使用者「加生效日」）。
+#   * 2026-11-19 — [R392] 龍飛陣分析頁：每日九篇（最近 7 日，撳入去開 PDF）放最頂，之前嘅每日分析摺埋擺之後，計分卡最底（使用者 11-19）。
+#   * 2026-11-19 — [R391] 龍飛陣分析頁唔再列每日合併分析文章（使用者 11-19「有每日9篇，呢個唔要」），改連去每日九篇；計分卡保留。
+#   * 2026-11-19 — [R390] 分析欄三頁（龍飛陣分析、龍飛分析原文、每日九篇）唔用「使用者」字眼，改「龍飛」（使用者 11-19 經分析欄轉）。
+#   * 2026-11-18 — [R388] 公開網頁唔提 AI／Claude（使用者 11-18「免攻擊」）：龍飛陣即日回測標題同說明改字；html_page 輸出前 public_scrub 換走指我哋系統用 AI／Claude 嘅字眼；首頁 hub 字樣去 AI。
+#   * 2026-11-18 — [R387] 📝 龍飛陣分析頁：計分卡同每篇分析格都包捲動框（最高 520px）（使用者 11-18）。
+#   * 2026-11-18 — [R386] 📊 基金報告：週報／月報由最頂移去最底，每份加捲軸（最高 420px）（使用者 11-18）。
+#   * 2026-11-17 — [R384] 📜 守真心法：山崎→山路崎嶇、手民之誤→手誤；前言、鐵律篇、第 1–5 節同後記逐條補典故／出處。
+#   * 2026-11-17 — [R383] 📜 守真心法錯別字：後掖→後學、安車→安居平五路、彎徑→彎路、有緻→有致、蘿底→籮底、穩打穩紮→穩紮穩打、信命→使命、浮沉→沉浮、風高→風吹草低等。
+#   * 2026-11-17 — [R382] 📜 守真心法：芻稿→初稿、目錄改無編號清單（唔再同章節號重疊）、4.1「天亦往往不從人願」→「造物往往弄人」＋出處、加 6.18／6.19、6.1 出處改毛澤東。
+#   * 2026-11-15 — [R373] 📜 守真心法：缸湖→江湖、6.4 刪「甲」、6.3 巍然→巋然；段落左右對齊。
+#   * 2026-11-15 — [R372] 📜 守真心法：頂部加目錄、雋語心法 6.1–6.17 逐條加出處、修正日式異體字／錯別字（靱→韌、予測→預測、着→著、嬴→贏等）。
+#   * 2026-11-15 — [R371] 📜 守真心法頁尾加「🌟 後記：千萬之夢」（使用者原文轉繁體）。
+#   * 2026-11-15 — [R370] 📜 守真心法頁轉繁體＋每節每條加 emoji（?view=rules&v=2）。
+#   * 2026-11-15 — [R369] 📏 人手交易守則頁加版本分頁：第二版＝使用者守真《缸湖心法》（?view=rules&v=2，原文照錄）。
 #   * 2026-11-13 — [R368] 🔮 奇門遁甲陣頁（?view=qimen 記錄簿、?view=qimen_kb 知識庫）：唯讀，原樣供應 GCS qimen/web/ 底下
 #     兩個固定 HTML（奇門遁甲陣用 gcp_agent.py put 更新，唔使再部署）；全部紙上，唔讀唔寫任何交易狀態。使用者 11-13「放上 tnt-hk.com」。
 #   * 2026-11-12 — [R367] 🐍 蛇蟠陣頁（?view=bazhentu）加黃金：MGC 微型金期貨（用 levels.mgc.fut 期貨口徑）、黃金 ETF（只做多，levels.mgc 現貨口徑）。
@@ -655,6 +673,59 @@ def handle_futu_data(payload):
 
 
 # =============================================================================
+# [R374] 富途數據 VM 研究數據上載（使用者 11-15「VM 開 GCS 權限」→ 揀「加上載端點」）。
+# VM 冇服務帳戶、唔改 IAM；VM 用現有 webhook 權杖推，只准寫 futu/research/ 底下嘅文字檔。只存，唔影響下單。
+# 封包：{"action":"futu_research_upload","token":…,"name":"southbound/daily.csv","content":"…"}
+#       大檔可分段：加 "part": 0,1,2…（每段存做 <name>.partNNN），天覆陣讀時按序接返。
+# =============================================================================
+FUTU_RESEARCH_PREFIX = "futu/research/"
+FUTU_RESEARCH_MAX_CHARS = 8_000_000           # Cloud Run 請求上限 32MB；每段 ≤ 8 百萬字元
+FUTU_RESEARCH_EXT = (".csv", ".json", ".jsonl", ".txt", ".md")
+_FUTU_RESEARCH_NAME = re.compile(r"^[A-Za-z0-9_\-]+(?:/[A-Za-z0-9_\-.]+)*$")
+
+
+def futu_research_object_name(name, part=None):
+    """→ 物件名或 None（名唔合規）。只准 futu/research/ 底下、指定副檔名、冇「..」。"""
+    name = str(name or "").strip().lstrip("/")
+    if name.startswith(FUTU_RESEARCH_PREFIX):
+        name = name[len(FUTU_RESEARCH_PREFIX):]
+    if (not name or len(name) > 160 or ".." in name or not _FUTU_RESEARCH_NAME.match(name)
+            or not name.lower().endswith(FUTU_RESEARCH_EXT)):
+        return None
+    obj = FUTU_RESEARCH_PREFIX + name
+    if part is not None:
+        try:
+            p = int(part)
+        except (TypeError, ValueError):
+            return None
+        if not 0 <= p <= 999:
+            return None
+        obj += f".part{p:03d}"
+    return obj
+
+
+def handle_futu_research_upload(payload):
+    """權杖已在 _dispatch_post 驗過。成功 → 200 stored；名／內容唔啱 → 422；寫唔入 → 503。"""
+    obj = futu_research_object_name(payload.get("name"), payload.get("part"))
+    if not obj:
+        return jsonify({"status": "error", "message": "futu_research_upload: bad name (futu/research/ 底下、"
+                        + "／".join(FUTU_RESEARCH_EXT) + "、唔准 ..)"}), 422
+    content = payload.get("content")
+    if not isinstance(content, str) or not content:
+        return jsonify({"status": "error", "message": "futu_research_upload: missing content"}), 422
+    if len(content) > FUTU_RESEARCH_MAX_CHARS:
+        return jsonify({"status": "error", "message": f"futu_research_upload: content > {FUTU_RESEARCH_MAX_CHARS} chars, 請分段（part）"}), 422
+    try:
+        gcs_write_text(obj, content)
+    except StorageError as exc:
+        log_event(f"⚠️ [富途研究數據寫入失敗] {exc}", severity="ERROR", component="futu_research")
+        return jsonify({"status": "error", "message": "storage write failed"}), 503
+    lines = content.count("\n") + (0 if content.endswith("\n") else 1)
+    log_event(f"🗂️ [富途研究數據] {obj} {len(content)} 字元 {lines} 行", component="futu_research")
+    return jsonify({"status": "stored", "object": obj, "chars": len(content), "lines": lines}), 200
+
+
+# =============================================================================
 # [R147] 富途持倉風險（gcp_ib/auto_risk.py 推上嚟）。只存、唔顯示、唔影響下單。
 # =============================================================================
 FUTU_RISK_FILE = "futu/risk/latest.json"
@@ -995,6 +1066,35 @@ FUTU_TEAM_RULES = (   # (代碼正則, 陣, 用途, 最多手數；超出嘅當�
     (r"^US\.SPCX$", FUTU_TEAM_GIFT, "SpaceX 碎股（券商送）", None),     # 2026-10-11 使用者確認
     (r"^US\.(SPY|QQQ|DIA|IWM|TLT|HYG|GLD|USO|EWJ|FXI|EWT|INDA|EZU|EWU|EWZ|EWC|AAPL|MSFT|NVDA|GOOGL|AMZN|META|TSLA)$", "龍飛陣", "美股 ETF／個股（AI 自動；真倉產品以 settings.env LONGFEI_REAL_PRODUCTS 為準）", None),   # [R238] 使用者 10-19：龍飛陣全部 23 隻候選一次過歸龍飛陣，之後加減真倉產品只改 settings.env＋更新部機，唔使再改呢度同部署
 )
+
+# [R385] 使用者 11-17「加生效日」：每條配對規則由邊日起生效，之前同類持倉歸邊（研究按日分簿用，唔影響現行配對）。
+# 日期取自 R 編號註腳；「R151 初版」即 2026-10-11 配對功能上線時已有。
+FUTU_TEAM_RULES_SINCE = {
+    r"^HK\.MHI\d{6}[CP]\d+$": ("2026-10-11", None, "R151 初版"),
+    r"^HK\.MHI\d{4}$": ("2026-10-23", FUTU_TEAM_MANUAL, "R257 使用者方案 a：之前 MHI 期貨歸人手"),
+    r"^US\.EX\d{5}[CP]\d+x\d$": ("2026-10-11", None, "R151 初版"),
+    r"^HK\.HSI\d{6}[CP]\d+$": ("2026-10-11", None, "R151 初版"),
+    r"^HK\.HSI\d{4}$": ("2026-10-14", None, "使用者 10-14 預設人手"),
+    r"^US\.EW\d{4}[CP]\d+x\d$": ("2026-10-11", None, "R151 初版"),
+    r"^US\.(MES|MNQ)\d{4}$": ("2026-11-09", FUTU_TEAM_MANUAL, "R264 使用者 11-09 交龍飛：之前 MNQ／MES 歸人手"),
+    r"^US\.(ES|NQ)\d{4}$": ("2026-10-14", None, "ES 10-14；NQ 10-31（R364）"),
+    r"^US\.[A-Z]{1,6}\d{6}[CP]\d+$": ("2026-10-31", FUTU_TEAM_MANUAL, "R364 加虎翼"),
+    r"^US\.SPCX$": ("2026-10-11", None, "R151 初版"),
+}
+FUTU_TEAM_RULES_SINCE[FUTU_TEAM_RULES[-1][0]] = ("2026-10-19", None, "R238 龍飛陣美股 ETF／個股")
+
+
+def futu_team_on(code, day):
+    """[R385] 按日期分簿：code 喺 day（YYYY-MM-DD）屬邊個陣。規則生效日之前用「之前歸邊」（冇記就當人手）。"""
+    for pat, team, use, _cap in FUTU_TEAM_RULES:
+        if re.match(pat, code):
+            since, before, _note = FUTU_TEAM_RULES_SINCE.get(pat, ("2026-10-11", None, ""))
+            if day < since:
+                return before or FUTU_TEAM_MANUAL
+            if team == FUTU_MHI_BY_MONTH:
+                return futu_mhi_team(code, date.fromisoformat(day))[0]
+            return team
+    return FUTU_TEAM_MANUAL
 FUTU_TSM_LONG_ONLY_RE = re.compile(r"^US\.(MES|MNQ)\d{4}$")   # [R265] 使用者 11-09 人手沽 MNQ2612 −2：龍飛陣 tsm 只做好，淡倉歸人手
 FUTU_ALERT_TEAMS = {"stop:HSI 月跨式": "雲垂陣", "stop:MES 跨式": "雲垂陣", "stop:EW P7750": FUTU_TEAM_MANUAL}
 
@@ -1963,7 +2063,7 @@ def build_fund_report_page(r):
             f"<p class='muted'>富途期貨戶口＋證券戶口全部產品嘅已實現盈虧，由 {esc(r['start'])} 起；先入先出計，美元按 {r['fx_usd_hkd']} 折港幣。"
             f"數據 {esc(r.get('fetched_hkt') or '—')} HKT（成交 {r['deals']} 筆，由 {esc(r.get('since') or '—')} 起攞，用嚟搵開倉成本）。</p>")
     n = lambda v: f"<span class='{'pos' if v >= 0 else 'neg'}'>{v:+,.0f}</span>"
-    body = ops_reports_html(r.get("reports") or {})                    # [R174] 週報／月報放最頂
+    body = ""                                                         # [R386] 週報／月報移去最底（使用者 11-18）
     yr = r["periods"].get("year") or {}
     tot = sum(v.get("合計", {}).get("net", 0) for v in yr.values())
     un = r.get("unrealized")                                           # [R207] 未實現＋總盈虧
@@ -2058,6 +2158,7 @@ def build_fund_report_page(r):
              "<li>手續費按富途每張單嘅收費，計喺第一筆成交嗰日。</li>"
              f"<li>富途成交時間：期貨戶口當香港時間、證券戶口美股由美東時間轉香港時間；月份按香港時間分。</li>"
              f"{notes}</ul></div>")
+    body += ops_reports_html(r.get("reports") or {})                     # [R386] 週報／月報放最底、加捲軸
     return html_page("基金報告", head + body + f"<p class='muted' style='font-size:12px'>JSON：<a href='?view=fund_report&amp;format=json'>"
                      "?view=fund_report&amp;format=json</a></p>")
 
@@ -2074,7 +2175,8 @@ def ops_reports_public():
 
 def ops_reports_html(idx):
     """[R174] 最新週報、月報各一份展開，舊份摺疊。"""
-    pre = "<pre style='white-space:pre-wrap; font-size:13px; line-height:1.65; margin:8px 0 0'>{}</pre>"
+    pre = ("<div style='max-height:420px; overflow-y:auto; border:1px solid rgba(128,128,128,.35); border-radius:6px; "   # [R386] 捲軸
+           "padding:4px 10px; margin:8px 0 0'><pre style='white-space:pre-wrap; font-size:13px; line-height:1.65; margin:4px 0'>{}</pre></div>")
     blocks = ""
     for kind, zh in (("weekly", "🗓 週報"), ("monthly", "📘 月報")):
         rows = [r for r in idx.get(kind) or [] if isinstance(r, dict) and r.get("text")]
@@ -6760,6 +6862,10 @@ def _longfei_one(doc):
             "decisions": [d for d in (doc.get("decisions") or []) if isinstance(d, dict)]}
 
 
+LONGFEI_REAL_EXTRA = ["MHI"]          # 唔喺 LONGFEI_PRODUCTS 嘅真倉產品（VM 用合約代號 MHI 存）
+LONGFEI_PAGE_REAL = ("MHI", "HSI")    # 使用者 11-18：龍飛陣頁真倉只顯示恒指；美股（10-19 QQQ／SPY）唔再顯示
+
+
 def longfei_data():
     products, real = {}, {}
     for p in LONGFEI_PRODUCTS:
@@ -6769,6 +6875,10 @@ def longfei_data():
         if isinstance(doc, dict):
             products[p] = _longfei_one(doc)
         rdoc = gcs_read_json(f"{_longfei_base(p, 'REAL')}/latest.json", None)   # [R209] 真倉
+        if isinstance(rdoc, dict):
+            real[p] = _longfei_one(rdoc)
+    for p in LONGFEI_REAL_EXTRA:                             # 使用者 11-18：MHI 真倉存 longfei/real/MHI/，之前頁面冇讀
+        rdoc = gcs_read_json(f"{_longfei_base(p, 'REAL')}/latest.json", None)
         if isinstance(rdoc, dict):
             real[p] = _longfei_one(rdoc)
     if not products and not real:
@@ -6863,7 +6973,7 @@ def _lf_product_section(p, d, real=False):
                      f"<td{color}>{_cn(pt, nd, sign=True)}</td><td>{esc(str(o.get('reason') or '')[:80])}</td>"
                      f"<td>{esc(str(t.get('reason') or '')[:60])}</td></tr>")
     trades_html = ("<h3>📒 成交紀錄</h3>"
-                   + ("<div style='overflow-x:auto'><table><tr><th>開倉</th><th>平倉</th><th>方向</th><th>開倉價</th><th>平倉價</th>"
+                   + ("<div class='lf-scroll'><table><tr><th>開倉</th><th>平倉</th><th>方向</th><th>開倉價</th><th>平倉價</th>"
                       "<th>點數</th><th>入場理由</th><th>出場原因</th></tr>" + rows + "</table></div>" if rows else
                       "<p class='muted'>未有平倉成交。</p>"))
     drows = "".join(
@@ -6872,7 +6982,7 @@ def _lf_product_section(p, d, real=False):
         f"<td>{_cn(d2.get('last'), nd)}</td><td>{esc(str(d2.get('reason') or '')[:120])}</td>"
         f"<td>{esc(str(d2.get('rejected') or ''))}</td></tr>" for d2 in reversed(d["decisions"][-5:]))
     dec_html = ("<h3>🧠 最近決策</h3>"
-                + ("<div style='overflow-x:auto'><table><tr><th>時間</th><th>決定</th><th>價</th><th>理由</th><th>風控紀錄</th></tr>"
+                + ("<div class='lf-scroll'><table><tr><th>時間</th><th>決定</th><th>價</th><th>理由</th><th>風控紀錄</th></tr>"
                    + drows + "</table></div>" if drows else "<p class='muted'>未有決策紀錄。</p>"))
     return (f"<div class='section' id='{sid}'><h2>{'💰 真倉・' if real else '🧪 模擬・'}{esc(p)}・"
             f"{esc(LONGFEI_PRODUCT_NAMES.get(p, p))}</h2>" + warn + top
@@ -6976,7 +7086,7 @@ def _lf_period_html(prods, real):
             "<div style='overflow-x:auto'><table><tr><th>期間</th><th>平倉筆數</th><th>勝率</th><th>合計</th>"
             "<th>最好產品</th><th>最差產品</th></tr>" + body + "</table></div>" if rows else "<p class='muted'>未有平倉成交。</p>"))
     return (f"<div class='section'><h2>🗓 {'真倉' if real else '模擬倉'}期間總結（全部產品合計，HK$）</h2>"
-            + _lf_rolling_html(prods) + "".join(parts)
+            + "<div class='lf-scroll'>" + _lf_rolling_html(prods) + "".join(parts) + "</div>"
             + "<p class='muted' style='font-size:13px'>按平倉時間計；香港時間凌晨 6 點前平倉計前一個交易日；每週由星期一起；"
               "未扣佣金；美股按 1 美元 = 7.8 港元。</p></div>")
 
@@ -7007,7 +7117,8 @@ def _lf_group(prods, total, real):
     hk = lambda v: "—" if v is None else f"HK${v:+,.0f}"
     pre = "lf-real-" if real else "lf-"
     orow = ""
-    for p in LONGFEI_PRODUCTS:
+    order = list(LONGFEI_REAL_EXTRA) + LONGFEI_PRODUCTS if real else LONGFEI_PRODUCTS
+    for p in order:
         d = prods.get(p)
         if not d:
             if not real:
@@ -7036,7 +7147,7 @@ def _lf_group(prods, total, real):
            + _lf_metric_cards(total, "HK$", lambda v: hk(v))
            + "<p class='muted' style='font-size:13px'>美股 ETF 按 1 美元 = 7.8 港元換算；未扣佣金"
            + ("" if real else "同滑價") + "；樣本少時只供參考。</p></div>")
-    secs = "".join(_lf_product_section(p, prods[p], real) for p in LONGFEI_PRODUCTS if p in prods)
+    secs = "".join(_lf_product_section(p, prods[p], real) for p in order if p in prods)
     kind = "real" if real else "sim"            # [R260] 真倉／模擬倉用唔同顏色框，一眼分得開
     banner = (f"<div class='lf-banner' id='lf-{kind}-top'>{'💰 真倉（真金白銀）' if real else '🧪 模擬倉（前向測試）'}</div>")
     return f"<div class='lf-grp lf-{kind}'>" + banner + overview + _lf_period_html(prods, real) + tot + secs + "</div>"
@@ -7044,6 +7155,8 @@ def _lf_group(prods, total, real):
 
 LONGFEI_CSS = (   # [R260] 使用者 10-20：真倉／模擬倉各區「全部都一樣款，好難搵」→ 分色框
     ".lf-grp{margin-bottom:28px}"
+    ".lf-scroll{max-height:420px;overflow:auto;border:1px solid #e5e7eb;border-radius:8px}"   # 使用者 11-18：期間總結、成交紀錄、最近決策加捲軸
+    ".lf-scroll th{position:sticky;top:0;background:#fff;z-index:1}"
     ".lf-banner{font-size:20px;font-weight:700;padding:10px 18px;border-radius:12px;margin:8px 0 14px;color:#fff}"
     ".lf-real .lf-banner{background:#b45309}.lf-sim .lf-banner{background:#1d4ed8}"
     ".lf-real .section{border-left:8px solid #d97706;background:#fffbeb}"
@@ -7063,8 +7176,8 @@ MANUAL_RULES = [
      "落單嗰刻就決定止蝕位；之後只可以向有利方向移（收緊），唔好因為「等佢返嚟」而移遠。",
      "勝率約七成，但平均輸係平均贏嘅 3 至 8 倍：輸單冇及早止蝕。"),
     ("蝕緊嘅倉唔好拖過 1 日、唔好帶過夜", False,
-     "揸超過 1 日嘅單整體大蝕；揸 4 小時至 1 日嘅單最好。蝕緊就喺當日處理。",
-     "持倉 > 1 日：獲利因子 0.25；4 小時至 1 日：獲利因子 4.9（94 筆，t 4.2）。"),
+     "揸超過 1 日嘅蝕倉整體大蝕。蝕緊就喺當日處理。",
+     "持倉 > 1 日：獲利因子 0.25（10-22 前）；10-23 後樣本外 0.37（21 筆），方向重現。[R385] 原本「4 小時至 1 日最好」樣本外冇重現（4.9 → 1.1），使用者 11-17 決定刪走（IDEAS #11086）。"),
     ("贏單要揸，用移動止蝕跟住", False,
      "有浮賺、走勢未轉，就唔好賺少少就走；用移動止蝕鎖利。最賺錢嘅單多數係順勢沽空 HSI 揸 1 至 3 日。",
      "頭 10 大贏單有 9 筆係 HSI 順勢沽空，揸過夜。"),
@@ -7080,6 +7193,205 @@ MANUAL_RULES = [
 ]
 
 
+# [R369] 使用者 11-15：「將以下文章放喺我人手交易筆記開多一版新」——守真《缸湖心法》（2026-11-8 芻稿），原文照錄，只做排版。
+# [R370] 使用者 11-15：「變繁體字加emoji」——轉繁體（opencc s2hk＋人手修正），每節／每條前加 emoji；內容不改。
+MANUAL_NOTES_V2 = """📜 開宗明義:
+本文雖謂老生常談, 卻是筆者窮40餘年江湖經驗撮成, 或多或少可為後學者一點規範, 江湖兇險, 以之作警惕可也。
+✍️ 守真
+2026-11-8初稿於中國香港
+🦁 前言:
+期指乃金融衍生工具, 本為股票套戥及對沖而設計, 零和遊戲, 鄰之厚君之薄, 不可以等閒視之。金錢世界奉行叢林法則, 弱肉強食, 猶如獅子搏兔, 大戶必勝小戶, 錢多必贏錢少, 如何在獅口餘生, 甚或成長繁衍, 費煞思量; 非以狡兔三窟以避其魔爪, 再效偉人雋語心法, 以游擊戰克之, 鬥智鬥力, 缺一不為功, 智乃扭盡六壬, 逆向思維, 莫以常規而處之; 力乃借力打力, 智力, 耐力, 韌力, 及腳力, 勝了即跑, 伺機再戰; 記著鐵律: 袋左先對得住祖先, 唔去袋慎防穿褲袋。
+📖 內文:
+🎯 目的:  資本增值, 豐富生活
+💰 目標:  投入本金98X
+⚔️ 鐵律篇:  三大紀律 八項注意
+🛡️ 1. 風險管理
+💎 1.1 保本為先
+💵 1.2 現金為王
+📈 1.3 複利為主
+🌊 1.4 順勢為上
+♟️ 2. 策略戰術
+🧠 2.1 運籌帷幄, 決勝千里, 智諸葛安居平五路
+🍉 2.2 西瓜靠大邊, 財神附旺不附衰, 投資順勢行
+📅 2.3 策略分長中短期, 間距可以年月日分
+🔧 2.4 策略要以穩中求勝精神, 適時檢討, 即時糾錯
+🌊 2.5 戰術以波幅求最大化勝果, 以牛皮上落為基本收益
+🎯 2.6 戰術以實戰為主, 不崇尚空談, 以結果為依歸
+📊 2.7 遇模稜兩可趨勢, 依歷年概率數據為參考, 不猜測
+🏦 2.8 政經同源, 經濟以利率, 債息, 股息, 油價等作考量
+🌍 2.9 政治以國家政策, 央行動向, 國際視野, 地緣政治, 突發新聞為參考基礎
+🗺️ 2.10 再綜合資金流向, 板塊輪動, 黃金動向, 虛擬幣走勢, 及季節性因素等構建工作藍圖
+🏰 2.11 選股要以有穩定現金流, 護城河, 肯派息, 有增長, 管理水平好, 及欠債比率合理的公司 
+🚫 2.12 偽資產不能創造現金流, 切勿被五花八門資訊矇蔽 
+⚖️ 2.13 投放比率以權重分配為佳, 切勿聚於一家減低風險 
+🌾 2.14 地球稀有資源有限, 農產品亦受天氣主宰, 這些非人力所能控制, 這些不妨列入投資範疇 
+🧘 3. 戒急用忍  
+🏔️ 3.1 謀定而後動, 物以罕為貴, 登高方瞻遠
+🤫 3.2 無聲勝有聲, 空鼓最大聲, 雜音多吹噓, 耳靜則心靈
+🛤️ 3.3 避重就輕, 跟政策走, 不走歪路, 不走彎路
+⚖️ 3.4 價格基於供求關係, 無所謂高低平貴標準, 超買超賣均正常, 極度水平則回頭, 物極必反
+⛔ 3.5 寧願錯過, 不可做錯, 不可輕信人言, 老千股一入侯門深似海, 一路向下炒, 再大合併大供股, 手段殘酷永不翻身, 肯斬都冇人要; 皆因沒有事前研究及感性誤事,
+🌫️ 3.6 不明朗市勢, 不動為宜, 冒進易逆市, 進退兩難
+🏁 3.7 見好即收, 進退有度, 目標既達, 鳴金收兵,
+🔍 3.8 捕捉拐點, 把握機遇, 做足準備功夫, 來時多有跡象
+🎣 3.9 方向正確, 不妨守株待兔, 姜太公臨江垂釣候文王
+⚡ 3.10 當機立斷, 猶疑間輕舟已過萬重山
+🪜 3.11 一步登天難, 平步可青雲, 拾級而上, 緩急有致
+📌 4. 八項注意
+🔮 4.1 人無預測能力, 造物往往弄人, 天若有情天亦老, 切勿一廂情願; 但人卻有分析能力, 集數據統而計之, 雖謂滯後然亦可作為憑據而測之
+🥢 4.2 人棄我不取, 籮底賣剩蔗
+🐅 4.3 貨輕路走遠, 貨重沿途卸, 山路崎嶇多虎狼, 平安賴快跑
+🎲 4.4 愛拼未必會贏, 不拼亦不會輸, 切勿孤注求勝
+⚖️ 4.5 價格基於供求關係 收益繫於投入與回報
+🪫 4.6 量力而為, 時刻留意倉底, 按金不足莫奈何
+🔁 4.7 歷史往往重演, 皆因人類行為經常複製, 傷疤癒了就忘卻苦楚, 最易犯錯貪勝不知輸
+🗡️ 4.8 做錯忍痛斬立決, 壯士斷臂保全身
+⚔️ 5. 戰術漫談
+🎯 5.1 順勢追殺也須保留倉位防反水, 亦步亦趨, 止賺上移, 穩紮穩打, 保持勝果
+↩️ 5.2 逆勢以退為進, 逢二退一, 將成本上移, 沿路卸貨減損失, 且戰且走逆轉勝
+⚠️ 5.3 溝貨平均成本法, 不能距離入貨價太近, 否則會被牢牢縛住, 雙重虧損
+🏃 5.4 揸貨炒上也不能過重, 適當價位要放回些市場, 待後進者接力, 保持實力候機再吸, 步步為營, 揸到轉勢為止。就算回調也先吃了頭注。
+📉 5.5 以平均線作買賣依據較有保險, 若幾條平均線扭在一起往往預兆後市會上或落, 這時Bollinger, SAR, RSI及MACD均處於中性狀態, 就不要買賣以防站錯邊, 但成交量可見端倪。
+🗓️ 5.6 日線圖上升跌韻律, 週線, 月線走勢均可對實戰有參考價值。
+📏 5.7 指數買賣以是日波幅內進行, 能感知高或低點則事半功倍。
+🏁 5.8 可以用既定收入為戰鬥目標, 一旦達到鳴金收兵, 人性往往貪勝不知輸。
+📰 5.9 每日突發新聞, 政府重要數據, 股票業績公佈均影響市場心態, 人同此心, 情緒行為, 或亢奮或沮喪, 不一而足, 視當時情況而定戰術。
+💪 5.10 戰術林林總總, 但按金最少有三注, 前人金句: 贏谷輸縮數熟心毒
+🪁 5.11 過夜才能賺大錢, 情況允許下可放紙鳶式去追求擴大利潤, 總之高利潤高風險是千古不易道理。
+💬 6. 雋語心法
+⛵ 6.1 任憑風浪起, 穩坐釣魚船, 方向正確, 不理小波浪, 使命必達
+🔄 6.2 敵進我退, 敵退我打, 追漲殺跌, 順勢而行
+🗿 6.3 敵軍圍困萬千重, 我自巋然不動, 大波浪市, 不明朗市勢, 謀定而後動
+❄️ 6.4 牢騷太盛防腸斷, 任何情況下均要冷靜,
+📚 6.5 沒有實地調查就沒有發言權, 深入分析研討才是致勝之道, 熟習股市走勢基本知識, 例如天線, 錘頭, 十字星, 頭肩頂, 平均線等理論基礎, 蓋因人人如是操作, 你不懂就落後於人, 就易受人誤導
+🔭 6.6 風物長宜放眼量, 目標正確, 長線才可食大茶飯
+🏹 6.7 宜將剩勇追窮寇, 追著趨勢買或沽, 直至轉勢為止
+🌏 6.8 問蒼茫大地, 誰主沉浮? 萬物有主宰, 長幼有尊卑, 賓主有別, 事有緩急輕重, 賭博更分莊閒, 要認清形勢才能順勢得心應手。
+🐂 6.9 風吹草低見牛羊, 好股壞股經不起時間考驗及數據分析, 時勢一到, 高下立見
+🙅 6.10 賣仔莫摸頭, 一摸眼淚流, 不懊悔, 不抱怨, 向前看。
+📱 6.11 有優勢而無準備不是優勢, 要熟習現行應用之APPS, 軟件操作程序及確保網絡通訊暢通以免一時急就章而引發手誤。
+📈 6.12 歷史上股票指數長期向上, 縱有跌市及大調整, 過後一段時間都是恢復向上走勢. 這是人性向好看的必然心理, 所以就算期指設計為偏淡對沖, 但大體上買上是較為優勝; 當然要取決於當時的收益率是否符合或脫離現實水平; 總之不合理的事一定不會長久維持的。
+🦈 6.13 散戶大多有畏高心理, 敢輸不敢贏, 大戶就捉正此人性弱點而製造走勢陷阱進行殺戮, 憑藉本身財雄勢大. 再配合所控制媒體發放消息, 製造一面倒單邊走勢, 升到你唔信, 或跌到你驚, 趕盡殺絕, 以震倉, 牛皮市, 黑白天鵝等多不勝數手段去達到財富轉移目的。時刻告誡:  財不入急門, 光棍佬教仔, 便宜莫貪, 一切量力而為可也。
+🙏 6.14 偏見引致傲慢, 保持謙卑, 勝不驕, 敗不餒, 兼聽則明, 偏聽則暗, 將之視為一門生意, 細水長流, 穩中求勝。
+⏳ 6.15 投資是把命運交給規律, 讓時間來將資產增值;    賭博是將命運交給運氣, 怎會一世咁好彩。
+📊 6.16 讓數據說話, 感覺只一時
+✋ 6.17 不熟不做, 手多必殃。
+🛤️ 6.18 人間正道是滄桑, 寓意世間無一帆風順的事, 只要奮鬥堅持, 方向正確, 歷盡磨鍊, 經過時間考驗終成正果的, 這是有志者事竟成的道理。
+💎 6.19 股票價格本是印證業績的, 但卻被人類行為而扭曲了, 往往好物沉歸底, 而須價值投資者去發掘。"""
+
+# [R371] 使用者 11-15：「以下一段轉繁體字 加在網頁尾」——轉繁體（說、竟人手修正），原文照錄。
+MANUAL_NOTES_V2_TAIL = """話說茲定下一個目標(夢想)HKD10000000，一年有240工作天，容錯率10%，就是240x0.8=192天，每天計劃贏50000，輸亦限在50000，那就是9600000了，以納指每點20US計即156HK=320點，以每日波幅動輒超300點來計，並非遙不可及的事啊!😁
+萬里之行始於足下，一切要身體力行，持之以恆，寫在日記簿上，只要看準方向，戒急用忍，相信有志者事竟成，謀事在人，上天眷顧事必成，是以共勉。
+這個奇想可否由程式去達成任務？"""
+
+# [R372] 雋語心法逐條出處（使用者 11-15：「雋語心法 每一點都加上出處」）。查唔到確切出處嘅標「俗語」或「作者心得」。
+SHOUZHEN_SOURCES = {
+    # [R384] 使用者 11-17「改完後，寫典故，出處」：其餘章節逐條補典故／出處（不確定嘅標「俗語」或「化用」）
+    "期指乃": "「鄰之厚，君之薄也」出自《左傳・僖公三十年》燭之武退秦師；「獅子搏兔，亦用全力」為俗語；「狡兔三窟」出自《戰國策・齊策》馮諼客孟嘗君；「扭盡六壬」為粵語俗語（六壬係古代占卜術）；「借力打力」為武術（太極）用語",
+    "鐵律篇": "「三大紀律，八項注意」出自毛澤東為工農紅軍訂嘅軍紀（1928 年起陸續訂立，1947 年統一頒布）",
+    "1.2": "投資格言「Cash is King（現金為王）」，1987 年股災後流行",
+    "1.3": "「複利是世界第八大奇蹟」常被指為愛因斯坦所講（出處存疑）",
+    "1.4": "投資格言「The trend is your friend（趨勢是你的朋友）」",
+    "2.1": "「運籌帷幄之中，決勝千里之外」出自《史記・高祖本紀》劉邦讚張良；「安居平五路」出自《三國演義》第八十五回，諸葛亮安坐家中退五路兵",
+    "2.2": "粵語俗語「西瓜靠大邊」；「財神附旺不附衰」為民間俗語",
+    "2.11": "「護城河（economic moat）」係股神巴菲特（Warren Buffett）選股概念",
+    "2.13": "投資格言「唔好將所有雞蛋放喺同一個籃」（分散投資）",
+    "3.": "「戒急用忍」出自清康熙帝訓示皇四子胤禛（雍正）嘅話，雍正將佢寫成匾額自勉",
+    "3.1": "「謀定而後動」化自《孫子兵法》「先謀後戰」；「物以罕為貴」化自俗語「物以稀為貴」；「登高方瞻遠」化自唐・王之渙《登鸛雀樓》「欲窮千里目，更上一層樓」",
+    "3.2": "「此時無聲勝有聲」出自唐・白居易《琵琶行》；「空鼓最大聲」為作者化用粵語俗語「空桶最大聲」",
+    "3.4": "「物極必反」化自《呂氏春秋・博志》「全則必缺，極則必反」",
+    "3.5": "「侯門一入深如海，從此蕭郎是路人」出自唐・崔郊《贈去婢》",
+    "3.9": "「守株待兔」出自《韓非子・五蠹》；「姜太公釣魚，願者上鈎」為歇後語，典出姜子牙渭水垂釣候周文王（《史記・齊太公世家》）",
+    "3.10": "「兩岸猿聲啼不住，輕舟已過萬重山」出自唐・李白《早發白帝城》",
+    "3.11": "「平步青雲」為成語，化自《史記・范雎蔡澤列傳》「不意君能自致於青雲之上」",
+    "4.2": "「人棄我取，人取我與」出自《史記・貨殖列傳》白圭經商之道（作者反用為「人棄我不取」）；「籮底橙」「賣剩蔗」為粵語俗語，指揀剩嘅次貨",
+    "4.3": "作者心得（行商俗諺：貨少走得遠、貨多沿路賣）",
+    "4.6": "「度德而處之，量力而行之」出自《左傳・隱公十一年》",
+    "4.7": "俗語「好了傷疤忘了痛」；「歷史總是重演」為常見格言",
+    "4.8": "「蝮蛇螫手，壯士解腕」出自《三國志・魏書・陳泰傳》，後作「壯士斷臂」",
+    "5.1": "「亦步亦趨」出自《莊子・田子方》；「穩紮穩打」為成語",
+    "5.2": "作者心得（「逢二退一」為作者戰術）；「以退為進」為成語",
+    "5.4": "「步步為營」出自《三國演義》第七十一回，黃忠用法正之計「步步為營」取定軍山",
+    "5.5": "技術分析：保力加通道（John Bollinger）、拋物線 SAR 同 RSI（J. Welles Wilder）、MACD（Gerald Appel）",
+    "5.8": "「鳴金收兵」為古代軍事用語（敲鑼收兵）",
+    "5.10": "粵語投資俗語「贏谷輸縮」（贏就加注、輸就收細）",
+    "5.11": "作者心得（「放紙鳶」比喻放長線、讓利潤奔跑）",
+    "萬里之": "「千里之行，始於足下」出自《老子》第六十四章；「有志者事竟成」出自《後漢書・耿弇傳》；「謀事在人，成事在天」出自《三國演義》第一百零三回",
+    "4.1": "「天若有情天亦老」：毛澤東《七律・人民解放軍佔領南京》（1949）（原句出自唐・李賀《金銅仙人辭漢歌》）",
+    "6.1": "毛澤東（「任憑風浪起，穩坐釣魚船」；原為民間俗語）",
+    "6.2": "毛澤東・游擊戰「十六字訣」（1928 井岡山）：「敵進我退，敵駐我擾，敵疲我打，敵退我追」",
+    "6.3": "毛澤東《西江月・井岡山》（1928）：「敵軍圍困萬千重，我自巋然不動」",
+    "6.4": "毛澤東《七律・和柳亞子先生》（1949）：「牢騷太盛防腸斷，風物長宜放眼量」",
+    "6.5": "毛澤東《反對本本主義》（1930）：「沒有調查，沒有發言權」",
+    "6.6": "毛澤東《七律・和柳亞子先生》（1949）：「風物長宜放眼量」",
+    "6.7": "毛澤東《七律・人民解放軍佔領南京》（1949）：「宜將剩勇追窮寇，不可沽名學霸王」",
+    "6.8": "毛澤東《沁園春・長沙》（1925）：「問蒼茫大地，誰主沉浮？」",
+    "6.9": "北朝民歌《敕勒歌》：「天蒼蒼，野茫茫，風吹草低見牛羊」",
+    "6.10": "粵語俗語：「賣仔莫摸頭，一摸眼淚流」",
+    "6.11": "毛澤東《論持久戰》（1938）：「有優勢而無準備，不是真正的優勢」",
+    "6.12": "作者心得（市場經驗）；「不合理的事一定不會長久」近似黑格爾「凡存在皆合理」之反語，非直接引文",
+    "6.13": "粵語俗語：「財不入急門」；歇後語「光棍佬教仔——便宜莫貪」",
+    "6.14": "「兼聽則明，偏聽則暗」出自《資治通鑑・唐紀》魏徵對唐太宗；「勝不驕，敗不餒」為俗語；「偏見引致傲慢」化自珍・奧斯汀《傲慢與偏見》",
+    "6.15": "作者心得",
+    "6.16": "作者心得（近似現代管理格言「讓數據說話」）",
+    "6.17": "商界俗語「不熟不做」；「手多必殃」為粵語俗語",
+    "6.18": "毛澤東《七律・人民解放軍佔領南京》（1949）：「天若有情天亦老，人間正道是滄桑」",
+    "6.19": "作者心得（近似價值投資理念：價格短期受情緒扭曲、長期回歸業績）",
+}
+
+
+
+
+def _manual_tabs(cur):
+    tabs = [("1", "📏 第一版：成交統計守則"), ("2", "📜 第二版：守真心法（2026-11-8 初稿）")]
+    return "<div class='section' style='display:flex;gap:12px;flex-wrap:wrap'>" + "".join(
+        f"<b>{esc(t)}</b>" if k == cur else f"<a href='?view=rules&v={k}'>{esc(t)}</a>" for k, t in tabs) + "</div>"
+
+
+def build_manual_notes_v2_page():
+    nav = page_nav("rules")
+    head = f"<div class='nav'><div class='brand'><h1 class='page-title'>📜 人手交易筆記・守真心法</h1></div>{nav}</div>"
+    out, sec, toc = [], [], []           # [R372] toc：(錨點, 標題)
+    cur = {"id": None}
+    def flush():
+        if sec:
+            sid = cur["id"]
+            out.append(f"<div class='section' id='{sid}'>" if sid else "<div class='section'>")
+            out.append("".join(sec) + "</div>"); sec.clear()
+    def src(key):                        # [R384] 典故／出處一行
+        note = SHOUZHEN_SOURCES.get(key)
+        return f"<br><span class='muted' style='font-size:13px'>📖 出處：{esc(note)}</span>" if note else ""
+    def start(title):
+        flush(); cur["id"] = f"s{len(toc) + 1}"; toc.append((cur["id"], title))
+    for raw in MANUAL_NOTES_V2.split("\n"):
+        line = raw.strip()
+        if not line:
+            continue
+        core = re.sub(r"^[^\w]+", "", line)   # [R370] 行首 emoji 唔影響判斷
+        if re.match(r"^\d+\.\s+\S", core) and not re.match(r"^\d+\.\d", core):
+            start(line); sec.append(f"<h2>{esc(line)}</h2>")
+            hk = src(core.split()[0])
+            if hk:
+                sec.append(f"<p style='margin:0 0 6px'>{hk[4:]}</p>")
+        elif re.match(r"^\d+\.\d+", core):
+            extra = src(core.split()[0])
+            sec.append(f"<p style='margin:6px 0;text-align:justify'>{esc(line)}{extra}</p>")   # [R373] 左右對齊
+        elif re.match(r"^(開宗明義|前言|內文|内文|鐵律篇|铁律篇|目的|目標)\s*:", core):
+            if core.startswith(("開宗明義", "前言", "內文", "内文")):
+                start(line.rstrip(":： "))
+            sec.append(f"<p><b>{esc(line)}</b>{src(core.split(':')[0].strip())}</p>")
+        else:
+            sec.append(f"<p style='text-align:justify'>{esc(line)}{src(core[:3])}</p>")
+    start("🌟 後記：千萬之夢")
+    sec.append("<h2>🌟 後記：千萬之夢</h2>" + "".join(
+        f"<p style='text-align:justify'>{esc(l.strip())}{src(l.strip()[:3])}</p>" for l in MANUAL_NOTES_V2_TAIL.split("\n") if l.strip()))   # [R371]
+    flush()
+    toc_html = ("<div class='section'><h2>📑 目錄</h2><ul style='margin:0;padding-left:4px;list-style:none;line-height:1.9'>"
+                + "".join(f"<li><a href='#{i}'>{esc(t)}</a></li>" for i, t in toc) + "</ul></div>")
+    foot = "<p class='muted' style='font-size:13px'>使用者人手交易筆記，原文照錄（只修正明顯錯別字及日式異體字）；「📖 出處」係總指揮補充嘅典故，查唔到確切出處嘅標「俗語」、「化用」或「作者心得」。只係個人心法，唔係落單指令。</p>"
+    return html_page("人手交易筆記・守真心法", head + _manual_tabs("2") + toc_html + "".join(out) + foot)
+
+
 def build_manual_rules_page():
     nav = page_nav("rules")
     head = f"<div class='nav'><div class='brand'><h1 class='page-title'>📏 人手交易守則</h1></div>{nav}</div>"
@@ -7092,7 +7404,7 @@ def build_manual_rules_page():
         for i, (title, alarm, rule, why) in enumerate(MANUAL_RULES, 1))
     foot = ("<p class='muted' style='font-size:13px'>只係紀律提醒，唔係落單指令。過往成交統計唔代表將來；"
             "樣本只得 5 個月。龍飛陣每月重新跑一次成交分析再更新。</p>")
-    return html_page("人手交易守則", head + intro + items + foot)
+    return html_page("人手交易守則", head + _manual_tabs("1") + intro + items + foot)
 
 
 # [R258] 📐 分析圖（?view=charts；&format=json）：讀 GCS charts/index.json（scripts/charts_publish.py 由
@@ -7373,46 +7685,57 @@ def _analyst_day_tally(calls):
     return hit, len(done), len(calls) - len(done)
 
 
+def _analyst_scroll(html):
+    """[R387] 使用者 11-18「龍飛陣分析所有格都加捲軸」：每格內容包一個捲動框。"""
+    return ("<div style='max-height:520px; overflow:auto; border:1px solid rgba(128,128,128,.35); border-radius:6px; "
+            f"padding:4px 10px; margin:6px 0 0'>{html}</div>")
+
+
 def build_analyst_page(h, open_day=None, err=None):
     nav = page_nav("analyst")
     head = (f"<div class='nav'><div class='brand'><h1 class='page-title'>📝 龍飛陣分析</h1></div>{nav}</div>"
-            "<p style='margin:4px 0 8px'><a href='?view=user_notes'>📄 使用者分析原文（PDF）→</a></p>")
+            "<p style='margin:4px 0 8px'><a href='?view=posts'>✍️ 每日九篇（ES／NQ／恒指 × 盤前／盤中／盤後 PDF）→</a>"
+            "　<a href='?view=user_notes'>📄 龍飛分析原文（PDF）→</a></p>")
     if err:
         return html_page("龍飛陣分析", head + f"<div class='section'>{esc(err)}</div>")
     docs, sc = h.get("docs") or [], h.get("scorecard") or {}
-    if not docs:
-        return html_page("龍飛陣分析", head + "<div class='section'><p class='muted'>暫時未有分析。</p></div>")
     by_day = {}
     for c in sc.get("calls") or []:
         by_day.setdefault(c.get("date"), []).append(c)
-    open_day = open_day if open_day in {d.get("date") for d in docs} else docs[0].get("date")
+    open_day_req = open_day if open_day in {d.get("date") for d in docs} else None   # 有 &day= 先展開嗰篇連圖
+    open_day = open_day_req or (docs[0].get("date") if docs else None)
     trows = ""
     for d in docs:
         hit, n, pend = _analyst_day_tally(by_day.get(d.get("date")) or d.get("calls") or [])   # 計分卡未計到嘅新篇：全部當未到期
         trows += (f"<tr><td><a href='?view=analyst&day={esc(d.get('date'))}#d-{esc(d.get('date'))}'>{esc(d.get('date'))}</a></td>"
                   f"<td>{esc(d.get('title'))}</td><td style='text-align:right'>{hit}／{n}</td>"
                   f"<td style='text-align:right'>{_rate_pct(hit / n) if n else '—'}</td><td style='text-align:right'>{pend}</td></tr>")
-    top = ("<div class='section'><h2>🎯 學得點：計分卡</h2>"
+    top = ("<div class='section'><h2>🎯 學得點：計分卡</h2>" + _analyst_scroll(
            "<p class='muted' style='font-size:13px'>龍飛陣學你嘅思路每日寫（星期二至六 08:20 HKT），舊嘅全部保留；"
            "每篇嘅判斷到期後由程式對照真實收市自動計分。</p>"
            + _analyst_new_banner(sc)                                                     # [R360] 新計分結果提示
            + ANALYST_SCORECARD_HELP.format(status=esc(_analyst_scorecard_status(sc)))   # [R350b] 分析頁都加白話說明
            + _analyst_summary_table(sc)
            + "<h3>📈 逐篇命中</h3><table><tr><th>日期</th><th>標題</th><th style='text-align:right'>命中／已到期</th>"
-           f"<th style='text-align:right'>命中率</th><th style='text-align:right'>未到期</th></tr>{trows}</table></div>")
-    body = ""
+           f"<th style='text-align:right'>命中率</th><th style='text-align:right'>未到期</th></tr>{trows}</table>") + "</div>")
+    # [R391] 每日合併分析 11-19 起停出。[R392] 使用者 11-19「將每日九篇放喺最頂，等讀者可以根據需要撳入去 PDF 睇，之前嘅分析擺喺之後」
+    posts, perr = _ai_posts_load()
+    ptab = _ai_posts_tables(posts, max_days=7)
+    body = ("<div class='section'><h2>✍️ 每日九篇（ES／NQ／恒指 × 盤前／盤中／盤後）</h2>"
+            "<p class='muted' style='font-size:13px'>撳入去開 PDF；最近 7 日，舊嘅去 <a href='?view=posts'>全部每日九篇 →</a>。只是分析，不是落單指令。</p>"
+            + (f"<p>{esc(perr)}</p>" if perr else "") + _analyst_scroll(ptab or "<p class='muted'>暫時未有。</p>") + "</div>")
+    old = ""
     for d in docs:
         day = d.get("date")
         calls = _analyst_calls_table(by_day.get(day) or [], with_date=False) or _analyst_calls_table(d.get("calls") or [], with_date=False)
         inner = (f"<p class='muted' style='font-size:13px'>寫於 {esc(d.get('generated_hkt') or '—')} HKT</p>"
                  + _analyst_md(d.get("markdown")) + (f"<h3>🎯 本篇判斷</h3>{calls}" if calls else ""))
-        if day == open_day:
-            body += (f"<div class='section' id='d-{esc(day)}'><h2>📝 {esc(day)}・{esc(d.get('title'))}</h2>"
-                     f"{inner}{_analyst_imgs(d)}</div>")
-        else:
-            body += (f"<div class='section' id='d-{esc(day)}'><details><summary><b>📝 {esc(day)}・{esc(d.get('title'))}</b></summary>"
-                     f"{inner}<p><a href='?view=analyst&day={esc(day)}#d-{esc(day)}'>🖼 睇當日圖</a></p></details></div>")
-    return html_page("龍飛陣分析", head + top + body, "<meta http-equiv='refresh' content='900'>")
+        imgs = _analyst_imgs(d) if day == open_day and day == (open_day_req or "") else f"<p><a href='?view=analyst&day={esc(day)}#d-{esc(day)}'>🖼 睇當日圖</a></p>"
+        old += (f"<div id='d-{esc(day)}'><details{' open' if day == open_day_req else ''}><summary><b>📝 {esc(day)}・{esc(d.get('title'))}</b></summary>"
+                + _analyst_scroll(f"{inner}{imgs}") + "</details></div>")
+    body += ("<div class='section'><h2>📚 之前嘅每日分析（已停出）</h2>"
+             "<p class='muted' style='font-size:13px'>撳標題展開；11-19 起改為上面每日九篇。</p>" + old + "</div>")
+    return html_page("龍飛陣分析", head + body + top, "<meta http-equiv='refresh' content='900'>")   # [R389] 使用者 11-19「計分卡喺最底」
 
 
 # 使用者 11-02「我每一次嘅文章同埋圖片將佢變成一個PDF放在網上，等我每一次睇返原文都會睇到」：
@@ -7441,7 +7764,7 @@ def handle_user_notes_get(req):
         items, err = [], "讀取失敗，請稍後再試。"
     if req.args.get("format") == "json":
         return jsonify({"status": "error" if err else "ok", "notes": items})
-    head = (f"<div class='nav'><div class='brand'><h1 class='page-title'>📄 使用者分析原文（PDF）</h1></div>"
+    head = (f"<div class='nav'><div class='brand'><h1 class='page-title'>📄 龍飛分析原文（PDF）</h1></div>"
             f"{page_nav('analyst')}</div>")
     rows = "".join(f"<tr><td>{esc(it.get('posted_hkt'))}</td>"
                    f"<td><a href='?view=user_note&f={esc(it.get('file'))}' target='_blank'>{esc(it.get('title'))}</a></td>"
@@ -7452,8 +7775,72 @@ def handle_user_notes_get(req):
             + (f"<p>{esc(err)}</p>" if err else "")
             + (f"<table><tr><th>貼出時間（HKT）</th><th>文章</th><th>圖</th></tr>{rows}</table>" if rows
                else "<p class='muted'>暫時未有。</p>") + "</div>")
-    return html_page("使用者分析原文", head + body)
+    return html_page("龍飛分析原文", head + body)
 
+
+
+# [R389] 使用者 11-19「每日恆指 ES NQ 寫盤前 盤中 盤後俾我核對，即係每日你要寫九篇，每篇用 PDF 寫完之後 upload 喺網頁度，想睇就入去」：
+# 分析專欄用 scripts/analyst_post_pdf.py 印 PDF 放 ops/longfei/analyst/posts/（index.json）。?view=posts 按日列 3×3 表；&f= 開 PDF。
+AI_POSTS_PREFIX = ANALYST_PREFIX + "posts/"
+_AI_POST_RE = re.compile(r"^\d{4}-\d{2}-\d{2}_(ES|NQ|HSI)_(premarket|intraday|close)\.pdf$")
+AI_POST_MARKETS = (("HSI", "恒指"), ("ES", "ES"), ("NQ", "NQ"))
+AI_POST_KINDS = (("premarket", "盤前"), ("intraday", "盤中"), ("close", "盤後"))
+
+
+def _ai_posts_load():
+    try:
+        items, err = gcs_read_json(AI_POSTS_PREFIX + "index.json", None) or [], None
+    except Exception as exc:
+        log_event(f"⚠️ [每日九篇清單失敗] {exc}", severity="WARNING", component="analyst")
+        items, err = [], "讀取失敗，請稍後再試。"
+    return [it for it in items if isinstance(it, dict) and _AI_POST_RE.match(str(it.get("file") or ""))], err
+
+
+def _ai_posts_tables(items, max_days=None):
+    """每日九篇：按日（新到舊）一個 3×3 表，每格撳入去開 PDF。"""
+    by_day = {}
+    for it in items:
+        by_day.setdefault(str(it.get("date")), {})[(it.get("market"), it.get("kind"))] = it
+    tables = ""
+    for day in sorted(by_day, reverse=True)[:max_days]:
+        rows = ""
+        for mk, mlab in AI_POST_MARKETS:
+            cells = ""
+            for kd, klab in AI_POST_KINDS:
+                it = by_day[day].get((mk, kd))
+                cells += (f"<td><a href='?view=post&f={esc(it.get('file'))}' target='_blank'>📄 {klab}</a>"
+                          f"<div class='muted' style='font-size:12px'>{esc(it.get('posted_hkt'))}</div></td>"
+                          if it else "<td class='muted'>—</td>")
+            # [R393] 使用者 11-19：「恒指 ES NQ 字體要一致」——市場名同一隻字型（中英都由同一個 CJK 字型出）
+            rows += (f"<tr><td style=\"font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC','Noto Sans CJK TC',sans-serif;"
+                     f"font-weight:700;font-size:15px\">{mlab}</td>{cells}</tr>")
+        tables += (f"<h3>{esc(day)}</h3><table><tr><th></th><th>盤前</th><th>盤中</th><th>盤後</th></tr>{rows}</table>")
+    return tables
+
+
+def handle_ai_posts_get(req):
+    """?view=posts：按日列 ES／NQ／恒指 × 盤前／盤中／盤後；&f=<日_市場_種類.pdf>：直接開 PDF。"""
+    from flask import Response
+    f = req.args.get("f") or ""
+    if f:
+        if not _AI_POST_RE.match(f):
+            return Response("檔名唔啱", status=400, mimetype="text/plain")
+        blob = _bucket().get_blob(AI_POSTS_PREFIX + f)
+        if blob is None or (blob.size or 0) > USER_NOTE_MAX_PDF:
+            return Response("搵唔到", status=404, mimetype="text/plain")
+        return Response(blob.download_as_bytes(), mimetype="application/pdf",
+                        headers={"Content-Disposition": f"inline; filename={f}"})
+    items, err = _ai_posts_load()
+    if req.args.get("format") == "json":
+        return jsonify({"status": "error" if err else "ok", "posts": items})
+    head = (f"<div class='nav'><div class='brand'><h1 class='page-title'>✍️ 每日九篇（PDF）</h1></div>"
+            f"{page_nav('analyst')}</div>")
+    tables = _ai_posts_tables(items)
+    body = (f"<div class='section'><p class='muted'>分析專欄每日寫 ES、NQ、恒指 × 盤前、盤中、盤後，每篇印成 PDF（新到舊；"
+            f"美股用美東交易日，恒指用香港日期）。只是分析，不是落單指令。<a href='?view=analyst'>龍飛陣分析 →</a></p>"
+            + (f"<p>{esc(err)}</p>" if err else "")
+            + (tables or "<p class='muted'>暫時未有。</p>") + "</div>")
+    return html_page("每日九篇", head + body)
 
 def handle_analyst_get(req):
     day = req.args.get("day") or None
@@ -7546,9 +7933,9 @@ def _lf_rulesim_section():
         sm = gcs_read_json("longfei/rulesim/summary.json", None)
     except Exception:  # noqa: BLE001
         sm = None
-    title = "<h2>📊 即日回測（規則版，唔用 AI）</h2>"
-    note = ("<p class='muted'>10-26 起模擬倉唔再叫 Claude；每日收市後用當日 1 分鐘 K 線，按教學簿規則機械版回測："
-            "開市區間突破、只順日線方向、尾段唔追、1R 後移動止蝕、收市平倉、扣成本。量度嘅係規則，唔係 AI 判斷。</p>")
+    title = "<h2>即日回測</h2>"                                                     # [R388] 使用者 11-18 改字
+    note = ("<p class='muted'>每日收市後用當日 1 分鐘 K 線，按教學簿規則機械版回測："
+            "開市區間突破、只順日線方向、尾段唔追、1R 後移動止蝕、收市平倉、扣成本。量度嘅係規則</p>")
     if not sm or not (sm.get("all") or {}).get("n"):
         return f"<div class='section' id='lf-rulesim'>{title}{note}<p class='muted'>未有回測成交。</p></div>"
 
@@ -7574,6 +7961,162 @@ def _lf_rulesim_section():
     return f"<div class='section' id='lf-rulesim'>{title}{note}{tbl}{recent}{foot}</div>"
 
 
+_LF_TGT_HKD_PER_PT = {"ES": 5 * 7.8, "NQ": 2 * 7.8, "HSI": 10}   # MES US$5、MNQ US$2、MHI HK$10 一點；美元按 7.8 折
+
+
+def _lf_tsm_section():
+    """使用者 11-19：「每星期用 TSM 動力預測長線升定跌」。讀 GCS longfei/tsm_weekly.json（Actions longfei_tsm_weekly.yml 星期六 08:30）。"""
+    try:
+        doc = gcs_read_json("longfei/tsm_weekly.json", None)
+    except Exception:  # noqa: BLE001
+        doc = None
+    title = "<h2>🧭 長線方向（TSM 12 個月動能，每星期六更新）</h2>"
+    if not doc or not doc.get("current"):
+        return f"<div class='section' id='lf-tsm'>{title}<p class='muted'>未有數據。</p></div>"
+    pc = lambda v: "—" if v is None else f"{v:+.1%}"  # noqa: E731
+    pp = lambda v: "—" if v is None else f"{v:.0%}"  # noqa: E731
+    rows = ""
+    for m, v in doc["current"].items():
+        r, a = v.get("ret", {}), (v.get("acc") or {}).get("13w", {})
+        up = v.get("signal") == "up"
+        rows += (f"<tr><td>{esc(v.get('name') or m)}</td><td style='color:{'#15803d' if up else '#dc2626'};font-weight:700'>{'⬆ 長線向上' if up else '⬇ 長線向下'}</td>"
+                 f"<td>{pc(r.get('12m'))}</td><td>{pc(r.get('6m'))}</td><td>{pc(r.get('3m'))}</td><td>{pc(r.get('1m'))}</td>"
+                 f"<td>{pp(a.get('crash_when_up'))}／{pp(a.get('crash_when_down'))}</td><td>{esc(v.get('date') or '')}</td></tr>")
+    frow = ""
+    for m, v in doc["current"].items():
+        nw, fd = v.get("now") or {}, (v.get("flip") or {}).get("down")
+        up = v.get("signal") == "up"
+        nxt = (nw.get("flip_price_next") or [{}])[0].get("price")
+        cur_txt = (f"{'⬆' if up else '⬇'} 由 {esc(nw.get('since') or '—')} 起，第 {nw.get('weeks', '—')} 個星期（期間 {pc(nw.get('move_since'))}）"
+                   + (f"；下星期收市低過 {nxt:,.0f} 就會轉 ⬇" if up and nxt else (f"；下星期收市高過 {nxt:,.0f} 就會轉 ⬆" if nxt else "")))
+        hist_txt = ("—" if not fd else
+                    f"{fd['n']} 次；最低位通常喺第 {fd['trough_med']} 個星期（一半喺第 {fd['trough_q1']}–{fd['trough_q3']} 星期）；"
+                    f"26 星期內平均最大跌幅 {pc(fd.get('worst_avg'))}；第 4／13／26 星期平均 {pc(fd['avg'][3])}／{pc(fd['avg'][12])}／{pc(fd['avg'][25])}")
+        frow += f"<tr><td>{esc(v.get('name') or m)}</td><td>{cur_txt}</td><td>{hist_txt}</td></tr>"
+    flip_html = ("<h3>⏱ 由出信號開始，預計邊個星期跌</h3><div style='overflow-x:auto'><table><tr><th>市場</th><th>而家個信號</th>"
+                 "<th>歷史上轉 ⬇ 之後（2000 年起）</th></tr>" + frow + "</table></div>"
+                 "<p class='muted' style='font-size:13px'>12 個月信號轉 ⬇ 嗰陣，通常已經跌咗一段；之後最低位多數喺頭幾個星期出現，但範圍好闊，"
+                 "而且 ES、NQ 轉 ⬇ 之後平均仲係升（好多次係假轉向，幾個星期後又轉返 ⬆）。所以只可以講「頭 2–3 個月風險最高」，"
+                 "估唔到準確邊個星期跌。轉向價＝一年前嗰日收市價。</p>")
+    hist = doc.get("history") or []
+    hrow = "".join(f"<tr><td>{esc(h.get('date') or '')}</td>" + "".join(
+        f"<td>{'⬆' if (h.get(m) or {}).get('signal') == 'up' else '⬇'} {pc((h.get(m) or {}).get('ret12'))}</td>" for m in ("ES", "NQ", "HSI")) + "</tr>"
+        for h in reversed(hist[-26:]))
+    return (f"<div class='section' id='lf-tsm'>{title}"
+            "<p class='muted'>規則：過去 12 個月升＝長線向上，跌＝長線向下（同 TSM 真倉規則一樣用 12 個月，真倉只喺月尾決定）。"
+            "2000 年起每星期抽樣：12 個月向下時，之後 13 個星期跌超過 10% 嘅機會係向上時嘅 3–4 倍（ES 15% 對 4%、NQ 21% 對 5%），"
+            "但平均報酬仍然係正，所以「向下」係「風險高、唔好重倉做好」，唔係「一定跌」。HSI 分別細啲（17% 對 12%）。只係預測，唔落單。</p>"
+            "<div style='overflow-x:auto'><table><tr><th>市場</th><th>長線方向</th><th>12 個月</th><th>6 個月</th><th>3 個月</th><th>1 個月</th>"
+            "<th>之後 13 星期跌超 10% 機會（向上時／向下時）</th><th>數據日</th></tr>" + rows + "</table></div>"
+            + flip_html +
+            "<h3>每週紀錄</h3><div class='lf-scroll'><table><tr><th>日期</th><th>ES</th><th>NQ</th><th>HSI</th></tr>"
+            + (hrow or "<tr><td colspan='4' class='muted'>未有</td></tr>") + "</table></div>"
+            f"<p class='muted' style='font-size:13px'>更新 {esc(doc.get('updated_hkt') or '')}（香港時間）。</p></div>")
+
+
+def _lf_targets_section():
+    """[IDEAS #2046] 使用者 11-18：「將 23 隻美股嘅模擬倉從網頁剔除，變為目標價轉向測試模擬，重新再計過」。
+    讀 GCS longfei/forward/analyst_targets.json（Actions longfei_rulesim.yml 每日幾次跑 research/longfei_forward/analyst_targets.py）。"""
+    try:
+        sm = gcs_read_json("longfei/forward/analyst_targets.json", None)
+    except Exception:  # noqa: BLE001
+        sm = None
+    title = "<h2>🧪 模擬倉：專欄目標價當入市位（紙上前向）</h2>"
+    note = ("<p class='muted'>專欄文章寫嘅 ES、NQ 預測目標、支持、阻力位（冇發佈時間就當嗰日 23:59 先掛單；有條件嘅要條件成立先掛），當紙上限價入市位："
+            "目標價高過當時價就做淡（反彈到位沽）、低過就做好（跌到位買）；掛 5 個交易日；止蝕＝目標價外 1 個日線 ATR、止賺 1.5R、最長揸 5 日；"
+            "ES→MES、NQ→MNQ 各 1 張，扣富途收費加滑價；淨賺美元按 7.8 折港元。規則預先寫死（IDEAS #2046），11-19 起重新計，唔落真單。</p>")
+    if not sm:
+        return f"<div class='section' id='lf-targets'>{title}{note}<p class='muted'>未有數據。</p></div>"
+    rows = [r for r in (sm.get("rows") or []) if r.get("status") != "skip"]   # 離價太近（< 0.1 ATR）嘅唔計
+    tom = [r for r in rows if r.get("src") == "hsi_tom"]       # IDEAS #2050 HSI 月頭第 1 日日市
+    rvol = [r for r in rows if r.get("src") == "hsi_rvol"]     # IDEAS #2053（#11095）恒指開市成交量訊號
+    brk = [r for r in rows if r.get("src") == "hsi_brk"]       # IDEAS #2051 HSI 穿位追（使用者 11-18 豁免第 4 步）
+    rows = [r for r in rows if r.get("mkt") in ("ES", "NQ")]   # 使用者 11-18：HSI 係 AI 自己加，剔走
+    src = lambda r: r.get("src") or "ai"
+    fwd = [r for r in rows if r.get("phase") == "forward"]
+    back = [r for r in rows if r.get("phase") == "back"]
+
+    def stat(rs):
+        closed = [r for r in rs if r.get("status") == "closed"]
+        xs = [r.get("net_r") or 0 for r in closed]
+        n = len(xs)
+        win = sum(1 for x in xs if x > 0) / n if n else None
+        avg = sum(xs) / n if n else None
+        gain, loss = sum(x for x in xs if x > 0), -sum(x for x in xs if x < 0)
+        pf = gain / loss if loss else None
+        sd = (sum((x - avg) ** 2 for x in xs) / (n - 1)) ** 0.5 if n > 2 else 0
+        t = avg / (sd / n ** 0.5) if n > 2 and sd else None
+        done = sum(1 for r in rs if r.get("status") in ("closed", "nofill", "open"))
+        nofill = sum(1 for r in rs if r.get("status") == "nofill")
+        return {"calls": len(rs), "closed": n, "open": sum(1 for r in rs if r.get("status") == "open"),
+                "pending": sum(1 for r in rs if r.get("status") == "pending"), "nofill": nofill,
+                "nofill_pct": nofill / done if done else None, "win": win, "avg": avg, "pf": pf, "t": t,
+                "hkd": sum((r.get("net_pts") or 0) * _LF_TGT_HKD_PER_PT.get(r.get("mkt"), 0) for r in closed)}
+
+    def fmt(v, f):
+        return "—" if v is None else f.format(v)
+
+    def tr(name, st):
+        return (f"<tr><td>{esc(name)}</td><td>{st['calls']}</td><td>{st['closed']}</td><td>{st['open']}</td><td>{st['pending']}</td>"
+                f"<td>{fmt(st['nofill_pct'], '{:.0%}')}</td><td>{fmt(st['win'], '{:.0%}')}</td><td>{fmt(st['avg'], '{:+.2f}')}R</td>"
+                f"<td>{fmt(st['pf'], '{:.2f}')}</td><td>{fmt(st['t'], '{:.2f}')}</td><td>{st['hkd']:+,.0f}</td></tr>")
+    body = ""
+    for sk, sn in (("user", "✍️ 專欄"),):           # 使用者 11-18：網頁唔要 AI 專欄，得專欄（使用者自己文章）
+        f = [r for r in fwd if src(r) == sk]
+        body += tr(f"{sn}・全部", stat(f)) + "".join(tr(f"{sn}・{m}（{p}）", stat([r for r in f if r.get("mkt") == m]))
+                                                 for m, p in (("ES", "MES"), ("NQ", "MNQ")))
+    body += tr("回溯參考（10-30→11-18，唔計入判準）", stat([r for r in back if src(r) == "user"]))
+    tbl = ("<div style='overflow-x:auto'><table><tr><th>市場</th><th>目標數</th><th>已平</th><th>持倉</th><th>掛緊</th>"
+           "<th>冇成交</th><th>勝率</th><th>每筆平均</th><th>獲利因子</th><th>t 值</th><th>淨賺（港元）</th></tr>" + body + "</table></div>")
+    judge = ("<p><b>判準</b>：前向滿 30 筆成交，扣成本後每筆平均 &gt; 0R 而且 t ≥ 2.5，先交使用者決定；之後要過 IDEAS 規則 8 關卡先可以上真倉。"
+             f" 而家：已平 {stat([r for r in fwd if src(r) == 'user'])['closed']}／30。</p>")
+    show = [r for r in fwd if src(r) == "user" and r.get("status") in ("closed", "open", "pending", "nofill")][-15:]
+    st_name = {"closed": "已平", "open": "持倉中", "pending": "掛緊", "nofill": "冇成交"}
+    rec = "".join(f"<tr><td>{esc(r.get('date') or '')}</td><td>{esc(r.get('prod') or '')}</td><td>{'好' if r.get('side', 0) > 0 else '淡'}</td>"
+                  f"<td>{r.get('level', 0):g}</td><td>{esc(st_name.get(r.get('status'), ''))}</td>"
+                  f"<td>{esc(r.get('why_exit') or '')}</td><td>{fmt(r.get('net_r'), '{:+.2f}')}R</td></tr>" for r in reversed(show))
+    recent = ("<h3>最近目標價</h3><div style='overflow-x:auto'><table><tr><th>日期</th><th>產品</th><th>方向</th><th>目標價</th>"
+              "<th>狀態</th><th>出場</th><th>淨 R</th></tr>" + (rec or "<tr><td colspan='7' class='muted'>11-19 起先有</td></tr>") + "</table></div>")
+    tc = [r for r in tom if r.get("status") == "closed"]
+    tpts = [r.get("net_pts") or 0 for r in tc]
+    trow = "".join(f"<tr><td>{esc(r.get('date') or '')}</td><td>{r.get('fill', 0):,.0f}</td>"
+                   f"<td>{'—' if r.get('status') != 'closed' else format(r.get('exit') or 0, ',.0f')}</td>"
+                   f"<td>{'持倉中' if r.get('status') != 'closed' else format((r.get('net_pts') or 0) * 10, '+,.0f')}</td></tr>" for r in reversed(tom[-12:]))
+    tom_html = ("<h3>🐉 HSI 月頭第 1 日日市做好（IDEAS #2050，12-01 起）</h3>"
+                "<p class='muted'>每月第 1 個交易日 09:15 開市買 1 張 MHI、16:30 收市平，冇止蝕，扣 4.12 點。回測未過關（t 1.18），只係觀察級；每月 1 筆。"
+                "HSI 入市位方法 #2048（擺動位反手、順勢回撤）同 #2049（穿位追 1.5R）回測都唔過，冇放上嚟。</p>"
+                f"<p>已平 {len(tc)} 筆、勝率 {fmt(sum(x > 0 for x in tpts) / len(tpts) if tpts else None, '{:.0%}')}、合計 HK${sum(tpts) * 10:+,.0f}</p>"
+                "<div style='overflow-x:auto'><table><tr><th>日期</th><th>開市買</th><th>收市平</th><th>淨賺（港元）</th></tr>"
+                + (trow or "<tr><td colspan='4' class='muted'>12-01 起先有</td></tr>") + "</table></div>")
+    bst = stat(brk)
+    st_b = {"closed": "已平", "open": "持倉中", "pending": "掛緊"}
+    brow = "".join(f"<tr><td>{esc(r.get('date') or '')}</td><td>{'買（升穿）' if r.get('side', 0) > 0 else '沽（跌穿）'}</td><td>{r.get('level', 0):,.0f}</td>"
+                   f"<td>{esc(st_b.get(r.get('status'), ''))}</td><td>{esc(r.get('why_exit') or '')}</td>"
+                   f"<td>{fmt(r.get('net_r'), '{:+.2f}')}R</td><td>{'—' if r.get('net_pts') is None else format(r['net_pts'] * 10, '+,.0f')}</td></tr>"
+                   for r in reversed(brk[-12:]))
+    brk_html = ("<h3>🐉 HSI 穿位追（IDEAS #2051，11-19 起）</h3>"
+                "<p class='muted'>日線最近擺動高位升穿就買、擺動低位跌穿就沽，1 張 MHI；止蝕＝位另一邊 1.5 個 ATR、止賺＝0.5 個 ATR、最長 5 日，扣 4.12 點。"
+                "22 年回測 555 筆、勝率 68%、+0.05R、t 1.85，近 12 個月蝕；未過規則 8 第 4 步，使用者 11-18 豁免先做紙上前向。"
+                "每次止蝕約 HK$5,000–6,000、止賺約 HK$2,000。</p>"
+                f"<p>已平 {bst['closed']} 筆、勝率 {fmt(bst['win'], '{:.0%}')}、每筆平均 {fmt(bst['avg'], '{:+.2f}')}R、合計 HK${sum((r.get('net_pts') or 0) for r in brk if r.get('status') == 'closed') * 10:+,.0f}</p>"
+                "<div style='overflow-x:auto'><table><tr><th>日期</th><th>方向</th><th>突破位</th><th>狀態</th><th>出場</th><th>淨 R</th><th>淨賺（港元）</th></tr>"
+                + (brow or "<tr><td colspan='7' class='muted'>11-19 起先有</td></tr>") + "</table></div>")
+    vc = [r for r in rvol if r.get("status") == "closed"]
+    vp = [r.get("net_pts") or 0 for r in vc]
+    vrow = "".join(f"<tr><td>{esc(r.get('date') or '')}</td><td>{r.get('rvol', 0):.1f} 倍</td><td>{'買' if r.get('side', 0) > 0 else '沽'}</td>"
+                   f"<td>{r.get('fill', 0):,.0f}</td><td>{r.get('stop', 0):,.0f}</td>"
+                   f"<td>{'持倉中' if r.get('status') != 'closed' else esc(r.get('why_exit') or '') + ' ' + format(r.get('exit') or 0, ',.0f')}</td>"
+                   f"<td>{'—' if r.get('net_pts') is None else format(r['net_pts'] * 10, '+,.0f')}</td></tr>" for r in reversed(rvol[-12:]))
+    rvol_html = ("<h3>🐉 HSI 開市成交量訊號（IDEAS #2053／#11095，11-19 起）</h3>"
+                 "<p class='muted'>日市開市 5 分鐘（09:15–09:20）成交量 ≥ 之前 14 日平均 2 倍先做：跟開市 5 分鐘方向，開市 K 收市價入、另一端止蝕、16:30 收市平，1 張 MHI，扣 4.12 點。"
+                 "研究回測 8 年 39 筆、+0.14R、t 1.21，唔合格（觀察級）；每年大約 5–10 次。判準：滿 10 筆每筆淨 &gt; 0 先報總指揮。</p>"
+                 f"<p>已平 {len(vc)} 筆、勝率 {fmt(sum(x > 0 for x in vp) / len(vp) if vp else None, '{:.0%}')}、每筆平均 {fmt(sum(vp) / len(vp) if vp else None, '{:+.1f}')} 點、合計 HK${sum(vp) * 10:+,.0f}</p>"
+                 "<div style='overflow-x:auto'><table><tr><th>日期</th><th>成交量倍數</th><th>方向</th><th>入場</th><th>止蝕</th><th>出場</th><th>淨賺（港元）</th></tr>"
+                 + (vrow or "<tr><td colspan='7' class='muted'>11-19 起，未有訊號</td></tr>") + "</table></div>")
+    foot = f"<p class='muted' style='font-size:13px'>更新 {esc(sm.get('updated_hkt') or '')}（香港時間）。紙上模擬，唔係真金白銀交易。</p>"
+    return f"<div class='section' id='lf-targets'>{title}{note}{tbl}{judge}{recent}{brk_html}{rvol_html}{tom_html}{foot}</div>"
+
+
 def build_longfei_page(data):
     nav = page_nav("longfei")
     head = f"<div class='nav'><div class='brand'><h1 class='page-title'>🐉 龍飛陣・期貨 自動交易</h1></div>{nav}</div>"
@@ -7590,22 +8133,22 @@ def build_longfei_page(data):
             "（股指長期向上、熊市反彈又急），雙向版成績全部差過只做好，所以跌市只係空手，唔沽空。</p>"
             "<p class='muted' style='font-size:13px'>回測（2015 年起）：納指每月平均 +0.46R、t 3.24；標普 +0.40R、t 2.50；用 3、6、12 個月計都合格。"
             "R＝入場時 2 倍平均每日波幅。過往成績唔代表將來回報。</p></div>")
-    intro = ("<div class='section'><p>由 龍飛陣每 5 分鐘自己決定買賣恒指大期即月（最多 1 張）、16 隻美股上市 ETF（SPY、QQQ、DIA、IWM、TLT、HYG、GLD、USO，同日本、中國、台灣、印度、歐元區、英國、巴西、加拿大）同納指科技七雄（蘋果、微軟、輝達、Alphabet、亞馬遜、Meta、特斯拉）"
-             "（每次約 US$100,000，台灣、印度 US$50,000，歐元區、英國、加拿大 US$30,000；可沽空；包盤前盤後，但台灣、印度、歐元區、英國、加拿大只喺正常時段開新倉）；程式負責落單同硬性風控（每日虧損上限：HSI HK$10,000、每隻 ETF HK$100,000，"
-             "到咗即平倉停機）。"
-             "真倉同模擬倉分開計：模擬倉一直做前向測試，唔會因為開咗真倉而停。</p></div>")
+    intro = ("<div class='section'><p>龍飛陣而家只做 <b>MHI 小型恒指期貨即月真倉</b>：AI 每 5 分鐘按教學簿判斷，程式負責落單同硬性風控"
+             "（止蝕最少 120 點、日蝕上限、富途伺服器後備止蝕、最多揸 3 日）。模擬倉 11-19 起改為「分析專欄目標價當入市位」紙上前向測試；"
+             "23 隻美股模擬倉已經停止顯示（使用者 11-18）。</p></div>")
     if data.get("status") != "ok":
         return html_page("龍飛陣", head + core + intro + f"<div class='section'>{esc(data.get('message') or '暫時讀取失敗，請稍後再試。')}</div>")
-    real = data.get("real") or {}
-    body = (_lf_group(real, data["total_real_hkd"], True) if real else
+    real = {p: v for p, v in (data.get("real") or {}).items() if p in LONGFEI_PAGE_REAL}   # 使用者 11-18：美股（QQQ／SPY 10-19）真倉歷史都唔顯示，只留 MHI；GCS 數據保留
+    total_real = longfei_metrics([t for v in real.values() for t in v["trades"]], "pnl_hkd_gross")
+    body = (_lf_group(real, total_real, True) if real else
             "<div class='section'><h2>💰 真倉</h2><p class='muted'>未開始真倉。</p></div>")
-    body += _lf_rulesim_section()                       # [R295] 即日回測（規則版）
-    body += _lf_group(data["products"], data["total_hkd"], False)
+    body = _lf_tsm_section() + body                     # 使用者 11-19：每星期 TSM 長線方向
+    body += _lf_targets_section()                       # [IDEAS #2046] 使用者 11-18：模擬倉改為目標價前向；23 隻美股模擬唔再顯示
     foot = ("<p class='muted' style='font-size:13px'>模擬倉成績唔係真金白銀交易；過往成績亦唔代表將來回報。"
-            "10-26 起模擬倉唔再叫 AI（R295），下面 🧪 模擬倉係之前 AI 模擬嘅成績。</p>")
+            "舊 AI 模擬倉（10-26 前）、即日回測（R295）同 10-19 美股真倉紀錄 11-18 起唔再顯示，數據仍然留喺 GCS。</p>")
     jump = ("<div class='section' style='padding:12px 18px'>跳去："
             + ("<a href='#lf-real-top'>💰 真倉</a>　｜　" if real else "")
-            + "<a href='#lf-rulesim'>📊 即日回測</a>　｜　<a href='#lf-sim-top'>🧪 模擬倉（AI，10-26 前）</a></div>")
+            + "<a href='#lf-tsm'>🧭 長線方向</a>　｜　<a href='#lf-targets'>🧪 模擬倉（目標價前向）</a></div>")
     return html_page("龍飛陣", head + core + intro + jump + body + foot,
                      "<meta http-equiv='refresh' content='300'><style>" + LONGFEI_CSS + "</style>")
 
@@ -9457,7 +10000,40 @@ FAVICON_LINK = ("<link rel='icon' type='image/svg+xml' href=\"data:image/svg+xml
                 " stroke='%230b2a5b' stroke-width='1.6' stroke-linecap='round'/%3E%3Crect x='30' y='42' width='4' height='17' rx='2' fill='%23c8962e'/%3E%3Ccircle cx='32' cy='44' r='3' fill='%23c8962e'/%3E%3C/svg%3E\">")
 
 
+# [R388] 使用者 11-18「唔好俾人知我地用 AI 或者 Claude，免攻擊」：公開網頁輸出前，將講我哋用 AI／Claude 嘅字眼換走。
+# 只換指我哋系統嘅固定說法（市場評論入面講 AI 行業嘅字眼照留）；JSON 原始數據唔改。
+PUBLIC_SCRUB = (
+    ("模擬唔叫 AI（R295，改即日回測）", "改即日回測"),
+    ("10-26 起模擬倉唔再叫 AI（R295），下面 🧪 模擬倉係之前 AI 模擬嘅成績。", "下面 🧪 模擬倉係 10-26 前嘅模擬成績。"),
+    ("（AI，10-26 前）", "（10-26 前）"),
+    ("龍飛陣嘅 AI 交易", "龍飛陣嘅程式交易"),
+    ("AI 程式自動落單", "程式自動落單"), ("AI 自動：", "程式自動："), ("AI 真倉", "程式真倉"),
+    ("AI 自動交易", "程式自動交易"), ("AI 自主", "程式自主"), ("AI 揀", "程式揀"), ("叫 AI", "叫程式"), ("幫到 AI", "幫到程式"),
+    ("AI 模擬", "程式模擬"), ("AI 單", "程式單"), ("AI 照", "程式照"), ("（AI ", "（程式 "),
+    ("；AI ", "；龍飛 "), (">AI：", ">判斷："), ("AI：", "判斷："),
+    ("Claude 每根", "每根"), ("Claude", "程式"), ("API call", "外部呼叫"), ("唔使 API", "唔使外部"),
+)
+
+
+def public_scrub(text):
+    for a, b in PUBLIC_SCRUB:
+        text = text.replace(a, b)
+    return text
+
+
+# [R390] 使用者 11-19（經分析欄轉）「網頁唔好用『使用者』字眼」，稱呼改「龍飛」：分析欄三頁整頁輸出前換字（數據每日重寫都會帶返）
+NO_USER_WORD_PAGES = {"龍飛陣分析", "龍飛分析原文", "每日九篇"}
+
+
 def html_page(title, body, head_extra=""):
+    if title in NO_USER_WORD_PAGES:
+        out = html_page_raw(title, body, head_extra)
+        return out.replace("使用者", "龍飛")
+    return html_page_raw(title, body, head_extra)
+
+
+def html_page_raw(title, body, head_extra=""):
+    title, body = public_scrub(title), public_scrub(body)
     return (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
             f"<meta name='viewport' content='width=device-width, initial-scale=1.0'>"
             f"<meta name='color-scheme' content='light only'>"
@@ -9665,13 +10241,13 @@ def render_welcome_page():
         <div class='hub-logo'>{BRAND_LOGO_SVG}</div>
         <div class='hub-names'>
           <h1 class='hub-word'>智能諸葛亮</h1>
-          <div class='hub-sub'>AI 量化風控樞紐 v12</div>
+          <div class='hub-sub'>量化風控樞紐 v12</div>
         </div>
       </div>
       {page_nav("welcome")}
-      <div class='hub-foot'>&copy; 2026 AI Trading Lab</div>
+      <div class='hub-foot'>&copy; 2026 Trading Lab</div>
     </div>"""
-    return html_page("智能諸葛亮 AI 量化交易系統", body, head_extra=WELCOME_CSS)
+    return html_page("智能諸葛亮 量化交易系統", body, head_extra=WELCOME_CSS)
 
 
 # =============================================================================
@@ -9750,12 +10326,16 @@ def handle_get(req):
         return handle_canary_get(req)
     if view == "htf":                                            # [R165] 📈 HTF 每日掛單（&format=json）
         return handle_htf_get(req)
-    if view == "rules":                                          # [R284] 📏 人手交易守則
+    if view == "rules":                                          # [R284] 📏 人手交易守則；[R369] &v=2 守真心法
+        if str(req.args.get("v", "")).strip() == "2":
+            return build_manual_notes_v2_page()
         return build_manual_rules_page()
     if view == "analyst":                                        # [R329] 📝 龍飛陣分析（全部日子）
         return handle_analyst_get(req)
     if view in ("user_notes", "user_note"):                      # 使用者 11-02：分析原文 PDF（清單／&f= 開檔）
         return handle_user_notes_get(req)
+    if view in ("posts", "post"):                          # [R389] 使用者 11-19：每日九篇 PDF
+        return handle_ai_posts_get(req)
     if view == "charts":                                         # [R258] 📐 分析圖（各陣分析圖／報告）
         return handle_charts_get(req)
     if view == "huyi":                                           # [R357] 🐯 虎翼（&format=json）
@@ -9817,6 +10397,56 @@ def _response_info(response):
     return code, (body or {}).get("status") if isinstance(body, dict) else None
 
 
+# =============================================================================
+# [R386] ✍️ 分析專欄：TradingView Pine Script 警報推上嚟嘅市場寬度（MMTW／S5TW），只存 GCS。
+# 使用者 11-17：「Claude in Chrome 寫 pine script alert send 你需要嘅資料俾你，Upload 去 GCS」。
+# =============================================================================
+BREADTH_DIR = ANALYST_PREFIX + "breadth/mmtw"
+BREADTH_FIELDS = ("mmtw", "s5tw", "spx", "rsp")
+BREADTH_HISTORY_MAX = 3000
+
+
+def _breadth_num(value):
+    try:
+        x = float(value)
+    except (TypeError, ValueError):
+        return None
+    return x if math.isfinite(x) else None
+
+
+def handle_breadth_push(payload):
+    """權杖已在 _dispatch_post 驗過。date 取 payload 'date' 或 'time' 頭 10 字（YYYY-MM-DD）；
+    mmtw 必須係 0-100 數字，其餘欄可缺。按日去重（同日以最新覆蓋），存 history.json 同 latest.json。"""
+    day = str(payload.get("date") or payload.get("time") or "")[:10]
+    if not ARCHIVE_DATE_RE.match(day):
+        return jsonify({"status": "error", "message": "breadth_push: bad date"}), 422
+    row = {"date": day}
+    for k in BREADTH_FIELDS:
+        v = _breadth_num(payload.get(k))
+        if v is not None:
+            row[k] = round(v, 4)
+    if not (0 <= row.get("mmtw", -1) <= 100):
+        return jsonify({"status": "error", "message": "breadth_push: mmtw 0-100 required"}), 422
+    if "s5tw" in row and not 0 <= row["s5tw"] <= 100:
+        row.pop("s5tw")
+    row["received_utc"] = fmt_utc()
+    row["source"] = _futu_text(payload.get("source") or "tradingview_alert", 40)
+
+    def mutate(existing):
+        kept = [r for r in (existing if isinstance(existing, list) else [])
+                if isinstance(r, dict) and r.get("date") != day]
+        rows = sorted(kept + [row], key=lambda r: str(r.get("date")))[-BREADTH_HISTORY_MAX:]
+        return rows, len(rows)
+    try:
+        n = gcs_update(f"{BREADTH_DIR}/history.json", mutate, default_factory=list)
+        gcs_write_text(f"{BREADTH_DIR}/latest.json", json.dumps(row, ensure_ascii=False))
+    except StorageError as exc:
+        log_event(f"⚠️ [寬度寫入失敗] {exc}", severity="ERROR", component="breadth")
+        return jsonify({"status": "error", "message": "storage write failed"}), 503
+    log_event(f"📊 [市場寬度] {day} MMTW={row['mmtw']} S5TW={row.get('s5tw')}", component="breadth")
+    return jsonify({"status": "stored", "date": day, "rows": n}), 200
+
+
 def _dispatch_post(payload):
     action = payload.get("action")
     token = payload.get("token")
@@ -9828,6 +10458,8 @@ def _dispatch_post(payload):
         return handle_futu_data(payload)
     if action == "futu_pnl":                         # [R152] 本地 futu_pnl_export.py 推上來的成交／手續費／資金流水
         return handle_futu_pnl(payload)
+    if action == "futu_research_upload":             # [R374] 富途數據 VM 研究數據（只准 futu/research/，只存）
+        return handle_futu_research_upload(payload)
     if action == "futu_risk":                        # [R147] 本地 auto_risk.py 推上來的持倉風險（私人，只存）
         return handle_futu_risk(payload)
     if action == "cme_watchlist":                    # [R184] ib-data VM 問要抓邊啲 CME 合約
@@ -9846,6 +10478,8 @@ def _dispatch_post(payload):
         return handle_longfei_push(payload)
     if action == "longfei_bars":                     # [R218] 龍飛陣 1 分鐘 K 線收市存檔（只存）
         return handle_longfei_bars(payload)
+    if action == "breadth_push":                     # [R386] ✍️ 分析專欄 TradingView 寬度警報（MMTW，只存）
+        return handle_breadth_push(payload)
     return jsonify({"status": "ignored", "message": "No handler for this payload"}), 200
 
 

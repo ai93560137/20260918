@@ -1,12 +1,22 @@
 date,time_hkt,market,category,event,impact,affects,event_week,source
-2026-11-10,17:00,USD,數據,FOMC Member Waller Speaks,Medium,雲垂 MES、人手 EW、金絲雀,,ForexFactory
-2026-11-10,21:30,USD,數據,Core CPI m/m,High,雲垂 MES、人手 EW、金絲雀,,ForexFactory
-2026-11-10,21:30,USD,數據,CPI m/m,High,雲垂 MES、人手 EW、金絲雀,,ForexFactory
-2026-11-12,15:00,GBP,數據,GDP m/m,High,,,ForexFactory
-2026-11-12,21:30,USD,數據,Unemployment Claims,Medium,雲垂 MES、人手 EW、金絲雀,,ForexFactory
-2026-11-13,21:30,USD,數據,Core PPI m/m,High,雲垂 MES、人手 EW、金絲雀,,ForexFactory
-2026-11-13,21:30,USD,數據,PPI m/m,High,雲垂 MES、人手 EW、金絲雀,,ForexFactory
-2026-11-20,04:00+1,US,US 期權到期,美股月度期權到期（第三個週五）,Medium,雲垂 MES、人手 EW,,規則推算
+2026-11-16,21:30,CAD,數據,CPI m/m,High,,Y,ForexFactory
+2026-11-16,21:30,CAD,數據,Median CPI y/y,High,,Y,ForexFactory
+2026-11-16,21:30,CAD,數據,Trimmed CPI y/y,High,,Y,ForexFactory
+2026-11-17,01:00,USD,數據,Fed Chairman Warsh Speaks,High,雲垂 MES、人手 EW、金絲雀,Y,ForexFactory
+2026-11-17,06:50,AUD,數據,RBA Gov Bullock Speaks,High,,Y,ForexFactory
+2026-11-17,10:00,NZD,數據,Inflation Expectations q/q,High,,Y,ForexFactory
+2026-11-17,21:30,USD,數據,Core Retail Sales m/m,High,雲垂 MES、人手 EW、金絲雀,Y,ForexFactory
+2026-11-17,21:30,USD,數據,Retail Sales m/m,High,雲垂 MES、人手 EW、金絲雀,Y,ForexFactory
+2026-11-18,15:00,GBP,數據,CPI y/y,High,,Y,ForexFactory
+2026-11-18,23:00,GBP,數據,BOE Gov Bailey Speaks,High,,Y,ForexFactory
+2026-11-19,03:00,USD,數據,FOMC Meeting Minutes,High,雲垂 MES、人手 EW、金絲雀,Y,ForexFactory
+2026-11-19,08:30,AUD,數據,Employment Change,High,,Y,ForexFactory
+2026-11-19,08:30,AUD,數據,Unemployment Rate,High,,Y,ForexFactory
+2026-11-19,21:30,USD,數據,Philly Fed Manufacturing Index,Medium,雲垂 MES、人手 EW、金絲雀,Y,ForexFactory
+2026-11-19,21:30,USD,數據,Unemployment Claims,Medium,雲垂 MES、人手 EW、金絲雀,Y,ForexFactory
+2026-11-20,04:00+1,US,US 期權到期,美股月度期權到期（第三個週五）,Medium,雲垂 MES、人手 EW,Y,規則推算
+2026-11-20,23:00,USD,數據,Revised UoM Consumer Sentiment,Medium,雲垂 MES、人手 EW、金絲雀,Y,ForexFactory
+2026-11-20,23:00,USD,數據,Revised UoM Inflation Expectations,Medium,雲垂 MES、人手 EW、金絲雀,Y,ForexFactory
 2026-11-23,全日,JP,JP 假期,JP 休市：勤勞感謝之日,Holiday,,,claude/gifted-carson-v2tvhw universes/calendars
 2026-11-26,全日,US,US 假期,US 休市：感恩節,Holiday,雲垂 MES、人手 EW,,claude/gifted-carson-v2tvhw universes/calendars
 2026-11-27,16:00,HK,HK 結算,恒指／小型恒指 11 月期貨及月度期權結算（倒數第二個交易日）,High,風揚、雲垂 HSI、蛇蟠（轉倉）,,futu/calendar/HK.json

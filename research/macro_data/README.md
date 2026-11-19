@@ -2,3 +2,32 @@
 - `fred_*.csv`：FRED（DFII10 10 年實質孳息、DTWEXBGS 廣義美元、DTWEXM、DGS10、T10YIE），11-10 下載。
 - `cot_gold_silver.csv`：CFTC 細分持倉（黃金 088691、白銀 084691），2006-06 至 2026-11-03。
 - `xagusd_h1_2026_duka.json.gz`：Dukascopy XAGUSD H1（2026-01-01 至 2026-11-09），[[utc 秒, o, h, l, c], …]；GCS 快取 `h1_silver_2025.npz` 嘅延續（週末平盤 bar 未剔，用時要過濾）。
+- `cot/legacy_names.csv`：CFTC 傳統格式（Legacy，期貨）市場名、代號、起止日（11-15）；全量每週持倉喺 GCS `xau/research/cot/legacy_fut.csv`（`scripts/fetch_cot_all.py`，經 `xau_alt_m1.yml` src=cot 下載）。
+- `fred_*CLS.csv`：FRED 波幅指數（VIX、VXN、VXD、RVX、GVZ、OVX、EVZ 等），11-15 下載。`fred_DEX*.csv`：FRED 每日匯率；`fred_DCOILWTICO.csv`：WTI 現貨。
+- `hkma_interbank_daily.csv`：金管局公開 API 每日銀行同業流動性（隔夜同 1 個月 HIBOR、總結餘、兌換保證），2002-01 起，11-17 下載（#11037；總指揮批准主機）。
+- `eastmoney_margin_daily.csv`：東方財富 A 股融資融券每日合計（融資餘額、融資淨買入），2010-03 起，11-17 下載（#11036）。
+- `eastmoney_cn_money_supply.csv`：東方財富中國 M1、M2 按年增速（月度，2008-01 起），11-17 下載（#11046）。
+- Deribit 永續資金費率（#11015）同 DVOL（#11047）：www.deribit.com 公開 API；條款未核實，**唔入 repo**（11-17 一度 commit 咗，已移除）；腳本 `--fetch` 寫去 `LOCAL_DATA_DIR`。
+- `hkma_interbank_daily.csv` 見上；`eastmoney_*` 係東方財富數據中心公開報表。
+- `ust_dts_withheld_daily.csv`：美國財政部每日報表預扣入息及社保稅（百萬美元），2005-10 起（2023-02-13 前 federal_tax_deposits 表、之後 deposits 表），11-17 下載（#11048）。
+- GLD 每日持金（#11050）：SPDR 官方歷史檔（api.spdrgoldshares.com）條款禁止轉載，**唔入 repo**；用 `GLD_XLSX=<本機路徑>` 指向自己下載嘅檔。
+- `fred_DEXCHUS.csv`、`fred_DEXHKUS.csv`：FRED 人民幣、港元兌美元，11-17 下載（#11051 計 A／H 溢價）。
+- FRED BAA10Y（#11054）：FRED 註明 Moody's 版權，**唔入 repo**（11-17 一度 commit 咗，已移除）；放 `LOCAL_DATA_DIR`。
+- `eastmoney_cn_pmi.csv`：東方財富中國官方製造業／非製造業 PMI（月度，2008-01 起），11-17 下載（#11055）。
+- `fred_USEPUINDXM.csv`：美國經濟政策不確定性指數（月度，1985 起），11-17 下載（#11057）。
+- GPR 地緣政治風險指數（#11059）：www.matteoiacoviello.com 下載（.xls，用 LibreOffice 轉 CSV）；條款未明，**唔入 repo**；用 `GPR_CSV=<本機路徑>`。
+- `wikipedia_pageviews_daily.csv`：英文維基「Bitcoin」「Ethereum」頁每日真人瀏覽量（wikimedia.org pageviews API，CC0），2015-07 起，11-17 下載（#11060）。
+- 瑞士央行活期存款（#11063）：data.snb.ch cube `snbgwdchfsgw`；條款頁要 JS 睇唔到，**唔入 repo**；用 `SNB_CSV=<本機路徑>`。
+- Upbit KRW-BTC／KRW-ETH 每日收市（#11065）：api.upbit.com 公開 candles；條款未核實，**唔入 repo**（11-17 一度 commit 咗，已移除）；用 `UPBIT_CSV=<本機路徑>`、`--fetch` 會寫去嗰度。`fred_DEXKOUS.csv`：美元兌韓元。
+- AAII 散戶情緒調查（#11066）：www.aaii.com/files/surveys/sentiment.xls；版權屬 AAII，**唔入 repo**；用 `AAII_CSV=<本機 CSV>`（LibreOffice 轉檔）。
+- FRED UMCSENT（#11068）：版權屬密歇根大學，**唔入 repo**；放 `LOCAL_DATA_DIR`。
+- 比特幣算力（#11071）：api.blockchain.info charts/hash-rate；條款唔清楚，**唔入 repo**；放 `LOCAL_DATA_DIR/hashrate.json`。
+- 國際足球賽果（#11073）：raw.githubusercontent.com/martj42/international_results/master/results.csv（只下載呢一個檔，當數據讀；CC0）；**唔入 repo**，用 `SOCCER_CSV=<本機路徑>`。
+- GDPNow 歷史（#11074）：www.atlantafed.org GDPTrackingModelDataAndForecasts.xlsx；條款唔清楚，**唔入 repo**；用 `GDPNOW_XLSX=<本機>`。
+- `hkma_deposits_by_currency.csv`：金管局月度統計公報客戶存款按貨幣（港元、美元、其他外幣），1997-04 起，11-17 下載（#11075）。
+- `eastmoney_cn_new_loans.csv`：東方財富轉載人民銀行每月新增人民幣貸款（億元），2008 起，11-17 下載（#11076）。
+- `fred_ICSA.csv`：首次申領失業救濟（每週，季調，1967 起），11-17 下載（#11078）。
+- `wikipedia_pageviews_alt.csv`：英文維基 Dogecoin、Litecoin、Monero、Cardano、XRP Ledger 頁每日真人瀏覽量（CC0），11-17 下載（#11061）。
+- CBOE 認沽認購比率（#11064）：cdn.cboe.com 歷史 CSV（到 2019-10）＋每日統計 JSON；**唔入 repo**；用 `CBOE_DIR=<本機>`。兩段冇重疊，駁接處水平有差。
+- USDT 流通量（#11079）：stablecoins.llama.fi；條款唔清楚，**唔入 repo**；放 `LOCAL_DATA_DIR/usdt.json`。
+- `wikipedia_pageviews_gold.csv`：英文維基「Gold」頁每日真人瀏覽量（CC0），11-17 下載（#11080）。
