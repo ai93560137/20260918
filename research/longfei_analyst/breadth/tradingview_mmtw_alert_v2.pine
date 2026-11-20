@@ -1,0 +1,30 @@
+//@version=6
+// ✍️ 分析專欄 MMTW 推送 v2（11-20）：舊兩個警報推嘅數遲一日（11-18 收到 29.55＝11-17 值、11-19 收到 30.88＝11-18 值，
+// 使用者經 Claude in Chrome 對 TradingView 日線核實）。v2 改法：
+//   ① date 用 MMTW 嗰支日 K 自己嘅日期（唔再用 SPX K 嘅時間），遲咗都唔會記錯日；
+//   ② 掛 CME ES1! 1 小時圖：期貨差唔多 24 小時有 K，收市後 MMTW 更新咗都會推到；
+//   ③ MMTW 或日期有變先推（每日幾次，唔會每小時重複）；伺服器同日後到覆蓋，最後一筆＝當日收市值。
+// 用法：加落 CME:ES1! 1 小時圖 → 指標設定入面「權杖」填 webhook 權杖 → 建立警報：條件揀本指標、
+//       「Any alert() function call」、勾 Webhook URL（同舊警報一樣）→ 舊兩個 MMTW 警報可以停。
+// 權杖只填喺指標設定，唔好寫入程式碼。
+indicator("分析專欄 MMTW 推送 v2", overlay = false)
+token = input.string("", "權杖（webhook）", confirm = true)
+
+[mmtw, mt] = request.security("INDEX:MMTW", "D", [close, time])
+[s5tw, st] = request.security("INDEX:S5TW", "D", [close, time])
+spx = request.security("SP:SPX", "D", close)
+rsp = request.security("AMEX:RSP", "D", close)
+
+plot(mmtw, "MMTW", color.new(color.blue, 0), 2)
+plot(s5tw, "S5TW", color.new(color.orange, 0), 1)
+hline(25, "Fear", color.red, hline.style_dashed)
+hline(15, "Capitulation", color.red, hline.style_dashed)
+
+day = str.format_time(mt, "yyyy-MM-dd", "UTC")
+var string lastKey = ""
+key = day + "|" + str.tostring(mmtw) + "|" + str.tostring(s5tw)
+if barstate.isconfirmed and barstate.isrealtime and key != lastKey and not na(mmtw)
+    lastKey := key
+    alert('{"action":"breadth_push","token":"' + token + '","date":"' + day + '","mmtw":' + str.tostring(mmtw) +
+          ',"s5tw":' + str.tostring(s5tw) + ',"spx":' + str.tostring(spx) + ',"rsp":' + str.tostring(rsp) +
+          ',"source":"tradingview_v2"}', alert.freq_once_per_bar_close)
