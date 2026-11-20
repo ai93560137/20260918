@@ -1,38 +1,38 @@
 {
  "vhsi_daily.csv": {
-  "last_date": "2026-11-18",
+  "last_date": "2026-11-19",
   "last_row": "final",
-  "row_fetched_utc": "2026-11-18 08:40",
-  "run_utc": "2026-11-18 23:10",
+  "row_fetched_utc": "2026-11-19 08:40",
+  "run_utc": "2026-11-19 23:10",
   "kept_dates": [
-   "2026-11-18"
+   "2026-11-19"
   ]
  },
  "hsi_daily.csv": {
-  "last_date": "2026-11-18",
+  "last_date": "2026-11-19",
   "last_row": "final",
-  "row_fetched_utc": "2026-11-18 08:40",
-  "run_utc": "2026-11-18 23:10",
+  "row_fetched_utc": "2026-11-19 08:40",
+  "run_utc": "2026-11-19 23:10",
   "kept_dates": [
-   "2026-11-18"
+   "2026-11-19"
   ]
  },
  "n225_daily.csv": {
-  "last_date": "2026-11-18",
+  "last_date": "2026-11-19",
   "last_row": "final",
-  "row_fetched_utc": "2026-11-18 08:40",
-  "run_utc": "2026-11-18 23:10",
+  "row_fetched_utc": "2026-11-19 08:40",
+  "run_utc": "2026-11-19 23:10",
   "kept_dates": [
-   "2026-11-18"
+   "2026-11-19"
   ]
  },
  "axvi_daily.csv": {
-  "last_date": "2026-11-18",
+  "last_date": "2026-11-19",
   "last_row": "final",
-  "row_fetched_utc": "2026-11-18 21:52",
-  "run_utc": "2026-11-18 23:10",
+  "row_fetched_utc": "2026-11-19 21:52",
+  "run_utc": "2026-11-19 23:10",
   "kept_dates": [
-   "2026-11-18"
+   "2026-11-19"
   ]
  }
 }
