@@ -32,11 +32,11 @@ EXCLUDE = {"SPY", "RSP"}
 
 def load_mmtw():
     """真 MMTW：GCS ops/longfei/analyst/breadth/mmtw/history.json（TradingView 警報經 breadth_push 存）
-    ＋ mmtw_manual.json（人手貼）；同日以 GCS 為準。"""
-    rows = {}
+    ＋ mmtw_manual.json（人手貼）；同日以人手檔為準（11-20 發現舊警報推送遲一日：
+    11-18 收到嘅 29.55 其實係 11-17、11-19 收到嘅 30.88 其實係 11-18，人手檔係 TradingView 日線核對過嘅數）。"""
+    rows, manual = {}, {}
     if MANUAL.exists():
-        for r in json.loads(MANUAL.read_text()):
-            rows[r["date"]] = r
+        manual = {r["date"]: r for r in json.loads(MANUAL.read_text())}
     try:
         from google.cloud import storage
         b = storage.Client().bucket("zhuge-risk-manager-bucket").blob("ops/longfei/analyst/breadth/mmtw/history.json")
@@ -46,6 +46,7 @@ def load_mmtw():
                     rows[r["date"]] = r
     except Exception as exc:  # 冇憑證／網絡就只用人手檔
         print(f"（讀唔到 GCS MMTW：{exc}）")
+    rows.update(manual)
     return [rows[d] for d in sorted(rows)]
 
 
