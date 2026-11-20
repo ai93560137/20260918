@@ -1,7 +1,7 @@
 {
  "A": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -11,39 +11,39 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AAL": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00045,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1972,
+  "n_cmp": 1970,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AAP": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1702,
+  "n_cmp": 1700,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AAPL": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00073,
@@ -53,24 +53,24 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ABBV": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2513,
+  "n_cmp": 2512,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ABI": {
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "max_diff": 0,
   "n_bad": 0,
@@ -80,21 +80,21 @@
  },
  "ABNB": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1377,
+  "n_cmp": 1378,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2020-12-10~2026-11-17"
+  "span": "2020-12-10~2026-11-19"
  },
  "ABT": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -104,25 +104,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ACGL": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 6e-05,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1292,
+  "n_cmp": 1294,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ACN": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -132,11 +132,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ADBE": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 2e-05,
@@ -146,11 +146,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ADI": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00048,
@@ -160,11 +160,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ADM": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -174,11 +174,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ADP": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00099,
@@ -188,11 +188,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ADSK": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 2e-05,
@@ -202,11 +202,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ADT": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": false,
   "max_diff": 0.0,
@@ -216,11 +216,11 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2018-01-19~2026-11-17"
+  "span": "2018-01-19~2026-11-19"
  },
  "AEE": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": false,
   "max_diff": 0.0,
@@ -230,11 +230,11 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AEP": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 6e-05,
@@ -244,11 +244,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AES": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -258,11 +258,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AFL": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -272,10 +272,10 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AGG": {
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "max_diff": 0,
   "n_bad": 0,
@@ -285,7 +285,7 @@
  },
  "AIG": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -295,7 +295,7 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AIV": {
   "breaks": [
@@ -312,21 +312,21 @@
     "used": true
    }
   ],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00078,
   "n_bad": 0,
   "n_bad_all": 0,
-  "n_bad_raw": 1025,
-  "n_cmp": 1029,
+  "n_bad_raw": 1023,
+  "n_cmp": 1027,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AIZ": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -336,11 +336,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AJG": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -350,11 +350,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AKAM": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00016,
@@ -364,25 +364,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ALAB": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 373,
+  "n_cmp": 374,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2024-03-20~2026-11-17"
+  "span": "2024-03-20~2026-11-19"
  },
  "ALB": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00023,
@@ -392,11 +392,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ALGN": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 5e-05,
@@ -406,25 +406,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ALK": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1781,
+  "n_cmp": 1779,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ALL": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -434,39 +434,39 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ALLE": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00021,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2513,
+  "n_cmp": 2512,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ALNY": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 2e-05,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 373,
+  "n_cmp": 375,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AMAT": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0001,
@@ -476,25 +476,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AMCR": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00364,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1871,
+  "n_cmp": 1872,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2019-06-11~2026-11-17"
+  "span": "2019-06-11~2026-11-19"
  },
  "AMD": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00069,
@@ -504,11 +504,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AME": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -518,25 +518,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AMG": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 778,
+  "n_cmp": 776,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AMGN": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 2e-05,
@@ -546,11 +546,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AMP": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -560,11 +560,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AMT": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -574,11 +574,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AMTM": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -588,11 +588,11 @@
   "n_cmp": 63,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2024-09-24~2026-11-17"
+  "span": "2024-09-24~2026-11-19"
  },
  "AMZN": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00052,
@@ -602,39 +602,39 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AN": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 180,
+  "n_cmp": 178,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ANET": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 1e-05,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2344,
+  "n_cmp": 2345,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ANF": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -644,11 +644,11 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AON": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -658,11 +658,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AOS": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -672,11 +672,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "APA": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0006,
@@ -686,11 +686,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "APC": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": false,
   "max_diff": 0.0,
@@ -700,11 +700,11 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2026-02-12~2026-11-17"
+  "span": "2026-02-12~2026-11-19"
  },
  "APD": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -714,11 +714,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "APH": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 1e-05,
@@ -728,35 +728,35 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "APO": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 751,
+  "n_cmp": 753,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "APP": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 622,
+  "n_cmp": 623,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2021-04-15~2026-11-17"
+  "span": "2021-04-15~2026-11-19"
  },
  "APTV": {
   "breaks": [
@@ -767,21 +767,21 @@
     "used": true
    }
   ],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 5e-05,
   "n_bad": 0,
   "n_bad_all": 0,
-  "n_bad_raw": 263,
+  "n_bad_raw": 261,
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ARE": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -791,35 +791,35 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ARES": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 509,
+  "n_cmp": 510,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ARM": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 798,
+  "n_cmp": 799,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2023-09-14~2026-11-17"
+  "span": "2023-09-14~2026-11-19"
  },
  "ASH": {
   "breaks": [
@@ -830,35 +830,35 @@
     "used": false
    }
   ],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 5,
-  "n_bad_raw": 121,
+  "n_bad_raw": 119,
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ASML": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00048,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2383,
+  "n_cmp": 2385,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ATI": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": false,
   "max_diff": 0.0,
@@ -868,24 +868,24 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "ATO": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2225,
+  "n_cmp": 2227,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AVB": {
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "max_diff": 0,
   "n_bad": 0,
@@ -895,7 +895,7 @@
  },
  "AVGO": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00029,
@@ -905,11 +905,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AVY": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -919,11 +919,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AWK": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -933,25 +933,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AXON": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 2e-05,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1164,
+  "n_cmp": 1166,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AXP": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -961,25 +961,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AYI": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 396,
+  "n_cmp": 394,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AZN": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [
    "2021-05-26 我們 113.08 vs 對方 115.8（+2.4%）",
    "2021-05-27 我們 113.78 vs 對方 110.75（-2.7%）",
@@ -991,15 +991,15 @@
   "max_diff": 0.06234,
   "n_bad": 629,
   "n_bad_all": 1083,
-  "n_bad_raw": 1374,
+  "n_bad_raw": 1373,
   "n_cmp": 1268,
-  "n_stale_theirs": 382,
+  "n_stale_theirs": 380,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "AZO": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1009,11 +1009,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BA": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1023,11 +1023,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BAC": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1037,11 +1037,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BALL": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1051,39 +1051,39 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BATRA": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 154,
+  "n_cmp": 152,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BATRK": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 154,
+  "n_cmp": 152,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BAX": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1093,10 +1093,10 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BBBY": {
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "max_diff": 0,
   "n_bad": 0,
@@ -1106,7 +1106,7 @@
  },
  "BBT": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": false,
   "max_diff": 0.0,
@@ -1116,11 +1116,11 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BBWI": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00161,
@@ -1130,11 +1130,11 @@
   "n_cmp": 1071,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BBY": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1144,11 +1144,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BC": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1158,7 +1158,7 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BDX": {
   "breaks": [
@@ -1169,21 +1169,21 @@
     "used": true
    }
   ],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.004,
   "n_bad": 0,
   "n_bad_all": 0,
-  "n_bad_raw": 2318,
+  "n_bad_raw": 2316,
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BEAM": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": false,
   "max_diff": 0.0,
@@ -1193,11 +1193,11 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2020-02-06~2026-11-17"
+  "span": "2020-02-06~2026-11-19"
  },
  "BEN": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1207,10 +1207,10 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BF-B": {
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "max_diff": 0,
   "n_bad": 0,
@@ -1220,35 +1220,35 @@
  },
  "BFH": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00886,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 902,
+  "n_cmp": 900,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BG": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1199,
+  "n_cmp": 1201,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BHF": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 6e-05,
@@ -1258,25 +1258,25 @@
   "n_cmp": 430,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2017-07-17~2026-11-17"
+  "span": "2017-07-17~2026-11-19"
  },
  "BIDU": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1663,
+  "n_cmp": 1661,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BIIB": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 5e-05,
@@ -1286,10 +1286,10 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BIL": {
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "max_diff": 0,
   "n_bad": 0,
@@ -1299,7 +1299,7 @@
  },
  "BIO": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1309,11 +1309,11 @@
   "n_cmp": 1345,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BKNG": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00027,
@@ -1323,11 +1323,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BKR": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [
    "2019-10-18 我們 22.08 vs 對方 21.77（-1.4%）",
    "2021-12-07 我們 24.88 vs 對方 25.13（+1.0%）"
@@ -1337,28 +1337,28 @@
   "n_bad": 2,
   "n_bad_all": 2,
   "n_bad_raw": 2,
-  "n_cmp": 2357,
+  "n_cmp": 2359,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2017-07-05~2026-11-17"
+  "span": "2017-07-05~2026-11-19"
  },
  "BLDR": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1006,
+  "n_cmp": 1008,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BLK": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1368,25 +1368,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BMRN": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00045,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1160,
+  "n_cmp": 1158,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BMY": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1396,11 +1396,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BNY": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1410,25 +1410,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BR": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2392,
+  "n_cmp": 2394,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BRK-B": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0001,
@@ -1438,25 +1438,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BRO": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1572,
+  "n_cmp": 1574,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BSX": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1466,11 +1466,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BUD": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": false,
   "max_diff": 0.0,
@@ -1480,39 +1480,39 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BWA": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00971,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2096,
+  "n_cmp": 2094,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BX": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1070,
+  "n_cmp": 1072,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "BXP": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1522,11 +1522,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "C": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1536,25 +1536,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CAG": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2414,
+  "n_cmp": 2412,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CAH": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1564,10 +1564,10 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CAM": {
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "max_diff": 0,
   "n_bad": 0,
@@ -1577,35 +1577,35 @@
  },
  "CARR": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1676,
+  "n_cmp": 1677,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2020-03-19~2026-11-17"
+  "span": "2020-03-19~2026-11-19"
  },
  "CASY": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 1e-05,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 430,
+  "n_cmp": 432,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CAT": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1615,11 +1615,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CB": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1629,11 +1629,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CBOE": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 6e-05,
@@ -1643,11 +1643,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CBRE": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1657,25 +1657,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CCEP": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 8e-05,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 872,
+  "n_cmp": 874,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CCI": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [
    "2020-07-31 我們 170.21 vs 對方 166.7（-2.1%）"
   ],
@@ -1687,11 +1687,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CCL": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1701,11 +1701,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CCU": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": false,
   "max_diff": 0.0,
@@ -1715,11 +1715,11 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CDNS": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00078,
@@ -1729,25 +1729,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CDW": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 5e-05,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2073,
+  "n_cmp": 2074,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CE": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1757,25 +1757,25 @@
   "n_cmp": 1843,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CEG": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 1e-05,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1213,
+  "n_cmp": 1214,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2022-01-19~2026-11-17"
+  "span": "2022-01-19~2026-11-19"
  },
  "CF": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1785,25 +1785,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CFG": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2513,
+  "n_cmp": 2512,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CHD": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00014,
@@ -1813,25 +1813,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CHKP": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00019,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1412,
+  "n_cmp": 1410,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CHRW": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00015,
@@ -1841,11 +1841,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CHTR": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00054,
@@ -1855,11 +1855,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CI": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1869,25 +1869,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CIEN": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 469,
+  "n_cmp": 471,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CINF": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00089,
@@ -1897,11 +1897,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CL": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1911,11 +1911,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CLF": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1925,11 +1925,11 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CLX": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1939,11 +1939,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CMCSA": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00176,
@@ -1953,11 +1953,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CME": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00034,
@@ -1967,11 +1967,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CMG": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1981,11 +1981,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CMI": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -1995,11 +1995,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CMS": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2009,11 +2009,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CNC": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2023,11 +2023,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CNP": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2037,7 +2037,7 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CNX": {
   "breaks": [
@@ -2048,21 +2048,21 @@
     "used": false
    }
   ],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
-  "n_bad_raw": 259,
+  "n_bad_raw": 257,
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "COF": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2072,39 +2072,39 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "COHR": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 441,
+  "n_cmp": 443,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2022-09-08~2026-11-17"
+  "span": "2022-09-08~2026-11-19"
  },
  "COIN": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 4e-05,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 652,
+  "n_cmp": 653,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2021-04-14~2026-11-17"
+  "span": "2021-04-14~2026-11-19"
  },
  "COO": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 9e-05,
@@ -2114,11 +2114,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "COP": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2128,11 +2128,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "COR": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2142,11 +2142,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "COST": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 2e-05,
@@ -2156,53 +2156,53 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "COTY": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00102,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 965,
+  "n_cmp": 963,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CPAY": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2391,
+  "n_cmp": 2393,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CPB": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00016,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2408,
+  "n_cmp": 2406,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CPRI": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [
    "2019-01-02 我們 38.97 vs 對方 39.36（+1.0%）"
   ],
@@ -2211,41 +2211,41 @@
   "n_bad": 1,
   "n_bad_all": 1,
   "n_bad_raw": 1,
-  "n_cmp": 874,
+  "n_cmp": 872,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CPRT": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00018,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2382,
+  "n_cmp": 2384,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CPT": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1438,
+  "n_cmp": 1440,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CPWR": {
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "max_diff": 0,
   "n_bad": 0,
@@ -2255,35 +2255,35 @@
  },
  "CRH": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
-  "n_bad_all": 450,
-  "n_bad_raw": 1125,
-  "n_cmp": 501,
-  "n_stale_theirs": 954,
+  "n_bad_all": 449,
+  "n_bad_raw": 1124,
+  "n_cmp": 503,
+  "n_stale_theirs": 952,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CRL": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1661,
+  "n_cmp": 1663,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CRM": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2293,39 +2293,39 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CRWD": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1377,
+  "n_cmp": 1378,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2019-06-12~2026-11-17"
+  "span": "2019-06-12~2026-11-19"
  },
  "CRWV": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 373,
+  "n_cmp": 374,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2025-03-28~2026-11-17"
+  "span": "2025-03-28~2026-11-19"
  },
  "CSCO": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0002,
@@ -2335,24 +2335,24 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CSGP": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00075,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1849,
+  "n_cmp": 1851,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CSRA": {
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "max_diff": 0,
   "n_bad": 0,
@@ -2362,7 +2362,7 @@
  },
  "CSX": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00012,
@@ -2372,11 +2372,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CTAS": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00067,
@@ -2386,11 +2386,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CTSH": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0001,
@@ -2400,7 +2400,7 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CTVA": {
   "breaks": [
@@ -2411,35 +2411,35 @@
     "used": true
    }
   ],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 1e-05,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 1848,
-  "n_cmp": 1882,
+  "n_cmp": 1883,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2019-05-24~2026-11-17"
+  "span": "2019-05-24~2026-11-19"
  },
  "CVNA": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 501,
+  "n_cmp": 502,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2017-04-28~2026-11-17"
+  "span": "2017-04-28~2026-11-19"
  },
  "CVS": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2449,11 +2449,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CVX": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2463,11 +2463,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "CZR": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2477,11 +2477,11 @@
   "n_cmp": 1406,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "D": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2491,11 +2491,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "DAL": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2505,7 +2505,7 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "DASH": {
   "breaks": [],
@@ -2522,7 +2522,7 @@
   "span": "2020-12-09~2026-11-18"
  },
  "DBC": {
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "max_diff": 0,
   "n_bad": 0,
@@ -2545,7 +2545,7 @@
     "used": true
    }
   ],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "constant_offset": true,
   "examples": [],
   "in_use": true,
@@ -2553,27 +2553,27 @@
   "n_bad": 0,
   "n_bad_all": 4,
   "n_bad_raw": 2053,
-  "n_cmp": 2315,
+  "n_cmp": 2317,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2017-09-01~2026-11-17"
+  "span": "2017-09-01~2026-11-19"
  },
  "DDOG": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1377,
+  "n_cmp": 1378,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2019-09-19~2026-11-17"
+  "span": "2019-09-19~2026-11-19"
  },
  "DDS": {
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "max_diff": 0,
   "n_bad": 0,
@@ -2583,7 +2583,7 @@
  },
  "DE": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2593,39 +2593,39 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "DECK": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 945,
+  "n_cmp": 947,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "DELL": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 3,
   "n_bad_raw": 3,
-  "n_cmp": 815,
+  "n_cmp": 816,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2018-12-20~2026-11-17"
+  "span": "2018-12-20~2026-11-19"
  },
  "DG": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2635,11 +2635,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "DGX": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2649,11 +2649,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "DHI": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2663,11 +2663,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "DHR": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00421,
@@ -2677,11 +2677,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "DIA": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": false,
   "max_diff": 0.0,
@@ -2691,11 +2691,11 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "DINO": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2705,11 +2705,11 @@
   "n_cmp": 1021,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "DIS": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2719,11 +2719,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "DLR": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2733,11 +2733,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "DLTR": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 7e-05,
@@ -2747,11 +2747,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "DOC": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [
    "2019-11-05 我們 35.78 vs 對方 34.41（-3.8%）"
   ],
@@ -2763,11 +2763,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "DOCU": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -2777,11 +2777,11 @@
   "n_cmp": 780,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2018-04-27~2026-11-17"
+  "span": "2018-04-27~2026-11-19"
  },
  "DOV": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00371,
@@ -2791,7 +2791,7 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "DOW": {
   "breaks": [],
@@ -6092,7 +6092,7 @@
  },
  "MCHP": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 9e-05,
@@ -6102,11 +6102,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MCK": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -6116,11 +6116,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MCO": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -6130,11 +6130,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MDB": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -6144,11 +6144,11 @@
   "n_cmp": 522,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2017-10-19~2026-11-17"
+  "span": "2017-10-19~2026-11-19"
  },
  "MDLZ": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00018,
@@ -6158,11 +6158,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MDT": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -6172,11 +6172,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MELI": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00094,
@@ -6186,11 +6186,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MET": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00235,
@@ -6200,25 +6200,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "META": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 3e-05,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2513,
+  "n_cmp": 2512,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MGM": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -6228,21 +6228,21 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MHK": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2285,
+  "n_cmp": 2283,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MI": {
   "breaks": [
@@ -6253,21 +6253,21 @@
     "used": false
    }
   ],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": false,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
-  "n_bad_raw": 2385,
+  "n_bad_raw": 2383,
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MICC": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": false,
   "max_diff": 0.0,
@@ -6277,11 +6277,11 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2025-12-08~2026-11-17"
+  "span": "2025-12-08~2026-11-19"
  },
  "MKC": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -6291,11 +6291,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MKTX": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00018,
@@ -6305,11 +6305,11 @@
   "n_cmp": 1839,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MLM": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -6319,11 +6319,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MMI": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": false,
   "max_diff": 0.0,
@@ -6333,7 +6333,7 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MMM": {
   "breaks": [
@@ -6344,21 +6344,21 @@
     "used": true
    }
   ],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
-  "n_bad_raw": 1851,
+  "n_bad_raw": 1849,
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MNST": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0007,
@@ -6368,11 +6368,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MO": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -6382,11 +6382,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MOH": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -6396,11 +6396,11 @@
   "n_cmp": 1294,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MOS": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -6410,11 +6410,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MPC": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -6424,21 +6424,21 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MPWR": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00011,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1724,
+  "n_cmp": 1726,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MRK": {
   "breaks": [
@@ -6449,36 +6449,36 @@
     "used": true
    }
   ],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "constant_offset": true,
   "examples": [],
   "in_use": true,
   "max_diff": 0.01127,
   "n_bad": 0,
   "n_bad_all": 5,
-  "n_bad_raw": 1141,
+  "n_bad_raw": 1139,
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MRNA": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00015,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1630,
+  "n_cmp": 1631,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2018-12-07~2026-11-17"
+  "span": "2018-12-07~2026-11-19"
  },
  "MRSH": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -6488,25 +6488,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MRVL": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00014,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1630,
+  "n_cmp": 1632,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MS": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00045,
@@ -6516,25 +6516,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MSCI": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2445,
+  "n_cmp": 2447,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MSFT": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 4e-05,
@@ -6544,11 +6544,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MSI": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -6558,25 +6558,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MSTR": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 4e-05,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 622,
+  "n_cmp": 624,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MTB": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -6586,11 +6586,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MTCH": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00084,
@@ -6600,11 +6600,11 @@
   "n_cmp": 1437,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2020-07-01~2026-11-17"
+  "span": "2020-07-01~2026-11-19"
  },
  "MTD": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -6614,11 +6614,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MTG": {
   "breaks": [],
-  "checked": "2026-11-18",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -6628,7 +6628,7 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-17~2026-11-17"
+  "span": "2016-11-21~2026-11-19"
  },
  "MTW": {
   "breaks": [],
@@ -7165,7 +7165,7 @@
  },
  "OKE": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -7175,11 +7175,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "OKTA": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -7189,11 +7189,11 @@
   "n_cmp": 780,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2017-04-07~2026-11-16"
+  "span": "2017-04-07~2026-11-19"
  },
  "OMC": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -7203,25 +7203,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "ON": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00014,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1383,
+  "n_cmp": 1386,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "ORCL": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -7231,11 +7231,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "ORLY": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 6e-05,
@@ -7245,25 +7245,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "OTIS": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1675,
+  "n_cmp": 1677,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2020-03-19~2026-11-16"
+  "span": "2020-03-19~2026-11-19"
  },
  "OXY": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -7273,25 +7273,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "PANW": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 4e-05,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1376,
+  "n_cmp": 1378,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "PARA": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": false,
   "max_diff": 0.0,
@@ -7301,7 +7301,7 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2021-02-12~2026-11-16"
+  "span": "2021-02-12~2026-11-19"
  },
  "PAYC": {
   "breaks": [],
@@ -7333,21 +7333,21 @@
  },
  "PBI": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 70,
+  "n_cmp": 67,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "PCAR": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 8e-05,
@@ -7357,11 +7357,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "PCG": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -7371,7 +7371,7 @@
   "n_cmp": 1855,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "PCL": {
   "checked": "2026-11-18",
@@ -8492,7 +8492,7 @@
  },
  "SNA": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -8502,25 +8502,31 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "SNDK": {
   "breaks": [],
-  "checked": "2026-11-17",
-  "examples": [],
+  "checked": "2026-11-20",
+  "examples": [
+   "2025-02-13 我們 4.5 vs 對方 36（+700.0%）",
+   "2025-02-14 我們 4.58125 vs 對方 36.65（+700.0%）",
+   "2025-02-18 我們 5.89375 vs 對方 47.15（+700.0%）",
+   "2025-02-19 我們 5.75 vs 對方 46（+700.0%）",
+   "2025-02-20 我們 6.0325 vs 對方 48.26（+700.0%）"
+  ],
   "in_use": true,
-  "max_diff": 0.0,
-  "n_bad": 0,
-  "n_bad_all": 0,
-  "n_bad_raw": 0,
-  "n_cmp": 442,
+  "max_diff": 7.00004,
+  "n_bad": 445,
+  "n_bad_all": 445,
+  "n_bad_raw": 445,
+  "n_cmp": 445,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2025-02-13~2026-11-16"
+  "span": "2025-02-13~2026-11-19"
  },
  "SNPS": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00013,
@@ -8530,11 +8536,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "SO": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -8544,11 +8550,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "SOLS": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -8558,25 +8564,25 @@
   "n_cmp": 44,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2025-10-20~2026-11-16"
+  "span": "2025-10-20~2026-11-19"
  },
  "SOLV": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 664,
+  "n_cmp": 666,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2024-03-26~2026-11-16"
+  "span": "2024-03-26~2026-11-19"
  },
  "SPG": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -8586,7 +8592,7 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "SPGI": {
   "breaks": [
@@ -8597,20 +8603,20 @@
     "used": true
    }
   ],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
-  "n_bad_raw": 2416,
+  "n_bad_raw": 2413,
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "SPLS": {
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "max_diff": 0,
   "n_bad": 0,
@@ -8620,7 +8626,7 @@
  },
  "SPY": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": false,
   "max_diff": 0.0,
@@ -8630,11 +8636,11 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "SRE": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -8644,7 +8650,7 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "SSP": {
   "breaks": [
@@ -8655,35 +8661,35 @@
     "used": false
    }
   ],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 1,
-  "n_bad_raw": 2276,
+  "n_bad_raw": 2273,
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "STE": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2008,
+  "n_cmp": 2011,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "STI": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": false,
   "max_diff": 0.0,
@@ -8693,25 +8699,25 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2022-05-02~2026-11-16"
+  "span": "2022-05-02~2026-11-19"
  },
  "STLD": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 4e-05,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1254,
+  "n_cmp": 1257,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "STT": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -8721,11 +8727,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "STX": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00033,
@@ -8735,11 +8741,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "STZ": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -8749,10 +8755,10 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "SUN": {
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "max_diff": 0,
   "n_bad": 0,
@@ -8762,21 +8768,21 @@
  },
  "SW": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 594,
+  "n_cmp": 596,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2024-07-08~2026-11-16"
+  "span": "2024-07-08~2026-11-19"
  },
  "SWK": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -8786,11 +8792,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "SWKS": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00048,
@@ -8800,25 +8806,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "SYF": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2513,
+  "n_cmp": 2512,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "SYK": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -8828,11 +8834,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "SYY": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -8842,7 +8848,7 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "T": {
   "breaks": [
@@ -8853,21 +8859,21 @@
     "used": true
    }
   ],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 1e-05,
   "n_bad": 0,
   "n_bad_all": 0,
-  "n_bad_raw": 1358,
+  "n_bad_raw": 1355,
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TAP": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -8877,39 +8883,39 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TCOM": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1413,
+  "n_cmp": 1410,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TDC": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 146,
+  "n_cmp": 143,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TDG": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -8919,25 +8925,25 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TDY": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1885,
+  "n_cmp": 1888,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TE": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": false,
   "max_diff": 0.0,
@@ -8947,11 +8953,11 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2020-01-10~2026-11-16"
+  "span": "2020-01-10~2026-11-19"
  },
  "TEAM": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00046,
@@ -8961,25 +8967,25 @@
   "n_cmp": 1531,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TECH": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00011,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1586,
+  "n_cmp": 1589,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TEL": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -8989,39 +8995,39 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TER": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 8e-05,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1822,
+  "n_cmp": 1825,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TEVA": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 428,
-  "n_bad_raw": 2112,
+  "n_bad_raw": 2109,
   "n_cmp": 0,
-  "n_stale_theirs": 1927,
+  "n_stale_theirs": 1924,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TEX": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -9031,11 +9037,11 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TFC": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -9045,11 +9051,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TFX": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -9059,11 +9065,11 @@
   "n_cmp": 1826,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TGT": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -9073,11 +9079,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "THC": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -9087,11 +9093,11 @@
   "n_cmp": 0,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TJX": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -9101,21 +9107,21 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TKO": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 689,
+  "n_cmp": 692,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TLT": {
   "checked": "2026-11-19",
@@ -9128,7 +9134,7 @@
  },
  "TMO": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -9138,11 +9144,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TMUS": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00012,
@@ -9152,7 +9158,7 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TNL": {
   "breaks": [
@@ -9163,35 +9169,35 @@
     "used": false
    }
   ],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
-  "n_bad_raw": 386,
-  "n_cmp": 385,
+  "n_bad_raw": 383,
+  "n_cmp": 382,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TPL": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 770,
+  "n_cmp": 773,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TPR": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -9201,21 +9207,21 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TRGP": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1305,
+  "n_cmp": 1308,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TRI": {
   "breaks": [
@@ -9226,49 +9232,49 @@
     "used": true
    }
   ],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 6e-05,
   "n_bad": 0,
   "n_bad_all": 1,
   "n_bad_raw": 716,
-  "n_cmp": 372,
+  "n_cmp": 375,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2023-06-23~2026-11-16"
+  "span": "2023-06-23~2026-11-19"
  },
  "TRIP": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00017,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 779,
+  "n_cmp": 776,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TRMB": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00012,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1737,
+  "n_cmp": 1740,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TROW": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00015,
@@ -9278,11 +9284,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TRV": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -9292,11 +9298,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TSCO": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00015,
@@ -9306,11 +9312,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TSLA": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 2e-05,
@@ -9320,11 +9326,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TSN": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00272,
@@ -9334,53 +9340,53 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TT": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00491,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1963,
+  "n_cmp": 1966,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TTD": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 871,
+  "n_cmp": 873,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TTWO": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 5e-05,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 2454,
+  "n_cmp": 2457,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TXN": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 6e-05,
@@ -9390,11 +9396,11 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TXT": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
@@ -9404,53 +9410,53 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "TYL": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1885,
+  "n_cmp": 1888,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "UA": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1406,
+  "n_cmp": 1403,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "UAA": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.0,
   "n_bad": 0,
   "n_bad_all": 0,
   "n_bad_raw": 0,
-  "n_cmp": 1406,
+  "n_cmp": 1403,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "UAL": {
   "breaks": [],
-  "checked": "2026-11-17",
+  "checked": "2026-11-20",
   "examples": [],
   "in_use": true,
   "max_diff": 0.00113,
@@ -9460,7 +9466,7 @@
   "n_cmp": 2513,
   "n_stale_theirs": 0,
   "source": "nasdaq 10y daily",
-  "span": "2016-11-16~2026-11-16"
+  "span": "2016-11-21~2026-11-19"
  },
  "UBER": {
   "breaks": [],
